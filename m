@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795880192;
-	b=Qf7Wrr4VFKBldIg/rvgwhxQw+XPokVYSk+e/A9+3/X+UOKOAELpNlk1FbIv/s8ia9IRZ
-	 jw2aHzfwaih1cBj7355pVC43np2CJzK1qxcoPMULb6WjKFACcsvghUKjJ+PL+1z09LH4u
-	 plcnh8hisMUZ54AwQGCHLFphT7LpbAgOZlMqbHoGCsC8GTou2NFyExzRdsDs385QcyGje
-	 DCQN2c2movh/gW9ZAQae31e30aVJdNgPvombIPp5yfobS/Xr7WilDKnA1/QejMJDDWqyo
-	 Oo2tdpc+ZR9ZqKAI6r+Be0Mme2f6ULcGfNPYomG914Q2+VAd0/INvu7J1dtTy4AmKIA==
+	t=1795880286;
+	b=x8u2LLcHjG72Hr3L2tSkzNGHSRiwNXnASFHI98gsJpO9VDKJGRy0bNr9dgeQ9qx2LP9j
+	 PR66MbwL5bJVQv1OXFh5IsXGmHfEAtJkZeK6WqVXIum9U9AjgkIOjFkumJK/ndFS/xSbD
+	 UzEFgjzrMhJRLt0+HF0QdWSKGDlHqOUIAcgzVOEUIqWoul658c/K8qiaWcw55O9DfFzrh
+	 sCio4jBcuDwd4eXoTjQ/B8TTqY/sLm7JdcF4U7yTtp0QHkekeHwJDlItzK62aPq2sbqMP
+	 1eHvm2rw8DhUOzlB8SF+0AdBfa/W5q34BMCb/My/FAwQc6uh9HKYBgBTFG7CnIIBjsg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880192;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zQZdxi9DK+tVEMG/q2dVpeh483hOU3sYtNkKgyi841g=;
-	b=4eBXXahekfWHQT++py4LRN/U0d56uetlqNmNMpDr/0nmZOpF+lxnjgTOp5d0FG/aEZK9
-	 yLxShc6zQxSBPcrbLtTzNus9WeHFMJUP5XvdUi9RrXzPytJzrKREmNrGqBQDPtqrs1Mum
-	 R8Hb4UiOjqjtCl87G1M/381WY60V97Z1zJdRDNDIkg/5FoGBW8Tiw6H7j0hYdDoC5iAru
-	 0dH/nYFjk45S8fKr8DvoS5Wj9RBKA1L0rVtzOqXSTwJqfUgoQLKjM9NQspQfcAoSaqDQJ
-	 F6utK9XyBjN6m4l3MkzljlVqslj6/2U3+lR5qCAy3pRwo0Y9RQrbODaLxmqN2nCN74Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795880286;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=F9Zo5w5kjm7bklD1TKHSAo4xKGQdXNIAJ4TeWMgr9ok=;
+	b=AY+O0N4pO40VnnpyoUDBkYXY2WMqRRSnjXuxnuv2KINx328paGjGoNwZHBK80dh1aUsK
+	 Gk1qkwqUevKJG915h3kum/NdhyMmfYshUJtVO11Y3Vsfyr6Nm8xZK7dJgvp+dhLtwfHkf
+	 eF+1wfPm1E1Cu682RnFaGen/G4nvXD9DJWn6+1iWd7ph0SBeRxKwYaMwN/G+V8Y4XB0cx
+	 t7BFTsfk22bdjE35YDc7kfdA+tc3p5vvpX+dbCAGOTyVcyH5eS3kc4P5uZ8vJY7RtOcvH
+	 Tr1PvwwFOfpRcbDY6nf1+ugUGOrm23Nu6fj/xaXTJKziPC6El+OQt2/yOhS4yRdqrgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R/YTXwsL";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3yVbfDc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D05606A31C
+	for <linux-i2c@vger.kernel.org>; Sat, 28 Nov 2026 15:38:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3yVbfDc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795880286;
+	b=ub+f6aq8awt2HcQ0gU3OZI8cisI7SCAOiQd3oglyrUuEIOmZmt01w7Z6duZa4OXEu2N7
+	 Y7Tu2na7b3s2mWwkElIuHr4jGkcRGF9hU/yjP/W7jwUBU6FCNASYbacH94YFsw0dxEWGC
+	 D9Ta58e4MipfOA7JVU31txkdtSOegmVpdGsmmFfoKF9zjmSObjKROlze1yBkCNXEvWfYt
+	 bDjUbOcQDq+QO4WIvhSn8q1U9T00U0yPb2GFF0jyz+uL42JCC3ontabJCOg1DliCAeOx8
+	 Mrjm+SYCkka+qlEvfwEAZJ6XXWH8uq1i9mS+QMtbS1Vv9Lsy4iVA7FEn4H03cYeywBw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795880286;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=F9Zo5w5kjm7bklD1TKHSAo4xKGQdXNIAJ4TeWMgr9ok=;
+	b=3QQLH9mykbyycvPyqbZ+dWWQtb2VkTt5Dt9FA8utSKxF2DdfhdqPdtRDAcLP5blZDzp8
+	 i+GIVyueCKQdBiNw97F22UUBndW4w5o7cxV/u5Qa1Ue3mrvSUIrPx/ExrjFhG6D+bCRi2
+	 U16Fa48g0gGhjPaG/lkOgcJNpuXK2MkTK1Lt3/k2N4usoOf4WXmwWxNgXVq/N/KofqjfV
+	 HeSwFwQysmHQdDmr8zX30a2D6WeentPlxRMxUBU1cJ2AIvU58G0IVWQHHj9/i4QGrOAkL
+	 2FXfGRJhqJ/3fkUs3RDulyEtQX3aiFU/ut59q8eN9t5XEo1nm7r9hwXx8bmC40I5DbQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D444606A31C
-	for <linux-i2c@vger.kernel.org>; Sat, 28 Nov 2026 15:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D444606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R/YTXwsL
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b88bc47e23so11685269a12.2
-        for <linux-i2c@vger.kernel.org>; Sat, 28 Nov 2026 07:36:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795880191; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SVZxrh9b96aXgfZwuZeZp91YZDG/+XGDgsk+4OVs4GGwSVoGnVbb9ceD6V5qse4SBr
-         eDExzsIYvPOw54o7cEaH85CY3ZJqGvfUDO8Bp8G8WYzTDeXWrwOMwilE9WBoJOl9SSLQ
-         c9/aGhv+rL1B8wCqotwoY1CtYDCis+51IgSIHbmCZYjQpblyTTq3VbA2Q2Ua7kEkTcWl
-         oLDoNA9oHd5dmAmx94T5LG5XdcUH1k/TxRinVPYUFFJ+6qcgl0GkjRxgQWv98L4tvqs7
-         4WJNYOderUwq91kOaOjB9wp76wAL2VxUyw74E7/dFh3qtuxjoOJHSarbj3ZZq7FwNzZo
-         0pfw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zQZdxi9DK+tVEMG/q2dVpeh483hOU3sYtNkKgyi841g=;
-        fh=YM+qBoYRk+MMWEe7FB12DFNrVrKruOBFC9V19RWE9U4=;
-        b=DpvjDq0XHsbtoMi1fPau0EaDFLQJSYE8uhncaY4jnsFFoQFBqMULctR6NYTEGC78v8
-         xGs6khxGXp6zSB2AHAxAM5+dvbnI+PIvr/0xNVuLVpzYyiaSaDfiLNGKR3QILINyZQo/
-         wa7c83USW2UUXvTBYtQ9PGX50exj4ukSksVost3iBB5I5DlCFO0IbxLLQR90k8bKPuMU
-         Yhs2Cx43ZuhuPuyReB+81L3FburQUpgvkcIaUyCXOhmV+PynXY/rv9fJLergBSy2Uf7r
-         6ia6dr8VtDAGzyN+4qqUu/2zMrvaq9IbooIZcVMf/o+honCgpMdA2SepRuirSD9gaBKj
-         TPIA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795880191; x=1796484991; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zQZdxi9DK+tVEMG/q2dVpeh483hOU3sYtNkKgyi841g=;
-        b=R/YTXwsLZpwlFxafcjSM8SWZpBCQj+2xiPT2W/Fhm4DY3hcydBazDA9U4hfdR8MerL
-         2xMrne63sfrRqo+5P32WlBmiwo4AwDG0eZ6xXK6+Iun1RYWCAaMDsH9QF6e2Pe9M3nIi
-         Yfom/1oinjn4EkheExZX+GhnZNOknm49H3Vpvg/aGVT0dk9lWcyvWOg6CksIvt0/IDzF
-         d6UxYeYS0HU2r0sMIYFTe5JqTyq145d0YLjgcYBHPV3uWYeqmMQTZa0UZBoJE7YJnQkw
-         0r6cUPk96iAuGGEJxo6OlYCqbMVZWfW1BRaztSFMebinvdIsGIQ3Xwhzna5uJphmUdnj
-         14dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795880191; x=1796484991;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zQZdxi9DK+tVEMG/q2dVpeh483hOU3sYtNkKgyi841g=;
-        b=DdoPG+30SubDTRK3zfyp7xZueVn96+IWl/qOO/sVjXeTNGpgsl6+GkYemAi2F7AKFN
-         cC3RVvlF63nWpjdASzzk4ATPxzaKEyopOlbVUGnDuEhjhFSCal/5rkISki3I8XdYDgaS
-         Ru0irUnIEkSRZpg2cZQZh4T7rAhN12dIIWrbe4H+r+kFJruhohyKC9u0h92WRSoAxfiu
-         7iVT+xcH4Rky64qDtzmae/ESlcY2cUwESYWP4ow+14qvQw/4QbuPlMxI+uZKWfDEOO6x
-         wRSIeBD8A5QFtfOnSR/nmv84nme+PVaOVmKmbyrWkp+wDXVJOUKU1Xbf8p1noiYY9ttR
-         ickQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6bCAFoDJEbepwQz37idZ4C/AKrrcuwODrvJJ4YmqXuUe842eiRi8AzZF0KGOadPn4ziajS3h1vgQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FGkYd0PcNeGTn1lG4z/8bl4xKPbPpEWLxH8SI79S0AKQzB43R
-	C2FLL9Kefwm8l2cJVYZe99afaEP/FshRiGRZRQlPWQLdquxOyOSd/zxUPS3e5abK34ZA5t7PPg7
-	3LuSIjUrLAMoXWP/VtUc+DnN5W9JgYM8FWSw0R6I=
-X-Gm-Gg: AZFdTZdlfZLCzRFz9H5F4/xa8f/CzQQSj/VvZhSnr5+af0TqrqiJawcjzThaTu9lYs8
-	FIAkH2ibyjm+U4nkaAnN5i3f9I2Xz5e1gXnGup/igYfqAHVEke6/RUCFupiX8ns8KlDtVQy6UEK
-	FphbkhDw+kVCbSv0V1U5zx1TzwVYo8aZUItLwIcbuNYZXlwKnqHKpD0pY+IAKkuBl0lyqzh1e79
-	/ep+bIZYCH4T82q1csEWUNJk/g0/65YuKyHSlgjCUXLK5kLxZYYsxfKmANTrKDNdPIAv2FBtKmz
-	qmkuyB2vnp1WcyswDgBRqrnHuMd0R10Yr2CfnjvuBfFBGUqpucS7DvlVOcXtoSbU8EGfV09gU3/
-	iY114b5J6kN98CwZ/rKOMsYevz4mZMTY5C49n/W3naUvVZnjeyKnVXFZ3kvic0DHVTPt89H6kVX
-	A9FMCxxB0vSAYJZw==
-X-Received: by 2002:a05:6402:e06:b0:6b5:4f5c:cb2 with SMTP id
- 4fb4d7f45d1cf-6ba37ec320fmr20049951a12.34.1795880190658; Sat, 28 Nov 2026
- 07:36:30 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id A1D061F00893;
+	Sat, 28 Nov 2026 15:38:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795880286;
+	bh=F9Zo5w5kjm7bklD1TKHSAo4xKGQdXNIAJ4TeWMgr9ok=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=D3yVbfDcgOQT0wLeAsLk36qu/BnWWmmtAwvNPVJvwZfBeyh4VAlDFnyM1GdaDGZij
+	 jarMw3kPNImOSoyDP5W+g8D6zZ7rsjDU+ZvTwTw9BywCXW5by8MJYUYq/eKDNVgDF+
+	 kWCVVStcBqrdVNbGmwuiVPg8513Lsbn6lO2GAIJ2+t26kkAqtxcboXRldyq6GLUTQP
+	 +6pgUV3NvuB9UGIXeH0fMwpFw31yLntu8eI3fGCfLsgo5CawesyiqFNsYb3lm/qFsL
+	 +wtyJ/vaFP1OHb7w7PFHUHnN6KnOpaWA+Y4Bevr8RVbZa/IPwU5upq6BisGfMoeFIo
+	 C9yVpJJbHMUyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 00B514E12F;
+	Sat, 28 Nov 2026 15:38:04 +0000 (UTC)
+From: Felix Huang via B4 Relay <devnull+akafelixab.gmail.com@kernel.org>
+Date: Sat, 28 Nov 2026 10:39:24 -0500
+Subject: [PATCH v3] i2c: diolan-u2c: Use __le32 when reading serial number
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -105,113 +82,83 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128-i2c-diolan-u2c-unaligned-v2-1-c6028a74f24f@gmail.com> <8f387d77-447f-433f-87b6-69bd049e588a@roeck-us.net>
-In-Reply-To: <8f387d77-447f-433f-87b6-69bd049e588a@roeck-us.net>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-i2c-diolan-u2c-unaligned-v3-1-a1343865404b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NzQ6CMBAGX8X0bE27ID+efA/jobQLrIHWUCAaw
+ rvb4oWT8baTfDuzMI8DoWeXw8IGnMmTswGS44HpVtkGOZnADARkUkLOCTQ35Dpl+RTOyaqOGou
+ Gw7ks0WBRqBJYeH8OWNNrU9/uX/ZT9UA9Rl9ctORHN7y39izj7o/MLLnkQicZyCrPSmGuTa+oO
+ 2nXs5iZYS8qfoggiHQmoFB5WkNa70Xrun4AOT+BvhsBAAA=
+X-Change-ID: 20261127-i2c-diolan-u2c-unaligned-2599ede88a92
+To: Guenter Roeck <linux@roeck-us.net>, Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, Felix Huang <akafelixab@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795880364; l=2009;
+ i=akafelixab@gmail.com; s=20261128; h=from:subject:message-id;
+ bh=nFFfjDOwR/ESphf3Pfj3xpOEG99vjKOKWw9a9fqH+oc=;
+ b=PmERjXF6uV+F4F64XkCHTFLZZL/f2reCSx+ieI3NkI9rquZ7W28b3lVWjCsCGvVSDzwDsj3ey
+ S3tGrbxWqjiBKwfk/OHFeDAmrixR6w8RkW9rzY2Z4w4zyxwDgFofTjq
+X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
+ pk=Axl3BM1UWa+m0/AWcEhRIdIk/WY9FnY4wZkyQn64uVY=
+X-Endpoint-Received: by B4 Relay for akafelixab@gmail.com/20261128 with
+ auth_id=1670
+X-Original-From: Felix Huang <akafelixab@gmail.com>
+Reply-To: akafelixab@gmail.com
+Content-Transfer-Encoding: 7bit
+
 From: Felix Huang <akafelixab@gmail.com>
-Date: Sat, 28 Nov 2026 10:37:39 -0500
-X-Gm-Features: Aa3M54oOudykiHtE2e-fO8ghv-rAtQSK__-rL9nB8IGcYG6cOJa4kc1j8T_j6Eg
-Message-ID: <CAHqDnwufiqo7ed+BB5nMhKyY2-K=4kEqWfY4d3-FxvTStF3_pQ@mail.gmail.com>
-Subject: Re: [PATCH v2] i2c: diolan-u2c: Use get_unaligned_le32() to read
- serial number
+
+Sparse reports:
+
+  drivers/i2c/busses/i2c-diolan-u2c.c:290:26: warning:
+  cast to restricted __le32
+
+Cast the serial-number buffer pointer to __le32 before passing it to
+le32_to_cpu(). This makes the byte-order conversion explicit and
+silences the sparse warning.
+
+Signed-off-by: Felix Huang <akafelixab@gmail.com>
+---
+Changes in v3:
+- Cast the serial-number buffer pointer to __le32 before passing it to
+  le32_to_cpu(), as suggested by Guenter Roeck.
+- Keep the serial variable and do not use get_unaligned_le32().
+- Reword the commit message to accurately describe the motivation.
+- Link to v2: https://patch.msgid.link/20261128-i2c-diolan-u2c-unaligned-v2-1-c6028a74f24f@gmail.com
+
+Changes in v2:
+- Reword the commit message to accurately describe the motivation.
+- The serial-number buffer is naturally aligned; do not claim that the
+  existing access may be unaligned.
+- Focus on fixing the sparse "cast to restricted __le32" warning. 
+- Link to v1: https://patch.msgid.link/20261127-i2c-diolan-u2c-unaligned-v1-1-0c3621b7690d@gmail.com
+
 To: Guenter Roeck <linux@roeck-us.net>
-Cc: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org
+---
+ drivers/i2c/busses/i2c-diolan-u2c.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks for taking a closer look and for the explanation.
+diff --git a/drivers/i2c/busses/i2c-diolan-u2c.c b/drivers/i2c/busses/i2c-diolan-u2c.c
+index d502f6e47..77471011f 100644
+--- a/drivers/i2c/busses/i2c-diolan-u2c.c
++++ b/drivers/i2c/busses/i2c-diolan-u2c.c
+@@ -287,7 +287,7 @@ static void diolan_get_serial(struct i2c_diolan_u2c *dev)
+ 
+ 	ret = diolan_usb_cmd(dev, CMD_GET_SERIAL, true);
+ 	if (ret >= 4) {
+-		serial = le32_to_cpu(*(u32 *)dev->ibuffer);
++		serial = le32_to_cpu(*(__le32 *)dev->ibuffer);
+ 		dev_info(&dev->interface->dev,
+ 			 "Diolan U2C serial number %u\n", serial);
+ 	}
 
-You are right, I misunderstood the cause of the sparse warning.
-
-I will send a v3 that keeps the serial variable, removes the
-get_unaligned_le32() change, and casts the buffer to __le32 before
-passing it to le32_to_cpu(), as you suggested.
-
-Sorry for the confusion.
+---
+base-commit: f4585067150b85e33f60876149a6e742928da75e
+change-id: 20261127-i2c-diolan-u2c-unaligned-2599ede88a92
 
 Best regards,
-Felix
+--  
+Felix Huang <akafelixab@gmail.com>
 
-On Sat, Nov 28, 2026 at 5:01=E2=80=AFAM Guenter Roeck <linux@roeck-us.net> =
-wrote:
->
-> On 11/27/26 23:06, Felix Huang via B4 Relay wrote:
-> > From: Felix Huang <akafelixab@gmail.com>
-> >
-> > Sparse reports:
-> >
-> >    drivers/i2c/busses/i2c-diolan-u2c.c:290:26: warning:
-> >    cast to restricted __le32
-> >
-> > Replace the explicit cast and le32_to_cpu() conversion with
-> > get_unaligned_le32(). This preserves the existing conversion semantics
-> > and silences the sparse warning.
-> >
-> I had a closer look.
->
-> This is pure nonsense, sorry. The real difference is that the parameter
-> of get_unaligned_le32() is unrestricted, so sparse doesn't blow up on it.
-> This is not an argument for using an unaligned access function.
->
-> The problem is the use of the "*(u32 *)" type cast. The parameter of
-> le32_to_cpu() is restricted and must be __le32, so sparse complains.
-> Try replacing "u32" with "__le32" instead, and leave the 'serial'
-> variable alone.
->
-> Guenter
->
-> > Signed-off-by: Felix Huang <akafelixab@gmail.com>
-> > ---
-> > Changes in v2:
-> > - Reword the commit message to accurately describe the motivation.
-> > - Do not claim that the existing access may be unaligned; the
-> >    serial-number buffer is naturally aligned.
-> > - Focus on fixing the sparse "cast to restricted __le32" warning.
-> > - Link to v1: https://patch.msgid.link/20261127-i2c-diolan-u2c-unaligne=
-d-v1-1-0c3621b7690d@gmail.com
-> >
-> > To: Guenter Roeck <linux@roeck-us.net>
-> > To: Andi Shyti <andi.shyti@kernel.org>
-> > Cc: linux-i2c@vger.kernel.org
-> > ---
-> >   drivers/i2c/busses/i2c-diolan-u2c.c | 6 +++---
-> >   1 file changed, 3 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/drivers/i2c/busses/i2c-diolan-u2c.c b/drivers/i2c/busses/i=
-2c-diolan-u2c.c
-> > index d502f6e47..24db6d26c 100644
-> > --- a/drivers/i2c/busses/i2c-diolan-u2c.c
-> > +++ b/drivers/i2c/busses/i2c-diolan-u2c.c
-> > @@ -16,6 +16,7 @@
-> >   #include <linux/slab.h>
-> >   #include <linux/usb.h>
-> >   #include <linux/i2c.h>
-> > +#include <linux/unaligned.h>
-> >
-> >   #define DRIVER_NAME         "i2c-diolan-u2c"
-> >
-> > @@ -283,13 +284,12 @@ static void diolan_fw_version(struct i2c_diolan_u=
-2c *dev)
-> >   static void diolan_get_serial(struct i2c_diolan_u2c *dev)
-> >   {
-> >       int ret;
-> > -     u32 serial;
-> >
-> >       ret =3D diolan_usb_cmd(dev, CMD_GET_SERIAL, true);
-> >       if (ret >=3D 4) {
-> > -             serial =3D le32_to_cpu(*(u32 *)dev->ibuffer);
-> >               dev_info(&dev->interface->dev,
-> > -                      "Diolan U2C serial number %u\n", serial);
-> > +                      "Diolan U2C serial number %u\n",
-> > +                      get_unaligned_le32(dev->ibuffer));
-> >       }
-> >   }
-> >
-> >
-> > ---
-> > base-commit: f4585067150b85e33f60876149a6e742928da75e
-> > change-id: 20261127-i2c-diolan-u2c-unaligned-2599ede88a92
-> >
-> > Best regards,
-> > --
-> > Felix Huang <akafelixab@gmail.com>
->
+
