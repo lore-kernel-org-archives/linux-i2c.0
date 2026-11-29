@@ -1,78 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937331;
-	b=k4kviB08k6dvl25kmU31qaKrGZdL/eDTNACJfJkrpPSgUcUCwphE30DMqbmwQbwRA3Xn
-	 DMXJOZK77IG4SNv26pIGo4HTybqvz/A4QEoAWcUnqJcoLw1F9qx+5B1/o2WPJWvwVFfLl
-	 rK297QP6yhC0fXuIvqfGp607F1LT+ZPwdlSTzYFMZAerTphRp/M/Ouci7ApgxpSqrAsJT
-	 dxkTUgovmP/uS+8vfHmOajyDutFd9h0WQS/3C6USf9VZvvCGnEdO/YaFMnqgfHWmlKc+J
-	 8INL6LQpEVz8FtNL0e8LgkppNhZ2puCDKLFpIPhwjcGgAQER6z9BxiM3Azoa5H9nooA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937331;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+41fykSdnmYLQgEO+6q71o5xmB+hipSdOI2SnpOF54w=;
-	b=Vb9lQP0fRJvk+Tds4LnPw/Wcgo+pgP1Njnih1NmEJcZhKPo5rNotmBoJzNquBKPopTst
-	 b9Wi82Loe4MBxW0gOD5Z4D1Eisu2vazQhXsjczIShZcF68F+MxpH8YiX7J9CZJvNqTfcx
-	 sgnCjapCsKnd67jNkpxD75ZDzGXCTmmkNbUon6wzlt6FVjBrKYIHISLFb1A4Su/HZi0h6
-	 ka2fII+6Fr/aMkHamuQk8u4vdG96PieU8vkyHt7IpRK0gYSjGf0kGe30fnzxEVueemq+c
-	 xKZLdvzZ6gCJYHKY8AIKDIUBiuUWYW7cc6y5cOR/9J2qVAkjisPP+hNa3XWWmFOdm3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KX0RQf2v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795961686;
+	b=U/fRPMb8AiB4GeWJ0Pxz4QIewUmtL32tdwnsHgQWeYJlXRXvjSY/+z/cAeLjHBPKEetK
+	 LS+F7tQ1Vj8DPQcUD1z+2lp4d9kd+q2eJ6MBFyH6IrmtwgTtbi9bKt4w8CGVb7GgU5HkK
+	 /WF1EWykVQ5pajRBzW7VZI3HuIpRBi4tHvTGVUQTKEyX8wiqMGY+ueIzXKTaQV2REmHLj
+	 8gSS30C0+o94Xh4Jr/SLDMD5oRhjTG6idZH35rzjYIAVGb7uxh1zMkMQxYkMP6V8XH1RS
+	 cBrt1uyduU12Q6bhpDVaF/LBMwM6bdVwzJyiwQ4bvIMU3bsQvuUD8bYYGSMA6t5WLTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961686;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
+	bh=ESpzasmUr/LfCQeiWo0Zx5BDboFVUPWMrVOO7BipXhI=;
+	b=2qb3T5lturUoyxDmL2hP3l6nYtFgr9dirB0u8UxLhkgBDc9o/i7fZwq6wtyj6Lu/g9Ng
+	 xLTTYDesXx8hQPb3zNG2aZK8O4FcPYF9K0rfVbNymOiWdVi+CY6WLgmdxQarKld8atdtx
+	 rRJm/BtKZq7dFUhgP/ZDhc+ZxsCYBTcmtDx8ckHuonGKYzKixlOszmfemcDJs29RC4sp1
+	 PIDslg9NZ9a/f3/Cik3AaFxG4hsRtKPR/DSEB7ymCd4Ig1/oK34EhVrAC2OJ8mh7fy1RP
+	 zXDCoEl9SNIvnC39kH7BkzEH6Zrv/yY3SYiv0yuzqhKWcTvU4jAJQlEVPMdWwAFQ++Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ej+8DY6R;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D66606A31C
-	for <linux-i2c@vger.kernel.org>; Sun, 29 Nov 2026 07:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F78606A327;
+	Sun, 29 Nov 2026 14:14:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19F78606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KX0RQf2v
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937330;
-	b=YrphIb7c2hjboQZtveEqTOp1EEGGxPa4NV6F1FAYeKpSQtARUl+H4uLjLH+xEbK/RmUp
-	 DAgJHi+kpeL8PO3CsE8UXjlRjWehjfSeq1BZYQhRKfQacWUPjPqRhX6CJnMb5q/p1WA59
-	 H1memxZtnI5Wwji2k525qFE7/hm5TQCEfe5yMTJW42i38Zz+NZYifkoEOr+Q5oiBbTZCS
-	 UKERDIJsOlLaJiYoXIBKwlxM0E7oF2CO2DRS+9szEZLocDckHvlXJoFHxXr1ILRkTKmfe
-	 zFsTHVh5YDqhyPzx9cmp4ggMo1qdQR7bTdztPq1uz980Wo5ZxG94P0743lr6ssSiXKg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937330;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+41fykSdnmYLQgEO+6q71o5xmB+hipSdOI2SnpOF54w=;
-	b=GYv8eZoFsofjNM3Y2G/UgzTNcx64QC0XlmMFG5ND7QapCvrO+HA6OP35Ym5a4E526VUo
-	 h335pYAyzPWaaZDuQstRJKjgGrEX2vFx9Z/W5iUYtLzTCJp1Q5XlXtwQ27+14ykEq5KSb
-	 imbjlb1ZtS7+zCHcj7HjirM7cvzpXd//gYwqOJjVYYE9CkxShGeGy6EdttoSosS1x1PSs
-	 Ej3u8afqTvRo8K+yi+I2V1xAxgSwNPtALTRmgi0lwQTBq4Flab6wNxG/8XUeuYrJVpuYa
-	 wPNmoVN6aKpZgPWqq750UPCf9SBBP3dGctCUP5DFVyvljf6CVNg2EulouIuaGrFmYkw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 469461F000C1;
-	Sun, 29 Nov 2026 07:28:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937330;
-	bh=+41fykSdnmYLQgEO+6q71o5xmB+hipSdOI2SnpOF54w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KX0RQf2v40vuVgkSPRoRXIVhVLkJy+pgqyx30yL0+boUlFro7FJ+wjYnTxTGD9BFF
-	 v8Tc3jNDDTjMUFMLDnGEf/yOUsPcj8owE1ClJ+JJB25zINzt0PIM3ewza6Tinb1x+1
-	 UqVXwtjBtO6XNq8McIF+c2z7IyFufrsV5zt6Dh3j/N6CYlGCOZKC3NvVYcjp1X6xdH
-	 t+mPSMLyFkK6Vi50Jzfys6I3I1nZ9xPVG2XDztITuxfcAOaviTKdxeqS14RaYlFuHf
-	 28c52PgJ2LtfNNuzLH14pSlymOOUzhlFJ6pWvKmny0c92yA8knKVM7NtZOszFbpxYg
-	 OdR7bMVbUgvJg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C848B4E390;
-	Sun, 29 Nov 2026 07:28:48 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:28:45 +0400
-Subject: [PATCH] i2c: iop3xx: Delete the adapter and free the IRQ on remove
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ej+8DY6R
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795961681; bh=ESpzasmUr/LfCQeiWo0Zx5BDboFVUPWMrVOO7BipXhI=;
+	h=From:Date:Subject:To:Cc;
+	b=Ej+8DY6RJxolryYFjX8vO/e/xwWtp3wkz1Wbl7sHroYMgBOC0uOj52r+hPV0zdhIk
+	 +M6IpcOkaxv4yXtUaMeF6+zTxVVLQKhiqtufAnB33h5s3XKIX4B+NP6zgifKX8wa6/
+	 engQBhyP7o0fkLSWAtDvFWhQHpJ9DUozT4PXCB84=
+Received: from [127.0.1.1] ([5.195.0.150])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
+X-QQ-mid: xmsmtpt1795961617t53kri8gk
+Message-ID: <tencent_552045D590B2BAEB4E668085BFBF950EF508@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoeZOwKN5FEjzUxPDX6BjBlBlRyQ/hTMU4a6VGE3HynqXvbChGQBM
+	 mRjJ7GI8TmQ5a2m/iy1vRDIfGMZhLScQ+LLRpLwFDqW6FKXJ8xVEgM/K/hO+msCHEZb5MkKQ0xzc
+	 L1sg8Dpb/O8HLYqLtmqw776AU77zKEbTdmMMR/AaquNkyt5AEnIAIm1iNTWHEZmm+pnLQcT1lu9U
+	 qK18e6Dnz9NJVgYnJQZ8tWFrbUiUtwXe+vupP2gf8aURyymdFc0ecYxt+cXeuC0s7IwuiSHACg6C
+	 CJCVSKLKA151Wb4tbANz5u9OcG/VOX21nGrVWo4UV185XQYe1rlqAt5Sol7RZcipN6DoJz7Z0KQq
+	 PZ8ky3XkXd6YtqbzUTyBk+OBD1FwhIUCarcWsXq0u3SDE+oJnnQndLl/ZINg2b81IDXkl8SJx1Si
+	 n3HL4k44kOMXlwWIA/uspQCjrnxrBkyGLkm3M+3+qf0eWRvQKA7XWrOXtykI93IOPqIunHU09oUq
+	 8oI+0NhS0fIMiNs+tY3GP4Gj7DyeidXL/N4xxbtQ0RqGR1c1BJQSyOWKwmIXV+y5rk/AKmtt0OKP
+	 SggDts4UGwa4m1Y0qS65q0KWI1oOlQZ1TqXHVNz/vg1SikSZIeVJlfsN4QFQsseQ673MhJyn9Ga1
+	 IvS2IJ3PX02IL2OMWQo9yuoEWUf+V3VLIr89H+e6IZ3rdywLyAdiB8XeQk49UmkfIMtyJr7Qe4NJ
+	 bJI86MNdmvQLcAu4J3x57CMrnQSf6dUdhSyL+NhLK8AOp+K/PGOuB/fhXoYqhN+cFGCDxyvJQH0r
+	 GuxlLc5Ms6+EfHRznmDlwl0+wF0OisOnw4cFeMo6jWV23eh3Y8IyBseaZ59Wuvjz4LIfGQ7j444j
+	 2p6peaWVbJSH4OyxKzrMlx01ummYkqjOzFM/X2sB99L0yCJcKmhfCcNc5xtn5bTHddeteb5mmzc9
+	 3EBHQlctzW3TPLRgfPl6Tw8q0unFyNdqPQjWBT8M68AzvqBsyI7FFx8Vj51fXYMrmLhiEY8h2Q/u
+	 RuzyDaS03DdBcm1HZL/KEZu2rCVQRTcEMq/7aKB6Tc+8ksCwY4xrrj3qGf0abVYJmxmEB2vg==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Jiawen Liu <1298662399@qq.com>
+Date: Sun, 29 Nov 2026 16:29:28 +0400
+Subject: [PATCH] i2c: bcm2835: remove clients before releasing resources
+To: Andi Shyti <andi.shyti@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>,
+ Scott Branden <sbranden@broadcom.com>
+Cc:
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+ linux-i2c@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -83,82 +79,44 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d14-v1-1-10505712b89f@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvSC4pXEQuXwVggHUTSeHfF8
- kv+czwwOkKGMvLg8CSmdQlQcQTd1CwjCuqDQUudKaULwXoTvUqELKxJTW5lbg2EenM40PU9VfV
- vPtoZu/2dw30/Os1lvWsAAAA=
-X-Change-ID: 20261129-s2p-d14-097353870873
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937328; l=2046;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=oemNL5dFT+xnY5QM63ZSBceEUjB+0ckPwmgFsixV+CU=;
- b=b/BGi1LUe/knjqbavXldfFoI8bpCtwr7bAzLQNJeCUC97/hMpEGOMW3L6cdrMgfV39tUzUvir
- JxokU/N5fj6AZ8pxScjBhP2SDnXNBicO/IV/8RY2XYKsiMI50tcebD7
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-OQ-MSGID: <e3292a74fbb3a80196f0.1.20261129141337475942@1298662399.qq.com>
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+bcm2835_i2c_remove() releases the exclusive clock-rate reservation,
+disables the bus clock, and frees the transfer IRQ before removing the
+adapter. Adapter deletion synchronously invokes bound client remove
+callbacks, and those callbacks may issue I2C transfers. For example,
+ina209 restores its configuration and calibration during removal.
 
-iop3xx_i2c_remove() frees the adapter and its algo data with kfree(),
-but it never calls i2c_del_adapter() and never frees the interrupt
-requested in probe. After an unbind the adapter device stays registered
-in freed memory, the interrupt handler stays installed with the freed
-algo data as dev_id, and a new bind fails to request the IRQ.
+The transfer path waits for completion signaled by the IRQ handler that
+has already been freed, so cleanup times out and may access the controller
+with its bus clock disabled. Remove the adapter first, then release the
+resources after all clients have gone away.
 
-Delete the adapter first, then mask the interrupts as before and free
-the IRQ before the registers are unmapped and the memory is freed.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Fixes: f3b54b9a066e ("i2c: add bcm2835 driver")
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
- drivers/i2c/busses/i2c-iop3xx.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-bcm2835.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-iop3xx.c b/drivers/i2c/busses/i2c-iop3xx.c
-index 4c67c5d18f34..cdfe2a5c7d95 100644
---- a/drivers/i2c/busses/i2c-iop3xx.c
-+++ b/drivers/i2c/busses/i2c-iop3xx.c
-@@ -392,15 +392,20 @@ iop3xx_i2c_remove(struct platform_device *pdev)
- 	struct i2c_algo_iop3xx_data *adapter_data =
- 		(struct i2c_algo_iop3xx_data *)padapter->algo_data;
- 	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	unsigned long cr = __raw_readl(adapter_data->ioaddr + CR_OFFSET);
-+	unsigned long cr;
-+
-+	i2c_del_adapter(padapter);
+diff --git a/drivers/i2c/busses/i2c-bcm2835.c b/drivers/i2c/busses/i2c-bcm2835.c
+index 0fea44d4df6e8..a9067390c1f73 100644
+--- a/drivers/i2c/busses/i2c-bcm2835.c
++++ b/drivers/i2c/busses/i2c-bcm2835.c
+@@ -506,11 +506,12 @@ static void bcm2835_i2c_remove(struct platform_device *pdev)
+ {
+ 	struct bcm2835_i2c_dev *i2c_dev = platform_get_drvdata(pdev);
  
- 	/*
- 	 * Disable the actual HW unit
- 	 */
-+	cr = __raw_readl(adapter_data->ioaddr + CR_OFFSET);
- 	cr &= ~(IOP3XX_ICR_ALD_IE | IOP3XX_ICR_BERR_IE |
- 		IOP3XX_ICR_RXFULL_IE | IOP3XX_ICR_TXEMPTY_IE);
- 	__raw_writel(cr, adapter_data->ioaddr + CR_OFFSET);
- 
-+	free_irq(platform_get_irq(pdev, 0), adapter_data);
++	i2c_del_adapter(&i2c_dev->adapter);
 +
- 	iounmap(adapter_data->ioaddr);
- 	release_mem_region(res->start, IOP3XX_I2C_IO_SIZE);
- 	kfree(adapter_data);
-
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d14-097353870873
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
+ 	clk_rate_exclusive_put(i2c_dev->bus_clk);
+ 	clk_disable_unprepare(i2c_dev->bus_clk);
+ 
+ 	free_irq(i2c_dev->irq, i2c_dev);
+-	i2c_del_adapter(&i2c_dev->adapter);
+ }
+ 
+ static const struct of_device_id bcm2835_i2c_of_match[] = {
+-- 
+2.34.1
 
