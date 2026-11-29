@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795970445;
-	b=U5brWXrYR4S+utgbL6YTAkYjYaJKxnQNiltNhop2Iwndaaji5FN9Os6nrLAOOtLLpaAb
-	 Ig5rMMeYFlFsCeo6WXxbR9go0E7WXh3VGaNNauSDx35j1y+Jzc5/L5Jv5C6NVqJ5j/SCU
-	 jsKSA9kLzqqLl8gAfWFkCVbeoub3cNMRGnXKLf+FQieoOKYZNMC43pD3v6u9JA8uSrvon
-	 hjrMoDsZmdqtwloKfseOhQNQ0Rbt6N/vmZSX9yPTS6PEsrhnvrzM6v36Mj3bgWtffvMAk
-	 gZMNjaArN0+H2kaptU7J2wjWBlz+Y+7VZlR/biqnebTHPWJ3I3uyvVqrnLpBmzzS19Q==
+	t=1795983763;
+	b=IPPuXFYMMWjdZfUwbXB84SajtPgAI9bF3vJkdhIl398iiydh0E0apsy9YrqS2m97Mu4W
+	 uVNKNEdtvsVv07BTOP+Ge5cRTfOUVkZghKrrcwz/UmU8GrVzVZ8H06c6+EnbVtUGsLafZ
+	 xVgZfGHOwJP38Kyh4L+xKFjbEkn5W2rqNpaneizzQjJmvIRRQkzfM0Qzf7kHH57HtiYbG
+	 4Ncx1KR+gHpApnpDHoMr3jH/gjklDfhD0pi4dRS7L+pAgIel4c+23HdGm+AnkKrg1WXff
+	 /IzJELWfcKcLQ/rwn+OVf5Gq3QUJgO2YB25xGyMH173A2UW6vS1zfRu9/SLrB3iEP4Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/qXwDwnw87+KduykkHD1CwzZQCLd9Ji20aR37WLEpuE=;
-	b=Nm8TrNY0mm4j8DXLGpUPRShsBqe1eE8z7Qov3tx0x3Xk4ln35U10VExu4gsP+1XLhJW0
-	 KDp/NwptK6TebDDf/klP/AUC7f2Vy51zpQuvp3ANlEqqfnjQ4HASwt42M/63uki7XjZXE
-	 Xy8gvAeK4heKcFSUKHRsoPWihLQlc/9Qk/qKPV70Uox+/yNKt5Pl+tNToMjgek+/m7X7N
-	 zBM3iWeLC9hIloGqXcXd+ybCjxBfljVr2bbu3gCa2cgmCQFWM0CZ/ye11n9x6bHHB2Ogn
-	 UNIljaKMurN8ljMHgviZPFw8pncfmCnnL+i9BuIpgVHdIvYP5EZuXv8Rw1C2Bhpgfew==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=KtjlUjPRqpOdalv9If7nKB/dyNE7y887IWpa2l7pP3w=;
+	b=MS6lQHqNuwgpTx3DUtwgP8wq+8RvhmJuYnuylp5ilgllmF9rtrRDq9cGYJt2ruKW1QHy
+	 n/7dMBFhylsS/pMIvpkQ0vyJmd8FK2oxkN5JTgiFZqD1qwGd6JbnoWakUJ8bWCiEdHWpS
+	 xjQr/4s/2hr30R0ZQLOMzUgUEIbhpnCwHw57uT8vMu/FlMsjKy4qRrDpgB9PwsE/5o5Zc
+	 db5xDZYtpv7Wbhhucoqk0H/RWCWJRswYY/QcDqwL7oefEAE5XdowFtE/vLRC6nY+T5nGN
+	 kMMDoUj4ri9jKw0MY53P75FA2WWOyp5izWq2mfwYpsi2L88zPj8AIWgx6FJGankpkzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yILRTYU8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=none header.from=allthatwemight.be;
+	spf=none smtp.mailfrom=allthatwemight.be;
+	dkim=pass header.d=allthatwemight-be.20260707.gappssmtp.com header.i=@allthatwemight-be.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="d/ik4CSs";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F753606A323
-	for <linux-i2c@vger.kernel.org>; Sun, 29 Nov 2026 16:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F753606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F6F606A31C
+	for <linux-i2c@vger.kernel.org>; Sun, 29 Nov 2026 20:22:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F6F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=allthatwemight.be
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=allthatwemight.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yILRTYU8
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38692f62b22so14100639eec.0
-        for <linux-i2c@vger.kernel.org>; Sun, 29 Nov 2026 08:40:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795970444; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=allthatwemight-be.20260707.gappssmtp.com header.i=@allthatwemight-be.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d/ik4CSs
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b596afb4c5so11375113a12.1
+        for <linux-i2c@vger.kernel.org>; Sun, 29 Nov 2026 12:22:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795983761; cv=none;
         d=google.com; s=arc-20260327;
-        b=AIdkzWUEX+28ouluOyB2e9uywTmluA0ql1FPz1u1DNeAlbeslJb/LBP0me1zr/pg+Q
-         6SxK+fc7jYXsFVz4yRxJIC4DmbME+8/171OUwIqdjLTD0vhIb48K/PclE6T7VeCgIMlc
-         sNR4CFFj2+ayCtlQ2udNF0gxgT22xR7MhRO9JrpT5VUs9ctX9dLsBrNRW8wjQz7cQSQI
-         HpCjdnnXOc4ugRS9/5Agxs0+UQd4/fMS8y4jtcRWY/xJAbsP1dTeMcSEAnprNEbP+URG
-         REpjbv30WOgQ89hqHp1FNE396HtRs1YlTQDa1o6M4yWW79rUMA2FHgRbMoxoZDtrFDIX
-         wHZA==
+        b=eXqYV3cZkq1PgoM8i94wMO5Tctg2k91LF8INLbajSFMe78O3qnRPVDM2RGmELfR5G9
+         ZCc1jSt/FUtbA3AV4XX0nLNHonfApZ8dwopZP9v5I9xI+AuBWEBHPCGNwn3t6qR6Llvn
+         ICLZKMDcxcsvQRcL5vPiKeyXFc2SeFZsMPtaCfXKWfy2hX6HlCKcSMFOUzZkANzzjGNM
+         dB8IzVgezLs+4Ryv70FC2PYtrm4dplKGZnvoD1fJyS1KxXp/wwBL2rYmq9oNeltL8nOB
+         DXBvg7gthYexs6IsUWBxSAqVGyE1nxl3tU5vwG7Y3zWd0j1vk0RwWTvMiEynmQCDz127
+         Te2A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/qXwDwnw87+KduykkHD1CwzZQCLd9Ji20aR37WLEpuE=;
-        fh=JUk3vvkxZVvZIE1gITyEP298fSL9TyR5FeyfJtyshrE=;
-        b=T2nhW3oEDZL9CyEA7yPnhri6U8jDYF4Je3ug3rSywk4nd40qIkIvDUf57nG49wUflm
-         zJn8uIaQDT4zbo95KM97xcaysg+nm2z1Mi/FIvSRmBDvFHxprR9Mbm4np4Nx0WQ7KlEE
-         USYM6Ni6Kn60gfxNT5Cz5UMG4QVMcGVMDw4IZXBlhGgL6W8Fg3Kge8Ob7SxQvwXbrL/M
-         O3HMWNsUphn2bIuNy/ysaeviexFsZ7s7wBUxCMiOQO5VhfcOY5rMtf5XAjezUumyjnOD
-         SUTe7HPNkE4VQU+QhdDqh0wdGtWpuRS+SQIZ+j8Hzb3INIYNKF6MpH4myOZY4SrFiD4z
-         YMTQ==;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=KtjlUjPRqpOdalv9If7nKB/dyNE7y887IWpa2l7pP3w=;
+        fh=vF0A0Htpj1S/4oAkGTVizwMjrrHfi0uckoZm066gmUQ=;
+        b=TuXgfuHFmT8kR3In9UL+pjV2mHHmQxld8xX+g8RFzwz8oxw5KvNg2PTlWIraqcJK1a
+         tggFfkoe7eo3eRg/Vq20Z/ceEqxMO39dacclrrRxVtiK9wbAh4+3C16ScTaI/4Y7aFwc
+         x7qfBwrUed0t2gwrq9Zm4bN/iCfply7Y/rVrEFKIhHiX1l2twzjqOvB6fQ7geM8AggCS
+         L6nX2hlwrEfFkF38ZUdt8I8hQ3fV+DUGY1XAOiyNqaezGIgJtt6eLj12Uc83xVZ5A3e7
+         sPOi9nQvJihfIZ243O0HbOGTQVFpoadY0ijKwVQk0hHRQKowByPfK1hVwKnRHiod49Az
+         d0qQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795970444; x=1796575244; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/qXwDwnw87+KduykkHD1CwzZQCLd9Ji20aR37WLEpuE=;
-        b=yILRTYU8zcDNqtfFHOHg6hg+z6uFfjcROb83ZL9LXeMudtSptLaktgnDQ2RrADUSBx
-         h7IyBvPQfccQGTsmWqrENdBVZFIiTk1Nir0cxJV8EJZWzeYM5iHY70oBxWoZZOB+GhR9
-         lCut66FpkJl6JA4M/23m5svwrlVbd0soOwKMVuTbnz2yTyIVXpI/uvViW2PdMh8ifGBo
-         yeq/b4hB8MtuPJdSVD6M/X9JfZV9YcQYmPFV34lbJCVv7eih1YC0kMmLpa6HsohXAUUW
-         v+SyAo/Z4vlyVNLJeH6tX0D3AYAdp/k4ZGjlQ1g/7UPeVQTFGr3Smpt3Py1zZsF+iwel
-         3uxA==
+        d=allthatwemight-be.20260707.gappssmtp.com; s=20260707; t=1795983761; x=1796588561; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KtjlUjPRqpOdalv9If7nKB/dyNE7y887IWpa2l7pP3w=;
+        b=d/ik4CSsNK5YHRCAOaq2oWvO3GHO1aLnmzLaI1gdYKG/iTorrggAATb+0SQYK188vL
+         tBTI0eQ0RUJlxnHLUNgaVKYUJe5qwM65JqyxaNruDVDyZV1X8uJuxaVkBZoaxmBhVyLY
+         3Ye9cXYpKcjYvxuiFOcxPdDn77zQSF0a3XKry3Sc7STCxgbVF3AiIMUN9MA9KAa21pAi
+         STt1qJ3EzVQCM57iLVYSz6OKkmKppfwz45k24BiWUXtFZi8jbswTf2iBsl6IJguxhIzp
+         wAypYqEzFR8x80b8lBVlRGPB0MdwIlFR0S1CDTKGd+tSmaP5aRw8cmmm/kg/23esBPgp
+         dymw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970444; x=1796575244;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/qXwDwnw87+KduykkHD1CwzZQCLd9Ji20aR37WLEpuE=;
-        b=x58aC6fn0LQ0XIEAtZF+6Eooko8dF8kn08KsmCEkyLvrDcmCK13xdJ4udkdMrrXTnb
-         Xjodo8ljdmxalxi08yqX3gNYLv13StrAV/prTRs0eMhACbGo59HqQs3d/Jx6bWAFDNB+
-         3675ntqAUCOKiPEu4qWh+8zHeDHLHFwsW2YYZWVnaLCowdTFiSVmlwFVeKf9ivoLN4ss
-         v5Ny9IZBGxJ5T223sfXflgyi9pJ3dK1XNcnZ8f66rOViyiGyeehy3b4Zr3cajE+8Wq03
-         Ix7byRLRfTPdcN8kj2z06jYi8TWBR42p1t7SzySkHwiBemlyFkuUlW8/lHKuYPbRlgjx
-         eyXg==
-X-Forwarded-Encrypted: i=1; AL+hErGmQgm/+Uy33RpRvX/atuHnJotteuTpbI+2hyEkauPxaHiO5iKD/in/3n3qGCgHof3sLk4yGLTJiW4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EwtbHblqvLA3jPTzRf7q9l0ZfP2DxP+MGwIlFuunUxBv/f5L7
-	nTitsmvVkupJuktjvaXF4KF5g6CsrSSoJNl8etOxSEcpXRavMg8cakmu4HUZaLHGD0BNTNq4bts
-	CADviZRaHsaRlETLNWJU1OWg1GnRFsro=
-X-Gm-Gg: AZFdTZeFodEKzziZnVseCYSUD9t+0R9+rNfVczNJU3MAsNOjDAqbeC7tjAuVzrk6P41
-	K0xwmYfE+xnjIUsojabFALwyUum+j+QiDOgBLMYoS2E4Y01nmP9u7Al+kmm07vxKxHeTXajVgi6
-	f3mCzbk8hRInP6ZSKp8odju6429O9eo3fYEAyw/A5XlDXFaxYTQGsnBhcxSukxfb8qzGMoQWyoS
-	QNr28Zu9Yr+47FJic76dBU8o7Z2m/nrz5s2kUr8z5tdpqL7239LtFJtlSXSZSAaS0p1xkwBR+FR
-	1RNS7g8F3gwdYHPEoYJmFViroUYPO1jnm928U6Xf7RL9Aq0hcDWlL2NoWzUHYseY9BuawA0oNXE
-	FG/PH/JNBzfpSYO33kMzTl/j1BsM5smpNH78iyZLSSZcdZybTTbuhAanNEifDwhdD1ny3OPuR6q
-	/+Rh+iiNRKa7aGyROAXVUMDLTRvpNeEw==
-X-Received: by 2002:a05:7300:8188:b0:382:61d0:f375 with SMTP id
- 5a478bee46e88-3856e63b050mr44820296eec.7.1795970444056; Sun, 29 Nov 2026
- 08:40:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795983761; x=1796588561;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KtjlUjPRqpOdalv9If7nKB/dyNE7y887IWpa2l7pP3w=;
+        b=hHLioQBmzzKZzwkFM4SdHj0dCVMjPmQSOyGGIP/67IvmUZP2gxP+GUIAAmsSef3Wfz
+         MAESZ25cBJzekLCM+jGDQ17qsqV6SFJukegfS8QUXow5Vl+U7cg/geKrQxledPQWKiTs
+         sOQlukt9bEKa7VNs3wsyHLz7ZCFseD8Cf3d/DcaJ0KTos2Sydhr4aB/d1+QDJmPL/h6q
+         UYddDQpAFaRjOBX4mg5HiyXO9zva2b7zWjleVuXHupqEi9JoCUW4FmxUQOwDa9LpbkMI
+         /GbW4Xg/eSU3AIq1SBdiJZMP4F6DWbGn+B7gPuVTsz2MZN90TRSUyaHWImky74Xx75Qk
+         Rtog==
+X-Gm-Message-State: APuU4Z8CZeBbBg56Vck/kLFnLsPkmBZsU5Aagh+Takj8u0RCKoL0qqm4
+	oUgLrydD6W9CM9wS6LoowdCvqzKIA2R7lQE/5cBoWv323r7772+tZJZZSLvtGvL8FwKGCXtUWeA
+	ypnW3aDtwkjc2leF3YTTrJhmFq5CD5rULvhgOGQYLoL0ogJEDbYcDc84=
+X-Gm-Gg: AZFdTZcO/CGe+myUxJdTTZllgCgVv41r1y+ahavU3K5psVuomfz7dw1D2FWbIcHhgLe
+	yG60j2yloj932nwZeiCBh2Gh16J64T2noGmsE2XRUG7xSZuHBdHkAcltduZdbGfS0hFaA93dycr
+	AhniqZNUimEJhJyR8eqCR5vH/LDhvk6DZMzYooxejs44PQpDjnHcbS60BWKHZ7wHrCM5IcSVhph
+	9K22qjISRSeYJGrtMA62SgOhqnC7Poo0j2ysiSfz8IdL7mnYVmDLA9hbPwkC8DkdSyviAO/oIPR
+	79HV7z1onRwOSlZg9osNT1y3MGhdRGMj6GHl9e4frW5UfA81t0NMthldYgQYdFzXmbyJk+kihiT
+	iLkSObU06Un8EP+za28exSbbM5gE8LCP9ujhnkjSOr2DeArOmYdOkScvhkrwNJQ==
+X-Received: by 2002:aa7:d587:0:b0:6b7:a647:c28d with SMTP id
+ 4fb4d7f45d1cf-6ba37eb44b0mr15253292a12.32.1795983760292; Sun, 29 Nov 2026
+ 12:22:40 -0800 (PST)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -105,70 +99,65 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118134555.195479-1-clamor95@gmail.com> <20261118134555.195479-2-clamor95@gmail.com>
- <av24x_dcu2hggP5y@shikoro> <CAPVz0n2jSrZ+ya=7JgARDRTFZ8-cu=209GGiOK8KYAwph1hGDg@mail.gmail.com>
-In-Reply-To: <CAPVz0n2jSrZ+ya=7JgARDRTFZ8-cu=209GGiOK8KYAwph1hGDg@mail.gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sun, 29 Nov 2026 18:40:32 +0200
-X-Gm-Features: Aa3M54oRk3gcjm9WuKY5YXy6tu1947fvOFvR6cJXEZ1n4KoXYGi8jr0XnJdamv8
-Message-ID: <CAPVz0n2UGgizgQpWgO7KnT-onHMDhcepxCLWRw9eT9R4fNgyJg@mail.gmail.com>
-Subject: Re: [PATCH v1 1/2] dt-bindings: i2c: Document ASUS Transformer's Dock
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, Andi Shyti <andi.shyti@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	=?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+From: Stephen Howell <howels@allthatwemight.be>
+Date: Sun, 29 Nov 2026 20:22:29 +0000
+X-Gm-Features: Aa3M54pDERc6lv_ZTKQ2VZl2lbtWzppjunloRgzdcuLG2EAYqNRRSikNOzM667Q
+Message-ID: <CAFfD0u3qvKpSntMzhLqs-K9ppoUbFNkxG1gVUX8NBqYvpvpv8g@mail.gmail.com>
+Subject: [PATCH] i2c: rtl9300: set sda_num before registering adapters
+To: linux-i2c@vger.kernel.org
+Cc: andi.shyti@kernel.org, chris.packham@alliedtelesis.co.nz
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-=D1=81=D1=80, 18 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 16:4=
-2 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> =D1=81=D1=80, 18 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 16=
-:40 Wolfram Sang
-> <wsa+renesas@sang-engineering.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> >
-> >
-> > >  .../bindings/i2c/asus,transformer-dock.yaml   | 56 +++++++++++++++++=
-++
-> > >  1 file changed, 56 insertions(+)
-> > >  create mode 100644 Documentation/devicetree/bindings/i2c/asus,transf=
-ormer-dock.yaml
-> > >
-> > > diff --git a/Documentation/devicetree/bindings/i2c/asus,transformer-d=
-ock.yaml b/Documentation/devicetree/bindings/i2c/asus,transformer-dock.yaml
-> > > new file mode 100644
-> > > index 0000000000000..5f4a40539c2b4
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/i2c/asus,transformer-dock.yam=
-l
-> >
-> > This is not an I2C controller, so "i2c" is not the proper directory, I'=
-d
-> > say. "connector" maybe? DT maintainers may have another suggestion.
-> >
->
-> I have placed it here arbitrary. I am perfectly fine with any place
-> schema maintainers point to.
->
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Stephen Howell <howels@allthatwemight.be>
+Date: Sun, 29 Nov 2026 20:00:00 +0000
+Subject: [PATCH] i2c: rtl9300: set sda_num before registering adapters
 
-Hello schema maintainers! Would you be so kind to point to place where
-this schema can be placed? Thank you.
+rtl9300_i2c_probe() sets i2c->sda_num to 0xff after
+devm_i2c_add_adapter(). Registering an adapter probes the client drivers
+that are already registered, so their first transfers run before the
+assignment. sda_num is still 0 from the zeroed allocation at that point.
 
-> > > +allOf:
-> > > +  - $ref: /schemas/i2c/i2c-controller.yaml
-> >
-> > Hmm, this bindings only uses "i2c-parent" which is not even described i=
-n
-> > the above file. Not your fault / problem, but we should describe it
-> > somewhen somewhere central maybe? I guess the above $ref could be
-> > dropped still.
-> >
->
-> Child nodes too. IIRC i2c-controller.yaml covers those.
->
-> > No comments on the general approach, I'll leave this to DT and Asus
-> > platform maintainers.
-> >
+For a client on SDA 0, rtl9300_i2c_config_chan() sees
+i2c->sda_num == chan->sda_num and returns before it programs the clock,
+the SDA and SCL selection and the SDA output selection. The controller
+stays unconfigured and the transfer fails with -EIO.
+
+Observed on an RTL9311 board with a built-in pca953x expander on SDA 0.
+Its first transfer failed with -EIO, and the expander stayed unbound
+until it was bound again from userspace.
+
+Set sda_num to 0xff at allocation and drop the later assignment. No
+other code relies on the value before the adapters are registered.
+
+Fixes: c366be720235 ("i2c: Add driver for the RTL9300 I2C controller")
+Signed-off-by: Stephen Howell <howels@allthatwemight.be>
+---
+ drivers/i2c/busses/i2c-rtl9300.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+--- a/drivers/i2c/busses/i2c-rtl9300.c
++++ b/drivers/i2c/busses/i2c-rtl9300.c
+@@ -478,6 +478,12 @@
+  if (!i2c)
+  return -ENOMEM;
+
++ /*
++ * No channel is configured yet. Adapter registration probes the client
++ * drivers, and their first transfers must configure the controller.
++ */
++ i2c->sda_num = 0xff;
++
+  i2c->regmap = syscon_node_to_regmap(dev->parent->of_node);
+  if (IS_ERR(i2c->regmap))
+  return PTR_ERR(i2c->regmap);
+@@ -549,7 +555,6 @@
+  if (ret)
+  return ret;
+  }
+- i2c->sda_num = 0xff;
+
+  ret = drv_data->misc_init(i2c);
+  if (ret)
+-- 
+2.43.0
