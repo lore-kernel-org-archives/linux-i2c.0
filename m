@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795922088;
-	b=iDKLi1QCDjmz2ohCr61SdgLehdHo6IhPhh5liTMUSSNCRvmi146rPG3WzhV14DXRi+6U
-	 zrc7AVTdm/kM3NjYTC0baqoT7dPizeyo8m3z0pK6wmnxoUqyIOdIVDVGI7gsgtNExqCQy
-	 fw1F8h3+agQIzqs/YzKnHzgM+dlkGc9DZqbGPZIFtZ09YUzmRZFK803lh++QsDKU2Y5cH
-	 GnZ1eKz47eqQKMJkdaHCW4jX0z9o6/TpqyeM83ihDwwjFNAOVoAU/D5au5MyASGG26ujG
-	 vMKoTuQrKz7wpSH5wGLSWoZ6yLk6L3IPo2nx3QicueTTRjAk6FkIGSKQ7y4WzGnxT6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922088;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XOGvYCeAY5h45oQbPN7+O5UbrGIPcNgHYbT16X0FJJI=;
-	b=j2/4kwiX85EoOc9rIqKGvsPuzeAzT4ZFMlBdZPeGpopRSxWUGR0XvgtYvawttoVWpSWO
-	 ZAkc7//E52FKVGqwUbq+VBV/KLtovAwQ//zRSThyPGXYAnsWts4sYPxEOyCuIGp3O6q13
-	 97Pd9/Xr+KLLCWpCVtdEhksVB5mhByvIBKkkg1Cavtfk8Eo4KjxuwyLvVf4kNWxz/Ldfk
-	 ZXlH/nDo+HgHyEytN9HZL9QfgFQ41hxL3g5aE2wc8qmHReK1gX+PwO4Rcu06EfWLVuAsg
-	 n2GljQC/KnwAHDHctcMrY29PojLxg6WUZlVPUNVPecuxopV4HgdIjwn/DB2Vpvzo9/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2O3a7fj;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795937331;
+	b=k4kviB08k6dvl25kmU31qaKrGZdL/eDTNACJfJkrpPSgUcUCwphE30DMqbmwQbwRA3Xn
+	 DMXJOZK77IG4SNv26pIGo4HTybqvz/A4QEoAWcUnqJcoLw1F9qx+5B1/o2WPJWvwVFfLl
+	 rK297QP6yhC0fXuIvqfGp607F1LT+ZPwdlSTzYFMZAerTphRp/M/Ouci7ApgxpSqrAsJT
+	 dxkTUgovmP/uS+8vfHmOajyDutFd9h0WQS/3C6USf9VZvvCGnEdO/YaFMnqgfHWmlKc+J
+	 8INL6LQpEVz8FtNL0e8LgkppNhZ2puCDKLFpIPhwjcGgAQER6z9BxiM3Azoa5H9nooA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937331;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+41fykSdnmYLQgEO+6q71o5xmB+hipSdOI2SnpOF54w=;
+	b=Vb9lQP0fRJvk+Tds4LnPw/Wcgo+pgP1Njnih1NmEJcZhKPo5rNotmBoJzNquBKPopTst
+	 b9Wi82Loe4MBxW0gOD5Z4D1Eisu2vazQhXsjczIShZcF68F+MxpH8YiX7J9CZJvNqTfcx
+	 sgnCjapCsKnd67jNkpxD75ZDzGXCTmmkNbUon6wzlt6FVjBrKYIHISLFb1A4Su/HZi0h6
+	 ka2fII+6Fr/aMkHamuQk8u4vdG96PieU8vkyHt7IpRK0gYSjGf0kGe30fnzxEVueemq+c
+	 xKZLdvzZ6gCJYHKY8AIKDIUBiuUWYW7cc6y5cOR/9J2qVAkjisPP+hNa3XWWmFOdm3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KX0RQf2v;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1940E606A32F;
-	Sun, 29 Nov 2026 03:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2D66606A31C
+	for <linux-i2c@vger.kernel.org>; Sun, 29 Nov 2026 07:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2O3a7fj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0381D1F000C1;
-	Sun, 29 Nov 2026 03:14:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KX0RQf2v
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937330;
+	b=YrphIb7c2hjboQZtveEqTOp1EEGGxPa4NV6F1FAYeKpSQtARUl+H4uLjLH+xEbK/RmUp
+	 DAgJHi+kpeL8PO3CsE8UXjlRjWehjfSeq1BZYQhRKfQacWUPjPqRhX6CJnMb5q/p1WA59
+	 H1memxZtnI5Wwji2k525qFE7/hm5TQCEfe5yMTJW42i38Zz+NZYifkoEOr+Q5oiBbTZCS
+	 UKERDIJsOlLaJiYoXIBKwlxM0E7oF2CO2DRS+9szEZLocDckHvlXJoFHxXr1ILRkTKmfe
+	 zFsTHVh5YDqhyPzx9cmp4ggMo1qdQR7bTdztPq1uz980Wo5ZxG94P0743lr6ssSiXKg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937330;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+41fykSdnmYLQgEO+6q71o5xmB+hipSdOI2SnpOF54w=;
+	b=GYv8eZoFsofjNM3Y2G/UgzTNcx64QC0XlmMFG5ND7QapCvrO+HA6OP35Ym5a4E526VUo
+	 h335pYAyzPWaaZDuQstRJKjgGrEX2vFx9Z/W5iUYtLzTCJp1Q5XlXtwQ27+14ykEq5KSb
+	 imbjlb1ZtS7+zCHcj7HjirM7cvzpXd//gYwqOJjVYYE9CkxShGeGy6EdttoSosS1x1PSs
+	 Ej3u8afqTvRo8K+yi+I2V1xAxgSwNPtALTRmgi0lwQTBq4Flab6wNxG/8XUeuYrJVpuYa
+	 wPNmoVN6aKpZgPWqq750UPCf9SBBP3dGctCUP5DFVyvljf6CVNg2EulouIuaGrFmYkw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 469461F000C1;
+	Sun, 29 Nov 2026 07:28:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795922087;
-	bh=XOGvYCeAY5h45oQbPN7+O5UbrGIPcNgHYbT16X0FJJI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=B2O3a7fjnDSZi4zMUQlLr+Mx1icRZ6OikRDx77Xhy6qa9+pegAMjNtA267lS+/xUg
-	 0G7kXK+2X8GIq321nI/t0BoVoXxfojnZ+QAJd6Hak9KjPYP1dXZjksLATegKmV8H9u
-	 PU6ndhySxJkSTcy3rFWv7NHAGoseDW51v4kZPFF38OUjJMtD4o3ckA1C51Og9mzaOb
-	 W8mYO+FpNfMQgVVG+7ElYd67RhBpiImKbt6bT10L7yPXEf5Cs9wDP6ddGazXTTtHav
-	 6rqFbBcqxl6YV3+SXilIWNUyul1ngakJHg82uryIEPXEad+PTeQz4U2g7a+NIKvWP3
-	 Qp/QRqOYxXMqg==
-Subject:
- Re: [PATCH net-next v4] mctp i2c: add sysfs control for mux child netdevs
-From: netdev-bot+sashiko@kernel.org
-To: kenny_hsieh@jabil.com
-Cc: netdev@vger.kernel.org, jk@codeconstruct.com.au, matt@codeconstruct.com.au,
- andi.shyti@kernel.org, peda@lysator.liu.se, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 29 Nov 2026 03:14:46 +0000
-Message-ID: <179592208656.3146.6280669830648235309@kernel.org>
-In-Reply-To: <20261125025411.986998-1-kenny_hsieh@jabil.com>
-References: <20261125025411.986998-1-kenny_hsieh@jabil.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1795937330;
+	bh=+41fykSdnmYLQgEO+6q71o5xmB+hipSdOI2SnpOF54w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KX0RQf2v40vuVgkSPRoRXIVhVLkJy+pgqyx30yL0+boUlFro7FJ+wjYnTxTGD9BFF
+	 v8Tc3jNDDTjMUFMLDnGEf/yOUsPcj8owE1ClJ+JJB25zINzt0PIM3ewza6Tinb1x+1
+	 UqVXwtjBtO6XNq8McIF+c2z7IyFufrsV5zt6Dh3j/N6CYlGCOZKC3NvVYcjp1X6xdH
+	 t+mPSMLyFkK6Vi50Jzfys6I3I1nZ9xPVG2XDztITuxfcAOaviTKdxeqS14RaYlFuHf
+	 28c52PgJ2LtfNNuzLH14pSlymOOUzhlFJ6pWvKmny0c92yA8knKVM7NtZOszFbpxYg
+	 OdR7bMVbUgvJg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C848B4E390;
+	Sun, 29 Nov 2026 07:28:48 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:28:45 +0400
+Subject: [PATCH] i2c: iop3xx: Delete the adapter and free the IRQ on remove
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,257 +82,83 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-s2p-d14-v1-1-10505712b89f@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvSC4pXEQuXwVggHUTSeHfF8
+ kv+czwwOkKGMvLg8CSmdQlQcQTd1CwjCuqDQUudKaULwXoTvUqELKxJTW5lbg2EenM40PU9VfV
+ vPtoZu/2dw30/Os1lvWsAAAA=
+X-Change-ID: 20261129-s2p-d14-097353870873
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937328; l=2046;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=oemNL5dFT+xnY5QM63ZSBceEUjB+0ckPwmgFsixV+CU=;
+ b=b/BGi1LUe/knjqbavXldfFoI8bpCtwr7bAzLQNJeCUC97/hMpEGOMW3L6cdrMgfV39tUzUvir
+ JxokU/N5fj6AZ8pxScjBhP2SDnXNBicO/IV/8RY2XYKsiMI50tcebD7
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Critical: 0 · High: 0 (1) · Medium: 2 · Low: 1
+iop3xx_i2c_remove() frees the adapter and its algo data with kfree(),
+but it never calls i2c_del_adapter() and never frees the interrupt
+requested in probe. After an unbind the adapter device stays registered
+in freed memory, the interrupt handler stays installed with the freed
+algo data as dev_id, and a new bind fails to request the IRQ.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Delete the adapter first, then mask the interrupts as before and free
+the IRQ before the registers are unmapped and the memory is freed.
 
-- [Medium] This net-next feature patch also fixes two races in existing
-  code, but it has no Fixes: tag and is not sent to net.
-- [Medium] A sysfs add can attach a netdev to an I2C adapter whose
-  device_add() later fails.
-- [Low] The new sysfs ABI does not document which network namespace the
-  netdev lands in.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/i2c/busses/i2c-iop3xx.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the new sysfs
-  path makes it easier to hit.
+diff --git a/drivers/i2c/busses/i2c-iop3xx.c b/drivers/i2c/busses/i2c-iop3xx.c
+index 4c67c5d18f34..cdfe2a5c7d95 100644
+--- a/drivers/i2c/busses/i2c-iop3xx.c
++++ b/drivers/i2c/busses/i2c-iop3xx.c
+@@ -392,15 +392,20 @@ iop3xx_i2c_remove(struct platform_device *pdev)
+ 	struct i2c_algo_iop3xx_data *adapter_data =
+ 		(struct i2c_algo_iop3xx_data *)padapter->algo_data;
+ 	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+-	unsigned long cr = __raw_readl(adapter_data->ioaddr + CR_OFFSET);
++	unsigned long cr;
++
++	i2c_del_adapter(padapter);
+ 
+ 	/*
+ 	 * Disable the actual HW unit
+ 	 */
++	cr = __raw_readl(adapter_data->ioaddr + CR_OFFSET);
+ 	cr &= ~(IOP3XX_ICR_ALD_IE | IOP3XX_ICR_BERR_IE |
+ 		IOP3XX_ICR_RXFULL_IE | IOP3XX_ICR_TXEMPTY_IE);
+ 	__raw_writel(cr, adapter_data->ioaddr + CR_OFFSET);
+ 
++	free_irq(platform_get_irq(pdev, 0), adapter_data);
++
+ 	iounmap(adapter_data->ioaddr);
+ 	release_mem_region(res->start, IOP3XX_I2C_IO_SIZE);
+ 	kfree(adapter_data);
 
---
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-d14-097353870873
 
-mctp i2c: add sysfs control for mux child netdevs
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-This patch adds two write-only attributes, add_mctp_controller and
-remove_mctp_controller, to the mctp-i2c controller device. They let
-userspace create or remove MCTP netdevs for busses in the controller's mux
-tree that have no devicetree node. It also makes mctp_i2c_add_netdev() skip
-adapters that already have a netdev, and handles BUS_NOTIFY_REMOVED_DEVICE
-in the bus notifier.
 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
-> new file mode 100644
-> index 0000000000000..4efbc888c7bb8
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
-> @@ -0,0 +1,27 @@
-
-[ ... ]
-
-> +Description:
-> +		Write-only, on each bound mctp-i2c-controller device.
-> +
-> +		Writing an I2C bus name such as "i2c-30" to add_mctp_controller
-> +		creates an MCTP network device for that bus, and writing it to
-> +		remove_mctp_controller removes it. The bus must be the
-> +		controller's root bus or a mux child below it. Adding a bus
-> +		that already has a network device fails with EEXIST, and
-> +		removing one that has none fails with ENODEV.
-
-[Severity: Low]
-Which network namespace does the new netdev end up in? The add path runs
-mctp_i2c_controller_write()->mctp_i2c_add_netdev(), which does:
-
-	dev_net_set(ndev, current->nsproxy->net_ns);
-
-So the netdev for the physical bus is created in the writer's netns. That
-happens, for example, under ip netns exec or inside a privileged container.
-
-The capable(CAP_NET_ADMIN) check only tests the initial user namespace.
-remove_mctp_controller looks the netdev up in mcli->devs and never compares
-namespaces. A writer in any netns can therefore remove a netdev that lives
-in another one, including devicetree-created netdevs in init_net.
-
-Could the ABI description and the commit message say this? Right now only
-the v3 changelog below the --- line says "The netdev goes in the writer's
-netns now", and that text won't reach git history.
-
-[ ... ]
-
-> diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
-> index b02476d338bbf..ecc3036d54a35 100644
-> --- a/drivers/net/mctp/mctp-i2c.c
-> +++ b/drivers/net/mctp/mctp-i2c.c
-
-[ ... ]
-
-> @@ -876,6 +894,9 @@ static int mctp_i2c_add_netdev(struct mctp_i2c_client *mcli,
->  	}
->  
->  	WARN_ON(!mutex_is_locked(&driver_clients_lock));
-> +	if (mctp_i2c_find_dev(mcli, adap))
-> +		return 0;
-> +
-
-[Severity: Medium]
-Does this early return also fix an existing race that has nothing to do
-with the new sysfs attributes?
-
-mctp_i2c_probe() walks the bus under driver_clients_lock:
-
-	i2c_for_each_dev(mcli, mctp_i2c_client_try_attach);
-
-device_add() puts the adapter on the bus klist in bus_add_device() before
-it sends BUS_NOTIFY_ADD_DEVICE. So the probe walk can add a netdev first,
-and then mctp_i2c_notify_add() calls mctp_i2c_add_netdev() again for the
-same adapter.
-
-Before this patch, the second netdev failed registration with -EEXIST and
-the driver logged errors. If the probe and the adapter registration ran in
-different network namespaces, a second netdev was registered for the same
-adapter.
-
-The new BUS_NOTIFY_REMOVED_DEVICE case in mctp_i2c_notifier_call() looks
-similar:
-
-	case BUS_NOTIFY_DEL_DEVICE:
-	/* A sysfs write can add a netdev after DEL_DEVICE */
-	case BUS_NOTIFY_REMOVED_DEVICE:
-
-device_del() sends BUS_NOTIFY_DEL_DEVICE but leaves the adapter on the bus
-klist until bus_remove_device(). i2c_del_adapter() also doesn't hold
-core_lock across device_unregister().
-
-A controller probe walk in that window can reach
-mctp_i2c_client_try_attach()->mctp_i2c_add_netdev() for the adapter being
-deleted, and takes a reference on adap->dev. Before this patch nothing
-removed that netdev, and i2c_del_adapter() then waited on adap->dev_released
-forever.
-
-The code comment and the commit message credit only the sysfs write for the
-REMOVED_DEVICE case. The probe walk duplicate is described as part of the
-feature rather than as a fix.
-
-Would it make sense to split these two fixes out and send them to net with
-Fixes: tags, so that stable kernels get them as well?
-
-[ ... ]
-
-> @@ -1077,6 +1089,79 @@ static void mctp_i2c_remove(struct i2c_client *client)
->  	mutex_unlock(&driver_clients_lock);
->  }
->  
-> +/* Returns the named adapter in mcli's mux tree, with a reference held */
-> +static struct i2c_adapter *mctp_i2c_find_named(struct mctp_i2c_client *mcli,
-> +					       const char *name)
-> +{
-> +	struct i2c_adapter *adap = NULL, *root = NULL;
-> +	struct device *dev;
-> +
-> +	dev = bus_find_device_by_name(&i2c_bus_type, NULL, name);
-
-[Severity: Medium]
-Can this find an adapter whose device_add() hasn't finished yet and later
-fails?
-
-i2c_register_adapter()->device_add() puts the adapter on the bus klist in
-bus_add_device() and only then calls dpm_sysfs_add(). A write to
-add_mctp_controller can land in that window and find the adapter here.
-
-mctp_i2c_get_adapter() only checks dev->type, so mctp_i2c_add_netdev() goes
-on to register a netdev. The midev holds a reference on adap->dev from
-mctp_i2c_midev_init(), and the netdev has adap->dev as its parent through
-SET_NETDEV_DEV().
-
-If dpm_sysfs_add() then fails, device_add() unwinds without sending any bus
-notification:
-
-drivers/base/core.c:device_add() {
-    ...
- DPMError:
-	device_set_driver(dev, NULL);
-	bus_remove_device(dev);
-    ...
-}
-
-BUS_NOTIFY_REMOVED_DEVICE is only sent from device_del(), so
-mctp_i2c_notifier_call() never calls mctp_i2c_notify_del() for this
-adapter. i2c_register_adapter() then blocks in its error path, because the
-netdev still holds its references:
-
-drivers/i2c/i2c-core-base.c:i2c_register_adapter() {
-    ...
-	init_completion(&adap->dev_released);
-	put_device(&adap->dev);
-	wait_for_completion(&adap->dev_released);
-    ...
-}
-
-A write to remove_mctp_controller can't recover from this. The adapter is
-no longer on the klist, so mctp_i2c_find_named() returns -ENODEV. Only
-unbinding the controller frees the netdev.
-
-The existing probe walk has the same window, but this sysfs path adds a
-trigger that userspace controls.
-
-[ ... ]
-
-> +static ssize_t mctp_i2c_controller_write(struct device *dev, const char *buf,
-> +					 size_t count, bool add)
-> +{
-> +	struct mctp_i2c_client *mcli = i2c_get_clientdata(to_i2c_client(dev));
-> +	struct i2c_adapter *adap;
-> +	int rc = 0;
-> +
-> +	if (!capable(CAP_NET_ADMIN))
-> +		return -EPERM;
-> +
-> +	mutex_lock(&driver_clients_lock);
-> +	adap = mctp_i2c_find_named(mcli, buf);
-> +	if (IS_ERR(adap)) {
-> +		rc = PTR_ERR(adap);
-> +		goto out;
-> +	}
-> +
-> +	if (add && mctp_i2c_find_dev(mcli, adap))
-> +		rc = -EEXIST;
-> +	else if (add)
-> +		rc = mctp_i2c_add_netdev(mcli, adap);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but this path lets userspace
-call mctp_i2c_add_netdev() as often as it likes. That makes an existing
-double free in its error path easier to hit.
-
-Suppose mctp_register_netdev() fails after register_netdevice() has passed
-the name check. register_netdevice() then calls ndo_uninit, which for this
-driver is mctp_i2c_ndo_uninit()->mctp_i2c_midev_free(midev).
-
-That covers failures in netdev_check_ops, netdev_do_alloc_pcpu_stats,
-dev_index_reserve, NETDEV_POST_INIT and netdev_register_kobject. It also
-covers a NETDEV_REGISTER notifier veto, such as
-mctp_dev_notify()->mctp_register() returning -ENOMEM, which goes through
-unregister_netdevice_queue(). A name collision doesn't trigger it, since
-dev_get_valid_name() fails before ndo_init.
-
-mctp_i2c_add_netdev() then frees midev a second time:
-
-drivers/net/mctp/mctp-i2c.c:mctp_i2c_add_netdev() {
-    ...
-err:
-	if (midev)
-		mctp_i2c_midev_free(midev);
-	if (ndev)
-		free_netdev(ndev);
-	return rc;
-}
-
-The second mctp_i2c_midev_free() calls list_del() on an entry that is
-already poisoned. It also calls put_device() on midev->adapter->dev and
-mcli->client->dev again, which can underflow those refcounts and free the
-devices early.
-
-The changelog says the double free is fixed separately in net (now at v5),
-but that fix isn't in this tree. If this patch lands first, can the bug be
-reached through add_mctp_controller?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125025411.986998-1-kenny_hsieh%40jabil.com
