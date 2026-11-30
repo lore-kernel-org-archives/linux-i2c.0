@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.248
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026113;
-	b=JWf86C8JWxR516Fxz8WwJ8iXPIjjBi5fiVxM3JecW24ImOCUqRiMzCHJZJhCahIHe+pH
-	 Iku+nhZFDdFd86CGzeWKo66uNeFvlvdtVkfm6KI3n7vXQKvhbiZEAmG3VjzF9NqzMjRi4
-	 AsUf2Y58Ol5I9SSfDPZw9dMWNVvdNy9PWblDeHvbX4/AwKOrAd578DbjydMUMgHQfP9kH
-	 9myrns/cm7PrDu5Rrr64akIdIx1UozyVCmyi/7OB6J5eEp+dXgDGgoMGgh8B6DGo/RFAk
-	 RU7CAllH+jyRQ/070jaGEy+ReAzjSOAKTnWUOkF19Ff5lAie5HiYiInrAJ4BKugyckA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026113;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=t+jL2kZNi1HBhbdXn2PTg+TJ0FDqMXHdz4SBFPt5KDk=;
-	b=Dq2W0XaOWP4iFu5fFYqYrA4213bUKSsBZcSLmFtcDZssX8Sft3QTTdA3/X3jivzoGSxQ
-	 NHlqNWy/s92Vjcdca5oKfcGp4aBoYQMu0B/ayf7jZ7M/MlyRQeGzpNIcBJu86toWUC35N
-	 VrInglXMJEp1wfOsy91lvLUBMGJO1y9LwB0Be7sDIO50rNqgFK0T1i6mEnkujP+xIb9IT
-	 iQtuepZqj2i9m6nL/4s3jPNQFTYCJVl0ep8lrIrqaYm8a+969xbzcSSLTVCHwmFTnzwZ5
-	 XAlItTWymvI4UokjCs1RGiLaJrmVCWBwKetB7jRn3NmRMQ+wU+1FD2mhesTvpA+//3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="TM/UHuPF";
-	arc=none smtp.remote-ip=95.215.58.248
-Received: from mta1.migadu.com (out-248.mta1.migadu.com [95.215.58.248])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796033311;
+	b=zG1v9/job2T1H8ZSgxffMmlNJnKLklkKafKYEOpXjECMVy8oY0sqZa9/k3omcTjbwCPZ
+	 bdxhSaxKeKdwUUra7VSBBgahIxT2F4g+KeD6cq0S+HZUFRZAAz/QfPKdG32Kexa9jUX/N
+	 PwCmbBAo6AJe1f+332dX/vtsMtim2E5GqUKmBvT30hPwN58Zjz73oZ2L2oX0d84RECOyl
+	 k0mkSGGPHVWoeq4Sbu/2pi9wJRWPXZLi9BEoXW1Ei0h8EoyCm/s5v/y1i3I1eDGWMUNSr
+	 46Kc3LJcsgHJTo7G7XtDI9dzImwFz3cO/X2fGT2gFN9wbU43R1ODWTgbAP4jFbRVnSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033311;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=a261WAORE/VVBfVGLObyOGkN9FOm6Ms6T+oD26Z1Ipw=;
+	b=1y0kF/aDA1wpN/Y6JWUPstWxb2QE/u8C/yddWjsgxXQcRtHrU2iRAJ2JF4OueNkr97kr
+	 4b2BduKC7Q/xH8eKeXURnmZqc0sJwdxr/5n8s5csLppFRG5/y0fAKkHUwa9r2uPa+32JI
+	 nyGH7JrJJ5I5gsspIrU+pdbUTkmZs40PV4RemwMCyvCW4vkkbYuZs9v4WetYEVLGAsVID
+	 pOWbqpjwf08z6uORax8QgvzbvPQNnCcQqky6HiGv2rmwhzxkcI/BEOctXLzgnGw0CqpUr
+	 fI9tVsTgaCBHAaRn3LmdbSTjeWEzpmkYH4ISAXm8p2qHP8XEVqtt51zK0wWQ4pgD7Mw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=tVncLBiK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.39.25
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazolkn19011025.outbound.protection.outlook.com [52.103.39.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B3D606A327
-	for <linux-i2c@vger.kernel.org>; Mon, 30 Nov 2026 08:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B3D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E953E606A320;
+	Mon, 30 Nov 2026 10:08:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E953E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TM/UHuPF
-X-Envelope-To: linux-i2c@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4Gf3t7XPlLhXXCXgG64vGJm4P5gOQaLG4kJHCFDALAA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796026110; v=1; x=1796630910;
- b=TM/UHuPFTvzJHE1uhL7KW653afChvO5kT9+yrBy6O0DYwa+wL2MOY2DgewaGk4b/xCsbJyae
- xHiBA+oVhD80r6w9qfopqtUDn5USsN4/2BRz2TY3I53WzaA1+3sNm9ciwqixxRoZvABP/DLe3Jd
- iqI/lWoXjbGGSAFZZuGNyZPM=
-X-Envelope-To: linux-i2c@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5cb544f505593894;
-	Mon, 30 Nov 2026 08:08:30 +0000
-X-Mizu-Trace-ID: 5cb544f505593894
-X-Migadu-Flow: FLOW_OUT
-From: Peng Fan <peng.fan@linux.dev>
-Date: Mon, 30 Nov 2026 16:08:08 +0800
-Subject: [PATCH v2] i2c: Convert to subsys_platform_driver()
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=tVncLBiK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oHht32Bjz0va2IGQXyqiOLpG/pVIYdwFsFoDO2LVIjrSQCK/WL/vTKSxZBNIwRqFSkN7X4Sw4JJZQAwgqfR+qsyl07wsGHmNZwKPpB4gGcAGtpha/hOCJe/4JB8dfvfeHK7YiZ5spOMUFg/a9JD3XY0Y0pYicXhFAAZxF5l0ssk+LZCg1Dz4FC7cI3t/L0dB1zCa26T8rZT3n67GDnSmOFjrJGAajO17Pt0lnWsnW8VW6f1PJDovKetaufS7OiXU5bpUMtEyEyN342qg20KvjZVUHufJCOJhbiyYQx2TTXHK7b0EKhShtZblaXz9X5q1kIAg9UYGGcAvWfYOmKTTWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=a261WAORE/VVBfVGLObyOGkN9FOm6Ms6T+oD26Z1Ipw=;
+ b=zRqCxH1y61HgXw0OA6gUZ4e0lZKG6GjYwZR7kmtfgkiwEcV1g4rPKqRn5iLpcEoM/Z5fJEmUCphr6qsVuA+DrwjDG2TcEdCe0Z3izhPNx/1kwERjOU0yyCenHOe1za08i6w+JdK9I87qJJwwbgaHDkNNr8G37EhOPePt7xLUcODqgC2QamtHoj39ZoIMdvTVDuoKIJJLu80YtGEqQZPckmT+cDSd11sFKOGQYtQqL4SmkFAgyrSWTY0phxWdY4iUfR0K4MKYwr7D59DgNrJxGOWbP1KRp8V+Vi7rqMEbWJAd0L4AehEcPdap9kJwKlPnlLmuVR2aSqKe8myNTaHVag==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=a261WAORE/VVBfVGLObyOGkN9FOm6Ms6T+oD26Z1Ipw=;
+ b=tVncLBiKKPTVDopCnCmIPgBT1Z9JB8GCKdZDJlhpRYS4Vdr3Tt41Jj/IHb6IdJ4bu3p7lKwA9X2Mu57NeNQWwoyGc3Uknbca4x3dLkIveCFcnUCob18kWcIAoQ/LKK3xj6WI8fs9E4QRSzii/lq/hT4m+XiTHjG/YXmnydLbjW6bxDqGCSELt4Qiqu/yZz/Xzkak4QTINmj1ORb8U+HycLZ5DzGduq+ba68Tl/bDL834L8eLOllX6hQr2Wud3yCrj7OKQQ1w+bNDv45sh7N3gJtN6zFNEfGChZBTx/xDAeIyutWLJEKtLQo6hL+CJKzFNLT6xtpV92hRMPd3ZhV3gw==
+Received: from PA1P192MB3260.EURP192.PROD.OUTLOOK.COM (2603:10a6:102:503::7)
+ by DU0P192MB2870.EURP192.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 30 Nov 2026
+ 10:08:28 +0000
+Received: from PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
+ ([fe80::4cd9:8fb1:a060:f39e]) by PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
+ ([fe80::4cd9:8fb1:a060:f39e%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:08:28 +0000
+From: Kennedy Cheskaki <kkituyi@hotmail.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kennedy Cheskaki <kkituyi@hotmail.com>
+Subject: [PATCH 1/6] i2c: cht-wc: Add Athesi RT80 charger support
+Date: Mon, 30 Nov 2026 13:08:22 +0300
+Message-ID:
+ <PA1P192MB32603328C956769A3F243DB8B74E2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: JNAP275CA0007.ZAFP275.PROD.OUTLOOK.COM (2603:1086:0:4c::12)
+ To PA1P192MB3260.EURP192.PROD.OUTLOOK.COM (2603:10a6:102:503::7)
+X-Microsoft-Original-Message-ID: <20261130100822.12174-1-kkituyi@hotmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -59,354 +91,133 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDQ2MD3UyjZN3i0qTiymJdS0OLJANTo0RTi2RjJaCGgqLUtMwKsGHRsbW
- 1AABgGgBcAAAA
-X-Change-ID: 20261130-i2c-subsys-918b052a58c3
-To: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
- Andi Shyti <andi.shyti@kernel.org>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Bartosz Golaszewski <brgl@kernel.org>, Mika Westerberg <westeri@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Oleksij Rempel <o.rempel@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
- Vignesh R <vigneshr@ti.com>, Andreas Kemnade <andreas@kemnade.info>, 
- Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
- Vladimir Zapolskiy <vz@mleia.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Linus Walleij <linusw@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- imx@lists.linux.dev, linux-omap@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- Peng Fan <peng.fan@nxp.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: PA1P192MB3260:EE_|DU0P192MB2870:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b36fd65b-d9b8-42d4-aafd-6efac3820eb3
+request-id: 1dc3f253-3a6a-4f8a-bbe4-08df4ec9e0f9
+X-MS-Office365-Filtering-Correlation-Id: 1dc3f253-3a6a-4f8a-bbe4-08df4ec9e0f9
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|8060799015|19110799012|20031999006|4140399003|260925184616899003|25010399006|39105399006|24021099003|23021999003|24071999003|5072599009|15080799012|5062599005|25031999004|40105399003|30101999006|440099028|3412199025|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?SlaQ5U8ckG7oO92gHL4nxMfZJPviZuYzmWLfnLtZF7PA0aN3AVOQRwtKbAId?=
+ =?us-ascii?Q?BpXIjvcOlIhy4a3YkmQsg0UuFAxehhuQCy98Mx7O6Rc+4pD7Xcap0CxRy4/h?=
+ =?us-ascii?Q?b2UfubO2PIOSWcu9N9q6P05HYiZkE1VebOMcsO70+xZbzJ45XKAXa1inb+tg?=
+ =?us-ascii?Q?9/SDUqPvwOcRpC2MtiecFJQsbxO3FvSI7JroEVmrIhE1pshq9ID9wpYd4hD8?=
+ =?us-ascii?Q?T8yVbo7R+b6Y2YZG0EHjXxkpWxM3iKVkP+QK+UT5rIL23FPufWYxeQEf6Ywe?=
+ =?us-ascii?Q?nduqEqc6aX30p0AVaX77ZYoKdEI2Sk5652JG3uDPSw5cr+EY8wr5e1e9zpGj?=
+ =?us-ascii?Q?nqYFY5cj5w+I9j1LumRBr2NxQrVV1rC/zWByQCm/riaFieShWwYLynXlKU1V?=
+ =?us-ascii?Q?Ce/QeU6r0VQjv/4yRk3G0Wb1Jog8swKGoJIy+FfoI/Md/cgOch8JccTZ2pKd?=
+ =?us-ascii?Q?MAibfmGriQYVKF0mko943kqfENqoVGk4M5o9EMUK59YO1+7m54UMJYZIyTOc?=
+ =?us-ascii?Q?LhALUA4CO9fcZg8O/CZoudaea37n0i9o0nUPvPR+JIf/fF430hoJjHIaI1de?=
+ =?us-ascii?Q?V6VKN9DsrD2ZH2PPI4F3aoMWZfPNthZMOYBGPFeUUek1FzEhun5WWiz3CbIG?=
+ =?us-ascii?Q?hz6k8v7I2iqFL1C1wzoAwDVW1BAC6Ju4bYDjxySXHaMGzlk0Y8wjJiOYpYR4?=
+ =?us-ascii?Q?iDdP1juxPQoMz9YiDgw/+JNN9a9ogcR4kVdA3QYsy2hmbjw3jOdpXNWIItE6?=
+ =?us-ascii?Q?QqawJeNhwVlwhHLkhi3ghpbi1VlnZVsujFefQ5ZybOzshhWOcC69ewyrEbnf?=
+ =?us-ascii?Q?rSC2F/jhT5Xz3Y536FCPDQOxv7DyM+vEDPa43z0QO5Zq+FpCNJcNIVDp6IYl?=
+ =?us-ascii?Q?sfbufdor3ZIMJQl8vLpnhnI4PLPzoZl/vFyarsNJ6iRU+N/FYIS3CSFSUC+2?=
+ =?us-ascii?Q?vj70E4nSvfyIeUzHVxl7lWoUllHQ3A3XxDx79NNR6XAA/9NeSZP7kWk2ypG4?=
+ =?us-ascii?Q?vsxBGlZp/DgpTKr/vaDr0krMDwwPwApa11Ecwmvt1kEql6b2+0xVcVCcBTkD?=
+ =?us-ascii?Q?gNc+w8PJFz/RZ8dFAhXuzd/z955di50IrMRI1hNr3YjYU5+pYwmJ2GTzwsac?=
+ =?us-ascii?Q?QVlKrmVHoxN6?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?qIpMUbsLDBjJOENF2Sy43BRBz7kfNR7UMdGWx/Cv/jJkg+CXjFuHiPCnshFD?=
+ =?us-ascii?Q?0ZU/9j53stA+1rNDF31dGCY4sJ+plL2fPGhmWcvDG3GwcUC4cQuy3m2IsX30?=
+ =?us-ascii?Q?tnIriTVATsqo3kpqyszfuxP+/NIJlYSDo0C5Cq0yrB7C/Z8FBKyraMDaHFtG?=
+ =?us-ascii?Q?PW+IUAKB1it/BhoINwDgvkPDk5jwWKNXJR4FbTf7sEw9cnSVNuKM/4CY5g6O?=
+ =?us-ascii?Q?Nwe5Hj6ITyLpnkqgAsPOFvOWvyUvSkZBjzxDjIVPsWNQohPHKZ8acPUH/0s0?=
+ =?us-ascii?Q?7E9ibOpRxklA6lLma27WesnBT9ovTSCwVZCJ8fkNgiMHtIiX21NcpAGlL3WC?=
+ =?us-ascii?Q?/bRllQF6XzwuyxySGh3R5ZERh5l+H2gnBqDRVg/TSBfvpGVylelbgqSaOSUO?=
+ =?us-ascii?Q?ARHV3/I/L/bmDl75qQDi46vOt8oMe5tiLnoG4QxZZY7TNTb5kfPPJ3hh9b1l?=
+ =?us-ascii?Q?Lk8WM3O/3IuzcKnz774YM0ZIy+8z5fzVhRneoG4SQiFdxV73ciwfODRPYnSS?=
+ =?us-ascii?Q?3H0mu4UOFCWgDtPtvLavXG8sz0UF594Zh3NHxsLoeFkJUDl7atJamYGsgT2X?=
+ =?us-ascii?Q?N5nCO15RHqiWiaXxOePwQiZfIzS6P7uidG2q8lhdNQqMrE4su7y3sh77YSNj?=
+ =?us-ascii?Q?jYLdOpmSlt/VlDp8xicgn41WkW0rci6bhreIMqlVGkTVB1IzDvxQCA4JB0Ll?=
+ =?us-ascii?Q?s3RAc7En+SzR8eDsOfrtYJXRXhmBu0JegdOoQxDE+h2msZvoUcA1NrpofyfS?=
+ =?us-ascii?Q?yh30515UA0reqeSxsLDBOjT7cXHdIBH3ALPSBAs5fhMXTYTO0vYJQqHxbMVn?=
+ =?us-ascii?Q?pDK+RMzgal5K03ADlv1Wea7MBRn2YPv69v4ybh55WC35VIbi2Yogdn3vc+LQ?=
+ =?us-ascii?Q?AZX7owyYe1cdl9hi2mfSMfdXwCJoMSAZnO92Twgd81mkUtrYH73ajU5mu+ym?=
+ =?us-ascii?Q?ZIKxfkYT1kHh5Niw1XP7kER+iXzhvwFFyIOVk1CdhrZKk1hcXHns4HNHYGRn?=
+ =?us-ascii?Q?h8FRaqw6RvfVxrIlVis6zTNYVbktWUQAZ5IcxKrITW0mOpA59hKbEcL/1cpi?=
+ =?us-ascii?Q?RxR/Gk9FDf8G4PuXJd5oz18srIariyU9DeoJuRKsNBD5ARwVwwEZ+x+6sTvz?=
+ =?us-ascii?Q?KcEBKL4KfQ7AUURh52pd060wpWcMErtsRiAwaYKP+WzndW70AWT3QRNK/IyI?=
+ =?us-ascii?Q?Z9kIVWYDt+CAwfbnCc2r2WgfB3ypbzHjxJipyG5Qp4eWPfb1of8+EFLJc6nF?=
+ =?us-ascii?Q?ngxV1fwkrjkVd05wW+/Ehwjyw1IYPtSJZlsITFfj4hCeLPOUofJmCfHcGg6X?=
+ =?us-ascii?Q?AzWYoU/Q9ZZ7OUckisINV5F6zgjuQxf5++5fE22WKxDOBzIlyZ4WRsTFBVmW?=
+ =?us-ascii?Q?cDxxP24lcXOWejWrLGWO1UR18ob1?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4fb8a.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1dc3f253-3a6a-4f8a-bbe4-08df4ec9e0f9
+X-MS-Exchange-CrossTenant-AuthSource: PA1P192MB3260.EURP192.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:08:28.3389
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0P192MB2870
 
-From: Peng Fan <peng.fan@nxp.com>
-
-Replace the open-coded subsys_initcall()/module_exit() platform driver
-registration with subsys_platform_driver().
-
-No functional change.
-
-Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
+Instantiate the TI bq24192i charger IC at 0x6b on the Cherry Trail
+Whiskey Cove PMIC I2C adapter for the Athesi RT80 tablet.
+Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
 ---
-Changes in v2:
-- Collects R-b
-- Drop empty line, add back some comments, move subsys_platform_driver
-  above "MODULE_X" macros for some drivers. (Wolfram Sang)
-- Link to v1: https://lore.kernel.org/all/20261104113316.1634141-1-peng.fan@oss.nxp.com/
----
- drivers/i2c/busses/i2c-at91-core.c          | 14 +-------------
- drivers/i2c/busses/i2c-davinci.c            | 13 +------------
- drivers/i2c/busses/i2c-designware-platdrv.c | 13 +------------
- drivers/i2c/busses/i2c-imx.c                | 13 +------------
- drivers/i2c/busses/i2c-mxs.c                | 13 +------------
- drivers/i2c/busses/i2c-omap.c               | 14 +-------------
- drivers/i2c/busses/i2c-pnx.c                | 16 ++--------------
- drivers/i2c/busses/i2c-pxa.c                | 14 +-------------
- drivers/i2c/busses/i2c-s3c2410.c            | 13 +------------
- drivers/i2c/busses/i2c-sh_mobile.c          | 13 +------------
- drivers/i2c/busses/i2c-versatile.c          | 14 +-------------
- 11 files changed, 12 insertions(+), 138 deletions(-)
+ drivers/i2c/busses/i2c-cht-wc.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-at91-core.c b/drivers/i2c/busses/i2c-at91-core.c
-index 2a515a2e4ef5..0846321a9912 100644
---- a/drivers/i2c/busses/i2c-at91-core.c
-+++ b/drivers/i2c/busses/i2c-at91-core.c
-@@ -340,19 +340,7 @@ static struct platform_driver at91_twi_driver = {
- 		.pm	= pm_ptr(&at91_twi_pm),
- 	},
+diff --git a/drivers/i2c/busses/i2c-cht-wc.c b/drivers/i2c/busses/i2c-cht-wc.c
+index 0f1701b..22bf83a 100644
+--- a/drivers/i2c/busses/i2c-cht-wc.c
++++ b/drivers/i2c/busses/i2c-cht-wc.c
+@@ -10,6 +10,7 @@
+ #include <linux/acpi.h>
+ #include <linux/completion.h>
+ #include <linux/delay.h>
++#include <linux/dmi.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
+ #include <linux/irq.h>
+@@ -423,6 +424,27 @@ static struct i2c_board_info lenovo_yoga_tab3_board_info = {
+ 	.platform_data = &bq2589x_pdata,
  };
--
--static int __init at91_twi_init(void)
--{
--	return platform_driver_register(&at91_twi_driver);
--}
--
--static void __exit at91_twi_exit(void)
--{
--	platform_driver_unregister(&at91_twi_driver);
--}
--
--subsys_initcall(at91_twi_init);
--module_exit(at91_twi_exit);
-+subsys_platform_driver(at91_twi_driver);
  
- MODULE_AUTHOR("Nikolaus Voss <n.voss@weinmann.de>");
- MODULE_DESCRIPTION("I2C (TWI) driver for Atmel AT91");
-diff --git a/drivers/i2c/busses/i2c-davinci.c b/drivers/i2c/busses/i2c-davinci.c
-index 34f5f99dfd62..b49f3fddbddb 100644
---- a/drivers/i2c/busses/i2c-davinci.c
-+++ b/drivers/i2c/busses/i2c-davinci.c
-@@ -896,19 +896,8 @@ static struct platform_driver davinci_i2c_driver = {
- 		.of_match_table = davinci_i2c_of_match,
- 	},
- };
--
- /* I2C may be needed to bring up other drivers */
--static int __init davinci_i2c_init_driver(void)
--{
--	return platform_driver_register(&davinci_i2c_driver);
--}
--subsys_initcall(davinci_i2c_init_driver);
--
--static void __exit davinci_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&davinci_i2c_driver);
--}
--module_exit(davinci_i2c_exit_driver);
-+subsys_platform_driver(davinci_i2c_driver);
++/********** Athesi RT80 charger IC settings **********/
++static const char * const athesi_rt80_suppliers[] = { "cht_wcove_pwrsrc" };
++
++static const struct property_entry athesi_rt80_bq24192i_props[] = {
++	PROPERTY_ENTRY_STRING_ARRAY("supplied-from", athesi_rt80_suppliers),
++	PROPERTY_ENTRY_BOOL("omit-battery-class"),
++	PROPERTY_ENTRY_BOOL("disable-reset"),
++	{ }
++};
++
++static const struct software_node athesi_rt80_bq24192i_node = {
++	.properties = athesi_rt80_bq24192i_props,
++};
++
++static struct i2c_board_info athesi_rt80_board_info = {
++	.type = "bq24192i",
++	.addr = 0x6b,
++	.dev_name = "bq24192i",
++	.swnode = &athesi_rt80_bq24192i_node,
++};
++
+ static int cht_wc_i2c_adap_i2c_probe(struct platform_device *pdev)
+ {
+ 	struct intel_soc_pmic *pmic = dev_get_drvdata(pdev->dev.parent);
+@@ -506,7 +528,11 @@ static int cht_wc_i2c_adap_i2c_probe(struct platform_device *pdev)
+ 		board_info = &lenovo_yoga_tab3_board_info;
+ 		break;
+ 	default:
+-		dev_warn(&pdev->dev, "Unknown model, not instantiating charger device\n");
++		if (dmi_match(DMI_SYS_VENDOR, "ATHESI") &&
++		    dmi_match(DMI_PRODUCT_NAME, "ATHESI RT80"))
++			board_info = &athesi_rt80_board_info;
++		else
++			dev_warn(&pdev->dev, "Unknown model, not instantiating charger device\n");
+ 		break;
+ 	}
  
- MODULE_AUTHOR("Texas Instruments India");
- MODULE_DESCRIPTION("TI DaVinci I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-designware-platdrv.c b/drivers/i2c/busses/i2c-designware-platdrv.c
-index 13dd7c50486a..ea83b0b329b1 100644
---- a/drivers/i2c/busses/i2c-designware-platdrv.c
-+++ b/drivers/i2c/busses/i2c-designware-platdrv.c
-@@ -315,18 +315,7 @@ static struct platform_driver dw_i2c_driver = {
- 	},
- 	.id_table = dw_i2c_platform_ids,
- };
--
--static int __init dw_i2c_init_driver(void)
--{
--	return platform_driver_register(&dw_i2c_driver);
--}
--subsys_initcall(dw_i2c_init_driver);
--
--static void __exit dw_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&dw_i2c_driver);
--}
--module_exit(dw_i2c_exit_driver);
-+subsys_platform_driver(dw_i2c_driver);
- 
- MODULE_AUTHOR("Baruch Siach <baruch@tkos.co.il>");
- MODULE_DESCRIPTION("Synopsys DesignWare I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index 89f2b764bbc4..14885a3ab924 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -2126,18 +2126,7 @@ static struct platform_driver i2c_imx_driver = {
- 	},
- 	.id_table = imx_i2c_devtype,
- };
--
--static int __init i2c_adap_imx_init(void)
--{
--	return platform_driver_register(&i2c_imx_driver);
--}
--subsys_initcall(i2c_adap_imx_init);
--
--static void __exit i2c_adap_imx_exit(void)
--{
--	platform_driver_unregister(&i2c_imx_driver);
--}
--module_exit(i2c_adap_imx_exit);
-+subsys_platform_driver(i2c_imx_driver);
- 
- MODULE_LICENSE("GPL");
- MODULE_AUTHOR("Darius Augulis");
-diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
-index 0e634c23919b..7a4c2d0e29a0 100644
---- a/drivers/i2c/busses/i2c-mxs.c
-+++ b/drivers/i2c/busses/i2c-mxs.c
-@@ -888,18 +888,7 @@ static struct platform_driver mxs_i2c_driver = {
- 	.probe = mxs_i2c_probe,
- 	.remove = mxs_i2c_remove,
- };
--
--static int __init mxs_i2c_init(void)
--{
--	return platform_driver_register(&mxs_i2c_driver);
--}
--subsys_initcall(mxs_i2c_init);
--
--static void __exit mxs_i2c_exit(void)
--{
--	platform_driver_unregister(&mxs_i2c_driver);
--}
--module_exit(mxs_i2c_exit);
-+subsys_platform_driver(mxs_i2c_driver);
- 
- MODULE_AUTHOR("Marek Vasut <marex@denx.de>");
- MODULE_AUTHOR("Wolfram Sang <kernel@pengutronix.de>");
-diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index 6a577db3cb64..5a1e43f47e71 100644
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1608,20 +1608,8 @@ static struct platform_driver omap_i2c_driver = {
- 		.of_match_table = of_match_ptr(omap_i2c_of_match),
- 	},
- };
--
- /* I2C may be needed to bring up other drivers */
--static int __init
--omap_i2c_init_driver(void)
--{
--	return platform_driver_register(&omap_i2c_driver);
--}
--subsys_initcall(omap_i2c_init_driver);
--
--static void __exit omap_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&omap_i2c_driver);
--}
--module_exit(omap_i2c_exit_driver);
-+subsys_platform_driver(omap_i2c_driver);
- 
- MODULE_AUTHOR("MontaVista Software, Inc. (and others)");
- MODULE_DESCRIPTION("TI OMAP I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-pnx.c b/drivers/i2c/busses/i2c-pnx.c
-index 9df76f4b15b7..1222fdfd4d76 100644
---- a/drivers/i2c/busses/i2c-pnx.c
-+++ b/drivers/i2c/busses/i2c-pnx.c
-@@ -734,23 +734,11 @@ static struct platform_driver i2c_pnx_driver = {
- 	.probe = i2c_pnx_probe,
- 	.remove = i2c_pnx_remove,
- };
--
--static int __init i2c_adap_pnx_init(void)
--{
--	return platform_driver_register(&i2c_pnx_driver);
--}
--
--static void __exit i2c_adap_pnx_exit(void)
--{
--	platform_driver_unregister(&i2c_pnx_driver);
--}
-+/* We need to make sure I2C is initialized before USB */
-+subsys_platform_driver(i2c_pnx_driver);
- 
- MODULE_AUTHOR("Vitaly Wool");
- MODULE_AUTHOR("Dennis Kovalev <source@mvista.com>");
- MODULE_DESCRIPTION("I2C driver for Philips IP3204-based I2C busses");
- MODULE_LICENSE("GPL");
- MODULE_ALIAS("platform:pnx-i2c");
--
--/* We need to make sure I2C is initialized before USB */
--subsys_initcall(i2c_adap_pnx_init);
--module_exit(i2c_adap_pnx_exit);
-diff --git a/drivers/i2c/busses/i2c-pxa.c b/drivers/i2c/busses/i2c-pxa.c
-index bbc5a6141b0b..c981532fb127 100644
---- a/drivers/i2c/busses/i2c-pxa.c
-+++ b/drivers/i2c/busses/i2c-pxa.c
-@@ -1606,19 +1606,7 @@ static struct platform_driver i2c_pxa_driver = {
- 	},
- 	.id_table	= i2c_pxa_id_table,
- };
--
--static int __init i2c_adap_pxa_init(void)
--{
--	return platform_driver_register(&i2c_pxa_driver);
--}
--
--static void __exit i2c_adap_pxa_exit(void)
--{
--	platform_driver_unregister(&i2c_pxa_driver);
--}
-+subsys_platform_driver(i2c_pxa_driver);
- 
- MODULE_DESCRIPTION("Intel PXA2XX I2C adapter");
- MODULE_LICENSE("GPL");
--
--subsys_initcall(i2c_adap_pxa_init);
--module_exit(i2c_adap_pxa_exit);
-diff --git a/drivers/i2c/busses/i2c-s3c2410.c b/drivers/i2c/busses/i2c-s3c2410.c
-index 35583d7f34a7..e38b654ade3d 100644
---- a/drivers/i2c/busses/i2c-s3c2410.c
-+++ b/drivers/i2c/busses/i2c-s3c2410.c
-@@ -1188,18 +1188,7 @@ static struct platform_driver s3c24xx_i2c_driver = {
- 		.of_match_table = of_match_ptr(s3c24xx_i2c_match),
- 	},
- };
--
--static int __init i2c_adap_s3c_init(void)
--{
--	return platform_driver_register(&s3c24xx_i2c_driver);
--}
--subsys_initcall(i2c_adap_s3c_init);
--
--static void __exit i2c_adap_s3c_exit(void)
--{
--	platform_driver_unregister(&s3c24xx_i2c_driver);
--}
--module_exit(i2c_adap_s3c_exit);
-+subsys_platform_driver(s3c24xx_i2c_driver);
- 
- MODULE_DESCRIPTION("S3C24XX I2C Bus driver");
- MODULE_AUTHOR("Ben Dooks <ben@simtec.co.uk>");
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 1aefa1bb54ce..0a9964c76d05 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -986,18 +986,7 @@ static struct platform_driver sh_mobile_i2c_driver = {
- 	.probe		= sh_mobile_i2c_probe,
- 	.remove		= sh_mobile_i2c_remove,
- };
--
--static int __init sh_mobile_i2c_adap_init(void)
--{
--	return platform_driver_register(&sh_mobile_i2c_driver);
--}
--subsys_initcall(sh_mobile_i2c_adap_init);
--
--static void __exit sh_mobile_i2c_adap_exit(void)
--{
--	platform_driver_unregister(&sh_mobile_i2c_driver);
--}
--module_exit(sh_mobile_i2c_adap_exit);
-+subsys_platform_driver(sh_mobile_i2c_driver);
- 
- MODULE_DESCRIPTION("SuperH Mobile I2C Bus Controller driver");
- MODULE_AUTHOR("Magnus Damm");
-diff --git a/drivers/i2c/busses/i2c-versatile.c b/drivers/i2c/busses/i2c-versatile.c
-index ad2fc895bb8d..7c482de2e609 100644
---- a/drivers/i2c/busses/i2c-versatile.c
-+++ b/drivers/i2c/busses/i2c-versatile.c
-@@ -115,19 +115,7 @@ static struct platform_driver i2c_versatile_driver = {
- 		.of_match_table = i2c_versatile_match,
- 	},
- };
--
--static int __init i2c_versatile_init(void)
--{
--	return platform_driver_register(&i2c_versatile_driver);
--}
--
--static void __exit i2c_versatile_exit(void)
--{
--	platform_driver_unregister(&i2c_versatile_driver);
--}
--
--subsys_initcall(i2c_versatile_init);
--module_exit(i2c_versatile_exit);
-+subsys_platform_driver(i2c_versatile_driver);
- 
- MODULE_DESCRIPTION("ARM Versatile I2C bus driver");
- MODULE_LICENSE("GPL");
-
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261130-i2c-subsys-918b052a58c3
-
-Best regards,
 -- 
-Peng Fan <peng.fan@nxp.com>
+2.56.1
 
