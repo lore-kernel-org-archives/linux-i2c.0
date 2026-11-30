@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048908;
-	b=VRuwfPLYC33CSfVDcjbB+aOg/ThX4VT/BevyhbwQbp5uKAc3yxjonTJIoB3xTmQHFrri
-	 gpV/iVoApiRMBIu7g1TBon1/e8695Q7g7pwZtyu0D34acuOKtI+mo/SHysIDMFfj9Z7zM
-	 Kd2x31oNebim6g1jTMBjaxD6q4VR7Y5vl5WvbuwxAIRhhRf09Iwt/jMpZAxz2LIOb6qap
-	 6OuKLbvYs4zPHdBPDA6Nhd+zO+tJ8caSRGWe7ydf1EkWjKgmM3uIkdAQUFgXdKZsDOP3l
-	 gJLE5pBGjvFIfIGrBq1Of72WDo0gCR3uv3RD+ybJttQJ5lpvctXjBWu1zHNGUBmyaog==
+	t=1796048909;
+	b=bKC2rv1sl0u6dz5pYDTn7HKtjjnMiKInqKo7Kgt7VgqQbyEFYLx/RbCmIFp8Q/wOC0wE
+	 Gb+8F79gYG+Wlr/tqdVdoijolbY6LtL1+IZL0Yj0STi2GWupWul4blgmWJhCvbK3+CkWn
+	 OjevPASfHxeL+vBJdI6QOxefE9zKPrqkRqzTPr5DAoQqGnNB9abpGHafaqvbhukc092Vn
+	 O7E2tzeB8ZtTQMsj0q4Qei6o/oP9ZJ8d7okaWtZfpz++yXK/BRbuQz2lRNyMwZXiOcjQB
+	 Dvc2PY2y/z91jvniNFQmzWRJOuZ4N908KgP8m59bxDGARxo80jpLffwXf/MoDWqHDYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048909;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=n5uv/PXdXh3MTK+O8CMlRVhg7sEyPpcJ0VyqXAlR2Lw=;
-	b=DTxRDkISzgEDbqA4Jy4tNWNRcDVZTI2NUDQL575G1ILghONh4Mx0jvDoecTcMSFA15wj
-	 7bajR6ASTzgi7xHa4M3Hz2r6TWsiIfSVDcoTBhqOGnYWIpwUCCjsvEfScQbVMgiYRa8J5
-	 OMOiIWYDXSslLg1tBApgceMTgs46Wn9IQY2MZhmYOXZeipuYfkr5wAIXpTrye8uT927QN
-	 qPFpfVAOGzJErJcurq38n2Q0lSWdHqwRDrESCIP+FPh+CQFXIrNX+2G6MnGK6Vqf+OlGv
-	 ceoGLOvU+mgfrBL0bdpPQww2ItAZ/NpwFAqs+t/0/zc2bOW9m9CdbgbyWEp8xFc/eyA==
+	bh=+AsUTeuDtoqWFfTi16/5lRvZw+5Sfn1TyWGKEkc3fRc=;
+	b=MN1s7I0ffWYHvOZU6yo7DFCc7hR7ApOLyQmtcZRjsODbXP418OnxmmasQVaitDeOaHYN
+	 ykKyCR39XA2eXta/0YmLEN6mm3a3KtB2O5v1Zu4c0BIZqOqHNOJW+lfZcG8b+DgVA3+sP
+	 IfmnB/nHLpnipK3yvb/JtMsJyGG87fu81jWhUWKl2QjrakpRm8Y674m3Vu//fEqfRs0D+
+	 PVEREtm3KXOBiLRzZMNCwqCRpjp9UHY4IWw5RF4zi/rLigSe5eDA61OUO/xYaxD0eBcS6
+	 0+zDp1rOsmmE2doFwQdRndqtgzfyFge0pU3YgR+ryn3SpJzs2loIYTSPZ/BK2GjipVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Lu+/1jUO";
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=M7AsIdw2;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72B3606A688
-	for <linux-i2c@vger.kernel.org>; Mon, 30 Nov 2026 14:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72B3606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AE3606A338;
+	Mon, 30 Nov 2026 14:28:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AE3606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Lu+/1jUO
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=M7AsIdw2
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8B20F4E4181A;
-	Mon, 30 Nov 2026 14:28:26 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E78824E4181B;
+	Mon, 30 Nov 2026 14:28:27 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 587A86007C;
-	Mon, 30 Nov 2026 14:28:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 76EC911EA02E4;
-	Mon, 30 Nov 2026 15:28:24 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B51C26007C;
+	Mon, 30 Nov 2026 14:28:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AB8B911EA01D2;
+	Mon, 30 Nov 2026 15:28:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796048905; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796048906; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=n5uv/PXdXh3MTK+O8CMlRVhg7sEyPpcJ0VyqXAlR2Lw=;
-	b=Lu+/1jUO7RnCZTIZQ4ibLMOYU5UNUAcieYy5hl6uZi1VSznJtfL+Qx4udQid2OD9wMdMEV
-	pp40au8HE9aJS8fiWtAj+/Q+iNkns77jB9mO3VE/lkWhJN3Q+icK0f3r+DYRTDQPKP18UK
-	1rGAz/N1lwFsC7PLa/SwXC8xx353UiT3gvJ/bKzDyTnBvbkDGZ0xGUIgqA0MkhW/tocXcd
-	ajYedNgawFe9andErsQF0mlcmICrFk1PV8Xb6t7H3XldBHjOT0Gx+6bQe7sCpboxE3YjTr
-	vnrHQMfelWymNPuRSAD9Iktt9iwjREqTn9jIddUUUz0wopsdNI+96X+oh6IplQ==
+	bh=+AsUTeuDtoqWFfTi16/5lRvZw+5Sfn1TyWGKEkc3fRc=;
+	b=M7AsIdw2+J6XAlw+paFipTXjdvO9vcQIyRWo+U/6AJS9brv/jWP8pmJM877u5GEmTq3JaA
+	7iTjdUhFJFFRhZJcfcjeXFT0JE/nZDjSIFnbjIYY2sBELAnSjTIkEp9QWGTPdiFwbB4AGa
+	IzinOra9eErlPr0Rueh1dil/DKaw1xfTA6p/mxgr3Z6wH4jU97ZAKRc1Et4+qjBjhtiu42
+	bNxqnQN26sl7vPeTEAlY1Jgp24ZumjiNjszfoo3ZezKWc6rPZfUuYg+eJynubq4dX/I/2i
+	/1w5LApK97J/Gbv2fimAtWEDt0+nE9HXbgOUcPe3jfrB7E/9fx7zkQsKN+DHgA==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 30 Nov 2026 15:28:13 +0100
-Subject: [PATCH v8 05/11] i2c: cgbc: Use plateform data to get bus ID and
- adapter name
+Date: Mon, 30 Nov 2026 15:28:14 +0100
+Subject: [PATCH v8 06/11] mfd: cgbc: Use PLATFORM_DEVID_AUTO for child
+ device registration
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-5-83734a668a98@bootlin.com>
+Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-6-83734a668a98@bootlin.com>
 References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
@@ -77,184 +77,44 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Obtain the bus ID (from the BC point of view) and adapter name from
-platform data. This allows the specific definitions to be removed, leaving
-only a generic adapter definition.
+Since parameters are now passed to the i2c-cgbc driver via platform
+data, the I2C driver no longer depends on the platform device ID to probe
+the correct I2C buses. Drop the hardcoded cell ID in favor of
+PLATFORM_DEVID_AUTO.
 
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/i2c/busses/i2c-cgbc.c | 68 ++++++++++++++++---------------------------
- 1 file changed, 25 insertions(+), 43 deletions(-)
+ drivers/mfd/cgbc-core.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
-index baf02bfe090c..50483bdc6730 100644
---- a/drivers/i2c/busses/i2c-cgbc.c
-+++ b/drivers/i2c/busses/i2c-cgbc.c
-@@ -12,9 +12,6 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
+diff --git a/drivers/mfd/cgbc-core.c b/drivers/mfd/cgbc-core.c
+index 6c1fbff323e6..dbd6a7539d8e 100644
+--- a/drivers/mfd/cgbc-core.c
++++ b/drivers/mfd/cgbc-core.c
+@@ -71,13 +71,11 @@ static const struct mfd_cell cgbc_devs[] = {
+ 	MFD_CELL_NAME("cgbc-hwmon"),
+ 	{
+ 		.name = "cgbc-i2c",
+-		.id = 1,
+ 		.platform_data = &cgbc_i2c_i2c0_pdata,
+ 		.pdata_size = sizeof(cgbc_i2c_i2c0_pdata),
+ 	},
+ 	{
+ 		.name = "cgbc-i2c",
+-		.id = 2,
+ 		.platform_data = &cgbc_i2c_ddc0_pdata,
+ 		.pdata_size = sizeof(cgbc_i2c_ddc0_pdata),
+ 	},
+@@ -350,8 +348,8 @@ static int cgbc_init_device(struct cgbc_device_data *cgbc)
+ 	if (ret)
+ 		goto release_session;
  
--#define CGBC_I2C_PRIMARY_BUS_ID	0
--#define CGBC_I2C_PM_BUS_ID	4
--
- #define CGBC_I2C_CMD_START	0x40
- #define CGBC_I2C_CMD_STAT	0x48
- #define CGBC_I2C_CMD_DATA	0x50
-@@ -60,11 +57,6 @@ enum cgbc_i2c_state {
- 	CGBC_I2C_STATE_ERROR,
- };
- 
--struct i2c_algo_cgbc_data {
--	u8		bus_id;
--	unsigned long	read_maxtime_us;
--};
--
- struct cgbc_i2c_data {
- 	struct device		*dev;
- 	struct cgbc_device_data *cgbc;
-@@ -73,6 +65,8 @@ struct cgbc_i2c_data {
- 	int			nmsgs;
- 	int			pos;
- 	enum cgbc_i2c_state	state;
-+	u8			bus_id;
-+	unsigned long		read_maxtime_us;
- };
- 
- struct cgbc_i2c_transfer {
-@@ -115,10 +109,9 @@ static unsigned int cgbc_i2c_reg_to_freq(u8 reg)
- 
- static int cgbc_i2c_get_status(struct i2c_adapter *adap)
- {
--	struct i2c_algo_cgbc_data *algo_data = adap->algo_data;
- 	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
- 	struct cgbc_device_data *cgbc = i2c->cgbc;
--	u8 cmd = CGBC_I2C_CMD_STAT | algo_data->bus_id;
-+	u8 cmd = CGBC_I2C_CMD_STAT | i2c->bus_id;
- 	u8 status;
- 	int ret;
- 
-@@ -132,7 +125,6 @@ static int cgbc_i2c_get_status(struct i2c_adapter *adap)
- static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 				  unsigned int bus_frequency)
- {
--	struct i2c_algo_cgbc_data *algo_data = adap->algo_data;
- 	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
- 	struct cgbc_device_data *cgbc = i2c->cgbc;
- 	u8 cmd[2], data;
-@@ -144,7 +136,7 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 		bus_frequency = I2C_MAX_STANDARD_MODE_FREQ;
- 	}
- 
--	cmd[0] = CGBC_I2C_CMD_SPEED | algo_data->bus_id;
-+	cmd[0] = CGBC_I2C_CMD_SPEED | i2c->bus_id;
- 	cmd[1] = cgbc_i2c_freq_to_reg(bus_frequency);
- 
- 	ret = cgbc_command(cgbc, &cmd, sizeof(cmd), &data, 1, NULL);
-@@ -170,7 +162,7 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 	 * can be read by a command is CGBC_I2C_READ_MAX_LEN.
- 	 * Therefore, calculate the max time to properly size the timeout.
- 	 */
--	algo_data->read_maxtime_us = (BITS_PER_BYTE + 1) * CGBC_I2C_READ_MAX_LEN
-+	i2c->read_maxtime_us = (BITS_PER_BYTE + 1) * CGBC_I2C_READ_MAX_LEN
- 		* USEC_PER_SEC / bus_frequency;
- 
- 	return 0;
-@@ -200,7 +192,6 @@ static unsigned int cgbc_i2c_xfer_to_cmd(struct cgbc_i2c_transfer xfer, u8 *cmd)
- 
- static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- {
--	struct i2c_algo_cgbc_data *algo_data = adap->algo_data;
- 	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
- 	struct cgbc_device_data *cgbc = i2c->cgbc;
- 	struct i2c_msg *msg = i2c->msg;
-@@ -210,7 +201,7 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 	u8 cmd_data, data_len;
- 
- 	struct cgbc_i2c_transfer xfer = {
--		.bus_id = algo_data->bus_id,
-+		.bus_id = i2c->bus_id,
- 		.addr = i2c_8bit_addr_from_msg(msg),
- 	};
- 
-@@ -268,7 +259,7 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 
- 		ret = read_poll_timeout(cgbc_i2c_get_status, status,
- 					status != CGBC_I2C_STAT_BUSY, 0,
--					2 * algo_data->read_maxtime_us, false, adap);
-+					2 * i2c->read_maxtime_us, false, adap);
- 		if (ret)
- 			goto err;
- 
-@@ -282,7 +273,7 @@ static int cgbc_i2c_xfer_msg(struct i2c_adapter *adap)
- 			goto err;
- 		}
- 
--		cmd_data = CGBC_I2C_CMD_DATA | algo_data->bus_id;
-+		cmd_data = CGBC_I2C_CMD_DATA | i2c->bus_id;
- 		ret = cgbc_command(cgbc, &cmd_data, sizeof(cmd_data),
- 				   msg->buf + i2c->pos, len, &data_len);
- 		if (ret)
-@@ -350,44 +341,35 @@ static const struct i2c_algorithm cgbc_i2c_algorithm = {
- 	.functionality = cgbc_i2c_func,
- };
- 
--static struct i2c_algo_cgbc_data cgbc_i2c_algo_data[] = {
--	{ .bus_id = CGBC_I2C_PRIMARY_BUS_ID },
--	{ .bus_id = CGBC_I2C_PM_BUS_ID },
--};
--
--static const struct i2c_adapter cgbc_i2c_adapter[] = {
--	{
--		.owner		= THIS_MODULE,
--		.name		= "cgbc-i2c0",
--		.class		= I2C_CLASS_DEPRECATED,
--		.algo		= &cgbc_i2c_algorithm,
--		.algo_data	= &cgbc_i2c_algo_data[0],
--		.nr		= -1,
--	},
--	{
--		.owner		= THIS_MODULE,
--		.name		= "cgbc-ddc0",
--		.class		= I2C_CLASS_DEPRECATED,
--		.algo		= &cgbc_i2c_algorithm,
--		.algo_data	= &cgbc_i2c_algo_data[1],
--		.nr		= -1,
--	},
-+static const struct i2c_adapter cgbc_i2c_adapter = {
-+	.owner		= THIS_MODULE,
-+	.class		= I2C_CLASS_DEPRECATED,
-+	.algo		= &cgbc_i2c_algorithm,
-+	.nr		= -1,
- };
- 
- static int cgbc_i2c_probe(struct platform_device *pdev)
- {
--	struct cgbc_device_data *cgbc = dev_get_drvdata(pdev->dev.parent);
-+	struct device *dev = &pdev->dev;
-+	struct cgbc_device_data *cgbc = dev_get_drvdata(dev->parent);
-+	struct cgbc_i2c_platform_data *pdata;
- 	struct cgbc_i2c_data *i2c;
- 	int ret;
- 
--	i2c = devm_kzalloc_obj(&pdev->dev, *i2c);
-+	i2c = devm_kzalloc_obj(dev, *i2c);
- 	if (!i2c)
- 		return -ENOMEM;
- 
-+	pdata = dev_get_platdata(dev);
-+	if (!pdata)
-+		return dev_err_probe(dev, -ENODEV, "missing platform_data\n");
-+
- 	i2c->cgbc = cgbc;
--	i2c->dev = &pdev->dev;
--	i2c->adap = cgbc_i2c_adapter[pdev->id];
-+	i2c->dev = dev;
-+	i2c->adap = cgbc_i2c_adapter;
- 	i2c->adap.dev.parent = i2c->dev;
-+	i2c->bus_id = pdata->cgbc_bus_id;
-+	strscpy(i2c->adap.name, pdata->name, sizeof(i2c->adap.name));
- 	i2c_set_adapdata(&i2c->adap, i2c);
- 	platform_set_drvdata(pdev, i2c);
+-	ret = mfd_add_devices(cgbc->dev, -1, cgbc_devs, ARRAY_SIZE(cgbc_devs),
+-			      NULL, 0, NULL);
++	ret = mfd_add_devices(cgbc->dev, PLATFORM_DEVID_AUTO, cgbc_devs,
++			      ARRAY_SIZE(cgbc_devs), NULL, 0, NULL);
+ 	if (ret)
+ 		goto release_session;
  
 
 -- 
