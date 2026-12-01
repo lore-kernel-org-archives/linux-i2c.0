@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157491;
-	b=1ZFyNOyYxmPMCbBNhqcKRDVlls0MIM24MwRae0p7grcb0UnqTXmiV41ikdHqgRVENtos
-	 lWyIygwharKmVekYO3T6HiJkWg69I5IqS4lRV0qniEMEQjwaEsl4pq6KI/eTryGg6Deeq
-	 2Bs3SseTO+LOD2YDKEM4gNmmhM5LRrMbjHsKVByQjYqe/sYZuDhHYcbsNuGRvg2dug6rc
-	 CTekr3W/lYGN6/UZs+K/UMx4yIuxG6bosoKo2SKu7Suf0QkTMaM+cXWxuIicNgDR654TA
-	 TIhPgvuc1cOwRDNQGiKiSQFUaZF2pags5gEmRot3ZT8X61hQywzfYg0zdVHJbopnWBQ==
+	t=1796159561;
+	b=W3LtrihdeS4MXhlf3oG5ojPrLzsL5YZBIxV6zX86Emn6l1rB747AeWYKF5uhPoVJRMzy
+	 WTM3aFbwtCEYfAJ9S8i7u4qbFFjtjTiMkfLWGWvR5LRboLOp4nYAAR5H9s6hA3pMTLRxI
+	 945bKKCzjfZwUhi5NcNPBDbWf91a0NcW9ETIdAbyTQnmrPcI5XwCh5tXb1E4zkqJ6IAtz
+	 fcigc5dAtWr6OUGMloQRQQdMrvjtYhxvXTVOOvThRwly21xhvyVAAeUnyNdrSodEY1iSe
+	 VA9IB+kazmSi0Qj2xG1Ir1mgPjXlIblqW3sez41byagP8PhAYXI1lMWL1pzcsSeDMXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157491;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fH7dUbflZfVKgrrIW69l4mT21rxOt/w6MJSLGewSFWQ=;
-	b=Me9+uFq1n+IB4smmOQNFbljOEsl3lZhy0xmQ+GUmHCP+9P+//lJMkDUjikT9LaP1j1Hy
-	 vDWlUUPUgKGlqCzxHbWYD91QKVLioXaZthQqXHlRFIcbe8cG4Zvgb9AlpfP9dxNBD7bv3
-	 4au3YU3r+3zS4SQiBRNi9ajDYoISdwf2Ja3zcgeMJ9eHtUnPdS17suhPVOZhtpKuCWTUa
-	 88vqqNS0RB45skV+yDJBBTYeETQRR9GQgPNhp9+yn8JkfrTISygAxP2jqDZ5T8pzytkVA
-	 ZAbheLLZbBo36HmNYcF+y5C6b2Tcp6Oj2Td6FiIUq9DtVR4AX1WEQVnG9thri8HwwRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159561;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
+	b=06SEg1pvBtOLe7dn9PsZK1z/P2aWd46nc9huc4An9dEMAnJQaqNSTvm+hRwLO6qNt9vh
+	 IDjx98zc/2wI0K4/vPreQf66ILhcIYnfqXhOY3BQzNF+vcBhGa7s5YRlMm/Fvj4lDDWjE
+	 xBxtfLECulYNJBF5Q+wkXIryxWGSfN41VG0A4oz8LqAR+eVhS0I1WQ0L4/lU1UPbFs9at
+	 FVN8nCA/CgJoambaAdAhqiRK3Z8yZreS3pe/kKyqOPaY8NN9RQGA6fOkM/ljcJY+W6xRT
+	 mS2pTg96o3bG4ww2zKcSvZL9SflZm898cbGteasI2CRw/K8U3ETkBAgGxjnbGdQuFFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyFzOUIp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1680606A320;
-	Tue,  1 Dec 2026 20:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC7B606A322
+	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 21:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyFzOUIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56DA41F0089C;
-	Tue,  1 Dec 2026 20:38:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvRIUaTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E7F1F00919
+	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 21:12:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157490;
-	bh=fH7dUbflZfVKgrrIW69l4mT21rxOt/w6MJSLGewSFWQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IyFzOUIpAmJds0ZrfNjeYkLL7tJ4LRu1ikgDFatJtV9zdYtVw5TOqZH3XV385X84C
-	 TIibVIWmGL5yJBRIJmeQODXso521KOT9LsbB+XQxmArTbqPQlTRTxylW8neSiU8eCl
-	 NNpRHlrnTCrp/vRSQSjye5RuHQ9qDvaB+yJE+V3eIkQPM1jATX0TdZa6nTYejhQfNl
-	 ZlWeEQdV7YF/DYMDpLEqpS5O2gbRGUVVW45s3hYziCKUArs1ceVQFJvdAfOXwKd5xX
-	 W0HvAdpu1ZPcWlwkYmLs/9/PHuJe37CLcBOkUVuuIyikqtmMIzaY9I6OoYFpx3on4D
-	 WiDPxUAQnA+4Q==
-Date: Tue, 1 Dec 2026 14:38:08 -0600
-From: Rob Herring <robh@kernel.org>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	=?iso-8859-1?Q?Bj=F6rn_Ard=F6?= <bjorn.ardo@axis.com>,
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: i2c: Add the slave EEPROM backend
-Message-ID: <20261201203808.GA3762312-robh@kernel.org>
-References: <20261120-i2c-slave-eeprom-of-match-v2-0-0444790a0b76@gmail.com>
- <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
+	s=k20260515; t=1796159560;
+	bh=s1FSOGJkjQOsC/1kNXPuQqE+ihMzIzy2cy6kBRhN/4Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UvRIUaTfM5Hpaw2VsnXG9/8bM3u1YWn3WERyjtTK4rrFE8Ys5ybdLv7JW90coSdBL
+	 SPPnzuORRSOAryL/zjRZZvedY1hLoncoFIJQa5C2dpGep0dOJhhhq1cty7fgH70MBw
+	 bAmnvTi2gnxNue11UdUgEshnHRVMLtoZ9Mef1MY/UhIieGIxNV9wBzjW4Cr7sLBCk3
+	 UY2aaeBUSEn7/nXksNKbWRTw6Qz9w/ra2dHmiNzjl5CuUMfTcmgEN7ToJz6UOpt+QE
+	 e8kCpTgRWqa4fSRCXb4wVaZBBh7aI+IbIrCyWdDWjtoebYBttusly3Oh8nSnfhpVJN
+	 cx8P38E5oW8Ew==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5bccecba199so11907810e87.1
+        for <linux-i2c@vger.kernel.org>; Tue, 01 Dec 2026 13:12:40 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEXsVbzB9CBjt8Huft2qtz8KqPXzAyLRk3AsvI3ovwPEo6cPgKXJWj0yvCicnVCKMcWpRTxHhHUcns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+n3RaOoAc8U8EkV9LD3MPRtiwhWCac9x7oX9QiK/SdcGs8hvRX
+	Z2u3Zbafv2Agr/IfDRf1CrNOzIlPk4Ka+ZphVuzIg+wrRTlBCfOYKmRmU+7Ynqf7SkIItL/joku
+	l4v2af0X1NECRqW0NHNDKRE7td6q/2bE=
+X-Received: by 2002:a05:6512:1599:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c33b1a0266mr6212374e87.50.1796159559405; Tue, 01 Dec 2026
+ 13:12:39 -0800 (PST)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -63,100 +59,135 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
+References: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+ <20261130204656.8744-1-michael.zaidman@gmail.com>
+In-Reply-To: <20261130204656.8744-1-michael.zaidman@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 22:12:25 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+X-Gm-Features: Aa3M54qDAnnIj8rgV_Pc_7Vd_w5k4W1LlQy8UXSpBfz6onXtmThk3Z8SnrL7YnI
+Message-ID: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+To: Michael Zaidman <michael.zaidman@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, 
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>, 
+	Germain Hebert <germain.hebert@ca.abb.com>, Christina Quast <contact@christina-quast.de>, 
+	Rio Liu <rio@r26.me>, Bruno Giacomazzi <brunoceg1@gmail.com>, linux-input@vger.kernel.org, 
+	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 20, 2026 at 04:32:17AM +0000, Arun Iyengar wrote:
-> A node with one of the i2c-slave-eeprom names as compatible and
-> I2C_OWN_SLAVE_ADDRESS in reg already binds to the backend, because the
-> I2C core names the client after the compatible and matches the I2C id.
-> The driver also reads firmware-name. None of this is documented.
-> 
-> Document the names without a vendor prefix, as the driver and
-> Documentation/i2c spell them (ipmb-dev and mctp-i2c-controller are
-> unprefixed too).
-> 
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  .../devicetree/bindings/i2c/slave-eeprom.yaml      | 59 ++++++++++++++++++++++
->  1 file changed, 59 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
-> new file mode 100644
-> index 000000000000..b7a6e6653a64
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
-> @@ -0,0 +1,59 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/i2c/slave-eeprom.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: I2C target EEPROM backend
-> +
-> +maintainers:
-> +  - Arun Iyengar <aiyengar1990@gmail.com>
-> +
-> +description:
-> +  The I2C controller answers on its own address as a target and behaves
-> +  like a 24Cxx EEPROM towards the other controllers on the bus. The
-> +  compatible selects the EEPROM type that is simulated. The "ro" variants
-> +  ignore writes from the bus.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - slave-24c02
-> +      - slave-24c02ro
-> +      - slave-24c32
-> +      - slave-24c32ro
-> +      - slave-24c64
-> +      - slave-24c64ro
-> +      - slave-24c512
-> +      - slave-24c512ro
+Hi Michael,
 
-Please avoid further uses of 'slave'.
+On Mon, Nov 30, 2026 at 9:47=E2=80=AFPM Michael Zaidman
+<michael.zaidman@gmail.com> wrote:
 
-For the actual devices, we have 'read-only' property IIRC. Perhaps a 
-separate property is better here.
+> > If I was doing this I would spawn a new platform device,
+> > figure out some transport mechanism and create a new
+> > combined pin control and GPIO driver in drivers/pinctrl/* for this.
+>
+> This fits the MFD split that we discussed in the v1 thread, with the
+> pin control and GPIO driver as one child device. There I wrote that I
+> would land the current driver first, and do the MFD split as its own
+> series once this one is in the tree [1]. I keep that plan.
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +    description:
-> +      Own address of the controller on the bus. The I2C_OWN_SLAVE_ADDRESS
-> +      flag must be set.
+Well I'm not overly enthusiastic about the "merge now, fix later"
+approach to anything to be frank.
 
-The flag can be expressed with constraints on entry.
+Sometimes "later" never happens because people get other
+priorities, like children, or new silicon.
 
-> +
-> +  firmware-name:
-> +    maxItems: 1
-> +    description:
-> +      File with the initial content. Without it all bytes start as 0xff.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/i2c/i2c.h>
-> +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        eeprom@64 {
-> +            compatible = "slave-24c02";
-> +            reg = <(0x64 | I2C_OWN_SLAVE_ADDRESS)>;
-> +        };
-> +    };
-> 
-> -- 
-> 2.55.0
-> 
+> > 1. Do what I did in
+> >   commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
+> >   "HID: mcp2221: Add module parameter to enfoce GPIO mode"
+> >   and control the mode with a module parameters instead
+> >   of custom sysfs files.
+>
+> For the FT260 this removes functions that the files have now:
+>
+> - A parameter like gpio_mode_enforce has one value for all FT260
+>   chips in the system. The sysfs files set each chip on its own.
+
+Yeah I agree it would be better to have something runtime
+for this. And sysfs does have the topology of things laid out
+and that is to its advantage.
+
+> - It can only switch a pin to GPIO. The three pins have more
+>   functions: GPIOA can be TX_ACTIVE or TX_LED, GPIO2 can be
+>   SUSPOUT_N, SUSPOUT or PWREN_N, and GPIOG can be BCD_DET, RX_LED or
+>   PWREN_N. To select one of these, the user would have to program
+>   the eFUSE or an EEPROM with the FTDI tool FT_PROG.
+>
+> The out-of-tree driver has had the three *_func files since December
+> 2022, and uart_dcd_ri since March 2024.
+
+Interesting solution. But does not scale and is not standard.
+
+> > 2. Bite the bullet and implement some standardized
+> >   sysfs ABI for pin control for selected groups and functions
+> >   of a pin controller from userspace. No custom stuff.
+> >   This to be done after moving the driver over to
+> >   drivers/pinctrl.
+>
+> Documentation/driver-api/pin-control.rst describes no such interface.
+
+I mean literally what I say, that you should implement it,
+as opt-in, per-driver, in the pin control core. I could help, of
+course.
+
+> For userspace it has only the debugfs file pinmux-select. As you say,
+> this work comes after the move to drivers/pinctrl, so it belongs to
+> the MFD series.
+
+Okay.
+
+> For v5 I propose this:
+>
+> - Patch 3 adds the gpiochip without the four files. The gpiochip uses
+>   the pin functions that the chip reports at probe.
+
+Fair enough.
+
+> - The four files move to a separate patch at the end of the series,
+>   with an entry in Documentation/ABI/testing/. No other patch
+>   depends on it.
+
+I would NACK that patch, so I recommend not sending it.
+
+> Without that patch the driver loses functions that users of the
+> out-of-tree driver have today.
+
+We (the Linux kernel community) don't care about out-of-tree
+drivers. We care about the right, maintainable, generalized
+solution to a problem more than most things.
+
+Other projects are more utility-oriented than Linux
+along the lines "look users must have this now" but this is
+not a technical argument to push in a substandard solution.
+
+OpenWrt where I also work is such a project and there
+I act differently, it's not like I don't understand the stance
+or somewhat agree with it in other contexts.
+
+> With the chip defaults, GPIO2, GPIOA
+> and GPIOG are not GPIO lines, and the driver gives no other way to
+> make them GPIO lines. For example, in [2] a user writes 0 to
+> gpio2_func to get GPIO2 as a GPIO line.
+>
+> Jiri, Benjamin, the separate patch lets you decide on it apart from
+> the rest of the series. When the MFD series moves the pins to a pin
+> control driver, the files go to Documentation/ABI/obsolete/.
+
+You are advising the HID maintainers to merge a custom pin
+control ABI that the pin control maintainer is opposed to?
+
+Oh well, I've had worse things done to code I care
+about.
+
+But I don't think that's good for the community.
+
+Yours,
+Linus Walleij
