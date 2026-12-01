@@ -1,47 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157008;
-	b=1r/DzSx6O9j8Iga7HXnAyMZGeul8PCpKgKEluTW7gkKkfr/kookHzFLTvFtH9tawu3+5
-	 zRilCPJHoTF9zhbxt8goBChcemNbsh1Prcq6bOCKcdx8/Mj453mDBWNvuylf6Nzvv49Jz
-	 FGqMJS54UX3UhgbUEW2xg2CG1kmqDRzqgWJwIAmIhpkJ5ynw+Xs7Jk1x0IFmENXKf4qgG
-	 iNk3THGFCkj1mlHhYarxiiIo4gAE/JAfbofOUQoGKO1X1WNXHyn7WuBK4sKyw7S3CJ3DB
-	 94v/MhDFH9d8NJsd2UoggDHpMWkEl8Cn2dMSKf1OzuSYqjPYyBnSCXWD8uusHIe6lgA==
+	t=1796157491;
+	b=1ZFyNOyYxmPMCbBNhqcKRDVlls0MIM24MwRae0p7grcb0UnqTXmiV41ikdHqgRVENtos
+	 lWyIygwharKmVekYO3T6HiJkWg69I5IqS4lRV0qniEMEQjwaEsl4pq6KI/eTryGg6Deeq
+	 2Bs3SseTO+LOD2YDKEM4gNmmhM5LRrMbjHsKVByQjYqe/sYZuDhHYcbsNuGRvg2dug6rc
+	 CTekr3W/lYGN6/UZs+K/UMx4yIuxG6bosoKo2SKu7Suf0QkTMaM+cXWxuIicNgDR654TA
+	 TIhPgvuc1cOwRDNQGiKiSQFUaZF2pags5gEmRot3ZT8X61hQywzfYg0zdVHJbopnWBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157008;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mLdv6E+L9nb/Whpt+kYh4jQBkIu+WUlw7tQdMe6ksWs=;
-	b=R4idRFSHD4EDY5ySn2ORcmRx8M/L6AR90lgmzbVfD04TcKhZvYzk8q5DVSj0ptrxmzRP
-	 ad46tblai/AZgC8hIiyUp2n72Ps5xrB/yngqzyF+3R3GcuvLKf9Xn9ymFQxmZiLMXfsil
-	 O2KVs3HUIF9Tbs9jf2zn5BX61Pt3nDZiJG1j6HW4AAj6XI9mF+2fTqXeOBcdtCAeDfniy
-	 tKKMWdI3bZ849mu7k0hXFt95jSDo6hUnWruQK++4PEsnQ2AEY+j0eYtzyIaLn0/NyEUek
-	 iSdpcpmEfr0FVl5gB7LyyMjk5E0Iseys1bYhWnedy1uLvwlyuKh+q8x5uvAMAgOyv9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157491;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fH7dUbflZfVKgrrIW69l4mT21rxOt/w6MJSLGewSFWQ=;
+	b=Me9+uFq1n+IB4smmOQNFbljOEsl3lZhy0xmQ+GUmHCP+9P+//lJMkDUjikT9LaP1j1Hy
+	 vDWlUUPUgKGlqCzxHbWYD91QKVLioXaZthQqXHlRFIcbe8cG4Zvgb9AlpfP9dxNBD7bv3
+	 4au3YU3r+3zS4SQiBRNi9ajDYoISdwf2Ja3zcgeMJ9eHtUnPdS17suhPVOZhtpKuCWTUa
+	 88vqqNS0RB45skV+yDJBBTYeETQRR9GQgPNhp9+yn8JkfrTISygAxP2jqDZ5T8pzytkVA
+	 ZAbheLLZbBo36HmNYcF+y5C6b2Tcp6Oj2Td6FiIUq9DtVR4AX1WEQVnG9thri8HwwRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvtCoxHT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyFzOUIp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BDF606A31A;
-	Tue,  1 Dec 2026 20:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1680606A320;
+	Tue,  1 Dec 2026 20:38:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvtCoxHT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE611F00897;
-	Tue,  1 Dec 2026 20:30:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyFzOUIp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56DA41F0089C;
+	Tue,  1 Dec 2026 20:38:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157008;
-	bh=mLdv6E+L9nb/Whpt+kYh4jQBkIu+WUlw7tQdMe6ksWs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=BvtCoxHTklsNiAonbkos5u9Kuz1LpsVS9GgDd6Ao7+ULQJShbnZ1OB/sIxiVD+30K
-	 Mw/Rxp6Gi4oyrOJRAV1HD2IPZU+hxrEXhkflz4/+ynuPEswwtXg1OAtTxph2TeXszr
-	 pjntlLRys2m5imn3NN8IxQ3MIGEDKOJ/4D4YXzICNwY8ZpxP022nKc/hDMfkuI3XbK
-	 Gxv8MN5MTbBI3ws2CDiU2SAwuKKyUKqoHPcovABmbMCXLme7jMVAUxZ9tFSY5uhdn1
-	 N7K5ZbHyWif/0x372I1SBgwU3KseQ5L5UyvXpEgfQanvj8w46Vlj7Imf1Ir1k6kcxQ
-	 ahr2VIjGoujVw==
-Message-ID: <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
-Date: Tue, 1 Dec 2026 14:30:06 -0600
+	s=k20260515; t=1796157490;
+	bh=fH7dUbflZfVKgrrIW69l4mT21rxOt/w6MJSLGewSFWQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IyFzOUIpAmJds0ZrfNjeYkLL7tJ4LRu1ikgDFatJtV9zdYtVw5TOqZH3XV385X84C
+	 TIibVIWmGL5yJBRIJmeQODXso521KOT9LsbB+XQxmArTbqPQlTRTxylW8neSiU8eCl
+	 NNpRHlrnTCrp/vRSQSjye5RuHQ9qDvaB+yJE+V3eIkQPM1jATX0TdZa6nTYejhQfNl
+	 ZlWeEQdV7YF/DYMDpLEqpS5O2gbRGUVVW45s3hYziCKUArs1ceVQFJvdAfOXwKd5xX
+	 W0HvAdpu1ZPcWlwkYmLs/9/PHuJe37CLcBOkUVuuIyikqtmMIzaY9I6OoYFpx3on4D
+	 WiDPxUAQnA+4Q==
+Date: Tue, 1 Dec 2026 14:38:08 -0600
+From: Rob Herring <robh@kernel.org>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	=?iso-8859-1?Q?Bj=F6rn_Ard=F6?= <bjorn.ardo@axis.com>,
+	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: i2c: Add the slave EEPROM backend
+Message-ID: <20261201203808.GA3762312-robh@kernel.org>
+References: <20261120-i2c-slave-eeprom-of-match-v2-0-0444790a0b76@gmail.com>
+ <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -51,56 +63,100 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
- is stuck
-Content-Language: en-US
-To: =?UTF-8?Q?Yannick_Vo=C3=9Fen?= <Y.Vossen@beckhoff.com>,
- Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>
-Cc: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
- <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
- <8db7978c30414489894930948e438a36@beckhoff.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <8db7978c30414489894930948e438a36@beckhoff.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
 
-On 12/1/26 06:54, Yannick Voßen wrote:
-> Mario Limonciello wrote:
->> I'll pose what I hope is the obvious question - why are there two
->> masters on the same bus in this design?  And do you have full
->> control of the second master?
+On Fri, Nov 20, 2026 at 04:32:17AM +0000, Arun Iyengar wrote:
+> A node with one of the i2c-slave-eeprom names as compatible and
+> I2C_OWN_SLAVE_ADDRESS in reg already binds to the backend, because the
+> I2C core names the client after the compatible and matches the I2C id.
+> The driver also reads firmware-name. None of this is documented.
 > 
-> The second master is a microcontroller on our power supply module. It
-> is a slave to the host, but it also talks to a battery on the same
-> bus, so it becomes a master for those transfers. It runs our own
-> firmware, so yes, we have full control over it.
+> Document the names without a vendor prefix, as the driver and
+> Documentation/i2c spell them (ipmb-dev and mctp-i2c-controller are
+> unprefixed too).
 > 
->> Is that master following the arbitration rules mentioned in the
->> SMBUS spec (https://www.smbus.org/specs/smbus20.pdf section 4.3.2)?
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  .../devicetree/bindings/i2c/slave-eeprom.yaml      | 59 ++++++++++++++++++++++
+>  1 file changed, 59 insertions(+)
 > 
-> Not 100%, thanks for the pointer. We will go through the firmware and
-> try making it fully SMBus compliant, then run a long-term test and let you
-> know whether the hang still shows up.
+> diff --git a/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> new file mode 100644
+> index 000000000000..b7a6e6653a64
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> @@ -0,0 +1,59 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/slave-eeprom.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: I2C target EEPROM backend
+> +
+> +maintainers:
+> +  - Arun Iyengar <aiyengar1990@gmail.com>
+> +
+> +description:
+> +  The I2C controller answers on its own address as a target and behaves
+> +  like a 24Cxx EEPROM towards the other controllers on the bus. The
+> +  compatible selects the EEPROM type that is simulated. The "ro" variants
+> +  ignore writes from the bus.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - slave-24c02
+> +      - slave-24c02ro
+> +      - slave-24c32
+> +      - slave-24c32ro
+> +      - slave-24c64
+> +      - slave-24c64ro
+> +      - slave-24c512
+> +      - slave-24c512ro
 
-Sounds good.
+Please avoid further uses of 'slave'.
 
-> 
-> Even so, the host controller should not end up in a state it can only
-> leave by rebooting, even if a second master misbehaves. If our
-> suspicion is right, the FCH sees a collision on the bus, but instead
-> of aborting the transfer it stays HOST_BUSY until reboot. The patch
-> only adds a way to recover from that state.
-> 
-> Would you prefer this recovery as a quirk, e.g. DMI-matched and
-> limited to affected boards, instead of enabling it for all KERNCZ FCH
-> controllers? I'm happy to rework the patch either way.
-> 
-IMO -
+For the actual devices, we have 'read-only' property IIRC. Perhaps a 
+separate property is better here.
 
-Let's wait until you have your microcontroller firmware fully compliant 
-and then decide whether to adopt tech debt and what form it looks like.
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description:
+> +      Own address of the controller on the bus. The I2C_OWN_SLAVE_ADDRESS
+> +      flag must be set.
+
+The flag can be expressed with constraints on entry.
+
+> +
+> +  firmware-name:
+> +    maxItems: 1
+> +    description:
+> +      File with the initial content. Without it all bytes start as 0xff.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/i2c/i2c.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        eeprom@64 {
+> +            compatible = "slave-24c02";
+> +            reg = <(0x64 | I2C_OWN_SLAVE_ADDRESS)>;
+> +        };
+> +    };
+> 
+> -- 
+> 2.55.0
+> 
