@@ -1,51 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165661;
-	b=l9+kzMMcRIzYeEC+ad4mjw0TdlDB2oefcrzdAy4M2CK6IH8vXwv0xXtOPyfQawBYSMQW
-	 uzGRiknjbSEpab+1VZZZ+vp21isaODWiGw8W/N6g7/HlmVnYGH106sw34M8q83tN3KRIx
-	 pm6CWksTf5xH7MSp0lR0izVBRXr8Rbt8hYNGnZybI2iz0eCRFMLw+5hNLMPk/fBGiZgMg
-	 pHy1efeMHq0fklVxC89Olme/E0URuUEk/t6+B8yuMhLKaPgE37S07HUxn5Y41ObEDEqKV
-	 qFSX7ymAMxuKcNal5fmL8sTY9BfRQPbSy6fFAqmYCjud3n77LrzLyzdioinu7Azih/Q==
+	t=1796166324;
+	b=WT2qCJEaFmMeGrfr24PZfjKhdxwhxTxzczGxUnI6mUVLvSignAVr5xQJuXAuNPRTHKso
+	 hMtICCS4HSWt6jK6bz4IvHQkfi/rXPBBIzlWbVzLehg/ak7+Fqao74vyYNUHNX6AVkC77
+	 KIafCeri5xUPvtsPV6QC7eLxHjvRBevKmQhy9obzAj8u3ro49ynOnKfN1BVrnz3GYrhfD
+	 oJSa5pmubZcHWh3tWi4svrMa4B5Vgs9RUD/WOOmD1rthFzxFF5umpkRbFtf4pG/amZJUz
+	 foeBXijQ3mXjWSbPAxctfipQpjUOAShLKHXRuD1QbZVZEvgBnorHdHv49TIzPNdscYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165661;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=syaRq/et8pivFSFhqcUp8c2E6biYkXUEmvZ2cri90OQ=;
-	b=IfDhzmfBOIUj/pBotLzA7njaNDnKmspCUCxPftkT5HyICPw67vmSBg4/eT41xMW0+IlC
-	 1Xbijag0RKfdkC8wehvfq8Av9CC6CLayJC+3w+zo++AvOV6Qj6/kKUwa5tjdsbV+BqJmp
-	 S7tcaV+j4kqEBoA8FXw52KvBdgiibzpWFh5J7JfvXw+uEKRRY/ruJ44EVWc1fySuE3sKU
-	 fxMufcfxJXQlJ5eAIzUTto17YsJ+ILho1a9IucrLz2WLpcbiPeEfxdQnUvWxhUnZZA+hk
-	 dfcvlYs1dr5Bc4t+8MiKTAu072lQT7xwF2Zzn03CRGL9i8T3njItPKOmTl906Lio8xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166324;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HcW/2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=;
+	b=gctQDqOQWoYUGGcex5SQC2lqPvyG78uVlinnvHkp5EiM2keCQV2902tEZmzBovGg6rYb
+	 RZtKwHbeW5ldfLcbq6+14FCLipgFrVVXuF5OuG0o9GOUkAZ3S6iTZfRS7h1gQ14zd0+tP
+	 ieLEE5fN+1AEBBHswYBDE9g6nyPiJuWueAmwUg5R3kzSbdItBdEYfQpNGvglqUmcHeSYn
+	 CnmAD24TCfwk+rhSQS5Ythz5EJdWYkvupskQL+8IofQsGKOpuUKFX/9PKqH2GptFI1Kvs
+	 l6cObcHwT4PfUS4gWBu45KWmyFvofS/1bFSO/Qbkn4mXvtSnhaYcvq9+1c/s98XHTMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndmBezHV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Myr5JBc0;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80845606A6A5
-	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 22:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A755606A323
+	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 23:05:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A755606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndmBezHV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F53A1F000C1;
-	Tue,  1 Dec 2026 22:54:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796165661;
-	bh=syaRq/et8pivFSFhqcUp8c2E6biYkXUEmvZ2cri90OQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ndmBezHVpj2YdiD+mnVR//SfkKv2xRGmNjX960H4kKVeGarVQHdfAOYceDsjBXJ9b
-	 yMwFC44Kk1OZAlizFZl69tDnYDLrWnnkpw5Fh4QQfnscDmHMO1T4LtHjGWszB7J8la
-	 jbaGODpMtVvN8KcVhld5p1sLxPRkdbIFTGtPurDaW9nTDq8u5B+QxTGUeOHyGwDMxE
-	 RPEb6xE33SYxvLO1V2DiI4oEwPES9Av2KYSVBfSSO+GnZynCzSAHBmUmld7p73GGsk
-	 LxA5dL0H4Zp5OSYJ3jcDZNDFIpRKGeMXUB+VoWiheTLA31IUyKmI3+DSSTwgKtegGF
-	 kQSttk2h0FCZA==
-Date: Tue, 1 Dec 2026 23:54:17 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Stephen Howell <howels@allthatwemight.be>
-Cc: linux-i2c@vger.kernel.org, chris.packham@alliedtelesis.co.nz
-Subject: Re: [PATCH] i2c: rtl9300: set sda_num before registering adapters
-Message-ID: <aw9P-YrmM-GMIbLl@zenone.zhora.eu>
-References: <CAFfD0u3qvKpSntMzhLqs-K9ppoUbFNkxG1gVUX8NBqYvpvpv8g@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Myr5JBc0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=HcW/
+	2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=; b=Myr5JBc0Kk/mXD9F8WLA
+	uA/uJAZdFnFNk2WHQ9v6K+iqqT1KLcP+pcc94VM/K/qw3IpI5HF0/uf9PmecKDjf
+	dqRF9vr1MgEAGihg0VYD/cLtwjH5+XdgcOgKQNjjB0bdhDhE5YUp98urro8anPsD
+	3/TNlJy4ErHUaE7MEEYCxND5J0pEgGlqmVmpPaDS4wLg27kjyTQaISo4oDE+5Rzg
+	nyN+d/NGo95luViv1kOF/jt5A6n4vX5FqUPtaheyCGRjpCRTut1HSG0QJZwahVuy
+	OWT+QRcNpXZExaaPiJ2EifJaJqeoVwVGrj2EkG9jSM8vKPgMYfOWasZHAqaetLJR
+	Yg==
+Received: (qmail 486242 invoked from network); 2 Dec 2026 00:05:20 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 00:05:20 +0100
+X-UD-Smtp-Session: l3s3148p1@gel/j5phvqUujnuD
+Date: Wed, 2 Dec 2026 00:05:20 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Chris Brandt <chris.brandt@renesas.com>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH 0/6] i2c: remove redundant
+ pm_runtime_dont_use_autosuspend() calls
+Message-ID: <aw9SsF7wLtCAeOHH@shikoro>
+References: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -57,39 +78,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAFfD0u3qvKpSntMzhLqs-K9ppoUbFNkxG1gVUX8NBqYvpvpv8g@mail.gmail.com>
+In-Reply-To: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
 
-Hi Stephen,
-
-On Sun, Nov 29, 2026 at 08:22:29PM +0000, Stephen Howell wrote:
-> From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-> From: Stephen Howell <howels@allthatwemight.be>
-> Date: Sun, 29 Nov 2026 20:00:00 +0000
-> Subject: [PATCH] i2c: rtl9300: set sda_num before registering adapters
-
-Please, format the patches properly next time.
-
-> rtl9300_i2c_probe() sets i2c->sda_num to 0xff after
-> devm_i2c_add_adapter(). Registering an adapter probes the client drivers
-> that are already registered, so their first transfers run before the
-> assignment. sda_num is still 0 from the zeroed allocation at that point.
+On Mon, Nov 09, 2026 at 09:50:01PM +0100, Joshua Crofts wrote:
+> Since commit d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()"),
+> driver core is now responsible for undoing any
+> pm_runtime_use_autosuspend() calls on driver exit.
 > 
-> For a client on SDA 0, rtl9300_i2c_config_chan() sees
-> i2c->sda_num == chan->sda_num and returns before it programs the clock,
-> the SDA and SCL selection and the SDA output selection. The controller
-> stays unconfigured and the transfer fails with -EIO.
+> Remove the redundant function calls.
 > 
-> Observed on an RTL9311 board with a built-in pca953x expander on SDA 0.
-> Its first transfer failed with -EIO, and the expander stayed unbound
-> until it was bound again from userspace.
+> NOTE: Some drivers in drivers/i2c/ still keep their calls because they either
+> rely on pm_runtime_dont_use_autosuspend() before pm_runtime_disable() to flush
+> pending autosuspend delays and trigger synchronous runtime suspension,
+> or operate on a parent device rather than the platform device itself.
 > 
-> Set sda_num to 0xff at allocation and drop the later assignment. No
-> other code relies on the value before the adapters are registered.
-> 
-> Fixes: c366be720235 ("i2c: Add driver for the RTL9300 I2C controller")
-> Signed-off-by: Stephen Howell <howels@allthatwemight.be>
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
 
-pushed to i2c/i2c-fixes.
+Applied to my for-andi branch, thanks!
 
-Thanks,
-Andi
