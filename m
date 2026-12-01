@@ -1,94 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796120738;
-	b=AmT5ET6ForJYJpSdI/FqEwJWWFtGq281kbLuTYIm8jN03mQO22eP4haGi3Bn5FMduORc
-	 JYW348M2erFXKFzOoTS0rLQhghVxPBuI8y35dvK4dpuQ0GDuV/M7yEAYKSvXVZXXqe64S
-	 5LkEbPglFad6lXR1z6JTTho+BX2K6JL8q/2TRpfJ1sojaHFDtlvBV8YqVm/RpU/7RIKxB
-	 HaLPOOwbh/sHgU1HXOsgnjsZCOlBcHDsmV4QRpqWTzm1rCYg1U1fygpA37LNax89gK+f8
-	 qCnHCtG61K0Ib0jKKqEsVkX6dnwI623/d5nnA8u2GpixoqtQYC18BBvEXrIrNGBnX/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120738;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=iryeF9ow3HRy8OKIWd4sPKCY/w7fxk1d+pWPvnB9FCvkgQWhNmXFFoPQs0ONQEhl738t
-	 LbYzrbfEf8SWOPDxnAx5W+0HKnrOH3EvT2096I2eYYUkCLHCJRkhSfxuLXk6HzkFXEVxj
-	 bdscAchvkwvFWAQ7zSnk3oiL/yj7t3lR7iw0g7VGUrgyt4At7y8lIdApNCOJHWPFN+58/
-	 TdLfSQt3j1m9QhQ9eyKufQHNCWqurOxWVQv9iUZ6DXO+aCgkaFpoyG5Pl0n5vwvqXFIgJ
-	 QFXMqJbwrNBkObyBnVv1FRU+BTYvUPgeP1cErd7utzfn++IrzL+XlbOQjj1kpKM7zug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bu38noWp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796121181;
+	b=twTwrFBol3jaOt907l5ANa2DyCr9JcZLjmv0fb04qiRP54AwgudmNxUIpve1DPVoOJyP
+	 q4z6Wccwzf0HlaRZZMSv+Ek2074MVHRkAPc5mxRQHb528sPmTMtFF2s17n3AnaxpraZf3
+	 WYiU5kLfnjBYuPj4T0yXhNF8vrD1i555GDjr3nPsL+v58IMNvFXaykH+98eK0BImK6xkO
+	 McCvdUEoQhOGGHYD4c75Vy50J8C/AenLRfEVxqLwtRxLA23lzGGEMTb6k2ODT0Rt/gwrN
+	 U+bLCBksb3XSRr1uHm3VXVmEmcAnwwGF5FaA2uHj28/024hmoXmoDShfmAPfX2ME8jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121181;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=nVEFdYI2v3SbDohK3/rmSxcFa+Td1RPnG6COtt8PrrE=;
+	b=DTHGpJ9JEYlbfvk3j2eIVABZ/hzKmB6KpTWDeFp+5Ywu5P79BOMo7K1NnBkpuO4UAS8A
+	 w7OWf0Og93JalBbj+AiVYNWzuijukuye6qZ3Qfb+N6j8SZm32qRYa2X+V3ZJgmjf6iCxm
+	 cdoF/+gVrsdSpcjGeDa5zayLWASPpUk1TVKQR54RwM6qjOq2Q+b2yHqWzraq8Kopc4c6R
+	 LwwEmOcIRgRUz8rMSrrL+udBkaJVQ0Yn8k9H66PrBm5V7+jUaGfGynWCXu0KbzaCvQuih
+	 j3ePsxHc7AN3A3gN1AAmaddriwMql/xHOpFzna2SHTLgyWjNz5AsSifqj+KGHTv3TKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VmK10kQh;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B1D606A31A;
-	Tue,  1 Dec 2026 10:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B1D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5D1606A31A;
+	Tue,  1 Dec 2026 10:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5D1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bu38noWp
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4CF1220284E;
-	Tue, 01 Dec 2026 11:25:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120735;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=bu38noWp7zLH0kswKMDsR93VtOs/YMuMRpU3qBfx9olIR0nNQoXRV5V6ylojHt4zOsZgTI
-	Z/sMiHrEkycIt2HbiiyCYVUHoWuFnm5GRWRnOKct+RUxQHhKmqv686Si6+HcXNKq5B/U/m
-	7hnIAXtIqhKI3DE7t6XxH/nJSKuuw3B1XJAOW5Aq3jt5MeBCLl/AOJJVmqSdvLGu6AbsMx
-	CpBl+Gv9cZU7xMPocW6qqTAtcW3edT16E1MWq+79FGYykItIkt/m+PJLwXGi+X+hUORrVN
-	0Df3UKY0uzCTp7oZj4XPbPBRKW3erBFFXreIaqUXDQIpUqQo0o3HjtoXWS+tSw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120735;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=fezKAwgNY7FFPUPCXd8R6Wyt3yqqzQaPyAQKVsYBhswKI2slTAdZnt2k3RG120sN1K2+bv
-	6Ac4JRPb1XW1q0IW3Iazm5vFLC0Gi1XtVy9Duo6pGa0I8FAGiA9xFhkwQJo69YT/mxt3ex
-	7Y4h9dX/643ZS8TEwPggJxvw/WqB83TUdCRK2+seTXKPi6EEnVWa1Gbar1YUh3xtD93UkZ
-	GVdksXd5GVVcBp0tQ0XBEvwFF5AJvg7eBX6cx0pqtmjg4Vumuw1yT/Ic9CDtTbTh66u0LI
-	coYdJNPSnp5eXnHhfmcGg5nQmPkwZ7Qva5a59Nz7ES5p+sGz7EfXqmbhRIVPrA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796120735; a=rsa-sha256;
-	cv=none;
-	b=CA6jPkasuNf0Zqgd0IlAe52XKAxkbqiSYO3nYkJ/qnXsMlfues89C/oC6RjeTLjpah0Hjk
-	8uXnpa3bK3qqAD8nBIdTeC7CCRmEwh/04yzXBzyr8rR893YaA+AW1IuMiyJPjRnQTP0rVf
-	llvWRoUk6NG43HCQl8xFkEx7Wct2A7dL9fEhY73IYFI/cNm8H6EqODKweYFamJ3iOoTyBA
-	JQAtR6dlwInBnowgqYL05KVZAYnbI3aSKJUUHJUa2N+N+odN1T6oIh2BBl0G7a4oJM/vPT
-	UYnz1QKa7ZKauFH+Ihl/lnnaHGJPnhEBS3+woSDIWx/i0pnH/ojjj4FkbPVWcA==
-Message-ID: <bfa45b377cccdff79c4d739319c756dcf4b41a31.camel@pengutronix.de>
-Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C
- driver support
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Zi-Yu Chen <zychennvt@gmail.com>, Andi Shyti <andi.shyti@kernel.org>, 
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
-  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,  Andrew Jeffery
- <andrew@codeconstruct.com.au>
-Date: Tue, 01 Dec 2026 11:25:35 +0100
-In-Reply-To: <20261130032346.1720769-3-zychennvt@gmail.com>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
-	 <20261130032346.1720769-3-zychennvt@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VmK10kQh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796121181; x=1827657181;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nVEFdYI2v3SbDohK3/rmSxcFa+Td1RPnG6COtt8PrrE=;
+  b=VmK10kQhcdD7726YUtEmSxSSJ8JbqozYS9NIU6/qDc/6pVerhb+aaM9M
+   g4BHkfuhGj2dqve1WIDSliDMDXJEn4D1kCUlmKZp3Eako7DWk8DsUz32z
+   ucVUIV44PKxpcer2Jo3azHhnUsZCHiAFxvLM+Wm10+Gn635BjdJpF9xk0
+   lOZL/av5/3lOmAIKZcvvj+ocFMoSqxo9Hu2nxpDrXHK7etbCx3HR9kWGY
+   7fWWUQxaaXi1hiQOngmLOwg9vSHSzxNDL6aH3FQRHFikGhFZ1cJAoibOL
+   3nPUe7Sg8lxj4TOj1nOUe4IoDrHLok9kvyt7HaWIde/gCVMPlKLmP1EI+
+   A==;
+X-CSE-ConnectionGUID: KryHHTrBSry3BNDzIFb3LQ==
+X-CSE-MsgGUID: +F1JZsdhQeSsduP75EuVVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4899122"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4899122"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:33:00 -0800
+X-CSE-ConnectionGUID: pkw8Mz8IT7ik5apEV+bp+w==
+X-CSE-MsgGUID: P61lVobzSpioDzzmnTiT6g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13690128"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa001.fm.intel.com with ESMTP; 01 Dec 2026 02:32:59 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id C587698; Tue, 01 Dec 2026 11:32:57 +0100 (CET)
+Date: Tue, 1 Dec 2026 11:32:57 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: logantolarsen@gmail.com
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Mika Westerberg <westeri@kernel.org>, linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org
+Subject: Re: [PATCH] i2c: acpi: Force ELAN2514 touchscreens to 100 kHz
+Message-ID: <20261201103257.GW953667@black.igk.intel.com>
+References: <20261201-i2c-acpi-elan2514-100khz-v1-1-6683009dadfc@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -98,43 +81,55 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201-i2c-acpi-elan2514-100khz-v1-1-6683009dadfc@gmail.com>
 
-On Mo, 2026-11-30 at 11:23 +0800, Zi-Yu Chen wrote:
-> Add I2C support for Nuvoton MA35D1 SoC.
-> The controller supports standard, fast and fast-plus modes,
-> and provides controller/target functionality.
->=20
-> Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
-> ---
->  drivers/i2c/busses/Kconfig      |  13 +
->  drivers/i2c/busses/Makefile     |   1 +
->  drivers/i2c/busses/i2c-ma35d1.c | 800 ++++++++++++++++++++++++++++++++
->  3 files changed, 814 insertions(+)
->  create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
->=20
-[...]
-> diff --git a/drivers/i2c/busses/i2c-ma35d1.c b/drivers/i2c/busses/i2c-ma3=
-5d1.c
-> new file mode 100644
-> index 000000000000..29bed9eb28f6
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-ma35d1.c
-> @@ -0,0 +1,800 @@
-[...]
-> +static int ma35d1_i2c_probe(struct platform_device *pdev)
-> +{
-[...]
-> +	i2c->rst =3D devm_reset_control_get_exclusive(&pdev->dev, NULL);
-> +	if (IS_ERR(i2c->rst))
-> +		return dev_err_probe(dev, PTR_ERR(i2c->rst),
-> +				     "failed to get reset control\n");
-> +
-> +	ret =3D reset_control_deassert(i2c->rst);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to deassert reset line\n");
+Hi,
 
-No reset_control_assert() probe errors after this, or in remove().
-Is this on purpose?
+On Tue, Dec 01, 2026 at 12:13:10AM -0700, Logan Larsen via B4 Relay wrote:
+> From: Logan Larsen <logantolarsen@gmail.com>
+> 
+> The ELAN2514 touchscreen (HID ID 04F3:43EF) with pen support on the HP
+> OmniBook X Flip Laptop 16-as0xxx (BIOS F.20, 04/27/2026) is connected
+> to the Lunar Lake I2C #4 controller (8086:a850, \_SB.PC00.I2C4). The
+> DSDT picks the bus speed in TPL1._INI from a BIOS NVS variable, and the
+> BIOS selects 400 kHz.
+> 
+> At 400 kHz pen input is badly broken. i2c-hid frequently reads a
+> corrupted length header and drops the report:
+> 
+>   i2c-ELAN2514:00: i2c_hid_get_input: incomplete report (67/7167)
+> 
+> With Arch Linux's 7.3.6 kernel, during 45 seconds of continuous drawing
+> the pen delivered 22 reports/s, with 258 gaps longer than 50 ms, 273
+> position jumps of more than 4% of the screen diagonal and 102 of the
+> above errors. Forcing 1 MHz was no better than 400 kHz.
+> 
+> Add ELAN2514 to i2c_acpi_force_100khz_device_ids so that it operates at
+> 100 kHz.
+> 
+> With this patch on v7.4-rc5 the kernel reports
+> 
+>   DSDT uses known not-working I2C bus speed 400000, forcing it to 100000
+> 
+> and the controller runs in Standard Mode (100 kHz). In the same test the
+> pen delivered 150 reports/s over 17 seconds in range, with 11 gaps
+> longer than 50 ms (at most 117 ms), no position jumps and none of the
+> above errors. Finger input is unaffected.
+> 
+> AI disclosure: this contribution is entirely AI-generated. The AI coding
+> assistant Claude Code (model Claude Opus 5.5) did all of the technical
+> work: it diagnosed the problem, wrote the test harness and an ACPI
+> override used during the investigation, found the existing quirk table,
+> wrote this patch, built and tested the patched kernel, analysed the
+> results and wrote this changelog. The submitter did not write any of
+> the code or text. They only prompted the assistant (roughly: "fix the
+> pen on this laptop", "finger touch stops working after using the pen",
+> "make this fix mergeable into the mainline kernel"), ran the commands
+> that needed root and used the pen and the touchscreen during the
+> measurements.
+> 
+> Signed-off-by: Logan Larsen <logantolarsen@gmail.com>
 
-regards
-Philipp
+Acked-by: Mika Westerberg (Intel) <westeri@kernel.org>
