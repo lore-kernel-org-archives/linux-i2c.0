@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.57
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087777;
-	b=IssZakvoQsssKXGUPJjNIAvw86vR+pSFm2loI1MvthCA6/yevxPUr89PHq3QIIzzJFfq
-	 Di0acMGyTjHVpdWCqJUp3HrYEhC3sxF/yBn4nlbkYvQOGaKOzrDY+u5lelzc6x/M17hNz
-	 aus2QXD7ppm0oVTlZtGiIPRa8/DuFMY4QnZy369/PU5OPlATFzPpCC0R1L5M+Bocr1LXV
-	 7mUsLLgE474mGTrQIrnB+l1DG2Zo41PkToMie4du/cXIShsqp+PRPik/apCvYDdu6H+p7
-	 QeJZDmYo/lhskaUyxHtlD3pDLD7xlfkWc/k0dO7QUt6A5C236q8tOm+yF+pofv4TtmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087777;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DpUvfBzORqDPTsKfPrt7KRIBFTVEVba6ms8Bpj3QsqU=;
-	b=5D50pibF8NsE7p6DSWfAPLs/ksU7vjCY0aZLwnH6//x8DnOK6Yx2AIpnBv1SkUHcYra4
-	 mJVXe6LZRiR9G6+529PzbU0LJQw8ruzUPaYUiKCc9Wr4voc+MhDpXX9+nqHy6Fh+T8/+v
-	 EJ/7hIcqplxyr4VqLD54BGkaIPAYQIZnc9rJ0c9R8nYPobeIqQGfh2nG2OMx7sJs6vWYc
-	 vqwO3M7ABLvb7vgM27hJEqRHuxo2Vldz8Ve2+GNN/GOVohw8+xy/7W03htE0Z6bf9entd
-	 kVDJL18Z1g2sIIqTeVdDVjo/7WbjU7HsPHoGasWqmyU7RA/s5McpdZklAfC3R6AMTDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=myth5.com;
-	spf=pass smtp.mailfrom=myth5.com;
-	arc=none smtp.remote-ip=115.124.28.57
-Received: from out28-57.mail.aliyun.com (out28-57.mail.aliyun.com [115.124.28.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796109192;
+	b=nrDxmICnqaDSvRhgkvbyizVNmn8TcCSedyoR6SZGhBGnfakz4d88/e/68iHCLPnRX8+t
+	 AE+ha+T8HOjGZXD913FUJX69+JdD0zHKYbE/hFujxExTMOg0zsiucc5OaghbcvNgRWOs6
+	 bYtylmHX9Kcf+FwwHldgLshLn5Xwk62qZunRmD1g0dDm9apGZi2+cBcDh9yOeBtk9HLpt
+	 ACe+/gPZgh6wN0nfX9D+xTT2DjRnlGluendrliqrLGttkQxshGAI/GSZVlISl/pJi9m4o
+	 9a746DHw17oeTlw9x5jiiEhM2hujuDnV0/9fbm5q3LNCBNpvu2RaupdrGNscacWD5Jw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109192;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=n3IcRWB0zxX+ARf2EBe2/izo3htc6Xoh7H5jqIVv7TM=;
+	b=fGSzRm2bY6QPwk+eSwQmUYULwKg3NlDuTIXnNQq8ysVPUI+vvV+CupTjjg42WMCv32AB
+	 01DQYddtP3v24wyhR5NkFrXWBgK3Wj70vDGtD8WrJcDOZTDcnpu+SnfRY/rzAquhzsqEW
+	 W2BmWBGnz3JPE/jxSLbjxviFpUynij/nJVPDkI31JCaRtSAIX7OdioS8NRqm0EeHYKTfj
+	 yWUtomiphr2gMj802DYXMrE00xkeAhMFmyJdfkDKiPlRaFCGLWe0M5MYze+DjAMzVgb1K
+	 J8wIbpQ8MRZY5Fnh/QfdYWsTv37RBd5fw7emq3FVbAG/IkoHJyUI8dL7gzO8eo3eHOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yiz6oZou;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E46606A688;
+	Tue,  1 Dec 2026 07:13:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yiz6oZou
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796109192;
+	b=qCqtpnFKG21dXnlkDHEObM/nVhbz6wfpm2dnrZ+PiwMakeThVfOGVCPa8E6+onkgRUxX
+	 lm93aDt0vMxBBBAHWB3V8Srja33/51lEQFQZuyXPKdEz6x8U1gAj12B0/XJt6fABn4swf
+	 6Vqsh6tB26ou53ILLamSHoaN6by0r3kdz+Ih82n6o5s4mqCNgQKSXrhDpZQz/pV6uTk5h
+	 odU4159AB6TmI25KlpSZkV2gAGpK4Mom3bSJ+MFNDNl06EDURTkVA1PLLR994cuB6MYS8
+	 W6aWKv4pxcCmBKfmL8apQnamXWRxgYwhkgmLTFalh6fx+VsLTQx/lTAF9T3c0YFsbiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796109192;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=n3IcRWB0zxX+ARf2EBe2/izo3htc6Xoh7H5jqIVv7TM=;
+	b=rJL9+VDl73kJS/rlX55rmVxAKHrh0kUst5rABvh98htC3oGb+tZ526JdbiSaus39rQFy
+	 L+3P7CdCLElCOodWjQYWukrVf5rOeX2yyalz/Ci2SB9isVwlFErR/KuNISddx+hVqn/hY
+	 5Opjfka0uTlB9SdyIVKfaYlvgckzuY4LQ86z/gsc+gpQrKVBbYf5svCD1T4dU1GGVhIGs
+	 17pkWQ30CjI31GgsET3DbnfkIe896GaYiDyGiEAEt753YklbIkYxXHw5GQ21aqB9XL9zn
+	 ax63J6lHfVkitMlDuh+h3Vb6WpjoGIGXExZ1wdaiqmi6zLYJVkAatZaomQ/6u2kBgNA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D53606A693;
-	Tue,  1 Dec 2026 01:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D53606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=myth5.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=myth5.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07566693|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.0194628-0.0232421-0.957295;FP=12537879240380002531|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=myth5@myth5.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kDfc2pi_1796087758;
-Received: from precision-5560(mailfrom:myth5@myth5.com fp:SMTPD_---.kDfc2pi_1796087758 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 09:16:05 +0800
-From: "fangzhong.zhou" <myth5@myth5.com>
-To: pmenzel@molgen.mpg.de
-Cc: "fangzhong . zhou" <myth5@myth5.com>,
-	mika.westerberg@linux.intel.com,
-	Mika Westerberg <westeri@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Dell.Client.Kernel@dell.com,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision  5560 and XPS 15 9510
-Date: Tue,  1 Dec 2026 09:15:33 +0800
-Message-ID: <20261201011549.34846-1-myth5@myth5.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <7dac94da-c783-4a17-b0de-32b3bf257cf3@molgen.mpg.de>
-References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>  <20261120071924.GI229695@black.igk.intel.com>  <20261127021203.35477-1-myth5@myth5.com> <7dac94da-c783-4a17-b0de-32b3bf257cf3@molgen.mpg.de>
+	by smtp.kernel.org (Postfix) with ESMTPS id F21EF1F00893;
+	Tue,  1 Dec 2026 07:13:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796109192;
+	bh=n3IcRWB0zxX+ARf2EBe2/izo3htc6Xoh7H5jqIVv7TM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Yiz6oZouexzQ1M5N/e7BXE1i/rKJkUgJrMdo91GbxeaxsESPxLltNMEHUIfvkqQdR
+	 aSio+Uu7oG+kE/fvK7NrY5FtXUixB5lA042ENSljshkzNsi9efvciEgkWAL5gGc8wf
+	 dMJSd+tTsC8wHxTL7PyMqAup+zI1Oa73NoJ7GV9VpI5osJ7AsS9YGOEAOPdvkRf1cV
+	 NpDD3ypOMVt1XNPjtRmE9tPLZeEOTKCYMW0SRL3U/D9ItXp/GAROaKwoZlO9uuNy1F
+	 wM11Aj2VVl2IZfQtDqQ3diiXvZiA7yc/skWSwVf1jc0xhsImbSp1eDLInwz7GeF+1Z
+	 gQfJp8e2YsB/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5B9814EC31;
+	Tue,  1 Dec 2026 07:13:11 +0000 (UTC)
+From: Logan Larsen via B4 Relay <devnull+logantolarsen.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 00:13:10 -0700
+Subject: [PATCH] i2c: acpi: Force ELAN2514 touchscreens to 100 kHz
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -61,94 +82,103 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-i2c-acpi-elan2514-100khz-v1-1-6683009dadfc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMyw7CIBBFf6WZtRMBxRh/xXQx4FDGB22gGmPTf
+ xd0eW7uOQsUzsIFTt0CmV9SZEwV9KYDHykNjHKpDEaZgzZKoxiP5CdBvlMyVu9RK3WLH/TkXNg
+ 5ewxsoepT5iDvX/rc/7k83ZX93Hrt4agwukzJxzaNWQZJ2weVmTOs6xfh2gmanAAAAA==
+X-Change-ID: 20261201-i2c-acpi-elan2514-100khz-cabbf3b58fe5
+To: Andi Shyti <andi.shyti@kernel.org>, 
+ Mika Westerberg <westeri@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ Logan Larsen <logantolarsen@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796109191; l=3051;
+ i=logantolarsen@gmail.com; s=20261201; h=from:subject:message-id;
+ bh=zUe4UuTRLOnFz7jzodAwSfprmzpTRUyWs/jZMzKgxUk=;
+ b=4Xs/Lj3DehAkhP2CBgLPLp4K7Hr3/zAUki/5V84DsGcCTmxdzBWwqDUEAjDaarEgMJ74cyEgY
+ Q/IFMCeYX3eCIBxnBhflmkgZVX8KjwPS42nFrPSskUcRuWVfs4FKsSI
+X-Developer-Key: i=logantolarsen@gmail.com; a=ed25519;
+ pk=isX9v/tHZlhs5LrkZzQEfSNbUXQN2ktAp/84vn1vVi8=
+X-Endpoint-Received: by B4 Relay for logantolarsen@gmail.com/20261201 with
+ auth_id=1709
+X-Original-From: Logan Larsen <logantolarsen@gmail.com>
+Reply-To: logantolarsen@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026 10:45:25 +0100, Paul Menzel <pmenzel@molgen.mpg.de> wrote:
-> Dear Fangzhong,
->
->
-> Am 27.11.26 um 03:11 schrieb fangzhong.zhou:
-> > On Fri, 20 Nov 2026 08:19:24 +0100, Mika Westerberg wrote:
->
-> >> On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
->>>> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
->>>> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
->>>> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
->>>> not identify a touchpad model. Dell uses it for touchpads from different
->>>> vendors:
->>>>
->>>>      System                Touchpad
->>>>      Dell Precision 5560   ELAN 04F3:311C
->>>>      Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
->>>>      Dell XPS 13 9310      Synaptics 06CB:CDE6
->>>>
->>>> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
->>>> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
->>>> specifies 400 kHz, and Linux logs:
->>>>
->>>>      i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-working I2C bus speed 400000, forcing it to 100000
->>>>
->>>> The touchpad scans every 7.1 ms (scan time field in the input report), and
->>>> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
->>>> transfers for 30 seconds of moving a finger on the touchpad shows:
->>>>
->>>>                               100 kHz   400 kHz
->>>>      read time (median)        7.3 ms    2.5 ms
->>>>      bus busy                   87 %      36 %
->>>>      reports per second          111       140
->>>>      frames lost                18.6 %     0 %
->>>>
->>>> At 100 kHz the host cannot keep up with the touchpad, and every fifth frame
->>>> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
->>>>
->>>> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 9510
->>>> by pointing the entry's driver_data to a DMI table, which can be used to
->>>> restrict other entries in the same way.
->>>
->>> Yeah, we should really figure out how this works in Windows. I'm sure they
->>> don't have such a quirk list so maybe it's up to the vendor specific
->>> drivers to "tune" the bus to their needs whereas in Linux we obey the ACPI
->>> description.
->>>
->>>> Tested on the Dell XPS 13 9310.
->>>>
->>>> - The `[Firmware Bug] … forcing it to 100000` line is gone from dmesg.
->>>> - Re-probed the touchpad’s I²C controller with debug output on, and it
->>>>    reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
->>>>    under hid-multitouch.
->>>>
->>>> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
->>>> Link: https://bugzilla.kernel.org/show_bug.cgi?id=214597
->>>> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
->>>> Cc: Dell.Client.Kernel@dell.com
->>>> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
->>>
->>> Acked-by: Mika Westerberg (Intel) <westeri@kernel.org>
->> 
->> From my subsequent testing, the cursor lag issue still appears when the
->> laptop is under high load or any other reasons, so my earlier patch did
->> not fully resolve the problem.
->> 
->> I then replaced the original touchpad with a brand-new unit. After more
->> than one and a half months of continuous testing, the cursor lag has not
->> reappeared.
->> 
->> I will keep testing to confirm whether the issue is completely gone.
->
-> Thank you for your update. Do you know, what is different exactly in the 
-> brand-new unit? Revision or firmware?
->
-> And just to be sure, you indeed have an ELAN touchpad, right?
->
->
-> Kind regards,
->
-> Paul
+From: Logan Larsen <logantolarsen@gmail.com>
 
-Bad news.
+The ELAN2514 touchscreen (HID ID 04F3:43EF) with pen support on the HP
+OmniBook X Flip Laptop 16-as0xxx (BIOS F.20, 04/27/2026) is connected
+to the Lunar Lake I2C #4 controller (8086:a850, \_SB.PC00.I2C4). The
+DSDT picks the bus speed in TPL1._INI from a BIOS NVS variable, and the
+BIOS selects 400 kHz.
 
-After I replaced with a brand-new unit, could not get revision or firmware 
-information through fwupd, but the old could.
+At 400 kHz pen input is badly broken. i2c-hid frequently reads a
+corrupted length header and drops the report:
 
-Yes, it's a brand-new ELAN touchpad.
+  i2c-ELAN2514:00: i2c_hid_get_input: incomplete report (67/7167)
+
+With Arch Linux's 7.3.6 kernel, during 45 seconds of continuous drawing
+the pen delivered 22 reports/s, with 258 gaps longer than 50 ms, 273
+position jumps of more than 4% of the screen diagonal and 102 of the
+above errors. Forcing 1 MHz was no better than 400 kHz.
+
+Add ELAN2514 to i2c_acpi_force_100khz_device_ids so that it operates at
+100 kHz.
+
+With this patch on v7.4-rc5 the kernel reports
+
+  DSDT uses known not-working I2C bus speed 400000, forcing it to 100000
+
+and the controller runs in Standard Mode (100 kHz). In the same test the
+pen delivered 150 reports/s over 17 seconds in range, with 11 gaps
+longer than 50 ms (at most 117 ms), no position jumps and none of the
+above errors. Finger input is unaffected.
+
+AI disclosure: this contribution is entirely AI-generated. The AI coding
+assistant Claude Code (model Claude Opus 5.5) did all of the technical
+work: it diagnosed the problem, wrote the test harness and an ACPI
+override used during the investigation, found the existing quirk table,
+wrote this patch, built and tested the patched kernel, analysed the
+results and wrote this changelog. The submitter did not write any of
+the code or text. They only prompted the assistant (roughly: "fix the
+pen on this laptop", "finger touch stops working after using the pen",
+"make this fix mergeable into the mainline kernel"), ran the commands
+that needed root and used the pen and the touchscreen during the
+measurements.
+
+Signed-off-by: Logan Larsen <logantolarsen@gmail.com>
+---
+The 400 kHz and 100 kHz numbers in the changelog come from different
+kernels (Arch Linux 7.3.6 and v7.4-rc5 with this patch). To rule out a
+kernel-version effect: on CachyOS 7.3.6, with the bus forced to 100 kHz
+through an ACPI table override instead of this patch, the same test gave
+146 reports/s, no position jumps and 2 "incomplete report" errors over
+39 seconds of pen use.
+---
+ drivers/i2c/i2c-core-acpi.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
+index 84841ed13..dc8ab57e6 100644
+--- a/drivers/i2c/i2c-core-acpi.c
++++ b/drivers/i2c/i2c-core-acpi.c
+@@ -377,6 +377,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
+ 	{ .id = "ELAN0678" },
+ 	{ .id = "ELAN06FA" },
+ 	{ .id = "ELAN1300" },
++	{ .id = "ELAN2514" },
+ 	{ }
+ };
+ 
+
+---
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+change-id: 20261201-i2c-acpi-elan2514-100khz-cabbf3b58fe5
+
+Best regards,
+--  
+Logan Larsen <logantolarsen@gmail.com>
+
+
