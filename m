@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144136;
-	b=1a+NrcU2NzQRnyRW6aO12PckHJpTwJHYhLWPWlFUVKuQ1Dslw2Ic1Vq5/fJshIrw49DX
-	 xlCCgxWvtWPCPFq4kZOLiRyOJjEIyfuZDk/5DMaVvq9p7/e2KeI2qsZuiHIeSDV/sPzjw
-	 Myr4pocLZpEuR4MthYkQMPgEQIVEUwJPsNgFZZXbQuKkI7+OH6pOMMwXETcPzZSqH3019
-	 MOjfNILhppiJKn4xPx3iWfA12S+ttLdjUt07kH74+MWMimqWolq3LYFQOhB+ATesvcFg+
-	 OP+Q/p3F6z7a+nDFmwuMKI3Add45EBMZoqBZPTB91IebaXiYmMaYRHCLJECeSY2HEUQ==
+	t=1796144141;
+	b=U5wHI4wQGrqo6yIXzsCSn2vIRZzLZ5654FOW+pP0EDsI1id8/ScPKr6y07Hmgv8g5vw8
+	 ReWLH/YjbeRIr/0d2iMm1VDIkZFwrvlUOq4ipWtHPnrUbyNCNYcANiYIfOdotVpzvJ0x/
+	 L3UraOVNd+K0XYDVRB1GuIyDiB38i7TT6eespMPMuUWaPL1t7UXLBhgJAPX1ZXxrLnG3R
+	 uJWKKXnzkxVktB/QSev5BBkbw0TpjkM+6xIfeht/xvl4YsqTqheGPsXmxcYHv8K+/CIwn
+	 S9sEbIrBwpgOd4hV7l68HJzzQy97td/xLhPHSnEElff2bqcuWc8tu6YHin9Bghkuz4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144141;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+ZiZY8eRJeol/P6Cm2zfcon817KlgiPZf8ZceJNp1PM=;
-	b=owF558ekknxhlMa+XU7HgOaVzf4+p22KieH95brB2Jz1WV9CJ3u8VXp8SYurd6bNYHvs
-	 GiR14K1Su1GDxaoB+KondenWsGFoJU7om4/Fmg3AFl6iyKj49mUmbFMp+w9rYh+y+wupl
-	 P6nfgTJJixq/nLa1LRRKGtLB2gvuBzKZju0jbxmNrFKVYRYwmbSIWIhFqNPrX9TeXQe5S
-	 pNyTJt0z0BTD0emWp0ebPB1Feok8iZsQnYh231e+J8CTu+WWjeWRGu2eH2ntKEMVKkzyf
-	 24s9U0SC3h7mH2N/GEmaKgI2AndCDd/zGVikMJ3kqoGaE4mnzfVIQgqTfq1zAbNRx0Q==
+	bh=7nk6xFFJZZkm/qpdH1MS12+N/NSsAnXA4IP/u/WOk04=;
+	b=J3QByh43KcvTXHzZtA+xqfdKya7Douu3eafJ4m1Qk8Uz9H+l0GqjSU2eUUgubGU9CEEQ
+	 SzlkGYUx/xqAztBTqXWb54gQg+th9CkTilQ++3H0iBZ5L0fid1eHvwpNzUB9HqRqQyoUE
+	 588Tsnk8gvGysoIEInm52Gk6qg4silUTFSAn6paHVRPivWH8Pj7b72WaOQFfvL6P+qrvt
+	 nlocE01/e0QZNH32Sa+yJWnL2mibj2CQyowg2iM5U7o1dkmEw7ZITK9r/nnbOdBRFZ0wy
+	 434SdXqiztPdcUnfFMPia4M64PlubsnfO4A6KQ4kNZoMZlHW3eiRl4K18zDJFX2b2CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7DqpAuq;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bgbc6yPW;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377DB606A320
-	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 16:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377DB606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD9560A2603
+	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 16:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD9560A2603
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7DqpAuq
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1601210a91.0
-        for <linux-i2c@vger.kernel.org>; Tue, 01 Dec 2026 08:55:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bgbc6yPW
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so4762589a91.1
+        for <linux-i2c@vger.kernel.org>; Tue, 01 Dec 2026 08:55:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144134; x=1796748934; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796144139; x=1796748939; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+ZiZY8eRJeol/P6Cm2zfcon817KlgiPZf8ZceJNp1PM=;
-        b=z7DqpAuqDY/VEe1a/l7ZbMt0o786izkbtvfE0+2HDYoCY7qdgvQNuNERokVSebGXMB
-         2dpU50D46iS1WD/2HBtAgGJ7njArw4PLXbcgvxW03XrNBEg0G0QcKc5DbHJaQZcqoKpY
-         jp2fCE0Pf4sSZ17u+9e8FUSzKYXY/IaJgxfwayBSIyPRglt8VS4nOiM9Ltxwz9B3S/XP
-         ldIYI8uN8gZWi3IOwu5nvgTyBtYVeeoOYpWaLoE9GRSr2djkaLclKRh2VzFDg9kdPXIU
-         +2GrDGj/pw3A5+UnW5hnyADorsHmVDBmMUqxvApFbLrAl1fJdn8xOmCGXHPEIUbl+m9N
-         8irQ==
+        bh=7nk6xFFJZZkm/qpdH1MS12+N/NSsAnXA4IP/u/WOk04=;
+        b=Bgbc6yPW7S8cTe6y6QBcQ22Fn0y0K7+5sLa6S4OvlOpQWeqRkTJW4+HjmmvOsqyNAM
+         pV6oRWYnK/ivOyn/Y96qHMz7b+V3sODF7K351Wgl1lLLWgn3+aCOhnkxeYNePwmmBxqX
+         s7RKXL7Vya5CohrVSiwOo5739Vvk4Pqnntap4GZAjR/eqvjd7E8dH3U39Oa9tCbH2SY6
+         IutASlxshJP9JENLJ+4KQKkNoQLKqP29y6zIewmfZeH/3CRRhoNQfwT4oClt/1TRcIDk
+         b7NO5Diyd6lQuaWYefuta+ajtrrkjvhEpv7JNMs16P2aEftDcXqlvwP0uiVSTi2dbh2G
+         A4DQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144134; x=1796748934;
+        d=1e100.net; s=20260707; t=1796144139; x=1796748939;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ZiZY8eRJeol/P6Cm2zfcon817KlgiPZf8ZceJNp1PM=;
-        b=gI5AVSyGgqLMmQe5kpckq4FAPAH1VmcccslzIrycXbUAfA/vMRaCQSVIeuem70CDFG
-         vKlGaS5eCy9ivSib17Z60g9GJmIpngEsP1c5rYokj5LY30BNtXAFPXry4Dh+NGLU007/
-         tN5YrPqh8nqt32We8x32JFHnZ0hrz3905df/p+5LFYnxp9g3+OW09To+b6drGZE78mcz
-         Afyf6TAvxvAdcYh+h4qI5UoZqf1AMIpfLlL+J9iBBR3B8gS78xJYUxQE2YKUjZ5D2NEx
-         R2aTh4OxIIGTK5jUGVIMOUc0sUyY7qGZSbf4E5p2gBTM2oYuV8NqmEc19pVnNrdfDUr8
-         LWWA==
-X-Forwarded-Encrypted: i=1; AL+hErGgqV/LRx1IWRVihjhcEzbtJdqaK1p+9W6/l8w3W4y617KJ8DDeKtBSnoIRf39T3uKYytRh/w602co=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tPtk4F1akb+EIUzkjKkBd1Yh85zADNq08BHAmp3y3/CWFjpfp
-	CTOiSy6OZ9s2YT4VMDz+NlAp5ruMmg+goWarqPdESOIpGWruB0IFPj3Z
-X-Gm-Gg: AZFdTZe9qFKgKzh+REDYPuXbtxyXtJGYvRYdvJXUtW1RTG5n9N5La2PRoGka0aXz2Ea
-	iLMHhoqmpLDevweDDFmGke9fsckyJ9dkuYSIoH1HVmazHBRi7L9eRM9d06dXRzkhvoAXlUAT3YH
-	AARqBTQzoaFPnld8SA2uyNgh3O7rDQL69ry6LD9UffQlZ3CDIMRR4YO5vwjC2hk10ttGjKELb+N
-	tjIp2V8uZPCVf+plDn0BzhQfnFHGCBppTTStS34sTOlxkSsg1/rRK8ejaoea1iSsvswNV3Xbx9d
-	q2MWcpW041R2GCYwTAqVKMXwgfNnwdOOTCKV2VpuU1AJjHLg0vnQHjpnZFNfWgtm+N6qh4LQuIZ
-	AmIcCdVP7gJxqQAtzgEh8MQ1i6GgPK/1iP56QrLuM9B3PBBw6aeDTcmsWgslXF6amY5rpZm8wpM
-	7ir9Ihx68IX4lw19AaJa0AFWID4AKbPu9hJzt8tkgZG0hzMhyLONCfBXMwKDLLvC1F3EfqXpLbr
-	slBPECpoUHGh7chlhlV6O2Vb2Xn3M/mrlKtD16LyCWIr8P85pS23RqUoqczNSbhu1X3QNLQ/mCH
-	MzutDiSyvCUUkf6o5itbAF9FoHUwyaZJ/waH2aWTvJ9ElkkpCYgO6SsojXT/viTDJ/5b
-X-Received: by 2002:a17:90b:4a48:b0:3b3:c675:d923 with SMTP id 98e67ed59e1d1-3b41c908109mr34943136a91.28.1796144134024;
-        Tue, 01 Dec 2026 08:55:34 -0800 (PST)
+        bh=7nk6xFFJZZkm/qpdH1MS12+N/NSsAnXA4IP/u/WOk04=;
+        b=QgYjR/xbsEDt+O1SxXuzoWlxtVI1krobLJScwCwDMdVaxQUjruuZzA6HQVV2GXJQxk
+         RzPFu/AocRkjvRWpY1DNmFfw2a0d7MG3S9bxg43MISqt2hssL5huxKvsm3HOYPqAwuJR
+         gKBSYuDuQd96xpYqATiPjgsezFy7bMzBDeZLnjCjzAqFeEQmTSqLkWuDaoMeNsbMIpBo
+         B5vgNZ2HMOpVCEL98HcfO/+whVv2OYnFoafi84v7iOIJP8fm7h0DlYJ/37yYMX1p8NPT
+         RZUrb61VK+C497FSBSC+SLd4BFgFQI5RPgL8J2BAm7oDN7qUSEJj9cqJuLfWsOHhWpLW
+         CHxg==
+X-Forwarded-Encrypted: i=1; AL+hErGohYcOvdkjyU0t8sutQsi0sKaT8jNvuSKnp6Wq/5L378AFgPuEwElzCJTz0r523TjCPRtxqdBcWZU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+JWaw5Pw6KXkL2loK0Y4bJzOG4HxSxv7hSgJJe/2OpeKtuawJa
+	6aKXYvf++mljo57RVpv8/g4+KZUg+dl5PgF8fPuOy8nXxhKSFM4Mur6k
+X-Gm-Gg: AZFdTZd6N4gNN68twm05zmCfVaF1dtmDjt7c9sFmIX6ERpOAkG1PfamTqRRnEhZBVFw
+	u1ocB6aNr8XXJ4prpCVxCuo0bip+HjbE5tSQay4qkRitJX6uIZ/nhqDIe/wDMX1XXvqsQtcSpBQ
+	QgeJtptkkVLMU1BixUbQdXCQl6KOBtPk+Tw4EwYiSETFgb4ZMtps/HpKwzI0agzi2jU6/aZgg5i
+	/Y4qeNVrXIy00HNovlkf34whAr5JRJznDdXnW0BwSeOCA4OiepdR2IPRypzanomsqWPRyLEZaSt
+	MySJjBCiEeth9fjydeJ1dPdI5QK4deDOXiNIZgzkjNwo2scHzyIPRDlyRjq34P8BGM8QaP4Z6Pw
+	5sLEIZzfgeh6qBLGKrJX3JCRJ+Mo/SYBZ+m/5gFumokbpElxYDAzTUUwYqRtt2/wIY3W3GHrsC9
+	1XkoF3gXl4q+Ty+lMVO/hSGvYYzobXzpyAGp+9FJeHI+vSuDaJdtrRguHKW7Crb0IXhwGHvOYfb
+	9XEcI7np8duYF2/3iUfcEVgJUNsSa/5eD6lJTGyAAWMUFbaym66m/vicwOeOJFwKygyIQ/DymjN
+	JP7/eUoitDwU6OxVLoK8zFr6HHymZN+vwwOcWBy5XBgzGDDMuBvUQqwdablVXIW/ZTh9
+X-Received: by 2002:a17:90b:3e8a:b0:3b5:8d10:28b2 with SMTP id 98e67ed59e1d1-3b58d102a71mr5541126a91.44.1796144139376;
+        Tue, 01 Dec 2026 08:55:39 -0800 (PST)
 Received: from localhost.localdomain ([36.68.98.203])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.28
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm29159174a91.2.2026.12.01.08.55.34
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 08:55:33 -0800 (PST)
+        Tue, 01 Dec 2026 08:55:38 -0800 (PST)
 From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>,
 	Miguel Ojeda <ojeda@kernel.org>,
@@ -98,9 +98,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	rust-for-linux@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v8 3/4] rust: add minimal IIO subsystem abstractions
-Date: Tue,  1 Dec 2026 23:55:07 +0700
-Message-ID: <20261201165508.39336-4-muchamadcoirulanwar@gmail.com>
+Subject: [RFC PATCH v8 4/4] iio: position: add Rust driver for ams AS5600
+Date: Tue,  1 Dec 2026 23:55:08 +0700
+Message-ID: <20261201165508.39336-5-muchamadcoirulanwar@gmail.com>
 X-Mailer: git-send-email 2.50.0
 In-Reply-To: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
 References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
@@ -115,615 +115,315 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add minimal Rust abstractions needed to register direct-mode IIO
-devices exposing read_raw channel information.
+Add a Rust driver for the ams AS5600 12-bit magnetic rotary position
+sensor.
 
-Provide a type-safe IioChanInfo selector, IioVal return types, and an
-IioDriver trait. Add a C callback trampoline that validates the channel
-information selector, invokes the Rust driver, and converts IioVal into
-the representation expected by the IIO core.
+Expose the raw angle and scale through the IIO sysfs interface in direct
+mode. Read the status register before each angle sample and return
+ENODATA when the magnet-detected bit is clear. Serialize the status and
+angle transaction sequence with a mutex and propagate I2C transport
+errors directly to userspace.
 
-Use typestate to distinguish unregistered and registered devices.
-Registration is unsafe because callers must not leak the returned device
-(e.g. via mem::forget). It returns an owned registered device bound to
-the parent lifetime, whose destructor unregisters it before destroying
-its Rust private data and releasing the allocation reference.
+Capture a bound I2C client reference during probe and store it in the
+IIO private data. The registered IIO device carries the same bound
+lifetime, keeping the client valid throughout read_raw callbacks.
 
-Allow private data to borrow resources tied to the bound parent
-lifetime. This lets drivers capture bus-specific resources during probe
-and use them directly from subsystem callbacks without recovering them
-from a generic parent device.
+The AS5600 stores the raw angle with the high byte at register 0x0c.
+Use the byte-swapped SMBus word helper and mask the result to 12 bits.
 
-Accept only INDIO_DIRECT_MODE. Other modes require additional state and
-teardown handling not provided by this initial abstraction.
-
-The initial abstraction intentionally supports read_raw only. It does
-not expose write_raw, buffers, triggers, events, extended attributes, or
-available-value attributes.
+Add usize bit and mask helpers for constructing the IIO channel
+information mask.
 
 Suggested-by: Shuai Liu <847807867@qq.com>
 Link: https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B70907@qq.com/
 Link: https://lore.kernel.org/all/179286358623.55649.5397316745104390556@linux.dev/
-Link: https://lore.kernel.org/all/179538281024.9825.4132712997497273037@linux.dev/
 Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
 Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
 Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
 ---
- include/linux/iio/iio.h         |   6 +-
- rust/bindings/bindings_helper.h |   2 +
- rust/kernel/iio.rs              | 519 ++++++++++++++++++++++++++++++++
- rust/kernel/lib.rs              |   2 +
- 4 files changed, 527 insertions(+), 2 deletions(-)
- create mode 100644 rust/kernel/iio.rs
+ drivers/iio/position/Kconfig   |  11 ++
+ drivers/iio/position/Makefile  |   1 +
+ drivers/iio/position/as5600.rs | 193 +++++++++++++++++++++++++++++++++
+ rust/kernel/bits.rs            |  29 +++++
+ 4 files changed, 234 insertions(+)
+ create mode 100644 drivers/iio/position/as5600.rs
 
-diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
-index 9b63785d5aec..e2ffb2b35126 100644
---- a/include/linux/iio/iio.h
-+++ b/include/linux/iio/iio.h
-@@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
-  * @read_raw:		function to request a value from the device.
-  *			mask specifies which value. Note 0 means a reading of
-  *			the channel in question.  Return value will specify the
-- *			type of value returned by the device. val and val2 will
-- *			contain the elements making up the returned value.
-+ *			type of value returned by the device. val and val2
-+ *			point to writable integer storage valid for the
-+ *			duration of the callback. The return value determines
-+ *			which outputs contain meaningful data.
-  * @read_raw_multi:	function to return values from the device.
-  *			mask specifies which value. Note 0 means a reading of
-  *			the channel in question.  Return value will specify the
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 3791af0aadc7..c2e2fb32ebe3 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -64,6 +64,8 @@
- #include <linux/fwctl.h>
- #include <linux/fs.h>
- #include <linux/i2c.h>
-+#include <linux/iio/iio.h>
-+#include <linux/iio/types.h>
- #include <linux/interrupt.h>
- #include <linux/io-pgtable.h>
- #include <linux/ioport.h>
-diff --git a/rust/kernel/iio.rs b/rust/kernel/iio.rs
-new file mode 100644
-index 000000000000..4fb9959f6ee6
---- /dev/null
-+++ b/rust/kernel/iio.rs
-@@ -0,0 +1,519 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-+//! IIO subsystem abstractions.
-+//!
-+//! Provides [`Device`] for allocating and registering an IIO device, and
-+//! [`IioDriver`] for implementing `read_raw` callbacks. Implementing the
-+//! trait requires validating the raw channel specifications.
+diff --git a/drivers/iio/position/Kconfig b/drivers/iio/position/Kconfig
+index 1576a6380b53..7c278f82f53d 100644
+--- a/drivers/iio/position/Kconfig
++++ b/drivers/iio/position/Kconfig
+@@ -6,6 +6,17 @@
+ 
+ menu "Linear and angular position sensors"
+ 
++config AS5600
++	tristate "ams AS5600 magnetic rotary position sensor"
++	depends on IIO=y && I2C=y && RUST
++	help
++	  Support for the ams OSRAM AS5600 12-bit magnetic rotary
++	  position sensor. Provides in_angl_raw (0-4095) and
++	  in_angl_scale (radians per LSB) via sysfs.
 +
-+use crate::{
++	  To compile this driver as a module, choose M here: the
++	  module will be called as5600.
++
+ config IQS624_POS
+ 	tristate "Azoteq IQS624/625 angular position sensors"
+ 	depends on MFD_IQS62X || COMPILE_TEST
+diff --git a/drivers/iio/position/Makefile b/drivers/iio/position/Makefile
+index d70902f2979d..2d26f6d6ace3 100644
+--- a/drivers/iio/position/Makefile
++++ b/drivers/iio/position/Makefile
+@@ -4,5 +4,6 @@
+ 
+ # When adding new entries keep the list in alphabetical order
+ 
++obj-$(CONFIG_AS5600) += as5600.o
+ obj-$(CONFIG_HID_SENSOR_CUSTOM_INTEL_HINGE) += hid-sensor-custom-intel-hinge.o
+ obj-$(CONFIG_IQS624_POS)	+= iqs624-pos.o
+diff --git a/drivers/iio/position/as5600.rs b/drivers/iio/position/as5600.rs
+new file mode 100644
+index 000000000000..26a9d5bb7395
+--- /dev/null
++++ b/drivers/iio/position/as5600.rs
+@@ -0,0 +1,193 @@
++// SPDX-License-Identifier: GPL-2.0-only
++// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
++//! Driver for ams AS5600 12-bit magnetic rotary position sensor.
++//!
++//! Exposes `in_angl_raw` and `in_angl_scale` through the IIO sysfs interface
++//! in `INDIO_DIRECT_MODE`.
++//!
++//! Datasheet: AS5600, document DS000365.
++
++use kernel::{
 +    bindings::{
-+        __iio_device_register,
++        iio_chan_info_enum_IIO_CHAN_INFO_RAW,
++        iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
 +        iio_chan_spec,
-+        iio_dev,
-+        iio_device_alloc,
-+        iio_device_free,
-+        iio_device_unregister,
-+        iio_info,
++        iio_chan_type_IIO_ANGL,
 +        INDIO_DIRECT_MODE, //
 +    },
++    bits::{
++        bit_u8,
++        bit_usize,
++        genmask_u16, //
++    },
 +    device::{
-+        self,
-+        Bound, //
++        Bound,
++        Core, //
 +    },
-+    error::{
-+        code::*,
-+        to_result,
-+        Result, //
++    error::code::ENODATA,
++    i2c::{
++        DeviceId,
++        Driver,
++        I2cClient,
++        IdTable, //
 +    },
++    i2c_device_table,
++    iio::{
++        Device,
++        IioChanInfo,
++        IioDriver,
++        IioVal,
++        Registered, //
++    },
++    io::Io,
++    module_i2c_driver,
++    of,
++    of_device_table,
 +    prelude::*,
-+    ThisModule, //
++    sync::{
++        new_mutex,
++        Mutex, //
++    }, //
 +};
 +
-+use core::{
-+    marker::PhantomData,
-+    mem::{
-+        forget,
-+        size_of, //
-+    },
-+    num::NonZeroI32,
-+    ptr::drop_in_place, //
-+};
++const AS5600_REG_STATUS: u8 = 0x0B;
++const AS5600_REG_RAW_ANGLE_H: u8 = 0x0C;
 +
-+/// IIO value type: single integer (`IIO_VAL_INT`).
-+pub const IIO_VAL_INT: c_int = crate::bindings::IIO_VAL_INT as c_int;
++const AS5600_STATUS_MD: u8 = bit_u8(5);
++const AS5600_RAW_ANGLE_MASK: u16 = genmask_u16(0..=11);
 +
-+/// IIO value type: integer plus micro part (`IIO_VAL_INT_PLUS_MICRO`).
-+pub const IIO_VAL_INT_PLUS_MICRO: c_int = crate::bindings::IIO_VAL_INT_PLUS_MICRO as c_int;
++module_i2c_driver! {
++    type: As5600,
++    name: "as5600",
++    authors: ["Muchamad Coirul Anwar"],
++    description: "I2C Driver for ams OSRAM AS5600 Magnetic Rotary Position Sensor",
++    license: "GPL",
++}
 +
-+/// IIO value type: integer plus nano part (`IIO_VAL_INT_PLUS_NANO`).
-+pub const IIO_VAL_INT_PLUS_NANO: c_int = crate::bindings::IIO_VAL_INT_PLUS_NANO as c_int;
++i2c_device_table!(
++    I2C_TABLE,
++    <As5600 as Driver>::IdInfo,
++    [(DeviceId::new(c"as5600"), ())]
++);
 +
-+/// IIO value type: fractional (`IIO_VAL_FRACTIONAL`).
-+pub const IIO_VAL_FRACTIONAL: c_int = crate::bindings::IIO_VAL_FRACTIONAL as c_int;
++of_device_table!(
++    OF_TABLE,
++    <As5600 as Driver>::IdInfo,
++    [(of::DeviceId::new(c"ams,as5600"), ())]
++);
 +
-+/// Generates a Rust enum wrapper for C `enum iio_chan_info_enum`.
-+///
-+/// This macro creates a type-safe enum with automatic `TryFrom<u32>`
-+/// conversion. Drivers match directly on `IioChanInfo` variants in
-+/// `read_raw`, and the compiler enforces match exhaustiveness.
-+/// Additional variants can be added as drivers require them.
-+macro_rules! build_iio_chan_info_enum {
-+    (
-+        $(
-+            $(#[$meta:meta])*
-+            $rust_name:ident = $c_const:ident
-+        ),* $(,)?
-+    ) => {
-+        /// Channel information selector for [`IioDriver::read_raw`].
-+        ///
-+        /// Wraps supported C `enum iio_chan_info_enum` values identifying
-+        /// the requested channel information.
-+        ///
-+        /// Conversion from an unsupported value returns `EINVAL`.
-+        #[repr(u32)]
-+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+        pub enum IioChanInfo {
-+            $(
-+                $(#[$meta])*
-+                $rust_name = bindings::$c_const,
-+            )*
++struct As5600Channels([iio_chan_spec; 1]);
++
++// SAFETY: `iio_chan_spec` is a plain C struct with no interior mutability.
++// All pointer fields (`event_spec`, `ext_info`, `extend_name`, etc.) are
++// NULL - set via `zeroed()` and never reassigned - so no shared mutable
++// state exists behind them. The static is a compile-time constant with no
++// `&mut` access path, making concurrent shared access safe.
++unsafe impl Sync for As5600Channels {}
++
++static AS5600_CHANNELS: As5600Channels = As5600Channels({
++    // SAFETY: `iio_chan_spec` is a repr(C) struct where all-zeroes is valid
++    // (integers default to 0, pointers to NULL).
++    let mut chan: iio_chan_spec = unsafe { core::mem::zeroed() };
++    chan.type_ = iio_chan_type_IIO_ANGL;
++    chan.info_mask_separate = bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_RAW)
++        | bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_SCALE);
++    [chan]
++});
++
++#[pin_data]
++struct As5600Priv<'a> {
++    client: &'a I2cClient<Bound>,
++    #[pin]
++    io_lock: Mutex<()>,
++}
++
++// SAFETY: AS5600_CHANNELS contains one valid, immutable IIO_ANGL channel
++// exposing only RAW and SCALE. It has no event or extension callbacks,
++// and all optional pointer fields are null.
++unsafe impl IioDriver for As5600Priv<'_> {
++    fn read_raw(&self, _chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal> {
++        match info {
++            IioChanInfo::Raw => {
++                let _guard = self.io_lock.lock();
++                let client = self.client;
++
++                let io = client.smbus_io();
++                // Read status register to verify magnet presence before
++                // reading the angle.
++                let status = io.try_read8(usize::from(AS5600_REG_STATUS))?;
++
++                if (status & AS5600_STATUS_MD) == 0 {
++                    return Err(ENODATA);
++                }
++
++                // Word read at register 0x0C returns big-endian data.
++                // smbus_read_word_swapped() handles the byte swap.
++                let raw = client.smbus_read_word_swapped(AS5600_REG_RAW_ANGLE_H)?;
++                let angle = raw & AS5600_RAW_ANGLE_MASK;
++                Ok(IioVal::Int(i32::from(angle)))
++            }
++            // Scale factor: radians per LSB = 2*pi / 4096 ~= 0.001533981
++            IioChanInfo::Scale => Ok(IioVal::IntPlusNano(0, 1533981)),
 +        }
-+        impl TryFrom<u32> for IioChanInfo {
-+            type Error = Error;
++    }
 +
-+            #[inline]
-+            fn try_from(value: u32) -> Result<Self, Self::Error> {
-+                match value {
-+                    $( bindings::$c_const => Ok(IioChanInfo::$rust_name), )*
-+                    _ => Err(EINVAL),
++    fn channels(&self) -> &'static [iio_chan_spec] {
++        &AS5600_CHANNELS.0
++    }
++}
++
++struct As5600;
++
++#[pin_data]
++struct As5600Data<'bound> {
++    _iio_dev: Device<'bound, As5600Priv<'bound>, Registered>,
++}
++
++impl Driver for As5600 {
++    type IdInfo = ();
++    type Data<'bound> = As5600Data<'bound>;
++
++    const I2C_ID_TABLE: Option<IdTable<Self::IdInfo>> = Some(&I2C_TABLE);
++    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
++
++    // `try_pin_init!` returns a concrete anonymous type that may expose more
++    // bounds than the trait signature declares (e.g. auto-traits like `Send`).
++    // This refinement of the RPITIT return type is intentional.
++    #[allow(refining_impl_trait)]
++    fn probe<'bound>(
++        dev: &'bound I2cClient<Core<'_>>,
++        _id_info: Option<&'bound Self::IdInfo>,
++    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
++        try_pin_init!(As5600Data {
++            _iio_dev: {
++                // Deref coercion: I2cClient<Core<'_>> -> I2cClient<Bound>.
++                let client: &'bound I2cClient<Bound> = dev;
++
++                let priv_init = pin_init!(As5600Priv {
++                    client,
++                    io_lock <- new_mutex!(()),
++                });
++
++                let unregistered =
++                    Device::build_device(dev.as_ref(), c"as5600", INDIO_DIRECT_MODE, priv_init)?;
++
++                // SAFETY:
++                // - The returned `Device` is stored directly inside `As5600Data<'bound>`,
++                //   which `i2c::Adapter` owns via `set_drvdata()` and drops in
++                //   `post_unbind_rust` (both on unbind and on post-probe failure in
++                //   `really_probe()`); it is never leaked or exposed to safe callers.
++                // - Dropping `As5600Data<'bound>` runs `iio_device_unregister()` before
++                //   destroying `As5600Priv<'bound>` and before `'bound` ends (`dev->driver`
++                //   and `i2c_client` remain valid until after `post_unbind_rust`).
++                // - `LocalModule` is this module (`as5600`), which defines `As5600Priv`,
++                //   `AS5600_CHANNELS`, and `c"as5600"`; `module_i2c_driver!` unregisters
++                //   the I2C driver (unbinding all devices) before module unload.
++                // - Nothing else holds a raw pointer to unregister or free this `iio_dev`.
++                unsafe {
++                    unregistered.register(kernel::module::this_module::<crate::LocalModule>())?
 +                }
 +            }
-+        }
-+    };
-+}
-+
-+build_iio_chan_info_enum! {
-+    /// Raw unprocessed value from the channel (`IIO_CHAN_INFO_RAW`).
-+    ///
-+    /// For sensors, this is typically the ADC reading or register value
-+    /// before any scaling or offset correction.
-+    Raw = iio_chan_info_enum_IIO_CHAN_INFO_RAW,
-+
-+    /// Scale factor for converting raw values to channel units
-+    /// (`IIO_CHAN_INFO_SCALE`).
-+    ///
-+    /// Apply any offset before scaling: `(raw + offset) * scale`.
-+    /// The unit is defined by the IIO ABI for the channel type.
-+    Scale = iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
-+}
-+
-+/// Represents the return value of a `read_raw` operation.
-+///
-+/// Each variant corresponds to an `IIO_VAL_*` constant and tells the
-+/// IIO core how to format `val` and `val2` for userspace.
-+pub enum IioVal {
-+    /// A single integer value.
-+    Int(i32),
-+
-+    /// A fractional value represented as `val / val2`.
-+    /// The denominator is `NonZeroI32` to prevent division-by-zero in
-+    /// `iio_format_value()`.
-+    Fractional(i32, NonZeroI32),
-+
-+    /// An integer part and a fractional part in millionths
-+    /// (`IIO_VAL_INT_PLUS_MICRO`).
-+    ///
-+    /// For negative values, put the sign on the integer part, or on the
-+    /// fractional part when the integer part is zero. For example,
-+    /// `IntPlusMicro(-1, 500_000)` represents -1.5, and
-+    /// `IntPlusMicro(0, -500_000)` represents -0.5.
-+    IntPlusMicro(i32, i32),
-+
-+    /// An integer part and a fractional part in billionths
-+    /// (`IIO_VAL_INT_PLUS_NANO`).
-+    ///
-+    /// Uses the same sign convention as [`IioVal::IntPlusMicro`].
-+    IntPlusNano(i32, i32),
-+}
-+
-+/// Trait implemented by IIO driver private data.
-+///
-+/// # Safety
-+///
-+/// The channel specifications returned by `channels()` must satisfy the
-+/// IIO core's requirements. Channel types, modifiers, strings, and
-+/// pointer/count pairs must be valid. Referenced storage must remain
-+/// valid for every access by the IIO core. In particular, `type_` and
-+/// (when `modified` is set) `channel2` must be valid enum discriminants,
-+/// as the IIO core indexes name tables with them without bounds checks.
-+///
-+/// Channels must not expose events, buffers, extended attributes,
-+/// available-value attributes, parent channel links (`parent`), or
-+/// `has_ext_scan_type` / `ext_scan_type`. All unsupported pointer and flag
-+/// fields must be null/zero. This abstraction currently supports only
-+/// channel information handled by its `read_raw` callback.
-+pub unsafe trait IioDriver: Send + Sync {
-+    /// Called by the IIO core to read channel information.
-+    ///
-+    /// `chan` identifies the channel, and `info` selects the requested
-+    /// information, such as its raw value or scale. Implementors must
-+    /// capture bus-specific resources during initialization rather than
-+    /// deriving them from a generic parent reference.
-+    fn read_raw(&self, chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal>;
-+
-+    /// Returns the channel specifications for this driver.
-+    ///
-+    /// An empty slice is rejected by `Device::build_device()`.
-+    fn channels(&self) -> &'static [iio_chan_spec];
-+}
-+
-+/// C-compatible trampoline for the `iio_info.read_raw` callback.
-+///
-+/// # Safety
-+///
-+/// Callers must ensure that:
-+/// - `indio_dev` points to a valid `iio_dev` allocated with space for `T`.
-+///   Its private data contains an initialized `T` that remains valid and
-+///   may be shared for the duration of this callback.
-+/// - `chan` points to a valid channel specification for `indio_dev`.
-+/// - `val` and `val2` are non-null, properly aligned pointers to writable
-+///   `c_int` storage valid for the duration of this callback.
-+/// - The parent of `indio_dev` remains bound for the entire callback.
-+///   Registration ownership and callback teardown must enforce this.
-+unsafe extern "C" fn read_raw_callback<T: IioDriver>(
-+    indio_dev: *mut iio_dev,
-+    chan: *const iio_chan_spec,
-+    val: *mut c_int,
-+    val2: *mut c_int,
-+    info: c_long,
-+) -> c_int {
-+    // SAFETY: `indio_dev` is valid and was allocated with space for `T` in its
-+    // private data area. The `priv_` field was initialized in `Device::build_device()`.
-+    let priv_ptr = unsafe { (*indio_dev).priv_.cast::<T>() };
-+
-+    // SAFETY: The callback contract guarantees that `priv_ptr` points to an
-+    // initialized `T` that remains valid for the duration of this callback.
-+    let driver = unsafe { &*priv_ptr };
-+
-+    // `info` is `long` from C. Negative values and values > u32::MAX
-+    // are unsupported iio_chan_info variants; both map to EINVAL.
-+    let info_enum = match u32::try_from(info)
-+        .ok()
-+        .and_then(|value| IioChanInfo::try_from(value).ok())
-+    {
-+        Some(info) => info,
-+        None => return EINVAL.to_errno(),
-+    };
-+
-+    match driver.read_raw(chan, info_enum) {
-+        Ok(IioVal::Int(v)) => {
-+            // SAFETY: `val` is valid per the function's Safety contract above.
-+            // `val2` is not written; `IIO_VAL_INT` signals to the IIO core
-+            // that only `val` carries meaningful data.
-+            unsafe {
-+                *val = v;
-+            }
-+            IIO_VAL_INT
-+        }
-+        Ok(IioVal::Fractional(v, v2)) => {
-+            // SAFETY: both `val` and `val2` are valid per the Safety contract.
-+            unsafe {
-+                *val = v;
-+                *val2 = v2.get();
-+            }
-+            IIO_VAL_FRACTIONAL
-+        }
-+        Ok(IioVal::IntPlusMicro(v, v2)) => {
-+            // SAFETY: both `val` and `val2` are valid per the Safety contract.
-+            unsafe {
-+                *val = v;
-+                *val2 = v2;
-+            }
-+            IIO_VAL_INT_PLUS_MICRO
-+        }
-+        Ok(IioVal::IntPlusNano(v, v2)) => {
-+            // SAFETY: both `val` and `val2` are valid per the Safety contract.
-+            unsafe {
-+                *val = v;
-+                *val2 = v2;
-+            }
-+            IIO_VAL_INT_PLUS_NANO
-+        }
-+        Err(e) => e.to_errno(),
++        })
 +    }
 +}
+diff --git a/rust/kernel/bits.rs b/rust/kernel/bits.rs
+index 2daead125626..a6537a668dd6 100644
+--- a/rust/kernel/bits.rs
++++ b/rust/kernel/bits.rs
+@@ -41,6 +41,7 @@ pub const fn [<bit_ $ty>](n: u32) -> $ty {
+ impl_bit_fn!(u32);
+ impl_bit_fn!(u16);
+ impl_bit_fn!(u8);
++impl_bit_fn!(usize);
+ 
+ macro_rules! impl_genmask_fn {
+     (
+@@ -203,3 +204,31 @@ pub const fn [<genmask_ $ty>](range: RangeInclusive<u32>) -> $ty {
+     /// assert_eq!(genmask_u8(0..=7), u8::MAX);
+     /// ```
+ );
 +
-+// Device<T, State>: IIO device wrapper with typestate.
-+
-+/// Marker type for an unregistered IIO device.
-+pub struct Unregistered;
-+
-+/// Marker type for a registered IIO device.
-+pub struct Registered;
-+
-+/// An initialized IIO device awaiting registration.
-+///
-+/// The device borrows its parent for `'parent`. This keeps the parent valid
-+/// from allocation through registration and until this wrapper is destroyed.
-+pub struct UnregisteredDevice<'parent, T: IioDriver> {
-+    device: Device<'parent, T>,
-+}
-+
-+/// An owned IIO device with in-place initialized driver data.
-+///
-+/// Dropping a registered device unregisters it before destroying the driver
-+/// data. Dropping either state then releases the allocation reference with
-+/// `iio_device_free`.
-+///
-+/// # Invariants
-+///
-+/// - `indio_dev` points to an `iio_dev` allocated by `iio_device_alloc`,
-+///   and this wrapper owns its allocation reference.
-+/// - Its private storage contains exactly one initialized `T` that remains
-+///   at a fixed address until destroyed.
-+/// - The parent used for allocation remains valid and bound for `'parent`.
-+/// - `registered` is true exactly when this wrapper owns a successful
-+///   registration that has not been undone.
-+/// - While registered, the private data, callback code, vtable, channel
-+///   specifications, names, and their referenced storage satisfy the
-+///   publication contract of `UnregisteredDevice::register`.
-+/// - Registered destruction revokes supported callback access before
-+///   destroying `T`.
-+pub struct Device<'parent, T: IioDriver, State = Unregistered> {
-+    indio_dev: *mut iio_dev,
-+    registered: bool,
-+    _parent: PhantomData<&'parent device::Device<Bound>>,
-+    _data: PhantomData<(T, State)>,
-+}
-+
-+// SAFETY:
-+// - moving the wrapper does not move the separately allocated `iio_dev`
-+//   or its pinned private `T`;
-+// - `IioDriver` requires `T: Send`;
-+// - ownership of registration, private-data destruction, and allocation
-+//   release moves together with the wrapper;
-+// - the parent borrow remains valid for `'parent`.
-+unsafe impl<'parent, T: IioDriver, State> Send for Device<'parent, T, State> {}
-+
-+// SAFETY:
-+// - `IioDriver` requires `T: Sync` for shared callback access;
-+// - the wrapper exposes no mutable projection of `T` or `iio_dev`;
-+// - shared operations are performed through the IIO core and the
-+//   synchronization required by the driver's `T` implementation;
-+// - the parent borrow remains valid for `'parent`.
-+unsafe impl<'parent, T: IioDriver, State> Sync for Device<'parent, T, State> {}
-+
-+impl<'parent, T: IioDriver, State> Drop for Device<'parent, T, State> {
-+    fn drop(&mut self) {
-+        if self.registered {
-+            // SAFETY: `__iio_device_register` succeeded.
-+            //
-+            // iio_device_unregister() deletes the character device, disables
-+            // buffers, clears `info` while holding `info_exist_lock`, and removes
-+            // the remaining buffer sysfs state. Device removal also removes and
-+            // drains its sysfs files. In-kernel read helpers that use
-+            // `info_exist_lock` cannot race this `info` teardown.
-+            //
-+            // Any callback path not covered by those mechanisms requires a
-+            // separate teardown proof before this abstraction can expose it.
-+            unsafe { iio_device_unregister(self.indio_dev) };
-+        }
-+
-+        // SAFETY: `priv_` was fully initialized in `build_device` via
-+        // `pin_init::raw_try_init`. `drop_in_place` runs `T`'s destructor
-+        // (including any pinned fields like Mutex). After that, `iio_device_free`
-+        // calls `put_device` which decrements the kref. The underlying `iio_dev`
-+        // memory is only freed when kref reaches 0.
-+        unsafe {
-+            let priv_ptr = (*self.indio_dev).priv_.cast::<T>();
-+            drop_in_place(priv_ptr);
-+            iio_device_free(self.indio_dev);
-+        }
-+    }
-+}
-+
-+impl<'parent, T: IioDriver> Device<'parent, T> {
-+    // All remaining fields are optional pointers or callback slots initialized
-+    // to NULL via `pin_init::zeroed()`, which the IIO core checks before use.
-+    const VTABLE: iio_info = iio_info {
-+        read_raw: Some(read_raw_callback::<T>),
-+        ..pin_init::zeroed()
-+    };
-+
-+    /// Allocates an unregistered IIO device and initializes its driver data
-+    /// in place.
++impl_genmask_fn!(
++    usize,
++    /// # Examples
 +    ///
-+    /// `parent` becomes the IIO device's parent. `name` supplies its name.
-+    /// Only `INDIO_DIRECT_MODE` is supported.
++    /// ```
++    /// # #![expect(clippy::reversed_empty_ranges)]
++    /// # use kernel::bits::genmask_checked_usize;
++    /// assert_eq!(genmask_checked_usize(0..=0), Some(0b1));
++    /// assert_eq!(genmask_checked_usize(0..=3), Some(0b1111));
++    /// assert_eq!(genmask_checked_usize(1..=3), Some(0b1110));
 +    ///
-+    /// Returns `EINVAL` if `modes` is not `INDIO_DIRECT_MODE`, if the
-+    /// private-data size or channel count cannot be represented by the
-+    /// corresponding C type, if `T` is zero-sized, if the channel list is
-+    /// empty, or if the private storage is not suitably aligned.
-+    /// Allocation and initialization errors are propagated.
++    /// // `200` is out of the supported bit range on all platforms.
++    /// assert_eq!(genmask_checked_usize(0..=200), None);
 +    ///
-+    /// Call [`UnregisteredDevice::register`] to register the device.
-+    pub fn build_device<E>(
-+        parent: &'parent device::Device<Bound>,
-+        name: &'static CStr,
-+        modes: u32,
-+        init: impl PinInit<T, E>,
-+    ) -> Result<UnregisteredDevice<'parent, T>>
-+    where
-+        Error: From<E>,
-+    {
-+        if modes != INDIO_DIRECT_MODE {
-+            return Err(EINVAL);
-+        }
-+
-+        let modes = c_int::try_from(modes).map_err(|_| EINVAL)?;
-+
-+        let priv_size = c_int::try_from(size_of::<T>()).map_err(|_| EINVAL)?;
-+        if priv_size == 0 {
-+            return Err(EINVAL);
-+        }
-+
-+        // SAFETY: `parent.as_raw()` returns a valid `struct device` pointer.
-+        // `iio_device_alloc` allocates an `iio_dev` with `sizeof(T)` bytes of
-+        // private data. Returns NULL on failure.
-+        let indio_dev = unsafe { iio_device_alloc(parent.as_raw(), priv_size) };
-+        if indio_dev.is_null() {
-+            return Err(ENOMEM);
-+        }
-+
-+        // SAFETY: `indio_dev` is non-null and was just successfully allocated by
-+        // `iio_device_alloc`. Accessing `priv_` yields a pointer to zeroed
-+        // memory (kzalloc'd) sized for `T`.
-+        let priv_ptr = unsafe { (*indio_dev).priv_.cast::<T>() };
-+        if !priv_ptr.is_aligned() {
-+            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
-+            // has not been initialized, so no destructor needs to run.
-+            unsafe { iio_device_free(indio_dev) };
-+            return Err(EINVAL);
-+        }
-+
-+        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
-+        // large enough for `T`. The private data remains at a fixed address in
-+        // the separate IIO allocation until it is dropped. On initialization
-+        // failure, the error path only frees the allocation.
-+        let init_result = unsafe { pin_init::raw_try_init(priv_ptr, init) };
-+        if let Err(e) = init_result {
-+            // SAFETY: `pin_init` guarantees partial-init rollback internally.
-+            // `priv_` memory was not fully initialized, so we only free the
-+            // container without running `T`'s destructor.
-+            unsafe { iio_device_free(indio_dev) };
-+            return Err(Error::from(e));
-+        }
-+
-+        // INVARIANT:
-+        // - `indio_dev` points to an allocation returned by `iio_device_alloc`;
-+        // - this wrapper owns one allocation reference;
-+        // - its private storage contains one fully initialized, pinned `T`;
-+        // - `_parent` records the bound parent borrow used for allocation;
-+        // - `_data` records ownership of `T` and the unregistered typestate;
-+        // - registration has not succeeded, so `registered` is false.
-+        let device = Self {
-+            indio_dev,
-+            registered: false,
-+            _parent: PhantomData,
-+            _data: PhantomData,
-+        };
-+
-+        // SAFETY: `priv_ptr` points to the initialized `T` owned by `device`.
-+        // It remains valid for this shared borrow.
-+        let channels = unsafe { (*priv_ptr).channels() };
-+        if channels.is_empty() {
-+            return Err(EINVAL);
-+        }
-+
-+        let num_channels = c_int::try_from(channels.len()).map_err(|_| EINVAL)?;
-+
-+        // SAFETY: `priv_ptr` is now fully initialized. We set up the IIO
-+        // device fields:
-+        // - `name` and `channels` provide static storage references.
-+        // - The caller of `register()` must uphold the publication lifetime
-+        //   requirements for module-backed metadata and its referenced storage.
-+        // - The reference to `VTABLE` is promoted to static storage.
-+        // - `modes` was checked to be `INDIO_DIRECT_MODE`, so registration
-+        //   does not expose unsupported buffer or trigger paths.
-+        // - `T`'s `IioDriver` safety contract guarantees that the channel
-+        //   specifications and their referenced storage satisfy the IIO
-+        //   core's requirements.
-+        unsafe {
-+            (*indio_dev).name = name.as_char_ptr();
-+            (*indio_dev).info = &Self::VTABLE;
-+            (*indio_dev).channels = channels.as_ptr();
-+            (*indio_dev).num_channels = num_channels;
-+            (*indio_dev).modes = modes;
-+        }
-+
-+        Ok(UnregisteredDevice { device })
-+    }
-+}
-+
-+impl<'parent, T: IioDriver> UnregisteredDevice<'parent, T> {
-+    /// Registers the IIO device.
++    /// // Invalid range where the start is bigger than the end.
++    /// assert_eq!(genmask_checked_usize(5..=2), None);
++    /// ```
++    ,
++    /// # Examples
 +    ///
-+    /// The returned owner unregisters the device when dropped.
-+    ///
-+    /// Dropping the returned [`Device`] calls `iio_device_unregister()`, which
-+    /// drains sysfs callbacks (`device_del()` / `kernfs_drain()`) and clears
-+    /// `indio_dev->info` under `info_exist_lock` so synchronized in-kernel
-+    /// `read_raw` consumers cannot race private-data teardown. Note that some
-+    /// preexisting C `inkern.c` metadata helpers do not take `info_exist_lock`
-+    /// or a reference on `driver_module`; this abstraction relies on the same
-+    /// module-lifetime assumptions as C IIO drivers.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The caller must guarantee all of the following:
-+    ///
-+    /// - The returned [`Device`] must not be passed to `core::mem::forget()` or
-+    ///   otherwise leaked; its destructor must run before `'parent` ends and
-+    ///   before any resource borrowed by `T` becomes invalid or unbound.
-+    ///   Note that some buses (such as I2C via `devres_release_group()` in
-+    ///   `i2c_device_remove()`) release bus-managed devres resources during
-+    ///   `remove()` before `post_unbind_rust` drops driver data; drivers whose
-+    ///   callbacks rely on such resources must ensure the [`Device`] is
-+    ///   dropped (or access revoked) before those resources are released.
-+    /// - `module` must be the module that defines `T`, its `IioDriver`
-+    ///   implementation, `name`, and the channel specifications returned by
-+    ///   `T::channels()`, and the module must not be unloaded while this
-+    ///   registration remains active (i.e. the returned [`Device`] must be
-+    ///   dropped during driver unbind / module exit).
-+    /// - No other code path may unregister or destroy the underlying `iio_dev`.
-+    #[inline]
-+    pub unsafe fn register(
-+        self,
-+        module: &'static ThisModule,
-+    ) -> Result<Device<'parent, T, Registered>> {
-+        let Self { device } = self;
-+
-+        // SAFETY:
-+        // - `device.indio_dev` is fully initialized and owns its allocation reference;
-+        // - its parent remains valid through the borrow recorded by `device`;
-+        // - name, channels, modes, and the read callback have been installed;
-+        // - the caller upholds this method's publication and lifetime requirements.
-+        to_result(unsafe { __iio_device_register(device.indio_dev, module.as_ptr()) })?;
-+
-+        // INVARIANT:
-+        // - `__iio_device_register` succeeded exactly once;
-+        // - ownership of the allocation and initialized `T` transfers from
-+        //   `device` to `registered`;
-+        // - the parent borrow and private-data ownership are preserved;
-+        // - this wrapper exclusively owns unregister, destruction of `T`, and
-+        //   release of the allocation reference;
-+        // - `registered` is true exactly while that successful registration is
-+        //   owned by this wrapper.
-+        let registered: Device<'parent, T, Registered> = Device {
-+            indio_dev: device.indio_dev,
-+            registered: true,
-+            _parent: PhantomData,
-+            _data: PhantomData,
-+        };
-+        forget(device);
-+
-+        Ok(registered)
-+    }
-+}
-diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
-index 1ab41129d557..ebd22ebdf796 100644
---- a/rust/kernel/lib.rs
-+++ b/rust/kernel/lib.rs
-@@ -85,6 +85,8 @@
- #[cfg(CONFIG_I2C = "y")]
- pub mod i2c;
- pub mod id_pool;
-+#[cfg(CONFIG_IIO = "y")]
-+pub mod iio;
- #[doc(hidden)]
- pub mod impl_flags;
- pub mod init;
++    /// ```
++    /// # use kernel::bits::genmask_usize;
++    /// assert_eq!(genmask_usize(0..=0), 0b1);
++    /// assert_eq!(genmask_usize(0..=3), 0b1111);
++    /// assert_eq!(genmask_usize(1..=3), 0b1110);
++    /// ```
++);
 -- 
 2.50.0
 
