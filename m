@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.150.161.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124414;
-	b=ZkqA1dqwSFHM5ghueHLI7AlvBE8Y0drgP4Z366FY8rZu105kYU9Z39uHpRL8SXpUjZED
-	 Rt71k/OuE71/1vnFMt4QVsq0DGZUQg2mLKS3l1FaHzMxdM9UmVlGz43uX4HFoF90a9CUM
-	 9qtj3E+fJ/50TurqGvWcnbcTKCDn5BEV32vcwKYGSrM0ILQM7OxpWfrZNcuWqsdRlZsjA
-	 gtl9OoLX1kI7LzAyHOA5Yu9ncaoXIg67ZVfi843DSx4IgUcf8DXna27MByKElDhct05RU
-	 jKnsfxS2yiH4+3A4KKT3Y2FIJB32JCEbaD29S01To9ZvG54uTyIaTIx5kK0qaUZkxlw==
+	t=1796124411;
+	b=T9pL3Mz2819VVHO8JYdI+dnsRTXplb9vwBwCgTmXbGOCqfsccxfyBHUkiBvARGcvNDoV
+	 VqCKo11nqiDgyzbryLP7ixyv3c7/NIA5/Mnmu0GGh2N/2rkEO2Pkw10APjiD8rui+QPwq
+	 uHGZvQolefbJJOtFpH3fQ8H/A8+5o3PktCt8sxwBq854HsY/lPqsE/HuMIn2goEmI8Mqt
+	 BnKW+rLVwEk7mrHvzsvv1hItnlq+jQAUoYaekt1a0w29VS71KMvOSmpSuneOxrHvcEGHd
+	 M3MNxpCfmqSZc/iWwCuQX+3SKbpvdaYfiNHgrQsR9aUzWetc36PaKb8DdUzk+m/FsMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124411;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-OriginalArrivalTime;
-	bh=MYLv2KNNEGvdW73twnv18jAwm3V0MjlYz21I8ePf4sA=;
-	b=41lJFQ+VcDkbTO4VkjJMrXB7WFBLVxrGvXmafqdZXUxwkHiVxLIjk9H39+AnTXPuStHA
-	 qmMBxN5PpuX4SjzpnCG5Md4gKtg/VhOm4iwZIAkvpeEtWlDF0ux3UX6ubR0A7H2QCuMT+
-	 ugd0TVu/3PgcNDEk8uRe9T4i+F7a19hFh/QARQ1UYEauO5trbVqdFc+4nztY5hlmbsgBV
-	 H7olOP9Xa4gauf4mZgugsG3QG4es081I1/BWuRxACSGIZOLIGF3cBZGDbKsA3UJAZU45n
-	 3JJmVWjGnqElkvyBv4uvk0Bvu5Li9Gf8wgsca/NuAB4MyyxwGKZ1AUSp4frY/82kQGw==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-OriginalArrivalTime;
+	bh=egwyE22GYcVSKwxx8RDomzKB17P67BJ+qfj0w8XonhA=;
+	b=bi0I25xzDhDgi4cdIQlhWlhVr/vLtL6u95oeRp6Vgmf7O7xIqWbK+DxJtbLQYyFwov5R
+	 Atbeitz9rNgcjgcrVPCcjwmcd6x6xhQn8P1eX25v4vpFqjq96QD5NlTaq5lRHZv0gd+LN
+	 yXZIz1yYXGIVwCpArsUNyyRsRS8qnEZqwZOf+rfCb3VtAQRIM1NYudmSFRnLGOViPsyhA
+	 5phdG0Hn2c82TMSRSgMEwwDKtWOXeiSzWtPadBrC6+Sv797nKvDMwYFGRKsG6DDDNQGYr
+	 Ho+p2bmvJh4geRX9v1XfF8ajKBIYwoQ+N6jX+KCsi0SiJKtuYbA5A3/MVSFAZX9MGcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=einfochips.com;
 	spf=pass smtp.mailfrom=einfochips.com;
-	dkim=pass header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=NkGhfKo2;
+	dkim=pass header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b="BowXg7S/";
 	arc=none smtp.remote-ip=216.150.161.27
 Received: from naesa06.arrow.com (naesa06.arrow.com [216.150.161.27])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE23606A6A5;
-	Tue,  1 Dec 2026 11:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE23606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F15606A31A;
+	Tue,  1 Dec 2026 11:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F15606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=einfochips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=einfochips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=NkGhfKo2
+	dkim=pass (2048-bit key, unprotected) header.d=einfochips.com header.i=@einfochips.com header.a=rsa-sha256 header.s=NAESA-Selector1 header.b=BowXg7S/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=einfochips.com; i=@einfochips.com; l=7462; q=dns/txt;
-  s=NAESA-Selector1; t=1796124414; x=1827660414;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MYLv2KNNEGvdW73twnv18jAwm3V0MjlYz21I8ePf4sA=;
-  b=NkGhfKo2hBzIaekrpoG7/WuFusi4YFZzOoiVBgaaEZ1xcibclp14KLk3
-   4jjKQFF/2fRig0PrcRAzqThBMjcX77dt3J4VRgybl5fX9pv7aW7j3EQ+S
-   P4VXTN5jQ3OjCvAl+9fUq3Bgk8Pk6IIZQoKI28i24aDQU9+xEPIyNRoLb
-   /9WRuWWJQA5YYriXpgZXu9Q4gBWDhpJHt3pOKvCLq0/8XNt9rajLJjwQS
-   2cy79ZP5/oewiKJWvdbHDltGU6voMdp/en1MumXKjJ2i5itrx9ww89765
-   sqo/tupoOXhK1VlNJuX4GkowxId4kVIpVMJwZaMRHgQZLtlEZVZMiemfq
-   A==;
-X-CSE-ConnectionGUID: qSfu2o7UTbC4BAPmtt4khA==
-X-CSE-MsgGUID: 0QTKhXgIQKG8og95D7eh8A==
+  d=einfochips.com; i=@einfochips.com; l=1360; q=dns/txt;
+  s=NAESA-Selector1; t=1796124411; x=1827660411;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=egwyE22GYcVSKwxx8RDomzKB17P67BJ+qfj0w8XonhA=;
+  b=BowXg7S/Sj1c/0fpibZlxgJonp7ZfJiJnIgVgL9Y8VRah+PcM9JTmyYp
+   63r+2ulhzo4m8m/AmbhnaakZTyRxJUDh46cglT+e3EVncUEpIBIbL6dTW
+   0ZdR30Bv9j3ImAEK6NY1nMVuVSzqVwkzsyDVHRew/4kW9GqHMo+eqDdwA
+   ECPtmu/kz/8VooEjzo1I8ZV+EDhOrFEMv/Mo5DU8tL6sSAE5GYVk916Uo
+   rB7hCquSbkFll70jD+k+5FUBPpHVigz/KcWSKLSoVOzgh7f2qaQXSL2+h
+   AM0xYguA8tigFOs1y1RXS8BRq+Aq0d+RLMB2w23Q8bEqR/OpJdq0BaPFr
+   Q==;
+X-CSE-ConnectionGUID: E03kLLj8Sd+Bu41GZt4LMA==
+X-CSE-MsgGUID: Zi34aD51SWumV3xJmrom0g==
 X-IronPort-AV: E=Sophos;i="6.27,244,1787032800"; 
-   d="scan'208";a="70283513"
+   d="scan'208";a="70283488"
 Received: from unknown (HELO eicahmirelay01.einfochips.com) ([10.100.49.50])
-  by naesa06out.arrow.com with ESMTP; 01 Dec 2026 04:26:53 -0700
+  by naesa06out.arrow.com with ESMTP; 01 Dec 2026 04:26:43 -0700
 Received: from AHMCPU1888.localdomain ([172.25.5.100]) by eicahmirelay01.einfochips.com with Microsoft SMTPSVC(10.0.20348.1);
 	 Tue, 1 Dec 2026 16:56:41 +0530
 From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
@@ -75,12 +75,10 @@ Cc: Yulin Lu <luyulin@eswincomputing.com>,
 	Darshan Prajapati <darshan.prajapati@einfochips.com>,
 	Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>,
 	Pritesh Patel <pritesh.patel@einfochips.com>
-Subject: [PATCH v6 6/7] riscv: dts: eswin: add I2C controller support
-Date: Tue,  1 Dec 2026 16:56:40 +0530
-Message-Id: <20261201112641.493136-7-pinkesh.vaghela@einfochips.com>
+Subject: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks, resets, pinctrl, HSP bus, I2C and watchdog
+Date: Tue,  1 Dec 2026 16:56:34 +0530
+Message-Id: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
-References: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -91,282 +89,39 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-OriginalArrivalTime: 01 Dec 2026 11:26:41.0735 (UTC) FILETIME=[D69F5570:01DD8186]
+X-OriginalArrivalTime: 01 Dec 2026 11:26:41.0437 (UTC) FILETIME=[D671DCD0:01DD8186]
 
-From: Pritesh Patel <pritesh.patel@einfochips.com>
+Changes in v6:
+- Rebased the patches to master branch of linux-next tree having
+  latest tag: next-20261130.
+- Patch 3/7: include eic7700-pinctrl.dtsi from eic7700.dtsi (instead of
+  from the board dts) so the SoC dtsi is self-contained, since the I2C
+  nodes reference pin states defined there. Also remove
+  eic7700-pinctrl.dtsi from board dts file.
+- Removed stray new line after aon_i2c1 node in SoC dtsi file.
+- Added "Tested-by" tag of "Mervyn Pretorius" for Patch 1, 2, 4 and 7.
+- Link to v5: https://lore.kernel.org/all/20261015125454.1381941-1-pinkesh.vaghela@einfochips.com/
 
-Add I2C nodes for EIC7700 SoC.
-Also add nodes for corresponding slave devices in dts file and
-enable them for HiFive Premier P550 board
+Pinkesh Vaghela (1):
+  riscv: dts: eswin: add hsp bus node
 
-Signed-off-by: Pritesh Patel <pritesh.patel@einfochips.com>
-Signed-off-by: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
----
- .../dts/eswin/eic7700-hifive-premier-p550.dts |  52 +++++
- arch/riscv/boot/dts/eswin/eic7700.dtsi        | 180 ++++++++++++++++++
- 2 files changed, 232 insertions(+)
+Pritesh Patel (5):
+  riscv: dts: eswin: add reset generator for EIC7700 SoC
+  riscv: dts: eswin: add clock generator for EIC7700 SoC
+  dt-bindings: i2c: dw: add ESWIN EIC7700 SoC I2C controller
+  riscv: dts: eswin: add I2C controller support
+  riscv: dts: eswin: add watchdog support
 
-diff --git a/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts b/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts
-index fd005b6b5e09..037802281393 100644
---- a/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts
-+++ b/arch/riscv/boot/dts/eswin/eic7700-hifive-premier-p550.dts
-@@ -40,6 +40,58 @@ vcc_1v8: regulator-vcc1v8 {
- 	};
- };
- 
-+&aon_i2c0 {
-+	status = "okay";
-+
-+	eeprom@50 {
-+		compatible = "atmel,24c02";
-+		reg = <0x50>;
-+	};
-+};
-+
-+&aon_i2c1 {
-+	status = "okay";
-+
-+	adc@10 {
-+		compatible = "microchip,pac1934";
-+		reg = <0x10>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		channel@1 {
-+			reg = <0x1>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_SOM";
-+		};
-+
-+		channel@2 {
-+			reg = <0x2>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_SOC";
-+		};
-+
-+		channel@3 {
-+			reg = <0x3>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_CPU";
-+		};
-+
-+		channel@4 {
-+			reg = <0x4>;
-+			shunt-resistor-micro-ohms = <1000>;
-+			label = "VDD_LPDDR";
-+		};
-+	};
-+
-+	power-sensor@44 {
-+		compatible = "ti,ina226";
-+		reg = <0x44>;
-+		#io-channel-cells = <1>;
-+		label = "sys_power";
-+		shunt-resistor = <1000>;
-+	};
-+};
-+
- &gpio84_pins {
- 	bias-disable;
- 	input-disable;
-diff --git a/arch/riscv/boot/dts/eswin/eic7700.dtsi b/arch/riscv/boot/dts/eswin/eic7700.dtsi
-index 4ebffe52a34f..a1575d1ef226 100644
---- a/arch/riscv/boot/dts/eswin/eic7700.dtsi
-+++ b/arch/riscv/boot/dts/eswin/eic7700.dtsi
-@@ -315,6 +315,156 @@ uart4: serial@50940000 {
- 			status = "disabled";
- 		};
- 
-+		i2c0: i2c@50950000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50950000 0x0 0x8000>;
-+			interrupts = <105>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C0_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c0_pins>;
-+			resets = <&reset EIC7700_RESET_I2C0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c1: i2c@50960000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50960000 0x0 0x8000>;
-+			interrupts = <106>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C1_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c1_pins>;
-+			resets = <&reset EIC7700_RESET_I2C1>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c2: i2c@50970000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50970000 0x0 0x8000>;
-+			interrupts = <107>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C2_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c2_pins>;
-+			resets = <&reset EIC7700_RESET_I2C2>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c3: i2c@50980000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50980000 0x0 0x8000>;
-+			interrupts = <108>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C3_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c3_pins>;
-+			resets = <&reset EIC7700_RESET_I2C3>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c4: i2c@50990000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x50990000 0x0 0x8000>;
-+			interrupts = <109>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C4_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c4_pins>;
-+			resets = <&reset EIC7700_RESET_I2C4>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c5: i2c@509a0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509a0000 0x0 0x8000>;
-+			interrupts = <110>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C5_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c5_pins>;
-+			resets = <&reset EIC7700_RESET_I2C5>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c6: i2c@509b0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509b0000 0x0 0x8000>;
-+			interrupts = <111>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C6_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c6_pins>;
-+			resets = <&reset EIC7700_RESET_I2C6>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c7: i2c@509c0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509c0000 0x0 0x8000>;
-+			interrupts = <112>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C7_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c7_pins>;
-+			resets = <&reset EIC7700_RESET_I2C7>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c8: i2c@509d0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509d0000 0x0 0x8000>;
-+			interrupts = <113>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C8_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c8_pins>;
-+			resets = <&reset EIC7700_RESET_I2C8>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c9: i2c@509e0000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x509e0000 0x0 0x8000>;
-+			interrupts = <114>;
-+			clocks = <&clk EIC7700_CLK_GATE_LSP_I2C9_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c9_pins>;
-+			resets = <&reset EIC7700_RESET_I2C9>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
- 		gpio@51600000 {
- 			compatible = "snps,dw-apb-gpio";
- 			reg = <0x0 0x51600000 0x0 0x80>;
-@@ -379,6 +529,36 @@ reset: reset-controller@51828300 {
- 			reg = <0x0 0x51828300 0x0 0x200>;
- 			#reset-cells = <1>;
- 		};
-+
-+		aon_i2c0: i2c@51830000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x51830000 0x0 0x8000>;
-+			interrupts = <290>;
-+			clocks = <&clk EIC7700_CLK_GATE_AON_I2C0_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c10_pins>;
-+			resets = <&reset EIC7700_RESET_ANO0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		aon_i2c1: i2c@51838000 {
-+			compatible = "eswin,eic7700-i2c", "snps,designware-i2c";
-+			reg = <0x0 0x51838000 0x0 0x8000>;
-+			interrupts = <291>;
-+			clocks = <&clk EIC7700_CLK_GATE_AON_I2C1_PCLK>;
-+			clock-names = "ref";
-+			clock-frequency = <100000>;
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&i2c11_pins>;
-+			resets = <&reset EIC7700_RESET_ANO1>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
- 	};
- };
- 
+Yulin Lu (1):
+  riscv: dts: eswin: eic7700: add pinctrl support
+
+ .../bindings/i2c/snps,designware-i2c.yaml     |    1 +
+ .../dts/eswin/eic7700-hifive-premier-p550.dts |   90 ++
+ .../riscv/boot/dts/eswin/eic7700-pinctrl.dtsi | 1065 +++++++++++++++++
+ arch/riscv/boot/dts/eswin/eic7700.dtsi        |  256 ++++
+ 4 files changed, 1412 insertions(+)
+ create mode 100644 arch/riscv/boot/dts/eswin/eic7700-pinctrl.dtsi
+
 -- 
 2.34.1
 
