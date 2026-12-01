@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148642;
-	b=Adt9GuW0LfZGUa0N8DBnhL3rQnOGHQ6x2DZoJ4omzxcrx88anft6xXpouu7mUapPD0Sg
-	 0U6cilLX/SGnDWpvKjwsu6OWDHGcUvE6dNidX1qq25lkHyiaseSTznqiXa/nPiWXb9x+r
-	 8XBaCfKwRs/5CzckSrGKJfJOeL4xBhiH8eFH+l39NLzolcvdaEVnDzwQ2qGpGJxSBjSua
-	 N51ei4g2QllWqpaCC2iGS8giPNf4zEou9w2oLCkjVtPqyskINtJcgI7HKjJWoSHPvkw4l
-	 dayi+MCn2PzloF0HubDXAF87b0//Xi4tsWnWhVI7do1lmFasvP+q70MEh3NqZDwceNQ==
+	t=1796149927;
+	b=vClBJRg2bNibkQiQNztFzvq/WrU/b2Yl/eXf6oUjgAC4sU8LGxQ+IbTmaLVzGtysvQIi
+	 9rSNjzVTuB2qFjhYimjpKLu1z8Re43ygURR9pfhvMBGWLu1N+SipwU6BYzPtOeRDDyJ+4
+	 1lQiCt5R09kftM5FT7msPOUtiH55XsucUxilnSTYtx829u2E3gijZYRxoi4s8Py+sqBBl
+	 lCX0RQ2HSAwywMWCXGSK5qCUE40i2ccqwqTREMi6rLGdbUvJvGgfCjiPdTRRMAcBsv4U5
+	 ABbwaQfcK6VRREuEnu7l2Rx9U5GW/+6C6uaQqlDY19KlncNb9y0QBwvsYLhKBbitS9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148642;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Yfw8ccmDR17Cf/Xk/0rkTwdVDA5oUOn35KLYh406xe8=;
-	b=hZpakjEktfMfDS9Vb2GcEcLERQ7ouQTq/djTUyeA+6yj19Ce7wWCMvA3ZspQwaPZa5UE
-	 Jtatmt7qronX1knbWWbVBoniGXXUG/SoKz/iFmc9+0MZcdtsRZZ+tRWBpS3/65w/fdzz1
-	 LzzZXlnkO6V7WS+ZzYJzSiqXDAzJXQBROsAcXDPOk0MWXDmYQLa9mSsMjzSKWOghQZMRO
-	 LD1XcKMc3inyUFQEHm/Fv0YB3qJXHwIosG51fsSUzxIii0my+XxiEH9ctLXYMUEZA6OUt
-	 IQRZQ1MSPLYn3ahVykkOyuOxcmBN5JPsUwb6vKfjie5sBIcW01g2JPTpnr+jRzVR8kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149927;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0DXA9duMsqt57viBD9aIVrkw5hkSqdReYyJuZ9eLowA=;
+	b=s+mgoUL4pK/uc0oRpFfb72nlRTA83fQ91eRzhGZ8OSvLk4thVLeFGKWf3t2Y0w4YazRG
+	 Qp/65Jdalx0pqNS9nBq9PLG52zdKfpdPvluK5g3inGLfQJ450vfDyamezRQcf1yv+eYPG
+	 OZkKE0/YcfVj7a9e/m1BGZjOgt3POZu1j5PaiNiAMGRHvhDL7qfk7vWnftGuic9LrJKyl
+	 qZs3U9Demxrvaj6z0K0+/fx0r8IpRJhgUvLcEae7i61lZo4Kf+HSox/wo2Lv3qMKZnXXC
+	 amD1beUzsiXRTNnt57XtRk6RHNIgZOGsJzGNAmM3+tR7UtLwNI1wgGJlFdV1FL3iVvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=In0DGKr4;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dmarc=none header.from=phrozen.org;
+	spf=pass smtp.mailfrom=phrozen.org;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009D0606A329;
-	Tue,  1 Dec 2026 18:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 009D0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=In0DGKr4
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id DAA8A20D4CB1;
-	Tue,  1 Dec 2026 19:10:32 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id BACE220D4CB6;
-	Tue,  1 Dec 2026 19:10:32 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr BACE220D4CB6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148632;
-	bh=Yfw8ccmDR17Cf/Xk/0rkTwdVDA5oUOn35KLYh406xe8=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=In0DGKr4lt2D4HXB1ugHizN0YaevCYwF/kzwqao83EXY//NCIPukTpZrILai9FNUj
-	 4GIp+Ia2DpOBwTqs4QL6hMnLTJ9cX3gVlqLqpLgpdcbgZC5+/vBOsD5RDMHYeyZFbj
-	 KOHBXT7zvVmMbXBwmKKA9oAb6C0X4EEJ5vmYvMEd3BryNlmPgTzVMNFvyWURPTA763
-	 j7P+D7xSxYVdFZdoY8D5BJpWwMU/ERMCmcxogYpUOWaZAvEMdfjMgCBsCD/ptov0Xs
-	 TlhCp0L2dpBmMnBx0Z2OPBVd4mWndnYLzNZ34FK0x64ZyLPKsjMyuU6AaktWVK2vuK
-	 tuuDK7i+CLrsw==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id dm0j1UrT7ww9; Tue,  1 Dec 2026 19:10:32 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id AC40220D4CB1;
-	Tue,  1 Dec 2026 19:10:31 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: Anand Moon <linux.amoon@gmail.com>
-Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C659606A322;
+	Tue,  1 Dec 2026 18:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C659606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
+Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xYSdr-00Aqwn-1M;
+	Tue, 01 Dec 2026 19:31:51 +0100
+From: John Crispin <john@phrozen.org>
+To: Stefan Roese <sr@denx.de>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Yixun Lan <dlan@kernel.org>,
-	=?UTF-8?q?Radim=20Kr=C4=8Dm=C3=A1=C5=99?= <rkrcmar@ventanamicro.com>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Alex Elder <elder@riscstar.com>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-arm-kernel@lists.infradead.org,
 	linux-i2c@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH v2 3/3] power: reset: Remove SpacemiT P1 reboot driver
-Date: Tue,  1 Dec 2026 19:10:00 +0100
-Message-ID: <20261201181002.1436387-1-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261118104935.1716-3-linux.amoon@gmail.com>
-References: <20261118104935.1716-1-linux.amoon@gmail.com> <20261118104935.1716-3-linux.amoon@gmail.com>
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v4 0/3] i2c: mt7621: add Airoha AN7589 support
+Date: Tue,  1 Dec 2026 19:31:42 +0100
+Message-Id: <20261201183145.2953089-1-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -92,27 +69,53 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Anand,
+The Airoha AN7589 carries the MT7621 I2C controller with a second
+control register that holds a 16 bit clock divider. It runs without
+SCL stretching.
 
-Tested v2 on a Banana Pi BPI-F3, v7.4-rc5, with its vendor OpenSBI
-(v1.0.3, SBI 1.0, no SRST extension). With all three patches, reboot
-hangs after "reboot: Restarting system" and the board needs a power
-cycle: 2/3 has nothing to register and 3/3 removed the only restart
-handler. So, as Aurelien said, the P1 driver is still needed as a
-fallback on boards with this firmware.
+Patch 1 resets the controller with reset_control_assert() and
+reset_control_deassert() instead of device_reset(), as the EN7581 and
+AN7589 reset controller has no .reset operation. Patch 2 adds the
+compatible, with mediatek,mt7621-i2c as the fallback. Patch 3
+describes the variants as match data and uses the wider divider for
+bus rates down to about 3 kHz.
 
-With 1/3 and 2/3 only, reboot works (3/3). Each reboot still warns
-"Voluntary context switch within RCU read-side critical section" from
-spacemit_p1_restart_handler(); that one is fixed by Troy's "riscv:
-disable local interrupts and stop other CPUs before reboot/shutdown"
-v5, and with it added 3/3 reboots are clean. The bus reset path changed
-by 1/3 was not hit (no stuck bus).
-Testing done with the help of Claude (AI assistant).
+The series applies to next-20261123 and has no dependencies.
 
-For 1/3 and 2/3:
-Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
+Changes in v4:
+- Patch 3: read the clock rate after the declarations, fail the probe
+  for a clock rate of 0 and round the AN7589 divider up (Andi).
+- Patches 1 and 2 are unchanged.
+- Link to v3: https://lore.kernel.org/r/20261116175343.344425-1-john@phrozen.org
 
-Fr=C3=A9d=C3=A9ric
+Changes in v3:
+- Patch 1: add the Reviewed-by of Philipp.
+- Patch 2: add the Acked-by of Conor.
+- Patch 3: compute the AN7589 divider with constant limits, so a clock
+  rate below 1 MHz cannot wrap it (kernel test robot, sashiko).
+- Link to v2: https://lore.kernel.org/r/20261112185820.1315718-1-john@phrozen.org
+
+Changes in v2:
+- Add patch 1. It replaces "clk: en7523: add a reset operation" from
+  the clk series, as Philipp suggested.
+- Patch 2: add mediatek,mt7621-i2c as the fallback compatible (Conor).
+- Patch 3: the extended divider supports bus rates down to about 3 kHz.
+  Set it up before the controller is enabled.
+- Link to v1: https://lore.kernel.org/r/20261111093941.691801-1-john@phrozen.org
+
+John Crispin (3):
+  i2c: mt7621: assert and deassert the reset line
+  dt-bindings: i2c: mt7621: add Airoha AN7589
+  i2c: mt7621: add support for Airoha AN7589
+
+ .../bindings/i2c/mediatek,mt7621-i2c.yaml     | 10 ++-
+ drivers/i2c/busses/i2c-mt7621.c               | 82 ++++++++++++++++---
+ 2 files changed, 80 insertions(+), 12 deletions(-)
+
+
+base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+-- 
+2.34.1
+
