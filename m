@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109770;
-	b=Anly3iKviQj49qqIHeDt7XL9OozjvGToeGE2BQnKLdVsbPsbanRD2k5r9rgjueN5mHXM
-	 rxd1BjuL20nEeS+wl5pEgik1A3A1uKDkYBORo5mVPSdk2IIS1sxu4YDWSU9+b6EvE7AYN
-	 Wi9kclL6REzGIJOe7OFjVHmXYcKUbVbChn9gUiMajiu0s0dVkq/+A4pMGnILBUAlRX9zR
-	 kIDULSIj9xYm2tz9IwSE/fK3UkDQjBSAiIeiu2OqPvL9A20xmAf48EtJQ9Wwv4jrXD6CE
-	 hfxQLjr4GDBRzO98hfoBJ7ybOMoayv27tmnvthc4X2I5noUdgP4KkiB5ETff64ZlxQA==
+	t=1796118367;
+	b=BDSv/xUGJaami5SBQlybNNJYGyARk8E8LdO8m7NUjab1pM06XRTWrbtLTdZ2jWkSxbNy
+	 XT+HSu+uGHACH8+a6Z1oYuP0kTpMT3bK0AziVPp+2VR2D6INtB3SUnpscrmeNotQUjWfz
+	 ggOVK33k8JLoY0n+eHpT7xFWd6DNS3QEgIoRTjYWCEr19a5T97fTE+rrQHtPSB29zGWuZ
+	 pER6WgkoXlwXngcG9NlEFBhCEg/TBvkHkTlDgIHlBilHr4ICPEw9lhaL8tVDpD0BKTOKM
+	 pv7yf5Z4Wz05EtXbzVfcRwCnxUc8ur4Yiz8uEaDF36cddRQktU2/XmlOBxgC3S+d9tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109770;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6Ikb2uiTNtKBKP+BrsRp7YUVx4Ti5CS3dmp9b1qECu0=;
-	b=OiA0k87yqDaWnwusrHgT+CZtA6jyoXFBlhujLfm8qx31LK+dHd6rCHW8BS2XvWHgb1mw
-	 nwUR7/VyvHmO48zL/oAuSRuMLxQLVgBLrMJtFPviK8j/r5D5CZXJ7C7fNJK5uRhl79M64
-	 v9YoK+uG9rOohWryunLsZnmB/8qj9MjHRwaTvdIqFT8YmkCTabzaBaCEwSMcyc29tqvp6
-	 0vtuF21NO3kddyj1ZfkS2eGMPHmrVR5yCzhFanShyr9r5ZsJa6gGBn+8P0+dzNKKTLGpW
-	 RsT7Ym6bgSjk1VWsDDWbdSE2/t3KBbHj9oEVoee9TndJk46YyNDL5TpTvFsX02BT8sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118367;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=Z7h09IDA92VbWJY7QYmBlTKiJYJe5EWeQ829qkfLIE0=;
+	b=uN+pwPkbxRA9YfBFIWh0WdDtzql4VjfFbyRp64bAumnpmPd0it213bKFPdxiS3VoFr3W
+	 UmFjrZ8pg/8sdXceCRp3dkSxiEzQIe/yYdqQerdlCY24WQ9uN0V+I70pRZ5ntcPrK5jMg
+	 OoRu9vY2wXeUgcBSYhcREp0HMJVXmRDSYFSFtbiV9awtCa70tRJ5OIKo10xQzm06lsmWe
+	 FSx4S/na+2UgEjVJAvkX3WozLAPDr+LNomnYcDkVrzCC0zNNNjEOF/YECanYhLTox8R0S
+	 D6wfigV38fvurIgTDPQF3TwL3Hd8tQVV9DvXDW4ut4bYKj67QN6n8LTalVCPu0pjYgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qhTFJ7Lv;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FV9LgLUG;
+	arc=none smtp.remote-ip=91.218.175.199
+Received: from mta0.migadu.com (out-199.mta0.migadu.com [91.218.175.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DA0606A68E
-	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 07:22:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DA0606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9068606A329
+	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 09:46:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9068606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qhTFJ7Lv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796109767; x=1796368967;
-	bh=6Ikb2uiTNtKBKP+BrsRp7YUVx4Ti5CS3dmp9b1qECu0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=qhTFJ7LvF/68Le722tEkutKYgDRxjxz+3MiWftyBZI+X1FBCiQ2Grbquc+eFmHufx
-	 RS9wXDbMVZcQF8bIGSLau+D1gMK0f8E0rsKc2rP7LdfvuZS6tR7NLvt6UwT2d1RTL1
-	 LN5fwzXXfvhs26BAWpkprINwfbbk8c8rttjslYFIduvNM9gofPjo7cEqWh12XqcyO5
-	 CQv7TB3ttsy0QnIaYTfpUCz6WXmr13LaTElYbHYyGRgTJAWlbjYyI9UftnFDDFWVua
-	 kylbIYOYkNwwr4x1r5Xb2Cfqf9ioCFnT5vU72fQkNnWoVmAf7sv675NW4UIO10B2b0
-	 pD2RAskPDFypA==
-Date: Tue, 01 Dec 2026 07:22:43 +0000
-To: Rosen Penev <rosenp@gmail.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: linux-i2c@vger.kernel.org, Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>, Guenter Roeck <linux@roeck-us.net>, =?utf-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Subject: Re: [PATCH] i2c: piix4: don't register SPDs on the AUX adapter
-Message-ID: <fjJ79c5UIRXTGwRoG-bsonTCce8PfeIjTh2n0flwk_6hCed9eFiEranMDE7q7G-YqRu-PlClNqU5mCvC403cNq2xBTVEfv5DaFwsXRlt1JU=@protonmail.com>
-In-Reply-To: <Hxio4OISO4BpzufY_-NQWwSXJzWvlUG_t4VkubEIIcUHv9gDTwCKAn048_LYdOjwS23i87a90jQV4IINva4LzMPOev18nF0Orh9MrKVYbOw=@protonmail.com>
-References: <20261123041947.9411-1-rosenp@gmail.com> <Hxio4OISO4BpzufY_-NQWwSXJzWvlUG_t4VkubEIIcUHv9gDTwCKAn048_LYdOjwS23i87a90jQV4IINva4LzMPOev18nF0Orh9MrKVYbOw=@protonmail.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: b21920a3fe3cb3c80dcd0f58c3190a62fff0d6c0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FV9LgLUG
+X-Envelope-To: linux-i2c@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BqfYdE8WzhjFGAXqZj7owB1E7oHEd1e4XxlERPL3Ikk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796118364; v=1; x=1796723164;
+ b=FV9LgLUGB5AQco0ZDP35fOmlspkgU9yHLG7ZFKmUgN8qJCBcSHu8LRbUW9f9iuEF2fiKwysl
+ KS3CC47Nt7gCoJn8Jqb3pWeUa0nAwYEHVRED35hIIlpdFLeOoSOMNONusfTcbvT8cWJzd/Osm43
+ mxvqkxnOOKxwFqmD74Nl39j0=
+X-Envelope-To: linux-i2c@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b3f2742f9960b128;
+	Tue, 01 Dec 2026 09:46:04 +0000
+X-Mizu-Trace-ID: b3f2742f9960b128
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Subject: [PATCH 0/2] Add subsys_i2c_driver() helpers and convert MFD I2C
+ drivers
+Date: Tue, 01 Dec 2026 17:45:50 +0800
+Message-Id: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,29 +61,99 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAMAzAviI9W9gGivgV8TDXTntwyoqiiH93e
+ EwgeUA5Cyv01QOZT1HZUgFbVxAWn2ZGocLgjGutMxY9EYoLqMekt+IaCYsPNDWx7byFEu6Zo1z
+ /dBjf9wPR5tfkZAAAAA==
+X-Change-ID: 20261201-add-i2c-subsys-mfd-120cdb5f68a1
+To: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Support Opensource <support.opensource@diasemi.com>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-i2c@vger.kernel.org, mfd@lists.linux.dev, 
+ patches@opensource.cirrus.com, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.14.3
 
-Hi Jean, Andi,
+Many I2C drivers open-code their own init/exit functions because they need
+to be registered at the subsys_initcall() level when built in, which
+prevents them from using module_i2c_driver(). The recently added
+subsys_driver() and subsys_platform_driver() helpers address this for
+platform drivers; this series adds the I2C equivalents and converts the
+MFD users.
 
-A gentle ping on this, sorry if it is early, I know you're busy queuing pat=
-ches
-for 7.5 right now. There are two patches on the list for the same
-i2c-piix4 bug (SPD probing on the AUX adapter, which ACKs addresses
-where nothing is connected):
+Patch 1 adds two macros in <linux/i2c.h>:
 
-  [1] mine, sent 2026-11-12, skips it when padap is &piix4_aux_adapter
-  [2] Rosen's, sent 2026-11-23, checks hw_port_nr =3D=3D 0
+ - subsys_i2c_driver() for drivers that need an unregister path. It
+   replaces the subsys_initcall()/module_exit() pair.
 
-Only one of them is needed. Could you let us know which one you'd
-prefer? If you want Rosen's hw_port_nr check, I can either send a v2
-of mine with a Suggested-by for him, or test his patch on the MateBook
-and reply with a Tested-by, whichever is easier for you.
+ - subsys_i2c_driver_probe() for drivers without an exit callback. It
+   replaces a bare subsys_initcall().
 
-[1] https://lore.kernel.org/all/20261112-piix4-aux-spd-v1-1-5b23f779122e@pr=
-otonmail.com/
-[2] https://lore.kernel.org/all/20261123041947.9411-1-rosenp@gmail.com/
+Patch 2 converts 34 MFD driver files: some use subsys_i2c_driver() and
+some use subsys_i2c_driver_probe(). The error messages around i2c_add_driver()
+are dropped because registration failures are already reported by the
+driver core, and initcall_debug can be used to see initcall return values.
+No functional change is intended.
 
-Thanks,
-Eren
+Because patch 2 depends on patch 1, I can resend the conversion after the
+helper is merged, or the MFD maintainer can take both patches through an
+immutable branch.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+Peng Fan (2):
+      i2c: add subsys_i2c_driver() macro
+      mfd: Convert to subsys_i2c_driver()
+
+ drivers/mfd/88pm800.c       | 13 +------------
+ drivers/mfd/88pm805.c       | 13 +------------
+ drivers/mfd/88pm860x-core.c | 18 +-----------------
+ drivers/mfd/aat2870-core.c  |  7 +------
+ drivers/mfd/act8945a.c      | 13 +------------
+ drivers/mfd/as3711.c        |  7 +------
+ drivers/mfd/da903x.c        | 13 +------------
+ drivers/mfd/da9052-i2c.c    | 21 +--------------------
+ drivers/mfd/da9055-i2c.c    | 21 +--------------------
+ drivers/mfd/lm3533-core.c   | 13 +------------
+ drivers/mfd/lochnagar-i2c.c | 13 +------------
+ drivers/mfd/lp8788.c        | 13 +------------
+ drivers/mfd/max77843.c      |  7 +------
+ drivers/mfd/max8907.c       | 19 +------------------
+ drivers/mfd/max8925-i2c.c   | 13 +------------
+ drivers/mfd/max8997.c       |  7 +------
+ drivers/mfd/max8998.c       |  7 +------
+ drivers/mfd/mc13xxx-i2c.c   | 13 +------------
+ drivers/mfd/palmas.c        | 13 +------------
+ drivers/mfd/rc5t583.c       |  7 +------
+ drivers/mfd/rohm-bd718x7.c  | 13 +------------
+ drivers/mfd/rohm-bd96801.c  | 14 +-------------
+ drivers/mfd/rsmu_i2c.c      | 13 +------------
+ drivers/mfd/tc3589x.c       | 13 +------------
+ drivers/mfd/tps6105x.c      | 13 +------------
+ drivers/mfd/tps65010.c      | 15 +--------------
+ drivers/mfd/tps6507x.c      | 13 +------------
+ drivers/mfd/tps65090.c      |  7 +------
+ drivers/mfd/tps65217.c      | 13 +------------
+ drivers/mfd/tps6586x.c      | 13 +------------
+ drivers/mfd/tps65910.c      |  7 +------
+ drivers/mfd/wm831x-i2c.c    | 13 +------------
+ drivers/mfd/wm8350-i2c.c    |  7 +------
+ drivers/mfd/wm8400-core.c   | 15 +--------------
+ include/linux/i2c.h         | 23 +++++++++++++++++++++++
+ 35 files changed, 57 insertions(+), 386 deletions(-)
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261201-add-i2c-subsys-mfd-120cdb5f68a1
+
+Best regards,
+-- 
+Peng Fan <peng.fan@nxp.com>
 
