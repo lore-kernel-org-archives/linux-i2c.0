@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145742;
-	b=Xx9T6UbzddMGWQwZOrip5cYBrv6ZAULsn4KPkm0P+1ig+1OICofPB98tiJ8wggnLjRzO
-	 ZCbyFjr7tW+sHsSM7JmsSoY/+MML6h6twf2hOF0JuUmj7Nn6ldLxihCO0DeNO2Zcs/vfD
-	 vOl7z0EJg65rLDXdRY9g0bFqSXEphLg8bvmI6iJG0Ng1o6uRxxYTZaAwfghtCt5cAen2n
-	 NlPsUEwLddyna8toLHnNVYtQz2TiiA0rFfMhtj39ms897y5VTTpvl43WhISHPJaAbIF4A
-	 3MocchtL+njUlwXbHV2yHmRVltfDfe8jgwsQnR4ux+ffAfUJvMjUvl6J5Nilm1ywUIQ==
+	t=1796145748;
+	b=Gl4svJrC9W/uN4JDzUX0JwO0HxPs7DIH5ehkCBcRV+lwMBV5xoMMNOEinq3HFpzCoUFV
+	 kLBWGQx6DxnaFcORuTdPGwIS2fcQfufq06B98PkhHv/Bjm2iaTdPlPe6niujGnU32DN+h
+	 0an5jvB2J+a7zVWtCV8yIDb9wXsgexkFlzap9CoC/TSycgTgJsDWKauKxs/CpTgCE2zN0
+	 K98YkSroJvlKmsDjCjJlYuk7eqr8C+aDiuN7XIIxNm+QeZwCn9EaJDoJHrd3AnqkKK3d7
+	 pUPyyYOuIL1UrqINriyqyPGKzy+lmHtBPOPNloD+0GgsjlrodtQBsWv6E8Eg4jJ0/qQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145748;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/rA0eWWTWbKVwSc2JboOn+ylnIaoFykWxnvzW2gOyVI=;
-	b=Mj8djXJqtnot2gee5pi9alDiCsUjlffSMV87+/O/kCLIG29UWUhrKe8RzFH7sNLjEeLp
-	 w4nYCa4Ct66KNw9taW8grefV4iyUVbYXxkEMG5KAybSjtxrVpvJ9q4vnqQ+cM22IsX6rT
-	 hgoK+EnOKVu/x5FSVZVMdTaf7EvWBilg4mea8eSgm686iRHUwqzsC+VZJFF+RUqSziKXz
-	 AQHGCrSV/2eoIlPyE38hz5B2yYNF9hK+ScRZ1JEaAFQcRHnzRtQ9tkIqBAiIMton8jkce
-	 pTpED5T9JTuyWItyFe/K1mxx5T3CdOm6eqGl3+9PWLU9EG7EGoz9DKVSXSgwm6J9aHA==
+	bh=zTC198SgXvz+JUxBAN53JVcMTZDWjlnlg7JkjoRDd58=;
+	b=woMXU0XTHcNbBcJDBSG7xcrqG9ZbxkrT2bkSpLDNP7uxK21XcJ5fXLyRxJSbOnBJnBI7
+	 OTpN17zQWoFTSnLg4M2aqCi/D9k0K6Y7LLzkkCQuqU/Ae36ZCQP/A78wrJ6MNDQLmC8Su
+	 6sZbvLaAx9dNb7hR9FssdDQj4ADuNTntulLfcOP6O++lUuJoiTLZkvbighAdLDI9pLD1u
+	 dXlYwf0cE3sVvMgo7znfpY9QC+RFsYbp2HPScLs3kscEG+GWzcf5wa8sfU3INkxoTurPj
+	 d/oTahVe9kLhUc+gqD1bpo7sFPUvEh3PEC8Fji3SfNjMS6HWXHUvddh4EjxKAOIvmkQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuVqJ6sn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otwq4JPe;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98849606A325;
-	Tue,  1 Dec 2026 17:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498E9606A687;
+	Tue,  1 Dec 2026 17:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuVqJ6sn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otwq4JPe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796145742;
-	b=rLlRXLnR/dqum8dvvylQIfug9dvPqLf3Da5b3Lt2w4Mze3m6wJE413LSCEm+EbVzwZpY
-	 R6hRa62mHGyPVLIw4gUgkj++UlKqdMjNlNFmMDVw0W0EIKnNAn5p5hO+skvMoE1kzlyb9
-	 znaM4XabXujlyWlhMxncaZ0hz/47M1j8feBwQiDoH40wfqAJ0lwUgfCzDsCznx2TbpDXS
-	 LKZpTKiUMcB1G8eTfV1j4EVeSQRFitkPJCDZn1DU+OUaXWrrXpOkcJh265w/eCKeoFAdV
-	 OPCNhQ1ChLQgnUdbmLdvA6ZFXz/Kiw6qBO4FJD7zDFh34usGlkLQsJqDyRq2mios8tQ==
+	t=1796145747;
+	b=Fc4Qge2qkYQczLNvdeDjzvZ6wWCGxHvXY5/rtwDIdgibMskYl4Gwr0BTPldBVMM6JHvh
+	 9H5TV6DW2ARleKMSiTtHOB3/qWLYT3NXM+CW4EnI8M/UWOdP3OS9LQI4B3sl799rSJQFl
+	 EK9wbfUNftkGyGkEhwdcH1/E7yapKi5wh6qZTFv+KdLcEW1lC1shOfn8cHvwFLOOHtiBE
+	 TW8rntyGFywiLXp/99PMUjLBCM1v0NtGxyfwo0gbZdDqOvlfWTT0fcIpF+On8VKHJm5Kr
+	 mwwYQ0+DH5uyIjk/L+37rq67Ry3uAB2F29Q/QLxt4N7NUMSmoxaxNsHz0rNxyS2qspg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796145742;
+	c=relaxed/relaxed; t=1796145747;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/rA0eWWTWbKVwSc2JboOn+ylnIaoFykWxnvzW2gOyVI=;
-	b=RGIFaBy6A1RpWOfrdxd2DPJacatF+8V3pCt28Y0sx3iT9sGEdCnzbKETMlho4Hyku5iM
-	 yLOXjhM9z4x/N3XyTvh62G7coPticu2DAxiVIM3HYq1l2R6nJWg6q4873hk7t6gM2czs2
-	 ETCSXvj2o3dJzQKEYhCqDjW/7mItMwHel93PpY3DHJlEfNfZp7ZTpjfItL8jhuQ/URGmH
-	 Ee5KGw0jXNH8Bo1CLgoMomZbzGCoSBwZzn8rCetOlP/P0TmAmhKRHt4PVDXGau3Exfho7
-	 vdKTe6jTMXiKcr0vB/W50E0funuxCnMW0xHhXY4tPLX6uQXcs6vSFHj8MqiogrbMY1g==
+	bh=zTC198SgXvz+JUxBAN53JVcMTZDWjlnlg7JkjoRDd58=;
+	b=fDTPDTDwI+kWOIm/WveT+Wewr+TE2VnrFFwShzqvavAgBimDFAdPYrk64fWBAw2AM1Hp
+	 LpcsFyoDMoc80sJ8UgY/h4P7NXGZOeaGdxAzVZJ0Ub81U4aNStw0ZnW5BFuePpY12T0x8
+	 Kcr4p9/RZqG7fE/SxYYmEoT8Y3M16l38et2ElStZMdTyYeMFZORL0TFz9b3Aa8r9oQA0d
+	 jQ8F73jMSEBe49PAm9jc+FVuvUfE5YIF2pFxZohdgL+N9WT/hVlqsSCe4ruT4o+35bL3v
+	 Iv/ZoRHuUahNgPx+Cwf4VhGoCz/x2DY0ILPYvij/pYJ5Yp5cz1B55JGc2pVaXyEgfAA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32F981F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E9D51F00893;
 	Tue,  1 Dec 2026 17:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145742;
-	bh=/rA0eWWTWbKVwSc2JboOn+ylnIaoFykWxnvzW2gOyVI=;
+	s=k20260515; t=1796145747;
+	bh=zTC198SgXvz+JUxBAN53JVcMTZDWjlnlg7JkjoRDd58=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WuVqJ6snw+q1DorKUZ21M4x591ly52SnJZNNpOxHwP3x6+JYssAkMQAgnYHvQBxpn
-	 ItzNzqs6PPQY/O2s0tC7hmS44DExuXBtwtedLBIRXmSpfn3ci+A1ShTp1oLdqh0q1v
-	 5hIOJiiw2TagEmQxgiwCSsfRSvHdHzwqUf0HwndC/ctmacc5ozHHYQ0PPRpRV4tuqe
-	 o74dnPvSjpUcjVnoITtmCwrIh/FGv0ZzTupYxJ4N8lVb9BCkDHoX6Rw5IQplUKQJ+i
-	 igk7h9bM8rAX4uIMem9Yi8HWvxKUyWgx8jZVa057O63M2KnI6Q5xSFqF0duHhJW2Ei
-	 Fkkzg+rswPLIQ==
+	b=otwq4JPe2f33b2H2vtvkLUDElZAjPghhKBBFelEMMdUANzeveLBvXXVOECje0MqD7
+	 4IbEIIpPXm0R9l6DNPxYs5eAmLUzkqGls5afYjNF6vbnWu9RfgY7sff0uQX3MPzCw0
+	 YZSW40ejSQnG+lgvm2NGyCl4RbNIa/Yrw9tWb2jwb0RvD3mkZbvw1Uuc+lrmikIiRP
+	 NJvc9V7xV15RGYlhgB22MIuyrQk37XHgb5Zhpfwq3/sEkB6J8G57iaOFAVejUmVd2M
+	 nqDCCua0BrJg/pOOZ5YoWsFtZrsR2UWje/0Gv8FHire2OrvhPw+z668Y/fDQ+f4Bwu
+	 3GIaWuOdgqHxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B22B34EEFD;
+	by lkml.kernel.org (Postfix) with ESMTP id 8D0FE4EEFB;
 	Tue,  1 Dec 2026 17:22:16 +0000 (UTC)
 From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
-Date: Tue, 01 Dec 2026 18:22:17 +0100
-Subject: [PATCH v2 2/2] i2c: qcom-cci: Retry a timed-out first message
- after resetting
+Date: Tue, 01 Dec 2026 18:22:16 +0100
+Subject: [PATCH v2 1/2] i2c: qcom-cci: Reset the controller when it resumes
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me>
+Message-Id: <20261201-i2c-qcom-cci-recovery-v2-1-48042f71b624@pm.me>
 References: <20261201-i2c-qcom-cci-recovery-v2-0-48042f71b624@pm.me>
 In-Reply-To: <20261201-i2c-qcom-cci-recovery-v2-0-48042f71b624@pm.me>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -96,11 +95,11 @@ Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
  linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145735; l=3070;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145735; l=2405;
  i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
- bh=AGguM7/vXD1EIGrfhlNVYxPh0c0fB54IEl0nPFBbxds=;
- b=7fXTZqBYgYHqDHKbR0+QKuP9VXJM1lSdu/NXO3mO4ierQZsfSQzmT9hYAZtc6uu6/yfrjNShg
- w5uuwx8PW0+CQWuOs0XcBtQTsIzbrU/E5sShEqmtFSw1NsHBl6Sz331
+ bh=t2+mno+8oWfV1TZzy+vY4LMV8SLYrCJCcjL+6iWEt8A=;
+ b=GTgkh5VmVHIVKBeXBjrSJzVseBEqDoiiBC95C7tVnH1p4JlCo99NUOtJBai+di9l0iUvtwUYa
+ gpZB6/xNhNSBG7x5gyU4+OLi2T6dLa6GojqIc/YlzwBuDWDEa/WL//R
 X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
  pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
 X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
@@ -111,83 +110,60 @@ Content-Transfer-Encoding: 7bit
 
 From: Birk Skyum <birk.skyum@pm.me>
 
-With the 1 s runtime autosuspend delay, the CCI controller stays clocked
-across any target power cycle shorter than a second, so
-cci_resume_runtime() does not run in between and the first transfer
-after the target powers back on stalls until cci_run_queue() times out
-after 100 ms and resets the controller.
+A CCI master can stop starting transfers after a target on its bus was
+powered down and up again while the controller kept its clocks running.
+The next transfer's queue then stays on its first command, neither
+CCI_IRQ_STATUS_0 nor the queue's report status changes, and
+cci_run_queue() times out after 100 ms ("master 1 queue 0 timeout").
+Only the controller reset in that error path, or the controller's power
+domain collapsing while it is runtime suspended, brings it back.
 
-Return -EIO from cci_run_queue() if the recovery cci_reset() itself
-fails, and retry the first message of an i2c_transfer() once in
-cci_xfer() when it returns -ETIMEDOUT. Restricting the retry to the
-first message avoids re-running a partial multi-message transaction
-after a controller reset while recovering cleanly from the stuck-master
-stall without altering autosuspend timing.
+On the Lenovo Yoga Slim 7x (X1E80100) the OV02C10 front camera is
+powered down whenever it stops streaming, and the unpowered sensor
+holds SCL and SDA low (both read low at the TLMM pins with internal
+pull-ups enabled while the sensor is off, and both read high again once
+it is powered back on). The queue registers at the timeout show the
+stuck first command (CUR_CMD 0x08010339, a write of 03 01 08) with the
+bus timing registers intact and no error or halt interrupt before it.
 
-On the Lenovo Yoga Slim 7x (X1E80100) running Linux 7.3 with SCL
-stretching enabled and the 1 s autosuspend delay unchanged, restarting
-the OV02C10 camera with v4l2-ctl across 120 cycles (20 cycles each
-after 0.05, 0.1, 0.2, 0.5, 1, and 2 s pauses) succeeded in 120 of 120
-runs (91 hit the initial stall and every retry went through).
+cci_resume_runtime() only programs the interrupt mask and bus timings
+via cci_init(), so a controller that was runtime suspended without its
+power domain collapsing keeps the stuck state. With the camera's
+TITAN_TOP GDSC held on and the controller suspended between camera
+starts, 3 of 40 starts failed this way; with a reset on resume, 0 of 40
+failed.
+
+Reset the controller unconditionally in cci_resume_runtime(), which also
+re-runs cci_init(), and disable the clocks if the reset fails.
 
 Signed-off-by: Birk Skyum <birk.skyum@pm.me>
 ---
- drivers/i2c/busses/i2c-qcom-cci.c | 28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+ drivers/i2c/busses/i2c-qcom-cci.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-index fff817408..d308798d2 100644
+index 76a5dedf6..fff817408 100644
 --- a/drivers/i2c/busses/i2c-qcom-cci.c
 +++ b/drivers/i2c/busses/i2c-qcom-cci.c
-@@ -403,7 +403,8 @@ static int cci_run_queue(struct cci *cci, u8 master, u8 queue)
- 					 CCI_TIMEOUT)) {
- 		dev_err(cci->dev, "master %d queue %d timeout\n",
- 			master, queue);
--		cci_reset(cci);
-+		if (cci_reset(cci))
-+			return -EIO;
- 		return -ETIMEDOUT;
- 	}
+@@ -651,7 +651,17 @@ static int __maybe_unused cci_resume_runtime(struct device *dev)
+ 	if (ret)
+ 		return ret;
  
-@@ -518,6 +519,15 @@ static int cci_i2c_write(struct cci *cci, u16 master,
- 	return cci_run_queue(cci, master, queue);
+-	return cci_init(cci);
++	/*
++	 * A master can stop starting transfers after a target was powered
++	 * down and up again while the controller ran, and keeps that state
++	 * over a runtime suspend unless the power domain collapsed. Reset
++	 * the controller unconditionally on resume.
++	 */
++	ret = cci_reset(cci);
++	if (ret)
++		cci_disable_clocks(cci);
++
++	return ret;
  }
  
-+static int cci_xfer_msg(struct cci *cci, u16 master, struct i2c_msg *msg)
-+{
-+	if (msg->flags & I2C_M_RD)
-+		return cci_i2c_read(cci, master, msg->addr, msg->buf,
-+				    msg->len);
-+
-+	return cci_i2c_write(cci, master, msg->addr, msg->buf, msg->len);
-+}
-+
- static int cci_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
- {
- 	struct cci_master *cci_master = i2c_get_adapdata(adap);
-@@ -529,14 +539,14 @@ static int cci_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[], int num)
- 		goto err;
- 
- 	for (i = 0; i < num; i++) {
--		if (msgs[i].flags & I2C_M_RD)
--			ret = cci_i2c_read(cci, cci_master->master,
--					   msgs[i].addr, msgs[i].buf,
--					   msgs[i].len);
--		else
--			ret = cci_i2c_write(cci, cci_master->master,
--					    msgs[i].addr, msgs[i].buf,
--					    msgs[i].len);
-+		ret = cci_xfer_msg(cci, cci_master->master, &msgs[i]);
-+		/*
-+		 * A master can stall on the first transfer after a target was
-+		 * powered down while CCI stayed clocked. cci_run_queue() has
-+		 * already reset the controller on -ETIMEDOUT, so retry once.
-+		 */
-+		if (ret == -ETIMEDOUT && i == 0)
-+			ret = cci_xfer_msg(cci, cci_master->master, &msgs[i]);
- 
- 		if (ret < 0)
- 			break;
+ static const struct dev_pm_ops qcom_cci_pm = {
 
 -- 
 2.56.0
