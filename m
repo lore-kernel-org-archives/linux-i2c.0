@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071628;
-	b=nikKSnPYErf75qvkhbiXwuRkmfIdK7n+Ro7zUKyCgqpLUzv1lW9UWiaqasWsuUUaGBc4
-	 Dhx1nCFZatdGEqBkfJJj0zWTywZ66QBpEvjp+wpnpJHLNwzG7ic+JkUwuwdbMALGtdEXY
-	 ew9oNFn0XAdGuy9VB6XDMvraYPtAO/l4F1Hfc59cd+YV3jsEbFRwED+nk65sxP1sZKTGr
-	 6Pi6kPYcJfbMr1avRxFbzNCWhc/31ZxPqAAqccyLVUuw7mN1y5LEPfeKHCUiNliv0kyd4
-	 AfIuEvdq5fLQJE+SLa0h5NBPgRxmfLL4nytEwDvS92UIzgMUEfJeilo8z6hWOmCIXkw==
+	t=1796087777;
+	b=IssZakvoQsssKXGUPJjNIAvw86vR+pSFm2loI1MvthCA6/yevxPUr89PHq3QIIzzJFfq
+	 Di0acMGyTjHVpdWCqJUp3HrYEhC3sxF/yBn4nlbkYvQOGaKOzrDY+u5lelzc6x/M17hNz
+	 aus2QXD7ppm0oVTlZtGiIPRa8/DuFMY4QnZy369/PU5OPlATFzPpCC0R1L5M+Bocr1LXV
+	 7mUsLLgE474mGTrQIrnB+l1DG2Zo41PkToMie4du/cXIShsqp+PRPik/apCvYDdu6H+p7
+	 QeJZDmYo/lhskaUyxHtlD3pDLD7xlfkWc/k0dO7QUt6A5C236q8tOm+yF+pofv4TtmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071628;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
-	b=3nCrB1sOX/V0zwyuqOWS8IX+BSs2Zt+jh8UPauuZZveyymivJgdvpbSYetOCz0JAABIk
-	 XV8h1BDJphwL0Z5zirlD1Fb/yDYxjVQ7i3I4345VOqSI8nE22pmX1CEozPaNSUj8XfNjm
-	 kOzW4bMOSaB/VPAXxAcis7GUEkUQtKT9x1rleZh7KVjVPnb8pTc77AMGJ5zdCaKTNvCJj
-	 s4OU17/ejZjCckFosvj7i2Sv9LJxXyBzkEWkSLC1eSfVcQSr0sNVl4lpv3/D4Vnskb1NE
-	 bqc3UcqD7gO9xsbMfrqNhUKUjR9xCdNmswZ79wFomh/2bNux7ZvY9Y0Sz9uBb039adg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087777;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DpUvfBzORqDPTsKfPrt7KRIBFTVEVba6ms8Bpj3QsqU=;
+	b=5D50pibF8NsE7p6DSWfAPLs/ksU7vjCY0aZLwnH6//x8DnOK6Yx2AIpnBv1SkUHcYra4
+	 mJVXe6LZRiR9G6+529PzbU0LJQw8ruzUPaYUiKCc9Wr4voc+MhDpXX9+nqHy6Fh+T8/+v
+	 EJ/7hIcqplxyr4VqLD54BGkaIPAYQIZnc9rJ0c9R8nYPobeIqQGfh2nG2OMx7sJs6vWYc
+	 vqwO3M7ABLvb7vgM27hJEqRHuxo2Vldz8Ve2+GNN/GOVohw8+xy/7W03htE0Z6bf9entd
+	 kVDJL18Z1g2sIIqTeVdDVjo/7WbjU7HsPHoGasWqmyU7RA/s5McpdZklAfC3R6AMTDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGFHcCx;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=myth5.com;
+	spf=pass smtp.mailfrom=myth5.com;
+	arc=none smtp.remote-ip=115.124.28.57
+Received: from out28-57.mail.aliyun.com (out28-57.mail.aliyun.com [115.124.28.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88557606A320
-	for <linux-i2c@vger.kernel.org>; Mon, 30 Nov 2026 20:47:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88557606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGFHcCx
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-49d05d51553so75898785e9.2
-        for <linux-i2c@vger.kernel.org>; Mon, 30 Nov 2026 12:47:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796071627; x=1796676427; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
-        b=wOGFHcCx77EdHBTeRjmNP6hSRKrVayXErZC+RaFWtp8PooqQhKF7bjJG+G7zcCdkej
-         0uFICZZqWDtMeuh19yBGf4V/QeeX3ib48iFR7rAM4m1SMaA8hXLG2gliG+AK/TL9D25g
-         e48mvo6e/YGAe3Lg48/XL4FWWKR9F5RoGLqLmjq9sNao2XT8J70sMrvBokxcyV5FXl4P
-         RirL6RPoaG2La7p3YSWhqdN3G++qenjIhjvcuLgHh4AALIc7pRUd5f0nrBg7FK3UEzg0
-         gpWZuINYiNnw3LfDOIPF4IAfpqfm+mzmP8cxiqSaa9Ky4m8IOcmNo2GaAXHOJbg1nRdN
-         uP4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796071627; x=1796676427;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
-        b=Fm3ZFoex+8sbLM4+H8wOEe6TyCFk8eB7pVFPPhunXoou+ac3YouvBYbMTT/+zYPsSv
-         FLOr2/qLU4d5xo9Vx9T0emSE4H670UoIRALySVGKoauROeRG0jNSVfS/yQZVNxy0q2p+
-         4CAFkn9UrBjmm+GA6p/urMJXv5N1hP4CyjpPqT9+Jc8ITpSv5ZzZoEnpYWBH8m5aafKD
-         Vv+Fhy/kN6Dmgxj2ttRdEiRMS1zDPJkFIGLAH7boSGbCFAUgJSBF0+/Jng0LElIcpLeA
-         fMT+a05mbbnPtU6tAw/aP0v0j2wq92y9WKl139VB8Cf/yzP924kYgkNZtZPiGNGpZMUj
-         H3+A==
-X-Forwarded-Encrypted: i=1; AL+hErEYtF/L4JfMj1vXNPlGstbFrjmd9SHZ/xCcJympKHqiOtsRh/j66QgfcJEUJfzZJPVSFresoNjF5Kg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//TQLR4mWtq0S1ptnZXL9iC6GgdgcMjVYV8H1KMRk6DbAE7U96
-	9aARKWlZZA6ZPaHs92NcJr+xiMGEpIxYixLP/1gR3Mv5ujQbYNuFQQdM
-X-Gm-Gg: AZFdTZdzDTzBx7HHrIHzIqQ6gTDG0RbpObhOP8aoDjEnVFH/4iok1mDqeaBghscLdxS
-	tr0HTv2FO5rURIcxaGTSpWlwBX3VQy3h6wW9Kytb+pCcrMDfGJDuvn//2jRSka4YqWxTHwXBrus
-	6LHw95HWelEo/5hR2GVyoXtClJuXRg0Wnrf+1iigyiS4EKNztAyxKmES9ZYu3AYVR6yk4pm4AB7
-	IXfp/961mY67R/1cHYs3Sf5dIjsGiM5x4KKkXLp0h0/a5icsE4q1TecrJ1ilhz0S0JbTEZLPZtx
-	HB+NaOxQsETx3qbTUwT6BvBSkGvMbHkGXyuA/TfnoqM0dWsLIzi3WPiCzMfbOCf+ao0PMuxEORo
-	wDUS06tSuoLfcL8K+0m060uUsv/IwcDIboXQRv1TbraDGhNLMb0rwstMGgiEZWgu9HEvavIgvUH
-	zzPz26a/GFkE1d2w55tXDVffTfEO0qALcteoH/8az/Xksj4HH3Lf18tt5hOGWG0ce0n1wLGWoTF
-	oCE5GCgdttfEsNkVucTMDoCOiQZyT/m3E0jkNnpNgokrblrwqjC2WCiymJKUhKsLTZDkqmIBkIN
-	95ClQ65So5gljpgu9AYdyfoebiAxW4DFgkGwZk0fqHnwTWaY/A==
-X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr751771175e9.24.1796071626806;
-        Mon, 30 Nov 2026 12:47:06 -0800 (PST)
-Received: from m2.. ([37.142.159.181])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm890252395e9.12.2026.11.30.12.47.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:47:06 -0800 (PST)
-From: Michael Zaidman <michael.zaidman@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Michael Zaidman <michael.zaidman@gmail.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
-	Germain Hebert <germain.hebert@ca.abb.com>,
-	Christina Quast <contact@christina-quast.de>,
-	Rio Liu <rio@r26.me>,
-	Bruno Giacomazzi <brunoceg1@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D53606A693;
+	Tue,  1 Dec 2026 01:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D53606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=myth5.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=myth5.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07566693|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.0194628-0.0232421-0.957295;FP=12537879240380002531|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=myth5@myth5.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kDfc2pi_1796087758;
+Received: from precision-5560(mailfrom:myth5@myth5.com fp:SMTPD_---.kDfc2pi_1796087758 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 09:16:05 +0800
+From: "fangzhong.zhou" <myth5@myth5.com>
+To: pmenzel@molgen.mpg.de
+Cc: "fangzhong . zhou" <myth5@myth5.com>,
+	mika.westerberg@linux.intel.com,
+	Mika Westerberg <westeri@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Dell.Client.Kernel@dell.com,
 	linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-Date: Mon, 30 Nov 2026 22:46:55 +0200
-Message-ID: <20261130204656.8744-1-michael.zaidman@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
-References: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision  5560 and XPS 15 9510
+Date: Tue,  1 Dec 2026 09:15:33 +0800
+Message-ID: <20261201011549.34846-1-myth5@myth5.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <7dac94da-c783-4a17-b0de-32b3bf257cf3@molgen.mpg.de>
+References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>  <20261120071924.GI229695@black.igk.intel.com>  <20261127021203.35477-1-myth5@myth5.com> <7dac94da-c783-4a17-b0de-32b3bf257cf3@molgen.mpg.de>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -111,102 +61,94 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Linus,
-
-On Mon, Nov 30, 2026 at 12:15:36AM +0100, Linus Walleij wrote:
-> > +/* Multi-function pin functions */
-> > +enum {
-> > +       FT260_MFPIN_GPIO                = 0x00,
-> > +       FT260_MFPIN_SUSPOUT             = 0x01,
-> [...]
+On Fri, 27 Nov 2026 10:45:25 +0100, Paul Menzel <pmenzel@molgen.mpg.de> wrote:
+> Dear Fangzhong,
 >
-> This is clearly pin multiplexing, by the textbook.
-
-Yes. These are the values of the FT260 HID reports that select the
-function of the pins GPIO2, GPIOA and GPIOG.
-
-> > +FT260_SSTAT_ATTR_SHOW(gpio2_func);
-> > +FT260_BYTE_ATTR_STORE(gpio2_func, ft260_set_gpio2_func_report,
-> > +                     FT260_SELECT_GPIO2_FUNC, ft260_gpio_en_update);
-> > +static DEVICE_ATTR_RW(gpio2_func);
-> [...]
 >
-> Is this a custom sysfs to expose and set pin multiplexing?
-
-Yes, for four files. gpio2_func, gpioa_func and gpiog_func select the
-function of these three pins. uart_dcd_ri switches GPIO4 and GPIO5
-between GPIO and the UART DCD and RI lines.
-
-The other files in the hunk, i2c_enable, uart_mode, clock_ctl and
-clock, are in mainline since v5.13. The patch only adds a callback
-argument to their store macro. For i2c_enable and uart_mode, the
-callback updates the mask of the GPIO lines.
-
-> I think this hacking needs to stop.
+> Am 27.11.26 um 03:11 schrieb fangzhong.zhou:
+> > On Fri, 20 Nov 2026 08:19:24 +0100, Mika Westerberg wrote:
 >
-> This driver needs to be using proper pin control.
+> >> On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
+>>>> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
+>>>> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
+>>>> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
+>>>> not identify a touchpad model. Dell uses it for touchpads from different
+>>>> vendors:
+>>>>
+>>>>      System                Touchpad
+>>>>      Dell Precision 5560   ELAN 04F3:311C
+>>>>      Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
+>>>>      Dell XPS 13 9310      Synaptics 06CB:CDE6
+>>>>
+>>>> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
+>>>> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
+>>>> specifies 400 kHz, and Linux logs:
+>>>>
+>>>>      i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-working I2C bus speed 400000, forcing it to 100000
+>>>>
+>>>> The touchpad scans every 7.1 ms (scan time field in the input report), and
+>>>> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
+>>>> transfers for 30 seconds of moving a finger on the touchpad shows:
+>>>>
+>>>>                               100 kHz   400 kHz
+>>>>      read time (median)        7.3 ms    2.5 ms
+>>>>      bus busy                   87 %      36 %
+>>>>      reports per second          111       140
+>>>>      frames lost                18.6 %     0 %
+>>>>
+>>>> At 100 kHz the host cannot keep up with the touchpad, and every fifth frame
+>>>> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
+>>>>
+>>>> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 9510
+>>>> by pointing the entry's driver_data to a DMI table, which can be used to
+>>>> restrict other entries in the same way.
+>>>
+>>> Yeah, we should really figure out how this works in Windows. I'm sure they
+>>> don't have such a quirk list so maybe it's up to the vendor specific
+>>> drivers to "tune" the bus to their needs whereas in Linux we obey the ACPI
+>>> description.
+>>>
+>>>> Tested on the Dell XPS 13 9310.
+>>>>
+>>>> - The `[Firmware Bug] … forcing it to 100000` line is gone from dmesg.
+>>>> - Re-probed the touchpad’s I²C controller with debug output on, and it
+>>>>    reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
+>>>>    under hid-multitouch.
+>>>>
+>>>> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
+>>>> Link: https://bugzilla.kernel.org/show_bug.cgi?id=214597
+>>>> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+>>>> Cc: Dell.Client.Kernel@dell.com
+>>>> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+>>>
+>>> Acked-by: Mika Westerberg (Intel) <westeri@kernel.org>
+>> 
+>> From my subsequent testing, the cursor lag issue still appears when the
+>> laptop is under high load or any other reasons, so my earlier patch did
+>> not fully resolve the problem.
+>> 
+>> I then replaced the original touchpad with a brand-new unit. After more
+>> than one and a half months of continuous testing, the cursor lag has not
+>> reappeared.
+>> 
+>> I will keep testing to confirm whether the issue is completely gone.
 >
-> If I was doing this I would spawn a new platform device,
-> figure out some transport mechanism and create a new
-> combined pin control and GPIO driver in drivers/pinctrl/* for this.
+> Thank you for your update. Do you know, what is different exactly in the 
+> brand-new unit? Revision or firmware?
+>
+> And just to be sure, you indeed have an ELAN touchpad, right?
+>
+>
+> Kind regards,
+>
+> Paul
 
-This fits the MFD split that we discussed in the v1 thread, with the
-pin control and GPIO driver as one child device. There I wrote that I
-would land the current driver first, and do the MFD split as its own
-series once this one is in the tree [1]. I keep that plan.
+Bad news.
 
-> 1. Do what I did in
->   commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
->   "HID: mcp2221: Add module parameter to enfoce GPIO mode"
->   and control the mode with a module parameters instead
->   of custom sysfs files.
+After I replaced with a brand-new unit, could not get revision or firmware 
+information through fwupd, but the old could.
 
-For the FT260 this removes functions that the files have now:
-
-- A parameter like gpio_mode_enforce has one value for all FT260
-  chips in the system. The sysfs files set each chip on its own.
-- It can only switch a pin to GPIO. The three pins have more
-  functions: GPIOA can be TX_ACTIVE or TX_LED, GPIO2 can be
-  SUSPOUT_N, SUSPOUT or PWREN_N, and GPIOG can be BCD_DET, RX_LED or
-  PWREN_N. To select one of these, the user would have to program
-  the eFUSE or an EEPROM with the FTDI tool FT_PROG.
-
-The out-of-tree driver has had the three *_func files since December
-2022, and uart_dcd_ri since March 2024.
-
-> 2. Bite the bullet and implement some standardized
->   sysfs ABI for pin control for selected groups and functions
->   of a pin controller from userspace. No custom stuff.
->   This to be done after moving the driver over to
->   drivers/pinctrl.
-
-Documentation/driver-api/pin-control.rst describes no such interface.
-For userspace it has only the debugfs file pinmux-select. As you say,
-this work comes after the move to drivers/pinctrl, so it belongs to
-the MFD series.
-
-For v5 I propose this:
-
-- Patch 3 adds the gpiochip without the four files. The gpiochip uses
-  the pin functions that the chip reports at probe.
-- The four files move to a separate patch at the end of the series,
-  with an entry in Documentation/ABI/testing/. No other patch
-  depends on it.
-
-Without that patch the driver loses functions that users of the
-out-of-tree driver have today. With the chip defaults, GPIO2, GPIOA
-and GPIOG are not GPIO lines, and the driver gives no other way to
-make them GPIO lines. For example, in [2] a user writes 0 to
-gpio2_func to get GPIO2 as a GPIO line.
-
-Jiri, Benjamin, the separate patch lets you decide on it apart from
-the rest of the series. When the MFD series moves the pins to a pin
-control driver, the files go to Documentation/ABI/obsolete/.
-
-[1] https://lore.kernel.org/all/20260926183136.25146-1-michael.zaidman@gmail.com/
-[2] https://github.com/MichaelZaidman/hid-ft260/issues/9
-
-Thanks,
-Michael
+Yes, it's a brand-new ELAN touchpad.
