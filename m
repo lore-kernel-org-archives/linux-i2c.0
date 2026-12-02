@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198537;
-	b=wsBwIlYqesMPBR6qpGAmvmcibwuN/v9cjJZsLpCnD2UV3GMj2vOpww4jBKclAks2F83c
-	 RB24KMpMc3vpFnDDl2AHogFvcBLezPL50slEqFeMqmRrbebJ5Z5XajiQTYdlI6P+6CGQU
-	 IS3/0/bFAJwazS/dkEzD8w3abTn/vNvji6YlZqNlBIh5hPdAyFA1uY//z17SBr5/TPPLm
-	 Yt4+N6BZ6n0Q4clRfZPSnGOJofAjZKhthWusK1ngavPWzd85gB6eNyTJsRUuBWzu0IrhE
-	 x0tOed9XDxEheooRnm+WGHya4sqHWtBDeco+3ECQ8Y4w/xo0nvxKzMTs+B2J2TEKt4Q==
+	t=1796204622;
+	b=FC0QNydTcsrCcIejkNEmyirX7gr2hqMukxqHCSbIcmmWJxG1GX9FZcJhm7zTl3Sk/8Ul
+	 2JFoLvv1jJegANomVfp1WDAeIk5bD8uh+KD2QvScvQEkTAogHnIWBGI+SFZSy61vhSis3
+	 Y4hOs5PUoeS5Fkc2R+bu5a5AGfi+jnammkLGxlsr/Qd/0bLbtzl+XaZQmv6f5ku5t0oqd
+	 KqhCKR3JSe4Z5m9dlmoJ5QZA38D+LPS8tkSgoItxabW7+TXSC2nZlz3jk2vTYUQUfXOSc
+	 zgN1/eFvfGq8OYSgww5X6/MgRDuMAX2FM4yJy/J8IvGA8Via3YxKSnZ7r4asGCIVMlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198537;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ser7kFUjYBhJmXDIMFe6/zJCoLo/Us+AvmWb9ELohvA=;
-	b=iwl5Zzi5CCezSS+yQF0zLEbE0NqwrYWQrlLwQ53+6BQRIjNJywPg1i01gaojhoOdbtCu
-	 6S+F4dWBxFKWtf1Yjh46pAyMGWaVzwDXJ33n9ULtElxRbGDkX2gvh00N9jgkSSe9NkT4u
-	 ncSi5GU2Q9uDfYUgPBclNFOW835n2jSwnHXTgFDpSQwNctnbLsoHR+1VPhNPtmhL6Uj1z
-	 ULh5Ran4PQ15HZpSNYL0UPUOzqXcCnXAS7vWXpe88tCMktxPzFveM3mWf/6atHNf//nm+
-	 fUZ9dVYZ/VJ0Wfsf5T+TRmFGv2IyFoWPMeEygW8nWiT8x0rgjpPBvZCgEet0Tdc/bYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204622;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=R05HnqT3r9eP7lfk1GCdHx/Z910cns06cbJnkzdGGDE=;
+	b=4qP4/Gzwjz2Shx6/wHT4oWOdkfDfnGSPfSlmQPZlOfeURX4w3PKZMWDPxjsPmmexQB8T
+	 fib0aE26aOMRvakNU2tpGFjeQTSaVX0TbOWQS0cp/2YuQAyOTAuodX/4pWiPb+FCGq+2Z
+	 W2s8NzV+aGO70LlVSeY120+vRxV4WSIpddp58Gga0nHHDsk8ugr3bggT85SQbzBqzUH7t
+	 0ROA+Wa9M/OXSncfegaMlXFmhBIhIjQdKkP21qZRhstYQ73mrRf2mwXExZFr5FqCnkz2K
+	 Kz0Os9a91l3jE4gjWPRLxCPkK2+XpVn9wPSz+revtXdKAiB0OUaAJVLRN1ufzDlQKCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=b6mbS5ta;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cwjpBkEz;
+	arc=none smtp.remote-ip=95.215.58.246
+Received: from mta1.migadu.com (out-246.mta1.migadu.com [95.215.58.246])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D710606A322
-	for <linux-i2c@vger.kernel.org>; Wed,  2 Dec 2026 08:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D710606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75EE8606A322
+	for <linux-i2c@vger.kernel.org>; Wed,  2 Dec 2026 09:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75EE8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=b6mbS5ta
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=Ser7
-	kFUjYBhJmXDIMFe6/zJCoLo/Us+AvmWb9ELohvA=; b=b6mbS5tacHs+4MtrnyTy
-	pndzFegMAJW6mLlyVSH5InE9lbQbR+1M7CpQ1ROXeTa820nWoBsDdIwhmN9xfOTz
-	SimjtJvbAXwQ3VFR5D/48SqRes3zEuP1bealDYzFQyeMLt1vWd9L+42cTcZ3iBVy
-	j7xkzJHKRHm3K6HyOgtJdknusVlZOjjyesvdajU9d9cx86sTjMy56YeoSk/cyrRf
-	kwW3HlMYpTHDjLwjWGn0ghnLG4LpQDlYGhCG0fQVTUrgV9GZ6fHKxaaLI9hefU1t
-	YikJzUFpkz0FEYxRBcqsCzKAUQxqRo927jbQto5oQ+YMenr/lGjgvJ3/pytgPWts
-	Dw==
-Received: (qmail 643810 invoked from network); 2 Dec 2026 09:02:11 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 09:02:11 +0100
-X-UD-Smtp-Session: l3s3148p1@bc9nD6Jh6rQujnvT
-Date: Wed, 2 Dec 2026 09:02:11 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Doug Berger <opendmb@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Lee Jones <lee@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>, brgl@kernel.org,
-	driver-core@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
-	iommu@lists.linux.dev, netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH 2/8] i2c: pxa-pci: use platform_device_set_fwnode()
-Message-ID: <aw_Qg_UBqjKAygvE@ninjato>
-References: <20260720-pdev-set-fwnode-instead-of-of-node-v1-0-2dee93f42c54@oss.qualcomm.com>
- <20260720-pdev-set-fwnode-instead-of-of-node-v1-2-2dee93f42c54@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cwjpBkEz
+X-Envelope-To: linux-i2c@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DUwkSwTgErnIGUk4ZtmaHWQjrIrN85jLKsuJh7xweOo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796204619; v=1; x=1796809419;
+ b=cwjpBkEzB9UgbMmaztO3NBooJrX7Mw1F2N5MQs5N/pcuHfPngDXbLnrst0NWKiZp2+4ZvbaR
+ dVr8xtnJdm+lWsdv0x5p/489bQ5UdKeUm8zwOCcPnJoaXGQcYVqss+EgCm5IAxMsDKYG/meH/rO
+ OYEq5A+ufpwqi7uACgUZFJ3M=
+X-Envelope-To: linux-i2c@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3dc17fac8ff2e81e;
+	Wed, 02 Dec 2026 09:43:39 +0000
+X-Mizu-Trace-ID: 3dc17fac8ff2e81e
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Date: Wed, 02 Dec 2026 17:43:21 +0800
+Subject: [PATCH v2] i2c: add subsys_i2c_driver() macro
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -92,16 +59,69 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260720-pdev-set-fwnode-instead-of-of-node-v1-2-2dee93f42c54@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-add-i2c-subsys-mfd-v2-1-56f2cb2ac752@nxp.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NOw7CMBAFrxJtzSLbghBRcQ+Uwl+yRezIC1aiy
+ HfH5ACUM9KbtwP7TJ7h3u2QfSGmFBuoUwd20vHlkVxjUEL1UgmJ2jkkZZE/hjfGOThs3jpzDf2
+ gJbThkn2g9Yg+x8YT8Tvl7fgo8mf/5opEgf5mpDMXMWgTHnFdzjbNMNZav9VlAj+yAAAA
+X-Change-ID: 20261201-add-i2c-subsys-mfd-120cdb5f68a1
+To: Andi Shyti <andi.shyti@kernel.org>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, Lee Jones <lee@kernel.org>
+Cc: linux-i2c@vger.kernel.org, mfd@lists.linux.dev, 
+ Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.14.3
 
-On Mon, Jul 20, 2026 at 11:24:49AM +0200, Bartosz Golaszewski wrote:
-> Prefer the higher-level platform_device_set_fwnode() over the
-> OF-specific platform_device_set_of_node() for dynamically allocated
-> platform devices.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Peng Fan <peng.fan@nxp.com>
 
-Applied to my for-andi branch, thanks!
+Add subsys_i2c_driver() so that I2C drivers registered at the
+subsys_initcall() level can avoid the open-coded init/exit boilerplate.
+It replaces subsys_initcall() plus module_exit() and is a parallel of
+module_i2c_driver() with the init call promoted to subsys_initcall() when
+built in.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+Changes in v2:
+- Drop subsys_i2c_driver_probe.
+- I drop the mfd patch in this version, and shrink the To/Cc list.
+  will repost mfd after this patch land in upstream. And I will also
+  convert other subsystem drivers to use this new helper later.
+- Link to v1: https://lore.kernel.org/r/20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com
+---
+ include/linux/i2c.h | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/include/linux/i2c.h b/include/linux/i2c.h
+index 6a847fc88d25..c583fd1ab691 100644
+--- a/include/linux/i2c.h
++++ b/include/linux/i2c.h
+@@ -1020,6 +1020,19 @@ int i2c_handle_smbus_host_notify(struct i2c_adapter *adap, unsigned short addr);
+ #define builtin_i2c_driver(__i2c_driver) \
+ 	builtin_driver(__i2c_driver, i2c_add_driver)
+ 
++/**
++ * subsys_i2c_driver() - Helper macro for registering an I2C driver
++ * @__i2c_driver: i2c_driver struct
++ *
++ * Helper macro for I2C drivers which do not do anything special in their
++ * init/exit and need to be registered earlier, at subsys_initcall() level,
++ * when built in. This eliminates a lot of boilerplate. Each driver may only
++ * use this macro once, and calling it replaces subsys_initcall() and
++ * module_exit().
++ */
++#define subsys_i2c_driver(__i2c_driver) \
++	subsys_driver(__i2c_driver, i2c_add_driver, i2c_del_driver)
++
+ /* must call put_device() when done with returned i2c_client device */
+ struct i2c_client *i2c_find_device_by_fwnode(struct fwnode_handle *fwnode);
+ 
+
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261201-add-i2c-subsys-mfd-120cdb5f68a1
+
+Best regards,
+-- 
+Peng Fan <peng.fan@nxp.com>
 
