@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166324;
-	b=WT2qCJEaFmMeGrfr24PZfjKhdxwhxTxzczGxUnI6mUVLvSignAVr5xQJuXAuNPRTHKso
-	 hMtICCS4HSWt6jK6bz4IvHQkfi/rXPBBIzlWbVzLehg/ak7+Fqao74vyYNUHNX6AVkC77
-	 KIafCeri5xUPvtsPV6QC7eLxHjvRBevKmQhy9obzAj8u3ro49ynOnKfN1BVrnz3GYrhfD
-	 oJSa5pmubZcHWh3tWi4svrMa4B5Vgs9RUD/WOOmD1rthFzxFF5umpkRbFtf4pG/amZJUz
-	 foeBXijQ3mXjWSbPAxctfipQpjUOAShLKHXRuD1QbZVZEvgBnorHdHv49TIzPNdscYQ==
+	t=1796170603;
+	b=elB9Kjl8xFYtRgCrsG0oE/Y1da/SC8GRXVJMxYueD8qZGADSKupJp/Zf63MpD9Hrvflk
+	 NA2TrrG1kAqQ+roWwEHxqjhzoVu7TVlB4rii3XWIX9jvquZm99Snrht+0Gnpv914xXyJG
+	 U8VMobfusyn71ojIPHFE9t5iVwUa8+xDKDYJGKSfa9ysGp96agHWz6S4mgkPewA0q0B9J
+	 DLCfqZ7/TgbpWvEW5iH+J72olJvL7Rnz+c41jl/TEYUb9KMyqNvwmDNvaPXjt6CMxPqPp
+	 s6Vn9ppTpwILY+aLWTAx//f3u4jervEP8kKnKJktnNgOWXBkLjCCNJWnlw5VPIne+2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166324;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HcW/2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=;
-	b=gctQDqOQWoYUGGcex5SQC2lqPvyG78uVlinnvHkp5EiM2keCQV2902tEZmzBovGg6rYb
-	 RZtKwHbeW5ldfLcbq6+14FCLipgFrVVXuF5OuG0o9GOUkAZ3S6iTZfRS7h1gQ14zd0+tP
-	 ieLEE5fN+1AEBBHswYBDE9g6nyPiJuWueAmwUg5R3kzSbdItBdEYfQpNGvglqUmcHeSYn
-	 CnmAD24TCfwk+rhSQS5Ythz5EJdWYkvupskQL+8IofQsGKOpuUKFX/9PKqH2GptFI1Kvs
-	 l6cObcHwT4PfUS4gWBu45KWmyFvofS/1bFSO/Qbkn4mXvtSnhaYcvq9+1c/s98XHTMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170603;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wk58crcmJxpOYMaAFgVyn8AUq3VRwetKZFsXD5m3OwI=;
+	b=cpyI3+ULIGMm/6T7jul6PnR0aq8kGtr5FQPi8XW2hhzrCQRyJXIHQpQVvzLGCT4rQNun
+	 iAnI8OG+rIqv5INE053Wrd7Ws7wBkUvjNigfDOnLjntJIRZ6GJ1jfNNP7wb1wV+X6pa+v
+	 7lexPDn/D/8IEhhJDEjbIUJPUYE51vNxDpxsVFQvQgWgCRb3vUtCXPROF6SYgZ/pDdw/2
+	 Cku5rZGW4FYBKRCEULmXBeij0oV03/yBDnGkaSuRlqzjMVGgAPlKYyBfyETPOHdADZjvw
+	 Tqhqm3S3DSucVAZzbVfLXtgUpB3nrgbM5HOh4XDWYvAQqA++ORnz2OjAJ9V5K2FGYAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Myr5JBc0;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAyMtEF0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A755606A323
-	for <linux-i2c@vger.kernel.org>; Tue,  1 Dec 2026 23:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A755606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FBC606A322;
+	Wed,  2 Dec 2026 00:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Myr5JBc0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=HcW/
-	2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=; b=Myr5JBc0Kk/mXD9F8WLA
-	uA/uJAZdFnFNk2WHQ9v6K+iqqT1KLcP+pcc94VM/K/qw3IpI5HF0/uf9PmecKDjf
-	dqRF9vr1MgEAGihg0VYD/cLtwjH5+XdgcOgKQNjjB0bdhDhE5YUp98urro8anPsD
-	3/TNlJy4ErHUaE7MEEYCxND5J0pEgGlqmVmpPaDS4wLg27kjyTQaISo4oDE+5Rzg
-	nyN+d/NGo95luViv1kOF/jt5A6n4vX5FqUPtaheyCGRjpCRTut1HSG0QJZwahVuy
-	OWT+QRcNpXZExaaPiJ2EifJaJqeoVwVGrj2EkG9jSM8vKPgMYfOWasZHAqaetLJR
-	Yg==
-Received: (qmail 486242 invoked from network); 2 Dec 2026 00:05:20 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 00:05:20 +0100
-X-UD-Smtp-Session: l3s3148p1@gel/j5phvqUujnuD
-Date: Wed, 2 Dec 2026 00:05:20 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Chris Brandt <chris.brandt@renesas.com>,
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
-	linux-renesas-soc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH 0/6] i2c: remove redundant
- pm_runtime_dont_use_autosuspend() calls
-Message-ID: <aw9SsF7wLtCAeOHH@shikoro>
-References: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAyMtEF0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4C7B1F00896;
+	Wed,  2 Dec 2026 00:16:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796170602;
+	bh=Wk58crcmJxpOYMaAFgVyn8AUq3VRwetKZFsXD5m3OwI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oAyMtEF0R8RZR4SZxb45n/DYsZU0ezx1UELiJQLFDtP8VUFH2/2sAv0IxkVQhyU6g
+	 dczm2a8VWHi018urrwPLpg7CwK9qu1j/4AkRy6B0ipYhoSv7EaRQ+uiZIyJ+Wu9qMY
+	 KpsnjicME4Z7LYonxDK9B0hcNpG1yxS/nT9gWi0ggMheg39bqnEdQWgi1Gf7stIMXQ
+	 AFyFTPw8k7tEKWOV2/xE90UgeHh+dgDkl6HySWg404vGh7CwzhZ9N/Jug1Vkc7987H
+	 ffzc7x81vjd7OMDxM97ow/LzOTiLPlRwTEpmElbOrpfGdezvw4hRp2MejfY5yA8rd6
+	 qgGFNz7N7piCA==
+Date: Wed, 2 Dec 2026 01:16:39 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Peter Rosin <peda@lysator.liu.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	Allan Nielsen <allan.nielsen@microchip.com>, Horatiu Vultur <horatiu.vultur@microchip.com>, 
+	Daniel Machon <daniel.machon@microchip.com>, Steen Hegelund <steen.hegelund@microchip.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v10 5/6] i2c: atr: Set adapter physical device
+Message-ID: <aw9i0xwpABVtPX-s@zenone.zhora.eu>
+References: <20261118133927.366482-1-herve.codina@bootlin.com>
+ <20261118133927.366482-6-herve.codina@bootlin.com>
+ <aw1qxUWguBWqroT4@zenone.zhora.eu>
+ <20261130145039.2951e152@bootlin.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -78,21 +67,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
+In-Reply-To: <20261130145039.2951e152@bootlin.com>
 
-On Mon, Nov 09, 2026 at 09:50:01PM +0100, Joshua Crofts wrote:
-> Since commit d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()"),
-> driver core is now responsible for undoing any
-> pm_runtime_use_autosuspend() calls on driver exit.
-> 
-> Remove the redundant function calls.
-> 
-> NOTE: Some drivers in drivers/i2c/ still keep their calls because they either
-> rely on pm_runtime_dont_use_autosuspend() before pm_runtime_disable() to flush
-> pending autosuspend delays and trigger synchronous runtime suspension,
-> or operate on a parent device rather than the platform device itself.
-> 
-> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+Hi Herve,
 
-Applied to my for-andi branch, thanks!
+> > > @@ -824,6 +824,7 @@ int i2c_atr_add_adapter(struct i2c_atr *atr, struct i2c_atr_adap_desc *desc)
+> > >  	chan->adap.algo = &atr->algo;
+> > >  	chan->adap.algo_data = chan;
+> > >  	chan->adap.dev.parent = desc->parent;
+> > > +	chan->adap.physdev = desc->parent;  
+> > 
+> > Can we drop this patch? dev.parent already points to
+> > desc->parent, and patch 2 uses it when physdev is NULL.
+> 
+> Yes, we can drop the patch. I though it was clearer to set the value even if
+> it matches the default value.
+> 
+> Do you expect an new series iteration with the patch dropped or do you plan
+> to handle it on your side by just skipping the patch?
 
+I replied also to your patch 0. I said that you don't need to
+resend, but I need an ack for patch 1.
+
+To be honest I can also keep this patch, just for the extra
+clarity you want. Perhaps this can be clarified in the commit.
+
+Andi
