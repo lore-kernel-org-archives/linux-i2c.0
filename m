@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217391;
-	b=2WignzmpyZFBmm5NiLgQqyBZDxO0lXR6kUYvpYJAuAfZl/8Zx0sT21LOKcgZ/EXsqyqo
-	 I7OBcjzvcOa5Obj35WeWJSt/mf7xIkdilBUyf5jUwcsMYu/CB2iIRhn1f4lmaaXUFgMp1
-	 ViHcLw/vINaR/+7+9/lejS3vDoWT37VH1D7WBy9XYTwAqjFN+p/pJySctRJpDAKbro7rn
-	 gsD/aWHTwxH9BnxUZxnoNNiy8qzMLD9s/h7O2Bt1I6gtLFaJVBa0hEROmN8hdZgvvjYJL
-	 uK3VSdOKaOObmvgYWGbHH1mu2WlW3BubST5jhdVuoVta7fvLQfCWN6GxqIX9gpGzo/w==
+	t=1796217395;
+	b=kDW8im7rT7JXNO2TGSxCdBGZpZDPYNWxtW/ZkgRroHpRS3rCwHt6hBJizkC/ktkb43+S
+	 dKPSSO0ynBQY9kaaVtuxqEi0FIwLnLJb0rJbwazEQy4UWh2TvQNiAXwwjEu/z1BpCZqgO
+	 peOa1vyPKj/Lgyyb7J34fiP29HmeISDmPQOCfUaiEYqRgElq9uIlIxo7c/v5KuaOj7tlb
+	 eD/nUSuj4aOn2dgJZXeZ2Mk/fBCT5Zac6hkWZ0mKRquZSGeXfP1wX4ed9HhtQFQDXeoap
+	 pZw4JEJb3ielXIC5gT+5r+1A7JBnpqrglCgtYh+CZTDqIIyofFSgJrhr+bYYR2LAS2g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217391;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CYlR089b/thkBKTef/Ghw0ZlYpBUVc0ZSlkybvQczAQ=;
-	b=mtYR5hZI1tVcfsc4j+IhjnY3SZUjoH9yxuyRD9us74bwJ+b5V5uhvHueTWF8Sa9QinVd
-	 IdXIMPRqNqo5tugWgGGpTbTHl3OgFGM/xtJjHXBNCsSK5plDctP0uO5kgWU1eO8iZv7Su
-	 Dyxt2TIhjD0nyW/4Q2eY/Kse7AcdWx4WMVGvjsRGL/RsqV+eflVg+tWr7fAINZmfkC8M1
-	 /3bxeHHyIVbDVHkAJxysa6LSa3p8lu/BI/5nlJPGfDmYMoSEaS/mFV1gX/1u3bvQmhhHb
-	 uutt/1Q+SjkyxUb1g+7uoBm5m4b4cPndolgXx3mdP7V/nKLOb3/WfiowrPNo1587FtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217395;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=aGBmSi0n/TfpPOYOkC09rx248QTeyObZ0CDJvdh+s/I=;
+	b=Dv+JWE3vvJJiLpewBIB3UMciX8Ft4af2mCxT1sM286q7JtHa0Bn+kbMeRvt6DcNL+fnL
+	 ODaUZXMav+eKXHJSpmV5Ad3pyQa0E7VJuWfZx6QpK+g9b19iSHMzhUf/AOyhjPlKarqFk
+	 2XxoO3E7rC1g19E8JJIm6Edurs7Tl+okvWyrWyyDmHsQ9usxmSvKddaM9LfZC2js8EKWY
+	 hs1+LQ3LZKHteEh9FkitLo+Y5hcFuVeYthWPRw5trIquOhzeCsYZ6WnHqEKcN8FdVECbE
+	 q4Na4wsoQSfYjQ+SnOiCKMN2xMkHfEy9YYjyy/1b0oeIrFRwoZR2ReiYp6bbGLW7BTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3+LmEl+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXJACoD6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2D1606A31A;
-	Wed,  2 Dec 2026 13:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73068606A323;
+	Wed,  2 Dec 2026 13:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3+LmEl+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXJACoD6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796217390;
-	b=oPiok+//PplawAqkpZL6MtS+qkJxVQI/w0patrGE1NDlD5sFSi0fs2B6yTjJ4w/vcRHV
-	 tFlHNp7w9tRbHgrs8vVsS7Jo2ZQCkIlp3OjMlD9DdWMqVELJ+bCK7pmNJehW0yHanca8G
-	 IHevjhDhW59S6wmk9AvnzGshrk2GkLuxuo3FK9Ii3GeagJqyOjurI41mmqhXzRGmHel30
-	 c1RX8fpIPXVsaDYbyYr9U9hF/5o3BDX9bL6YpcevYfm0m/OA21XrEzgRla1daJC5pLgd7
-	 Hw63nECCfxYIHjqBWCZ19rrwQxiyYkuXuXXXBhTxTyCoeyFvB2/OhXIkrfqySDjlE0A==
+	t=1796217394;
+	b=QtFHFVilGCBylfN6ORSrL1tvMEAyAKrOEtGz1XINrcVGxl21Mpx7hNuS7ySV97JOyqlZ
+	 bW6uZDjMiggsPQi7T3RKYB7b+4T5miYgflFdQsm7OYIyZvpgHnitIh+QtSFfmgBA9ArvB
+	 gRAYbkHXCEq0my8G1B8r7WOywy+9nVr/T+ThM1xygK6Y1iDYsVGYwjnI5SA5yhF5wJ12W
+	 eDRbFXITkx5hGaRyk1w/59T9DM78ihfjIlUqS7xQClZbVBTASmOSD4MfVHYhlqGviAxUE
+	 EkXyFZC41s8wwB49fS7QaBFE+I3ijgAxZF3f6x2dW93Ua5rY490D5W/JfOTjocyM8yA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796217390;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CYlR089b/thkBKTef/Ghw0ZlYpBUVc0ZSlkybvQczAQ=;
-	b=IwB99meDXyzXo9rbyguNiNgqluDQpR7imhlV89Vp6Kq9XUzaQSmWT5ZUa/Q+XbVD1ei+
-	 LHWbI1OXxiSYCt1Uzcq0njeKoMsW5WX+loFqx0ceBSfqh9ami1zDD1nX43x66TwkIA8WD
-	 cgymmuQS30Y3X0Uj6IBuJIU3QO8FRbeMinUKEfwWNPY5awa6zvM9QjoZuoowpYns2izi+
-	 f3VP0ZTnwUHLvK8pIVheCfay+LV8lfkVaI4Ibd4/jOVQs4FWw/xeI/+fnzMiQan4ohjme
-	 30DIrxz5fjT95g1BqKwMzQELxC7ATwumNmGMCMVzDah/lFkZnQABmSVE7iCKn8iB+/g==
+	c=relaxed/relaxed; t=1796217394;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=aGBmSi0n/TfpPOYOkC09rx248QTeyObZ0CDJvdh+s/I=;
+	b=CYAaTKeoe9VqfR+BMMENkwiWnZykoJd7uYuVc8H0Tf4fkYBfet4R49oN01B+Sx7qxTfT
+	 I4VM8oZaeDgePJ/YjDXtnZrefhqb9DzmSzixKN5OyjJAM3PMRFU/dtH1jzrjinpWOQUis
+	 m0Zaf7a2JiC4+M2DnNh2emqdL2Jha4M3tduO2yzsXnIQ0sf+V2geJoaJKM6BfqxF65rJF
+	 SK2bg0c22YyZ0NUMeNGorcydrJyypJrPerndOWHozg/2jgqD0tZZ4n2N+TogUIbCIgzmm
+	 q4UqpgMifJdGXw5qjGQ9iB+cOXSfopIKEg1BGhHJLD88WeybthP+7L5Yb5SQossT4BQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B2BA81F0092A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 784C11F00936;
 	Wed,  2 Dec 2026 13:16:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217390;
-	bh=CYlR089b/thkBKTef/Ghw0ZlYpBUVc0ZSlkybvQczAQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O3+LmEl+zp6+7qAR0QS4+j17sljIb8QFPPrbWsqIUQNRzYFBRyepO6r4gvTrJ43xG
-	 yw06N2q//6+AzwWxlsVbxO7WA7Qcn4rfHZ8HFjRaMbsWAdUWHFI9IJakELNCm+iDRC
-	 ApVu0my3al4vUcZCGjLF9S9dSzHWeb9qJOSDTSnZny0A5I5yTX5iEb/zEilH1JNYMD
-	 48TYZJ6isx+U2GuyKO1+XNb1KeBoX2zHm01x+bZB06p8VMooliwj1ffkiyusmGGZpm
-	 McUyACB0im+QmqAjXASBMHpxfpSiDVmTnZN2UF2TB7aLzfDG9YxIsvAI6elGhOf0Fi
-	 IhieBSGqrC/zA==
+	s=k20260515; t=1796217394;
+	bh=aGBmSi0n/TfpPOYOkC09rx248QTeyObZ0CDJvdh+s/I=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nXJACoD6r21TVqWTD2BA3wuLpxh5qO6dIaJEsMrRbRHZZ5kbUxJ62XkfNMvjM6a5C
+	 WKFFqI3ImwXp957mRLetfRWOIo8upIT/PO0kzXI6MeNjG5Qc+sygoSBwtkEnHSO5Kb
+	 V481FFLzvyJVwG78cruYb/62j6ZF5AWywNCXok3Z7KwIVC2rEhB601gfZ4eeJ+7GNd
+	 vUHaiNR77Wy9pMq6PPdw3ZBCf+xvAp0fbsCO6PatYY5EkI3vzFjPam4uGI5WUZCZLA
+	 bNqxtO95MQPC+msl0zLn6LIMOdAnUipd2HVVGyPrh9YPab9Q9Ua18aFxPznpjmrot3
+	 K1XvA8ab9nkkQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4571F4F410;
+	by lkml.kernel.org (Postfix) with ESMTP id 09E434F404;
 	Wed,  2 Dec 2026 13:16:23 +0000 (UTC)
 From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Wed, 02 Dec 2026 16:15:46 +0300
-Subject: [PATCH v2 1/2] i2c: i2c-gpio: Release a shared SCL before it can
- be requested again
+Subject: [PATCH v2 0/2] i2c: i2c-gpio: Support buses with shared SDA
+Date: Wed, 02 Dec 2026 16:15:45 +0300
+Message-Id: <20261202-i2c-gpio-shared-sda-v2-0-7b6afaa5ab2a@wizle.tech>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,9 +84,12 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-i2c-gpio-shared-sda-v2-1-7b6afaa5ab2a@wizle.tech>
-References: <20261202-i2c-gpio-shared-sda-v2-0-7b6afaa5ab2a@wizle.tech>
-In-Reply-To: <20261202-i2c-gpio-shared-sda-v2-0-7b6afaa5ab2a@wizle.tech>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/32NzQqDMBCEX0Vy7pZuCFV76nuIh5isZktRyVr7I
+ 757o733MvDBzHyLEopMoi7ZoiLNLDz0CfQhUy7YviNgn1jpkz5jCmDtoBt5AAk2kgfxFmzbeMy
+ 1LV1uVFqOkVp+7a9V/WN5NDdy03a1NQLLNMT3rp1x6/03zAgIRWMQvSkLj+b65M+djhO5oOp1X
+ b9Q9zNwyQAAAA==
+X-Change-ID: 20261202-i2c-gpio-shared-sda-afbd172a9c74
 To: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
 Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
  Markus Stockhausen <markus.stockhausen@gmx.de>, 
@@ -94,52 +97,44 @@ Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
  linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Anatoliy Oleinikov <admin@wizle.tech>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217382; l=1175;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217381; l=1121;
  i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=DEPfYrT6kCzNvfn5BFMXGLLvnOxoaN8cTb522V2iaEs=;
- b=4/u//tPuR3oGZqcXND5+PZNOGbWl5cCe9KU7yUjieMH4aiebAnQNuTacTDkdW5QL9gINOsIgd
- v7yuNav3OxRBQedenDYCZxkiM0pP+xXt7VacSzHhJ3wE1Yw9BO3JJ8A
+ bh=TDlUN5/UgSvdxeJm7FqkwjIkg2T+50oMPH9vwtOKgLU=;
+ b=u18WzRAPCOlFmSH5csI5dFuHqNEnSOpHTF+aLOArpA/RqYQsqGqOYEO/q904zNGZKFTZAsHd5
+ 64rpQzRFWFVCI/eXk8izkcyqCz70UarLKMsRnjK11Pdsnr51oiXpqVq
 X-Developer-Key: i=admin@wizle.tech; a=ed25519;
  pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
 X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
  auth_id=1720
 X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
 Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+Some Realtek based switches share the data line instead of the clock
+line among the I2C buses of their SFP cages: the Acorid GLS7700-24F8G-4X
+has an SCL per cage and an SDA per four cages. The second patch extends
+the shared SCL support of i2c-gpio to SDA. The first one fixes a race in
+the release of a shared SCL that the second would make more likely.
 
-Releasing the last reference to a shared SCL removes it from the list
-and drops the list lock before it releases the GPIO. An adapter sharing
-the pin that probes in between finds no entry and requests the GPIO,
-which is still held, so its probe fails with -EBUSY instead of deferring.
-
-Release the GPIO while the list lock is still held.
-
-Fixes: 645c3d7d07fa ("i2c: i2c-gpio: Enhance driver for buses with shared SCL")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 ---
- drivers/i2c/busses/i2c-gpio.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v2:
+- New patch 1: Release a shared SCL before it can be requested again,
+  found by the Sashiko review of v1.
+- Patch 2: release a shared line the same way.
+- Link to v1: https://patch.msgid.link/20261202-i2c-gpio-shared-sda-v1-1-8b411d498d14@wizle.tech
 
-diff --git a/drivers/i2c/busses/i2c-gpio.c b/drivers/i2c/busses/i2c-gpio.c
-index 56d6847cbf6d..552fcbb1eaed 100644
---- a/drivers/i2c/busses/i2c-gpio.c
-+++ b/drivers/i2c/busses/i2c-gpio.c
-@@ -512,8 +512,9 @@ static void i2c_gpio_cleanup_scl(struct i2c_gpio_scl_data *scl)
- 		return;
- 
- 	list_del(&scl->list);
--	mutex_unlock(&i2c_gpio_scl_list_lock);
-+	/* An adapter that finds no entry requests the pin, so it must be free by then */
- 	gpiod_put(scl->gpio);
-+	mutex_unlock(&i2c_gpio_scl_list_lock);
- 	i2c_gpio_free_scl(scl);
- }
- 
+---
+Anatoliy Oleinikov (2):
+      i2c: i2c-gpio: Release a shared SCL before it can be requested again
+      i2c: i2c-gpio: Enhance driver for buses with shared SDA
 
--- 
-Git-157)
+ drivers/i2c/busses/i2c-gpio.c | 190 +++++++++++++++++++++++++-----------------
+ 1 file changed, 113 insertions(+), 77 deletions(-)
+---
+base-commit: 177501be260dae21d8b095a4ec4c98714a4d9c68
+change-id: 20261202-i2c-gpio-shared-sda-afbd172a9c74
+
+Best regards,
+--  
+Anatoliy Oleinikov <admin@wizle.tech>
 
 
