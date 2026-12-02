@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225724;
-	b=lCt73ADscLz0sxlQyKp90kKY6TJ2MfPDiO2a600pdpMpn7musm6ZhEP8hzI8Eoyzc5a+
-	 lTJZrzWMqy3Q25vfBLnsVlgqEUXqR8Rs5zJXbDuwUgqyh0QSCWhFQuvJsJ3SnYABtG+6m
-	 BnjKPom+6w343Uv2LIO0M0EPN+IIwNFnwFLUqXNXJoG6yIoN0WjM12O+wb2AZ2C4VpmdS
-	 TC6JNatiOqIPt13Pj8TFo8LV16Pgo7UWbca3z64Xgw6wsw2PvJNJr7nkrCD/O4zqY9GG4
-	 bwJ+/YFFNNCpHgrS/J9eKZrisiF5L1cdW8R3RF853ySfOxqJzhpSWtCVD1I2FYnvsNQ==
+	t=1796225745;
+	b=E4CAIXifi1hrISjIZRs43aAkrBB2SFqb5JyQ/5ML/XCC22GC3jF2xzMzHQpsEXBDWjWx
+	 gidRJFywNIMXdvAs+41RHR+q02NYdSx+xV6gFY/ZZoyybm7MBFIw7N1pvsUGezF69/VC1
+	 4z9GhAxWmjHX9eayATs4Mi1oTmVNUEvd0QslcM+PBO2VGexByI6vBHJbZoHH/1jWR2cKV
+	 ZQk+AYcb1eOPYxULT//qzICQJzT8O3uxkkvuy/tqlRmyF8hpjGhfZP14neHcmn48Mk4yn
+	 Zt2pmE9kvvA50/0Wr4XWPL42S4vxRR1n+Mk15F4TIXuULGxna6a3BcQktf7sNohZJTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225745;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=srmaGQVLeVqB+PrjtA6yHo64E0DKhtvjDu4amJIxy6A=;
-	b=GIjzcSNLjiBF7x+A/v6JvO/seJBUccp4JnxGe/uq7S7dDKnAQvrY+uQ9OtJHGHK1Enhr
-	 Nf8jK2O06EhotsXMpuMNmy42S9g7skQXS95vN4Uj5ya1+hyWAe1xhPcRizq4fG9+jA4G7
-	 uRA2vJFMqmnt9RRbkn3B9YjcMgfQNqSjpfhXgiYVIg3wPDmuDej4jhKxr5XTjxl31IDyX
-	 mHIaYDIZIja4/Axo4iIlskQGyKiAE2YXe9tERhNXKT6U4YudRPMjLAGYtwERxI+zruVbT
-	 kX+yL47EWba+RxJchszTPvLOEtSiMjvSeAglumL+XO5eTRdLBdeMH5mYAi9eQkxq1aw==
+	bh=2oWtoKCP7r18wFusyRTh2z1aUZnVRnq7bx8ZQAsSEVw=;
+	b=d4cNQeuan5cigCbpKC1KoohzS8g/QHgZ76GMRL4rCD+7mPhnHlafFEOCwbDR22mZenDl
+	 NZCz5AAzN8Sly1kfmlA4yBgK+0QzpYmaa+Q45RtrkkuANaEMmUi4PVHhg6opXuOBw18Ut
+	 ItxYMWyVZ6SRAu8/L9xlBs0InyJE1udNraDht55hmI97FD3AHUmoLsUwUS5qoQru1LLxh
+	 GIPvHxnkdDVdinVSxaPs+Jb23HOjy/ncp6X7ZLxg7S4NtuEfFR7v/VclMVuA2SPjv+C66
+	 aFfp9BobpGT+JGtAA/S42nV63V19Hayuhm8J8OVRaW2Zk51LPjVOXFQFcek5K12EouQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dH+AJA3f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJXFFOIJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C179606A337;
-	Wed,  2 Dec 2026 15:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E59A606A32A;
+	Wed,  2 Dec 2026 15:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dH+AJA3f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 173441F00926;
-	Wed,  2 Dec 2026 15:35:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJXFFOIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A9EE1F0089F;
+	Wed,  2 Dec 2026 15:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225723;
-	bh=srmaGQVLeVqB+PrjtA6yHo64E0DKhtvjDu4amJIxy6A=;
+	s=k20260515; t=1796225743;
+	bh=2oWtoKCP7r18wFusyRTh2z1aUZnVRnq7bx8ZQAsSEVw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dH+AJA3ftkFsY87qtIXxniseHc4rnTRsYlOrDtcgKSTCrCU/b8RAx2eatfKz2teGj
-	 +y3txfLXDMyBmbjh6gZ4uLsPyBX4uBUdmC3ERZonur/SuHDbhZohl2/BDzfVgskkSU
-	 NL7voXFCMGsKBUCAZM92QA0WjKbtPktnZfGGmwwZIGThoe4PD6WgAkp+s6hb6Ih7lU
-	 lPERr5rbE4LW9AnP/rEek9yQDLG4ybOF5jH4ovBopLMmV9DoW8x/DlHC8F+2DOljW2
-	 y1JmRBgYwetYGYJO1lgY6Tik/gB1AxNc95lMNmpByXJ3uBZRsPlkLn/BeiZ5AOi+Lo
-	 kH7qSvD4igpUw==
-Date: Wed, 2 Dec 2026 16:35:21 +0100
+	b=GJXFFOIJQOsXLhyyxfARcSrBD6rv5VfJTu8t8Nh9CnvtxvKUMV8No7MlOMyErAssa
+	 y2Rq9zExuscNntrpjcneMsQ+JcEavFK/C3dMEKkKcHjfLLRhO0LvE7c7lzZ+CGzrEt
+	 gIDADqg5YOOxntPwnxPSVq0X/ECXZtDSqWcFNQCg3swn08Ofs3yDg5utc0IFBJNN4+
+	 Rb867b415oCM4S5QyecbjR7BBdEwoNhVBLNsFftMp72Eit9TSdUp1wsHMHoWYZIjHx
+	 MJ6XWCHZHTGOj9kaM/4+RoQP6r5ifNBeE/cNCuO6CA6x+QBf21TXSfSIcyE8VoJsi9
+	 rv1gAlpQjxucQ==
+Date: Wed, 2 Dec 2026 16:35:41 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
 To: Jiawen Liu <1298662399@qq.com>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: altera: remove clients before disabling the clock
-Message-ID: <axA6qypvYQMjWg1s@zenone.zhora.eu>
-References: <tencent_515A9547F54F45A59027BA654E298091BF08@qq.com>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-i2c@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i2c: bcm2835: remove clients before releasing resources
+Message-ID: <axA6v1Gar3Pm7NUa@zenone.zhora.eu>
+References: <tencent_552045D590B2BAEB4E668085BFBF950EF508@qq.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -57,24 +60,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_515A9547F54F45A59027BA654E298091BF08@qq.com>
+In-Reply-To: <tencent_552045D590B2BAEB4E668085BFBF950EF508@qq.com>
 
 Hi Jiawen,
 
-On Sun, Nov 29, 2026 at 04:43:02PM +0400, Jiawen Liu wrote:
-> altr_i2c_remove() disables the controller input clock before removing the
+On Sun, Nov 29, 2026 at 04:29:28PM +0400, Jiawen Liu wrote:
+> bcm2835_i2c_remove() releases the exclusive clock-rate reservation,
+> disables the bus clock, and frees the transfer IRQ before removing the
 > adapter. Adapter deletion synchronously invokes bound client remove
-> callbacks, and those callbacks can issue SMBus transfers. For example,
-> bh1750 sends a power-down command during removal.
+> callbacks, and those callbacks may issue I2C transfers. For example,
+> ina209 restores its configuration and calibration during removal.
 > 
-> Those transfers access Altera controller registers and wait for transfer
-> interrupts, which can fail after the clock has been gated. Remove the
-> adapter while its transfer resources are still available, then disable
-> the clock.
+> The transfer path waits for completion signaled by the IRQ handler that
+> has already been freed, so cleanup times out and may access the controller
+> with its bus clock disabled. Remove the adapter first, then release the
+> resources after all clients have gone away.
 > 
-> Fixes: 0560ad576268 ("i2c: altera: Add Altera I2C Controller driver")
+> Fixes: f3b54b9a066e ("i2c: add bcm2835 driver")
 > Signed-off-by: Jiawen Liu <1298662399@qq.com>
 
-please group similar patches in a series.                        
-                                                                 
+please group similar patches in a series.
+
 Andi
