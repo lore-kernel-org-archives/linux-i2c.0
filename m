@@ -1,87 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209366;
-	b=S7nh76iwv5CLQxvLoaOVLJxZCWCfe308weRb3ETkYyH+eMT7EZo5m4ici6RPH7Q3N27h
-	 i95tcaddv/5xt3FYqaz7TQnmMaBRYF6IMiHRYg2C/X3M8ji/JDNk1CbDMcHBmF6Q+9Qox
-	 Y5fkFBlDdUTeMwmyXviE9SsRMB9hEEE/vruWjQW6I2oodJVmlEY6CAFdsp0ucUONCGjIH
-	 TbMkYdOA5bt1ZVqcVAosF2/yNdzcaLR/ImWvRCCZWZqpFE0qiEq8QhF5JK4LPszm6+D4p
-	 NnXqzS58aucKCqmLOEJqe1Exv+M4bgW3Roh8Bkwse50ZC2qIG9ONbwcgeOJOShIEZYg==
+	t=1796209453;
+	b=krv1EDN3sJ97j5BlWufNyKw9WTHj+6Fvh+uvSe/0nRzWaF4O70uaB7Igm+VIZwtEU0PN
+	 peQPGC8kRIJa3viXhpfj5/CyrGtdj5T5XD1xbD7SWV/o2YvxrXmo7WFfRwKyJgVYl77u1
+	 s7D6+jsXaLgFxfanr+hurb5lzi/Z5aPYq3pBdguG2qyCVh3t6lCjaI7E/Xsl8U7mAIy63
+	 ydCkfmqqyfaxN4ojAYzNkg+teUVOWzN0bEkKWkm7dAkWfo56lCRgBQ+PppPXFNsDHdau8
+	 Ku4BKmwLOl2FblSUTSK3mE6X02aNfeD/Go2GLDl5MyPrvJUr3mDcZoddfRRTOqFen4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209366;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=siI+8s6Y0dYuwq1mczwrcSBMvpjCP1ReJV/UBQSdEcQ=;
-	b=3aVQ8D4gE566VD/qt4hbc6Koxq88bLKEJo1vCYMqNVh9yOfST8GfJrDgbieXrS51W7Vd
-	 Li7zl/u9Ed75F78G98QcEYYzYo5YRXPSnsoBDQl5QD5dF1OLWU/JZf7LjuUaVR83TVmAh
-	 SkRR9Thq+PRIn9yg19hfpf+V6/4eFdaS3dgMBVLKkj4oTwvlS2DoBIuT/dJHiQsAHxhEE
-	 0hsGYWhQyXizazuKDgnfvkNPuJ9h+rhn8vS2UE9remmdEiqDPsteZvOcqnG4M7cs+GGQo
-	 KNypLiqPUPrquAMntz26TdFXj/3bfg7mvgV+7+Zd7u79Ie5MzrXzG0kUoJey6p/mRtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209453;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dDhkE1jVNPkoYnE6QzkAEcKyLrrUTVxoZlSrqKV6Ips=;
+	b=FDt57RFAOoc3HKC4+GmLeQUJoMhWZHaGVSAh521ru6g3Bf2uakR0CeE2a851L0jN7qGG
+	 klROa5ZDcJ1urqewnYs8nwRc5oX+PoP6fi9ZA5rR2U1qUgh922iC78JnG5uuqKIJLv7B2
+	 GYyAgMXt7aBpQNn1AVhb7ywbdR7qxnyyVPKJrTQNlaiyP/z8KvK733bNB/DegSaW3+UJ8
+	 QL/Bpon8uAT/RZt0D09dsIxxppdkYmMSPQ+N8VUxwzvSWDF7DV6hCuQ4r0pJ3uN0M3tgT
+	 qB2qNLo2alnilsRLhYJI0G4IY36slMhKh28dLcEXmHlt/hVgELaZ8E8XV1Yo/ZFM/5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mShQlvNY;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dc+fO2o8;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6E1606A322
-	for <linux-i2c@vger.kernel.org>; Wed,  2 Dec 2026 11:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C6E1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C2F606A33E;
+	Wed,  2 Dec 2026 11:04:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C2F606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mShQlvNY
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c0f0e04628so1146755e87.1
-        for <linux-i2c@vger.kernel.org>; Wed, 02 Dec 2026 03:02:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796209364; x=1796814164; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=siI+8s6Y0dYuwq1mczwrcSBMvpjCP1ReJV/UBQSdEcQ=;
-        b=mShQlvNYinOK3DXfB/u5nTxtcyVUY+eDE80sEL7oo5f+3JeowuGwZqebN1+QxqlKP3
-         RsMs69gp9F211+xazJElmqMsHILebYDBlLvGPNIhUFwn8UPe7azJkFM+MB1YY5TCajpz
-         OXhzYlsWf4JKKNYQWbTiuPmKxtFynLkWTeFs/YX6HgUI21lXhsnSxyNhvUyMcFnMa62m
-         rNALvSkE7ckKbQEytjtj/sxlPXYl5suy3/vGohxVrGzOJfImMH7blryo5qwS/4TvIvWl
-         PKYS7iZQCpbnicfmgKMTZ/1XE0uDxGcSDhecF7S8MC/mfW6DW8qUEgeqam4Qle+c8zNZ
-         SI3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209364; x=1796814164;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=siI+8s6Y0dYuwq1mczwrcSBMvpjCP1ReJV/UBQSdEcQ=;
-        b=bSCSNWjmUG44HL9FdPc0cRZStFRqISORQd9bjjaA3V8MsVKMx5bIwno6HxZkj5aSGB
-         gb/5XhszlHKFMR+5d/7g38BAvY08XuozAzBGcNuwCcBnHJ0NHsnk9LRA/c6Tuph89Sd4
-         yUnLhlvJLY0KuBoxai/t1AGXNingqC3KkNUNqtWoIpIZXcZMZLFFC01x7Dbk+3ZkLitl
-         Ac2FWWNbtfjuvgGKqw95BJNz0rs0cdQRMxlwVRu7MwMzXwEMLx9AG7oDFhUUILSg58JC
-         lWGdi75LMk+zX9d2uYXeqBU5DKz2vMxOYNNFl/rymrx00uFaWl0zv0IMYPLflEsqRxOg
-         kmTw==
-X-Forwarded-Encrypted: i=1; AL+hErHl2StI/Ynu1fK5x/HhK4enj/2Nun7UXk5stmbxUIJQrE7b5dmLHEOGRo47oiCFXV4VAw+uW2wal88=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YvSZbFkSJEsPbz1jhYMtdv4ifPwJkKAK55Web9GtyBF/oUDvG
-	1LUyvaq3hRtDDc+hF/EkNRfy+3PE+W9alJRHzXL8vfXg3zeqoJmMLMlpe8USfCAMCMc=
-X-Gm-Gg: AZFdTZfBs+QPOqL2r/aYgy3h7oCU7ELu5X01vtUyF5iGQ+LW7DsBkpWl/E+mqBqc6aL
-	wMcd8r/2BG7lVyKeZWWi5/8X4BiUV9O88z0+drvDl31rhcw//PAQ9g8O87YsFbTvTuvnVaMcmEm
-	bQVoy69auscjNHRWtl5PCqSj/nWz5k2pOauY0fJYbRCndNn7oDgWuccV2n5uNWe0Oct2h608dYX
-	VUbjbpXJFxPF8tkj1atxLrVTe464ptvNCOyK/XGIEU/CeNWQ3KC4Qo+BjAqhuxxJ0lLdMJ/d09R
-	1BrV1zxrVUvDwXA9tMKZzvekKUd3Pgqjt74nffaWxZiPpSzhDT/geM+52Zb/gKU4VwHBz3++lH9
-	syN0/PBQ4mcL6J0mixTd1/xwz9TNF3gqQp5UZk1aa/CfBUfl1JpBde1P/STMv/H5kjh34kzEjfV
-	aaJ3LN6qBb6wQFyxCJgx8rpxJ2FWkFZOG3z92osF7ad4lGcR7QYcvhzCA+EMb66od0pUZjOYPMB
-	E7SHuTPYK7sj2RKwV0SRmWhjmKMxU7MMEq0HncEE8W7/M0nnpuPoQPI385H0wHhdHdZuU6SKXO6
-	VLKElNxi1lhN23vbmyGLt5rQ5c/3+J/hO1NE97Is+gehO/wS1iIAHrtF64bI8QkiolHfJ7DZ+mb
-	OTWpKpw==
-X-Received: by 2002:a05:6512:4481:b0:5c0:ca1:46d3 with SMTP id 2adb3069b0e04-5c1bc7c5ee5mr12051349e87.5.1796209364198;
-        Wed, 02 Dec 2026 03:02:44 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd080528sm9539954e87.83.2026.12.02.03.02.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:02:43 -0800 (PST)
-Message-ID: <3bfe318b-2222-4bae-8358-057565f06fb8@linaro.org>
-Date: Wed, 2 Dec 2026 13:02:42 +0200
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dc+fO2o8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dD
+	hkE1jVNPkoYnE6QzkAEcKyLrrUTVxoZlSrqKV6Ips=; b=dc+fO2o8pqc4CrG/6O
+	PiTqT0MSSVrN9Ax1Hr3evpVsh/QQCJvq+oTS578nUL9/Zg0GnnzFSP4hlDjt4VVw
+	CzyLQTG1OzeyyKy19v/nJALiujXqNWvOrIMof5YAYIVjIAqH9Agh1iHhY5QIOuD5
+	aizihvJ7TY4kYHbsaTHYUhX34=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3D8MV+w9rO2YLMw--.21708S2;
+	Wed, 02 Dec 2026 19:03:49 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Khalil Blaiech <kblaiech@nvidia.com>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] i2c: mlxbf: return error code from mlxbf_i2c_reg_slave()
+Date: Wed,  2 Dec 2026 19:03:48 +0800
+Message-ID: <20261202110348.1641432-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -91,92 +62,46 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 20/23] arm64: dts: qcom: eliza: Add camera MCLK pinctrl
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Robert Foss
- <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-20-a07210023c55@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-20-a07210023c55@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3D8MV+w9rO2YLMw--.21708S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tw1rAr15KFWxuw1DAry8Grg_yoW8JFW5pr
+	47Krn0kF1YvFW0vFsrXFyfZFya9a17WFW8KryUG3W3ZF4DX3yjyr40qFZ09Fn5tryrCr43
+	t3yDtFyDuF4UAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jK-ewUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hWi8msP+xUZHwAA3n
 
-On 12/2/26 11:59, Wenmeng Liu wrote:
-> Add TLMM pinctrl states for the camera master clocks MCLK0 to MCLK4 on
-> Eliza so camera sensor nodes can select the MCLK pin functions when
-> enabled.
-> 
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-> ---
->   arch/arm64/boot/dts/qcom/eliza.dtsi | 35 +++++++++++++++++++++++++++++++++++
->   1 file changed, 35 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/eliza.dtsi b/arch/arm64/boot/dts/qcom/eliza.dtsi
-> index 3bc3c9413f57546c981622f139cc533d83a030e5..5fe04303647055138c8619c745607b12f314dc21 100644
-> --- a/arch/arm64/boot/dts/qcom/eliza.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/eliza.dtsi
-> @@ -4027,6 +4027,41 @@ tlmm: pinctrl@f100000 {
->   			gpio-ranges = <&tlmm 0 0 186>;
->   			wakeup-parent = <&pdc>;
->   
-> +			cam_mclk0_default: cam-mclk0-default-state {
-> +				pins = "gpio65";
-> +				function = "cam_mclk";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cam_mclk1_default: cam-mclk1-default-state {
-> +				pins = "gpio66";
-> +				function = "cam_mclk";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cam_mclk2_default: cam-mclk2-default-state {
-> +				pins = "gpio67";
-> +				function = "cam_mclk";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cam_mclk3_default: cam-mclk3-default-state {
-> +				pins = "gpio68";
-> +				function = "cam_mclk";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
-> +			cam_mclk4_default: cam-mclk4-default-state {
-> +				pins = "gpio69";
-> +				function = "cam_mclk";
-> +				drive-strength = <2>;
-> +				bias-disable;
-> +			};
-> +
->   			cci0_0_default: cci0-0-default-state {
->   				sda-pins {
->   					pins = "gpio70";
-> 
+In mlxbf_i2c_reg_slave(), if mlxbf_i2c_slave_enable() fails (for example,
+returning -EBUSY when all hardware slave address slots are in use), the
+driver logs an error message but still returns 0. As a result,
+i2c_slave_register() believes registration succeeded and leaves
+client->slave_cb installed for a slave that was never enabled in hardware.
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Return ret from mlxbf_i2c_reg_slave(), matching mlxbf_i2c_unreg_slave().
 
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
+
+Fixes: bdc4af281b70 ("i2c: mlxbf: add multi slave functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/i2c/busses/i2c-mlxbf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/i2c/busses/i2c-mlxbf.c b/drivers/i2c/busses/i2c-mlxbf.c
+index 432d9588f..8357c5431 100644
+--- a/drivers/i2c/busses/i2c-mlxbf.c
++++ b/drivers/i2c/busses/i2c-mlxbf.c
+@@ -2126,7 +2126,7 @@ static int mlxbf_i2c_reg_slave(struct i2c_client *slave)
+ 	if (ret)
+ 		dev_err(dev, "Surpassed max number of registered slaves allowed\n");
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static int mlxbf_i2c_unreg_slave(struct i2c_client *slave)
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-Best wishes,
-Vladimir
+2.43.0
+
