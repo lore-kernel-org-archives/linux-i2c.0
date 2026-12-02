@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221309;
-	b=pZ34UtmAjk3u4pvxwi6CXTnuQTYbsz2jxBBtXVZUHd242B87sD635w9Gi8+MFOuigH8h
-	 akjBoudDNQuB67AsnlwFYAf3lDLKRqwPiWu4RCM48QxFpCU/TYaga240Vsgy3KWjoRDPY
-	 rOk6Mlrvt5/76uL39w59rYwRiC8XnWohDBekCXSOdoIXNJa52In4HzbTwJ/0XdlfZX+6a
-	 3gv6uJmMP0cHhS2m8ndnk7hw/N4t19MKZwgTrSg+wI99wPelEb1hBqKJfeHnmWOgywoA4
-	 j24Vdu3PsWjPYXa7cQ0C+hTPiqfcNlBkNHAsZJfQNzbiF+1+kX7AD1y2ubfUJC6U5fw==
+	t=1796221545;
+	b=IwxM+3/Wo2FDgfa8RbIAfxIzyNMQaYXO6BcR864b8YonOCihuAWeYtFFyaWiaZqXZFq4
+	 oHaoJZsuHI8vOzPfoL9j5YZptoiD1IrYeibXXiNsch1wPRuTnwTVTEfaU2LmX+IFbIehq
+	 hD/q7qFvdKCZrekNAHIdxRPPTEWLCKZC+D2MOMhek+xiD2Ax0RCLa0t+o6Hjs3vGyA2NH
+	 0LNz1Gl40oxBPVxjbjG2VYS9Bin11PYLfDgHtCpXbEpXjNK7csaMbu9DJowW1JvoAwh8m
+	 Y8bsVXfg6Og3N1rEOxJCPFTmur4GVimLdkyo+0qAGTOF9MTn4rsh+7oxMXon8oRWh+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221545;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1y0nCVQURjnuupXBBii+oN5MXLqcNCtAZb6H7zQR1TI=;
-	b=YPvAKl/4rfl7j2+fPMe0WzHrbH2AD4Y3j8O+DTjDUsxkWcDCWObMCTqxtDYhRc6GYM0Z
-	 EB35K8AkNQ0tlPsCOkIvoZ+ZHeiQVUOlhKNUjao/F8FQd8tvcObOz7kG28WT9Kbl2d7wh
-	 ZwjgYYHqOdbUSDw050hHA5dorJdVgHnAsYvrDxaAFXLiAVGY7Xba1X9T4PaL2LQJeQv3x
-	 Jh7oMV4J+aAZlklFW6ckczr/zpifjPOJqZtW0BL291GLzxPjNynvUj4Ih+0/171cjVI6W
-	 RVVLZ7V12DetgeJFllwiMzKwqb1OQUUv8T8vyttQDqQq9swOoeXgu9MCZ0uZJt0r7bg==
+	bh=nyrK0wOxAOymUo40etV9xD9FtXQO4fIjQ37U/Oyt4S4=;
+	b=MmK3HayyFr8m0BRfr2AP/VVd2OKWrq+g/TeAHtIW92ApMzUq+x34BmY6HEDX+M40B6cm
+	 Xu5FEFdEzL7jHlvjRe45eIlANdqIE16AVu4rZgx1Yvh7QkE9UzDgCAI0cWa/HKyCSWg/I
+	 HiSIzPi2gmhBOIwulqRPE0NcoPXdFq8uV9fvRQmJ0TyfSoQ+NwM8T4eB/bqBKWRZR0ddN
+	 4UqG59WDo1nZLKrqLiAhPyogZVkPqrLJTtwUnW2m85IFIDJfqvwCq+UBHBl6qWNa32m/d
+	 hK6v6KYzNPZkerrtqfZyUz5BZgSj1w3CysDWd0V7CnAcjH5WAhTeKIIkm9LwAQEoCIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjPWSiIP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQJRlZJL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B5E606A31A;
-	Wed,  2 Dec 2026 14:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECD5606A32D;
+	Wed,  2 Dec 2026 14:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PjPWSiIP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F02EB1F00896;
-	Wed,  2 Dec 2026 14:21:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQJRlZJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F063E1F00935;
+	Wed,  2 Dec 2026 14:25:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221309;
-	bh=1y0nCVQURjnuupXBBii+oN5MXLqcNCtAZb6H7zQR1TI=;
+	s=k20260515; t=1796221545;
+	bh=nyrK0wOxAOymUo40etV9xD9FtXQO4fIjQ37U/Oyt4S4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PjPWSiIPsp6YY8YVPI0cNBsZFUB4/3ivOUcSnVNmocECfGTNpHcU21MT67dRftjOv
-	 08qZ7gc6Ap1ncRJvNpqBVj1UHQhW+kttjfDTgT5IVowqm4KIaj06fJKsvAEOS1u09M
-	 aUDzeoO3MI0fUfEpGHf6ndTV3AM5g3F8dJ5935ZBz1t/6tCMsXpSZxNPuLhX6I/5YU
-	 WfsTsO6j4pZQeGkeSjLE3QpWSYP0s9zUGjG2bP7+VWLMSWMpUH2sqMRcMlKwtbqRo4
-	 3Vl42yX//z2aGSyM1ccp5tCIS+1rdAAMYUkOoz9Db8PKLKBIH+GlL34hXQ9+clIjX8
-	 1oeznF9145YAA==
-Date: Wed, 2 Dec 2026 15:21:47 +0100
+	b=TQJRlZJL6ST0BAwVi1yaG/QqiudbhLFJzc9HnZcADdAYq3QpN0VGiHu91gf4mbnX3
+	 HwMZHA73hzyfP6xn01f9zC7D746QxCTEG+JleouAZJ5YE/Difo7+MNO8Trf6L5Amsl
+	 72AX+iqkPIfzFlCuKjHgf4fuYjc5n7NTU99+LAS7F0T90m6LCNSQYamR5mk37IaIep
+	 y4TzVT8V/7D9P42g1IeggGlC59oIpYDgGsC8Qvs3d6CQU+eAidg8p3MvXYuXbTZhao
+	 BrUrRXWppY6mG3RRKmAG8qSuiDekjlmVmaQWHquiVxntIQmcF61jCvOTB0x0lE78yV
+	 wdIyqYC9rqBOg==
+Date: Wed, 2 Dec 2026 15:25:42 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
 To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
 Cc: Lee Jones <lee@kernel.org>, 
 	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
 	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	Markus Haberlander <markus.haberlander@rosenberger.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v8 11/11] i2c: cgbc: Fetch the status of a write transfer
-Message-ID: <axApZ4CP11o25k5l@zenone.zhora.eu>
+	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	Markus Haberlander <markus.haberlander@rosenberger.com>
+Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
+ support
+Message-ID: <axApzd_cVguO1VWn@zenone.zhora.eu>
 References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
- <20261130-cgbc-i2c-storage-devices-support-v8-11-83734a668a98@bootlin.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -61,49 +62,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-11-83734a668a98@bootlin.com>
+In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 
 Hi Thomas,
 
-On Mon, Nov 30, 2026 at 03:28:19PM +0100, Thomas Richard (congatec GmbH) wrote:
-> From: Markus Haberlander <markus.haberlander@rosenberger.com>
+> Lee Jones (1):
+>       i2c: cgbc: Propagate hardware errors when polling read status
 > 
-> A write transfer sends the I2C command to the board controller and
-> returns without reading the controller's I2C status, while a read polls
-> the status until the controller is no longer busy. The status of a write
-> is therefore never fetched:
+> Markus Haberlander (1):
+>       i2c: cgbc: Fetch the status of a write transfer
 > 
-> - the write reports success before the bus transfer has finished, and
->   an error such as a NAK is only reported by the next transfer;
-> - the controller keeps the status of the last write pending. On a
->   conga-PA7 (BIOS PA70R026, board controller CGBCP032), a board reset
->   with a write status pending does not power the board up again: after
->   a reboot that follows a write on the general purpose bus, the board
->   stays off until it is power cycled.
-> 
-> Read the status after a write as well, as the read path does: poll until
-> the controller is no longer busy, return the error it reports, and treat
-> any state other than idle as an error.
-> 
-> Tested on a conga-PA7 with v6.18.64 and "i2c: cgbc: Propagate hardware
-> errors when polling read status": without this patch, a write to an
-> absent address returns success, the next read fails, and a reboot after
-> a write does not come back. With it, the write itself fails, the next
-> transfer succeeds, and 14 reboots, each right after an acknowledged or a
-> NAKed write, all came back.
-> 
-> The patch and this changelog were drafted with the help of Claude
-> Opus 5.5 and reviewed and tested by me.
-> 
-> Fixes: 6894f640b8f3 ("i2c: Congatec Board Controller i2c bus driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
-> Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
-> Tested-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
-> [Thomas: Use USEC_PER_SEC]
-> Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+> Thomas Richard (congatec GmbH) (9):
+>       mfd: cgbc: Fix use of negative error code as valid session handle
+>       i2c: cgbc: Use real I2C bus names
+>       mfd: cgbc: Add I2C platform data
+>       i2c: cgbc: Use plateform data to get bus ID and adapter name
+>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+>       i2c: cgbc: Add support for fixed frequency buses
+>       mfd: cgbc: Add virtual I2C bus support
+>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+>       i2c: cgbc: Register known I2C devices on the bus
 
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+How are we going to merge this series?
+
+While we agree, can I take patch 2 and 11 through fixes? They
+look to me independent from the rest.
 
 Thanks,
 Andi
