@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170603;
-	b=elB9Kjl8xFYtRgCrsG0oE/Y1da/SC8GRXVJMxYueD8qZGADSKupJp/Zf63MpD9Hrvflk
-	 NA2TrrG1kAqQ+roWwEHxqjhzoVu7TVlB4rii3XWIX9jvquZm99Snrht+0Gnpv914xXyJG
-	 U8VMobfusyn71ojIPHFE9t5iVwUa8+xDKDYJGKSfa9ysGp96agHWz6S4mgkPewA0q0B9J
-	 DLCfqZ7/TgbpWvEW5iH+J72olJvL7Rnz+c41jl/TEYUb9KMyqNvwmDNvaPXjt6CMxPqPp
-	 s6Vn9ppTpwILY+aLWTAx//f3u4jervEP8kKnKJktnNgOWXBkLjCCNJWnlw5VPIne+2Q==
+	t=1796180747;
+	b=5oZ8PCxoSkknAtzkD/AAeummTENK9tUVJNVM9CjIUK1f1C1a4UCThYg4AxAj4eTgTpfk
+	 q28b60MTZSkBEKmEPeun1q2reRPLzTD/9MLfrJlxzoQT1gRMIuBXUnX/i5qAG2rdBPjdA
+	 4NLWjX4luUIXHpkcEQls9f1GAj6QapsazByDA272C0ibqKKLzhedkqizvamu6TMIFzldH
+	 5RyMsMirEQQeq1tyx3SFjYlsBki+d6A+lFVqrO6HIYFkbeVZdOTY/JqmKzys7VOgak6ZX
+	 RHCY1ocF5aFEtzm01ebUTXLD0hrDMynYNn+aDTm2UOCiBhMn4e+LuEtUrDGv0BvX5Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170603;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wk58crcmJxpOYMaAFgVyn8AUq3VRwetKZFsXD5m3OwI=;
-	b=cpyI3+ULIGMm/6T7jul6PnR0aq8kGtr5FQPi8XW2hhzrCQRyJXIHQpQVvzLGCT4rQNun
-	 iAnI8OG+rIqv5INE053Wrd7Ws7wBkUvjNigfDOnLjntJIRZ6GJ1jfNNP7wb1wV+X6pa+v
-	 7lexPDn/D/8IEhhJDEjbIUJPUYE51vNxDpxsVFQvQgWgCRb3vUtCXPROF6SYgZ/pDdw/2
-	 Cku5rZGW4FYBKRCEULmXBeij0oV03/yBDnGkaSuRlqzjMVGgAPlKYyBfyETPOHdADZjvw
-	 Tqhqm3S3DSucVAZzbVfLXtgUpB3nrgbM5HOh4XDWYvAQqA++ORnz2OjAJ9V5K2FGYAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180747;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=reqEPGc9eeD5I/31zYKM3jdH+y0PTw0bjk0pxIfzsE0=;
+	b=z0CoaaCVJY+JGpnVX1ggle6nM22xT3DEevR/hf6SSgprS3Vi10NbEewzmipSc2dYtSqM
+	 y1YsB87X4c3MCVbrarfbh1sb990nlRdr5aNeKT720N9IwHjMbuQB+HTxz5oSvCnVFuIFl
+	 zD9gUa074fbPZZAn0YF8zTahTqyUwJRHoPs/dKpn0RQUSzhb/5m3VoYLM2JMPRjYbkB9E
+	 yJ+bBkkFlddLQEKP8UX9i3I1A18zVc22cf1/ik5ys5ad/xcNqIDKKxcRwlzAb0c6siiSp
+	 9p+DBhHOa4zONdCbK5psyE/ljic2pUfwRxxCutvCavDf8i8uYnG8T9ZhFSg0iM186fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAyMtEF0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DwwpQkqD;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FBC606A322;
-	Wed,  2 Dec 2026 00:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4173B606A31A
+	for <linux-i2c@vger.kernel.org>; Wed,  2 Dec 2026 03:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4173B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAyMtEF0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4C7B1F00896;
-	Wed,  2 Dec 2026 00:16:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796170602;
-	bh=Wk58crcmJxpOYMaAFgVyn8AUq3VRwetKZFsXD5m3OwI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oAyMtEF0R8RZR4SZxb45n/DYsZU0ezx1UELiJQLFDtP8VUFH2/2sAv0IxkVQhyU6g
-	 dczm2a8VWHi018urrwPLpg7CwK9qu1j/4AkRy6B0ipYhoSv7EaRQ+uiZIyJ+Wu9qMY
-	 KpsnjicME4Z7LYonxDK9B0hcNpG1yxS/nT9gWi0ggMheg39bqnEdQWgi1Gf7stIMXQ
-	 AFyFTPw8k7tEKWOV2/xE90UgeHh+dgDkl6HySWg404vGh7CwzhZ9N/Jug1Vkc7987H
-	 ffzc7x81vjd7OMDxM97ow/LzOTiLPlRwTEpmElbOrpfGdezvw4hRp2MejfY5yA8rd6
-	 qgGFNz7N7piCA==
-Date: Wed, 2 Dec 2026 01:16:39 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Peter Rosin <peda@lysator.liu.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	Allan Nielsen <allan.nielsen@microchip.com>, Horatiu Vultur <horatiu.vultur@microchip.com>, 
-	Daniel Machon <daniel.machon@microchip.com>, Steen Hegelund <steen.hegelund@microchip.com>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v10 5/6] i2c: atr: Set adapter physical device
-Message-ID: <aw9i0xwpABVtPX-s@zenone.zhora.eu>
-References: <20261118133927.366482-1-herve.codina@bootlin.com>
- <20261118133927.366482-6-herve.codina@bootlin.com>
- <aw1qxUWguBWqroT4@zenone.zhora.eu>
- <20261130145039.2951e152@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DwwpQkqD
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso5770229a12.1
+        for <linux-i2c@vger.kernel.org>; Tue, 01 Dec 2026 19:05:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796180746; x=1796785546; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=reqEPGc9eeD5I/31zYKM3jdH+y0PTw0bjk0pxIfzsE0=;
+        b=DwwpQkqDU2sDoCC6EsL593U7UNnemiCJA6UsXge3loT7S+aWuVxu9TMxoL17q/vqZV
+         80ePDBhtfP+60WGIB7mJuR1WSZmc7ioo49xvxuosE/DD4awetpetUBiaHx/3NRpCBuKt
+         gyQNZeRHk+2j1wp7uqy87BHPaoZeOQQRFoA0nL4gdbCoQoFn6XvKc9SMUGXXC8xz0tfq
+         d0cpZnHdquZqhU2tWkaGV1CvWYE20FUrXQj+aqHMRSpu4oO2Z50kxw9MihUIoz8WyGLv
+         gj5BaPgPhxuc5AH+FVRJEkKJWZw2ohXKCFwQcuitXSTh0bcPEBU7ID8CSBENVPuDGWVf
+         T5Hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796180746; x=1796785546;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=reqEPGc9eeD5I/31zYKM3jdH+y0PTw0bjk0pxIfzsE0=;
+        b=cOeIP2eaAxlvd2F5C2b6+Zei61KivPnW9VzgXw5wahpnllkmcqi/MyiBL4imSGp68B
+         Qfv1TH5V4aFoGVyyg6SkWJ2T5xvY3RpWdg7ZzEQXbyE9Q+j8p+iUcF4pLG5yTH9aqsrR
+         n1pJJrJQbCET3s3yKRmpmx7NafAL/MojGa1S5KM3AKgVEkA1hqrJUsI+iBqMRLcdKiuo
+         ZuBW9zh6r4BRthLZeSQdmsT9iE17Xm48j2Hyy2YBNzo8j6fNI1HD49yT4XM7Xldweoch
+         JKrUqvv0xzQHWIDgIi0sStLImoncgDy1gQPAuv9JhLyRsr9ER0IoGI2jv7OaPzbAQBoO
+         wOgA==
+X-Forwarded-Encrypted: i=1; AL+hErHIIVXJFZ+PEBCxvnGApSNbDeT5qLnmhrxsVfGJUqtBqIFQhU4RRtDMUVYKY+bRK3qRVFTU8X9RydM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AX5cZW+OpS710ZieezZksldFCZq7LChyWwfcsM1aPuSDW90Dk
+	ao/TmwJPDKdvYK9B6Ft5XrfulKfMjrQrbwnQex/XwrqOwB/6ds9UPOsO
+X-Gm-Gg: AZFdTZcAN3fVUBGPzCQtXN3HHh49C4H7KxKD0nHgeBd+7+lxpvGxsEtaphUA0TpaGDM
+	s8JYuQqha1LEx5joGZPj9qkqNv+RAUEYAkmTrYGrDhtBEIn8HHFiDqZo8LVauieRLXB0P5XRR/8
+	ePeAkkdaPZaiFP0ovdRw6JzTO8a2N0SkQnGG5t/G55F1fEcoKs9jHqQ3V94C+y0xP8tkJfjseMD
+	1XrXwjJ3Tm+vochkqxR0SFpQSgtJsqjViNoX77jNMJxGltjiZbhiuKIMMsN5na8Hwx3axKFAZ1F
+	CRDIG5yPJ8c2R0nIJbcl4imDmyMWxlTYnoQiVrQ/iUnFthFtBefOsGzw7YtmljPnwUNwQNsCUaY
+	W8JRk72MsAhUModI8Ny8O0BzW7ljYH4Ocgeif36kAbghvftgU3o1v4o53ZSq+pliX5WXygLUIGZ
+	8iQPj0T3nclqgpaQbxcnAoaEuPMoAIhVl3XUMNqgu4B7bwbrFcEJP2q2Yq+iKTt3paUK4aR27ib
+	CknbigUZ32a9SrZPllj/FqBnYPVEqAjpBWHaW0GUFACBd9oCVDcFMvwEpyp/1GeNHsCrP8EJxq2
+	DSj7e4KJlYGXaFJl2P/hW7lmht9P3RDxvJYEXKDz7TpGLs7WoumG5VJimRGJmHmlg+rDOX+6uQ4
+	=
+X-Received: by 2002:a17:90b:390b:b0:3b1:d40:2c4e with SMTP id 98e67ed59e1d1-3b41c56f34amr27231967a91.0.1796180746425;
+        Tue, 01 Dec 2026 19:05:46 -0800 (PST)
+Received: from [172.19.1.48] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb2076sm61139445a91.2.2026.12.01.19.05.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 19:05:46 -0800 (PST)
+Message-ID: <543b7682-b18a-4fe3-be3a-53639c95e43e@gmail.com>
+Date: Wed, 2 Dec 2026 11:05:42 +0800
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -65,31 +93,70 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130145039.2951e152@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C driver
+ support
+To: Philipp Zabel <p.zabel@pengutronix.de>, Andi Shyti
+ <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>
+References: <20261130032346.1720769-1-zychennvt@gmail.com>
+ <20261130032346.1720769-3-zychennvt@gmail.com>
+ <bfa45b377cccdff79c4d739319c756dcf4b41a31.camel@pengutronix.de>
+Content-Language: en-US
+From: zychen <zychennvt@gmail.com>
+In-Reply-To: <bfa45b377cccdff79c4d739319c756dcf4b41a31.camel@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Herve,
 
-> > > @@ -824,6 +824,7 @@ int i2c_atr_add_adapter(struct i2c_atr *atr, struct i2c_atr_adap_desc *desc)
-> > >  	chan->adap.algo = &atr->algo;
-> > >  	chan->adap.algo_data = chan;
-> > >  	chan->adap.dev.parent = desc->parent;
-> > > +	chan->adap.physdev = desc->parent;  
-> > 
-> > Can we drop this patch? dev.parent already points to
-> > desc->parent, and patch 2 uses it when physdev is NULL.
+
+Philipp Zabel 於 2026/12/1 下午 06:25 寫道:
+> On Mo, 2026-11-30 at 11:23 +0800, Zi-Yu Chen wrote:
+>> Add I2C support for Nuvoton MA35D1 SoC.
+>> The controller supports standard, fast and fast-plus modes,
+>> and provides controller/target functionality.
+>>
+>> Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
+>> ---
+>>  drivers/i2c/busses/Kconfig      |  13 +
+>>  drivers/i2c/busses/Makefile     |   1 +
+>>  drivers/i2c/busses/i2c-ma35d1.c | 800 ++++++++++++++++++++++++++++++++
+>>  3 files changed, 814 insertions(+)
+>>  create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
+>>
+> [...]
+>> diff --git a/drivers/i2c/busses/i2c-ma35d1.c b/drivers/i2c/busses/i2c-ma35d1.c
+>> new file mode 100644
+>> index 000000000000..29bed9eb28f6
+>> --- /dev/null
+>> +++ b/drivers/i2c/busses/i2c-ma35d1.c
+>> @@ -0,0 +1,800 @@
+> [...]
+>> +static int ma35d1_i2c_probe(struct platform_device *pdev)
+>> +{
+> [...]
+>> +	i2c->rst = devm_reset_control_get_exclusive(&pdev->dev, NULL);
+>> +	if (IS_ERR(i2c->rst))
+>> +		return dev_err_probe(dev, PTR_ERR(i2c->rst),
+>> +				     "failed to get reset control\n");
+>> +
+>> +	ret = reset_control_deassert(i2c->rst);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret, "failed to deassert reset line\n");
 > 
-> Yes, we can drop the patch. I though it was clearer to set the value even if
-> it matches the default value.
+> No reset_control_assert() probe errors after this, or in remove().
+> Is this on purpose?
 > 
-> Do you expect an new series iteration with the patch dropped or do you plan
-> to handle it on your side by just skipping the patch?
+Not really. I can switch to devm_reset_control_get_exclusive_deasserted().
 
-I replied also to your patch 0. I said that you don't need to
-resend, but I need an ack for patch 1.
+Best regards,
+Zi-Yu
 
-To be honest I can also keep this patch, just for the extra
-clarity you want. Perhaps this can be clarified in the commit.
+> regards
+> Philipp
 
-Andi
