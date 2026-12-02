@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796215110;
-	b=SQtxAWTZ7zIb7oJOHUxhal4bZPPe6hMAzzbGkJJjzRv5W7Lu6tKustA4sZhpNzXb5lkT
-	 KE7XWwuST47Hr5smepEmfuq3CctAyZEBUFqUVMZCIJD+8VkdzVPqbhXONnwW7bALY7V6D
-	 O7no3MO2uSvFut/TawtXamLHWzsaa4cnBsVbdyL8OGPQr0k27BDBYwwcOACoLLzCnXRz4
-	 E7pW2a7CwJAYbLPuYnOW7lbpfSIuiqp5rSdlez/XkkclEMe0Eu9APG6pb2+RiP6bT9+PA
-	 de85DCCSQTwWYT5ppkHdb83GYqF6LqMN+S6Ub1jSWXfUlgBGSmGoU2bF3q6PKAyvIyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215110;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xxgdEc7mlByeRBnHB4fDewzA1ITEWaJr9t86w2D97AI=;
-	b=JSvpIIuHA2P0dIGpiazjvLmqI64nz0GOnqP2V2REZesOaJnYonlzqhqk6fYRsshFLzdC
-	 mz2X71iUS24FreyC87x+nARW2A7FFRNMhyvd5sYDozUhA0IFAa3ioXgD1kazwkOAgYdMv
-	 dpIZvN0sgOoZbxLVvnexONXcqGAMfyh7vJuRn2857zNqmzkdre3AwcqJKT1fSug6Ypd6p
-	 SXZhJ54CX8NwVADM8ADMheikbnHO+ibD8aramVB7BPrEzUUa1AO/9M4+7dgtdmrFvk4zA
-	 8n5UcLxTWQSfcp0GstGTHaWvJGqmwJwebmvAGPAOdbajWm3hBR3h4TDL4wp543KWdtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajyk3fMo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796216266;
+	b=QgReyHkQXJkHoS4Ox5aJm4rYBEYKTiSKarywHXFsjcDMR06/XX9fvm0tzDgLKHNStOIM
+	 gRBJlh8m/4s2cLyx78w3tbr48cq0fkFDUKQg+X2HbUdhOsk7Uy57ogZjRpimoneRpImB5
+	 9fjmwY8U07Zhr/31eSp7xrWm8y4pcPoNg1ya5C4caneUN/yJv3B+bJiV14ReNfmW6/Y48
+	 Yxd1rKJLF4s1/Fmm9+BURV25bzVQ2MqhNo758VyR+eq9jgGM6OLSivjwAB/yrNVfQfaJV
+	 iEwdNLDKxWPhVJxy6hP8ZTXJlUD8RNL82rwptquyWSp06SSK9ek+t1EBbnUBZFdiAGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216266;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3giIHGDmV1yXJuL++HQsfpkbomoqDHkNNwtoSzxpv1E=;
+	b=PlF7v70pjUGbKjR0zq7VYjjspD40DRQvpAC/8EVVTmfxpGtTH3uZWnLPUnTe/52IsEof
+	 +6YGsKEvTQJTmMD8gni/yeojYNSRchWRIuKNDJABJq11ChbLTfobU1ALA8Jgy3vWunQjR
+	 IOxrYm1DWVslOVFIIplMpmi7zdfg+I+yCdE0D3+MG5d/xbxLvHBgMqlWj550CQ3LPcd9Z
+	 zjOGI0rEivKOPYYK9XsCwZXb0x6C/MVcX8VzSeLpet/D9NZAGAysYGtNEqn//SgJFkgpD
+	 7HoZCKPXBVvh59LRt/odoMGFIhh4KBXMOro7RMWONJAVxcHPLzcO0erh6s/77CA8fNA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6K6gV9t;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488B1606A68B;
-	Wed,  2 Dec 2026 12:38:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719C5606A31A;
+	Wed,  2 Dec 2026 12:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajyk3fMo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796215109;
-	b=rSkGVhd0VAgMbPvL65m9Q7kMiKn6zJnfwNAiw+6qLlZfF9VjG3N1nvS27osNbiDb1j7U
-	 xMRtuA2KiNiTCNxNz+frJCtfWU1Eiv5gCuIIrdTNovKQG2V2hhioEt2AsKItlCRCYFF9U
-	 jdxemgq2MZtmhwwu7UPw2Y5VQ7AFNNyoxyHAqd8abbSbyRojVDxwqJQlkLLAo0LGhTERB
-	 ruZnjFgfmqbcUVujQs1rSlBhvlLdymivqW8IKkQTphrWoOuthvQpm52nnNvXqDH8l5H1+
-	 4zmbGyzehbIr68Q0PLEZY52TMS5v3Cy8mq85Dv+JyB0ztJ4S4xdE3a5QIVnE7oZmSFw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796215109;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xxgdEc7mlByeRBnHB4fDewzA1ITEWaJr9t86w2D97AI=;
-	b=f6GnbxQOdfxKTcWCuKXgkg4PsjAOoJCbf6gs9IA13TezuQlknGuAD2LoO6Z0JzcBlhEF
-	 5vdgQgPvk/8KzkRYoNTo311tQdx9U/WS3LvryN4USo0t/MOWf8u/XpV4YB1ExhNTfbnTa
-	 V5eOskXvSQWTs/lX1/w//lj0DpQY/IZotp76nr+iFMImPtH38NH6TtPlfOnX6S5TRi9b4
-	 9to6RsddQjFleuhoOiDNb6gTFj8TOvv4nN+th0Z56bF5xqQFQ6jx3DXDExYsXeYLjXC8D
-	 Dzjk79nfq2Z/6g706qiJQy3aki710pq92SdyFJChtpNdINmhQ/VEr5YYcsEzOEMx8Jg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1BE5B1F00919;
-	Wed,  2 Dec 2026 12:38:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6K6gV9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4AA1F000C1;
+	Wed,  2 Dec 2026 12:57:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796215109;
-	bh=xxgdEc7mlByeRBnHB4fDewzA1ITEWaJr9t86w2D97AI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ajyk3fMo7JKVJu+0o+j+Otdubm9AqVciGIxmp2BRuAaMi8yMjRUcpCbT9iO+bsvXb
-	 Pd2iylX7ibmzIbmLINKnUuUrGuAlKf9jxhHD/Lzf2MABkMPuo3BtLSlUcXx15kh7fB
-	 7StYBWb4ANZZx8AstWAQQyn1OillQEgRjzcVOdQb9vOqHH0nBkIaXcJDmEyU8qDcIJ
-	 2r8xbkRPm1NoFboJl35n1wEQcj1Q8oxtHmRE4UvDwF9IjUUFI3qO89lcswPgyg1nm9
-	 oMjCx9gyGoIvfHgmrhwRE6W8tZlmGu7pnOB/R2NgQpiuegp4zfYkqV7jhZUuXFyqen
-	 RF/ISG/4sL43w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 862164F3E6;
-	Wed,  2 Dec 2026 12:38:17 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Wed, 02 Dec 2026 15:37:43 +0300
-Subject: [PATCH RESEND] i2c: i2c-gpio: Enhance driver for buses with shared
- SDA
+	s=k20260515; t=1796216266;
+	bh=3giIHGDmV1yXJuL++HQsfpkbomoqDHkNNwtoSzxpv1E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=U6K6gV9t/CebIYESkzZ8FedVsHF6oSz8cD+moXbnW4j5Rz9Dz20xJ+GVKBgkdYgIr
+	 u1gYLuBDm38UaPvxvbSa5RI5qN1Q2kLsoHkd/RPViGhbpTkPxBs0whAjixh3yxdmBy
+	 SH9yr/LLp/gJD1d3LtDSWA2J+k2Cypv0zeMTjy3J1K+jxcdvfypoi4Zafb+OB4XqI1
+	 oWo2VO3k0GR6uJiyFDHxz8w5MVjFKwnRQ5fo8zeik/0A4DVzd2rP6PUciVjcCUQKBH
+	 M48fnMxv+NzZZODaxfTV4NcoYC9DN9qS+aLK/ygQAhHgn4rKKNkpTjlZOVt0fM7I2W
+	 p1OiO2yKIaTcg==
+Message-ID: <67a65ff7-04df-40f0-a09b-1bb43c674618@kernel.org>
+Date: Wed, 2 Dec 2026 13:57:40 +0100
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -83,464 +51,83 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-i2c-gpio-shared-sda-v1-1-8b411d498d14@wizle.tech>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIKGbaZSsm16Qma9bnJFYlJqiW5ySqJuYlpRiaG6UaJlsbqIE1FlQlJq
- WWQE2NVopyDXY1c9FKRYiXlyalJWaXAIyUqm2FgAXsq61fwAAAA==
-X-Change-ID: 20261202-i2c-gpio-shared-sda-afbd172a9c74
-To: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Markus Stockhausen <markus.stockhausen@gmx.de>, 
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796215096; l=15643;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=67NC2sZtVZaBUQ2wW02XKG+r+X60zxuNVlp6fRrR4yE=;
- b=GqcVPH6AreMrAaucE8K7X/GdVQ1n3m4lLaR8jtbf4B89TyfPa3nou1+VyS/Fe66mdB8GaGRlk
- kon9jMYTfceDilssDlZrs2FhuAk+gkMVuQb/o4Urw2S3fmnwIy5M0mD
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add Ambarella IDC controller
+To: zl020895 <zl020895@163.com>
+Cc: Long Zhao <longzhao@ambarella.com>, Andi Shyti <andi.shyti@kernel.org>,
+ linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+References: <20261201-cv75-i2c-v1-0-729176f61836@ambarella.com>
+ <20261201-cv75-i2c-v1-1-729176f61836@ambarella.com>
+ <20261202-supportive-cougar-of-tempest-ba699c@quoll>
+ <75f91f1a.993d.1a236973c8d.Coremail.zl020895@163.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <75f91f1a.993d.1a236973c8d.Coremail.zl020895@163.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+On 02/12/2026 12:50, zl020895 wrote:
+> At 2026-12-02 19:28:49, "Krzysztof Kozlowski" <krzk@kernel.org> wrote:
+>> Does this build? Look slike you need to decouple dependencies.
+> 
+> Hi Krzysztof,
+> 
+> Thanks for the review.
+> 
+> I had assumed pointing at the arm-soc immutable branch in the cover
 
-Some Realtek based switches share the data line instead of the clock
-line among the I2C buses of their SFP cages. E.g. the Acorid
-GLS7700-24F8G-4X drives 24 SFP cages through three RTL8231 GPIO
-expanders. Each cage has its own SCL, while every four cages share
-one SDA.
+This goes - and every other future patch - through subsystem tree, so
+other bases or external dependencies won't work.
 
-Generalize the shared SCL handling so that it covers both lines.
+> was enough for the example include. I will drop the rct.h dependency
+> in v2 and use clocks = <&rct 3>; instead.
 
-- Turn the shared SCL structure and its helpers into line based ones.
-  The connection id, the index into the legacy "gpios" property and
-  the lockdep class are passed in. SDA is detected, requested and
-  reference counted exactly like SCL: by the phandle and all
-  additional cells of its devicetree reference.
-
-- A pin can be shared as SCL or as SDA, but not as both. Such a
-  devicetree is rejected with -EINVAL.
-
-- The custom lock_ops take the adapter bus lock, the SCL mutex and
-  then the SDA mutex, and release them in reverse order. This
-  serializes all buses that share either line. The SCL and SDA
-  mutexes have separate lockdep classes and are always taken in the
-  same order, so the nesting cannot deadlock.
-
-- Skip the i2c-algo-bit bus test when SDA can be shared, as it
-  already is for SCL. The test toggles the lines without the bus lock.
-
-Buses without a shared SDA behave as before. Their SDA mutex is
-private to the adapter and never contended.
-
-Tested on the Acorid GLS7700-24F8G-4X with an OpenWrt 6.18 kernel that
-carries the shared SCL backport and this change, with kzalloc() for
-kzalloc_obj(): the EEPROM of a module read the same 50 times in a row
-while the other three cages on its SDA were probed in parallel.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
-The first submission did not reach the lists: the mail relay it went
-through is on a blocklist that kernel.org uses.
----
- drivers/i2c/busses/i2c-gpio.c | 189 +++++++++++++++++++++++++-----------------
- 1 file changed, 112 insertions(+), 77 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-gpio.c b/drivers/i2c/busses/i2c-gpio.c
-index 56d6847cbf6d..40d7d0178af8 100644
---- a/drivers/i2c/busses/i2c-gpio.c
-+++ b/drivers/i2c/busses/i2c-gpio.c
-@@ -18,12 +18,18 @@
- #include <linux/property.h>
- #include <linux/slab.h>
- 
--static LIST_HEAD(i2c_gpio_scl_list);
--static DEFINE_MUTEX(i2c_gpio_scl_list_lock);
-+static LIST_HEAD(i2c_gpio_line_list);
-+static DEFINE_MUTEX(i2c_gpio_line_list_lock);
- static struct lock_class_key i2c_gpio_scl_lock_key;
-+static struct lock_class_key i2c_gpio_sda_lock_key;
- 
--struct i2c_gpio_scl_data {
-+/*
-+ * An SCL or SDA line, possibly shared by several buses. A transfer holds the lock of its SCL
-+ * line and then that of its SDA line, so buses sharing either line are serialized.
-+ */
-+struct i2c_gpio_line_data {
- 	struct fwnode_reference_args args;
-+	const char *con_id;
- 	struct gpio_desc *gpio;
- 	struct rt_mutex lock;
- 	struct list_head list;
-@@ -31,8 +37,8 @@ struct i2c_gpio_scl_data {
- };
- 
- struct i2c_gpio_private_data {
--	struct gpio_desc *sda;
--	struct i2c_gpio_scl_data *scl;
-+	struct i2c_gpio_line_data *sda;
-+	struct i2c_gpio_line_data *scl;
- 	struct i2c_adapter adap;
- 	struct i2c_algo_bit_data bit_data;
- 	struct i2c_gpio_platform_data pdata;
-@@ -57,7 +63,7 @@ static void i2c_gpio_setsda_val(void *data, int state)
- {
- 	struct i2c_gpio_private_data *priv = data;
- 
--	gpiod_set_value_cansleep(priv->sda, state);
-+	gpiod_set_value_cansleep(priv->sda->gpio, state);
- }
- 
- /*
-@@ -77,7 +83,7 @@ static int i2c_gpio_getsda(void *data)
- {
- 	struct i2c_gpio_private_data *priv = data;
- 
--	return gpiod_get_value_cansleep(priv->sda);
-+	return gpiod_get_value_cansleep(priv->sda->gpio);
- }
- 
- static int i2c_gpio_getscl(void *data)
-@@ -89,17 +95,28 @@ static int i2c_gpio_getscl(void *data)
- 
- static void i2c_gpio_lock_bus(struct i2c_adapter *adap, unsigned int flags)
- {
-+	struct i2c_gpio_private_data *priv = adap_to_priv(adap);
-+
- 	/* Take care about adapter lock. See i2c_adapter_lock_bus() and others. */
- 	rt_mutex_lock_nested(&adap->bus_lock, i2c_adapter_depth(adap));
--	rt_mutex_lock(&adap_to_priv(adap)->scl->lock);
-+	rt_mutex_lock(&priv->scl->lock);
-+	rt_mutex_lock(&priv->sda->lock);
- }
- 
- static int i2c_gpio_trylock_bus(struct i2c_adapter *adap, unsigned int flags)
- {
-+	struct i2c_gpio_private_data *priv = adap_to_priv(adap);
-+
- 	if (!rt_mutex_trylock(&adap->bus_lock))
- 		return 0;
- 
--	if (!rt_mutex_trylock(&adap_to_priv(adap)->scl->lock)) {
-+	if (!rt_mutex_trylock(&priv->scl->lock)) {
-+		rt_mutex_unlock(&adap->bus_lock);
-+		return 0;
-+	}
-+
-+	if (!rt_mutex_trylock(&priv->sda->lock)) {
-+		rt_mutex_unlock(&priv->scl->lock);
- 		rt_mutex_unlock(&adap->bus_lock);
- 		return 0;
- 	}
-@@ -109,7 +126,10 @@ static int i2c_gpio_trylock_bus(struct i2c_adapter *adap, unsigned int flags)
- 
- static void i2c_gpio_unlock_bus(struct i2c_adapter *adap, unsigned int flags)
- {
--	rt_mutex_unlock(&adap_to_priv(adap)->scl->lock);
-+	struct i2c_gpio_private_data *priv = adap_to_priv(adap);
-+
-+	rt_mutex_unlock(&priv->sda->lock);
-+	rt_mutex_unlock(&priv->scl->lock);
- 	rt_mutex_unlock(&adap->bus_lock);
- }
- 
-@@ -358,8 +378,8 @@ static struct gpio_desc *i2c_gpio_get_desc(struct device *dev,
- 	int ret;
- 
- 	/*
--	 * Don't use resource-managed functions. SCL may be shared across adapters and has
--	 * its own lifetime management. SDA uses the same path for consistency.
-+	 * Don't use resource-managed functions. SCL and SDA may be shared across adapters and
-+	 * have their own lifetime management.
- 	 */
- 	retdesc = gpiod_get(dev, con_id, gflags);
- 	if (!IS_ERR(retdesc)) {
-@@ -389,26 +409,30 @@ static struct gpio_desc *i2c_gpio_get_desc(struct device *dev,
- 	return retdesc;
- }
- 
--static struct i2c_gpio_scl_data *i2c_gpio_create_scl(struct device *dev)
-+static struct i2c_gpio_line_data *i2c_gpio_create_line(struct device *dev, const char *con_id,
-+						       unsigned int index,
-+						       struct lock_class_key *key)
- {
- 	struct fwnode_handle *fwnode = dev_fwnode(dev);
-+	char propname[sizeof("scl-gpios")];
- 	struct fwnode_reference_args args;
--	struct i2c_gpio_scl_data *scl;
-+	struct i2c_gpio_line_data *line;
- 	bool sharable = false;
- 	int ret;
- 
- 	/*
--	 * SCL gpios can be shared if they are defined in the devicetree and have at least one
--	 * cell in addition to the phandle. This is usually the pin. To support complex designs
-+	 * SCL and SDA gpios can be shared if they are defined in the devicetree and have at least
-+	 * one cell in addition to the phandle. This is usually the pin. To support complex designs
- 	 * with arbitrary of_xlate() mappings handle the node cells opaque.
- 	 */
- 	if (fwnode) {
--		ret = fwnode_property_get_reference_args(fwnode, "scl-gpios",
-+		snprintf(propname, sizeof(propname), "%s-gpios", con_id);
-+		ret = fwnode_property_get_reference_args(fwnode, propname,
- 							 "#gpio-cells", 0, 0, &args);
- 		if (ret)
- 			/* try the ancient way */
- 			ret = fwnode_property_get_reference_args(fwnode, "gpios",
--								 "#gpio-cells", 0, 1, &args);
-+								 "#gpio-cells", 0, index, &args);
- 
- 		if (!ret) {
- 			if (args.nargs >= 1)
-@@ -418,34 +442,35 @@ static struct i2c_gpio_scl_data *i2c_gpio_create_scl(struct device *dev)
- 		}
- 	}
- 
--	scl = kzalloc_obj(*scl);
--	if (!scl) {
-+	line = kzalloc_obj(*line);
-+	if (!line) {
- 		if (sharable)
- 			fwnode_handle_put(args.fwnode);
- 		return ERR_PTR(-ENOMEM);
- 	}
- 
- 	if (sharable) {
--		scl->args.fwnode = args.fwnode;
--		scl->args.nargs = args.nargs;
--		memcpy(scl->args.args, args.args, sizeof(args.args[0]) * args.nargs);
-+		line->args.fwnode = args.fwnode;
-+		line->args.nargs = args.nargs;
-+		memcpy(line->args.args, args.args, sizeof(args.args[0]) * args.nargs);
- 	}
- 
--	rt_mutex_init(&scl->lock);
--	lockdep_set_class(&scl->lock, &i2c_gpio_scl_lock_key);
--	refcount_set(&scl->ref, 1);
-+	line->con_id = con_id;
-+	rt_mutex_init(&line->lock);
-+	lockdep_set_class(&line->lock, key);
-+	refcount_set(&line->ref, 1);
- 
--	return scl;
-+	return line;
- }
- 
--static void i2c_gpio_free_scl(struct i2c_gpio_scl_data *scl)
-+static void i2c_gpio_free_line(struct i2c_gpio_line_data *line)
- {
--	if (scl->args.fwnode)
--		fwnode_handle_put(scl->args.fwnode);
--	kfree(scl);
-+	if (line->args.fwnode)
-+		fwnode_handle_put(line->args.fwnode);
-+	kfree(line);
- }
- 
--static bool i2c_gpio_scl_matches(struct i2c_gpio_scl_data *a, struct i2c_gpio_scl_data *b)
-+static bool i2c_gpio_line_matches(struct i2c_gpio_line_data *a, struct i2c_gpio_line_data *b)
- {
- 	if (!a->args.fwnode || !b->args.fwnode ||
- 	    a->args.fwnode != b->args.fwnode || a->args.nargs != b->args.nargs)
-@@ -455,66 +480,76 @@ static bool i2c_gpio_scl_matches(struct i2c_gpio_scl_data *a, struct i2c_gpio_sc
- }
- 
- /*
-- * Look up an existing or create a new shared SCL structure. Optimistic setup sequence always
-- * creates and tries to add a new entry to the list. This uses minimum locking and afterwards
-- * requests the GPIO without a lock held. Concurrent probes for the same SCL pin see the entry
-- * and do not race into a second gpiod_get(). Until everything is setup they terminate with
-- * -EPROBE_DEFER.
-+ * Look up an existing or create a new shared SCL or SDA structure. Optimistic setup sequence
-+ * always creates and tries to add a new entry to the list. This uses minimum locking and
-+ * afterwards requests the GPIO without a lock held. Concurrent probes for the same pin see the
-+ * entry and do not race into a second gpiod_get(). Until everything is setup they terminate with
-+ * -EPROBE_DEFER. A pin can be shared as SCL or as SDA, but not as both.
-  */
--static struct i2c_gpio_scl_data *i2c_gpio_lookup_scl(struct device *dev, enum gpiod_flags gflags)
-+static struct i2c_gpio_line_data *i2c_gpio_lookup_line(struct device *dev, const char *con_id,
-+						       unsigned int index,
-+						       struct lock_class_key *key,
-+						       enum gpiod_flags gflags)
- {
--	struct i2c_gpio_scl_data *scl, *new_scl;
-+	struct i2c_gpio_line_data *line, *new_line;
- 	struct gpio_desc *gpio;
- 
--	new_scl = i2c_gpio_create_scl(dev);
--	if (IS_ERR(new_scl))
--		return new_scl;
-+	new_line = i2c_gpio_create_line(dev, con_id, index, key);
-+	if (IS_ERR(new_line))
-+		return new_line;
- 
--	scoped_guard(mutex, &i2c_gpio_scl_list_lock) {
--		list_for_each_entry(scl, &i2c_gpio_scl_list, list) {
--			if (!i2c_gpio_scl_matches(scl, new_scl))
-+	scoped_guard(mutex, &i2c_gpio_line_list_lock) {
-+		list_for_each_entry(line, &i2c_gpio_line_list, list) {
-+			if (!i2c_gpio_line_matches(line, new_line))
- 				continue;
- 
--			i2c_gpio_free_scl(new_scl);
--			if (!scl->gpio)
-+			i2c_gpio_free_line(new_line);
-+			if (strcmp(line->con_id, con_id)) {
-+				dev_err(dev, "%s pin (%pfwP %llu) already used as %s\n", con_id,
-+					line->args.fwnode, line->args.args[0], line->con_id);
-+				return ERR_PTR(-EINVAL);
-+			}
-+
-+			if (!line->gpio)
- 				return ERR_PTR(-EPROBE_DEFER);
- 
--			refcount_inc(&scl->ref);
--			if (scl->args.fwnode)
--				dev_dbg(dev, "reusing shared SCL (%pfwP)\n", scl->args.fwnode);
-+			refcount_inc(&line->ref);
-+			if (line->args.fwnode)
-+				dev_dbg(dev, "reusing shared %s (%pfwP)\n", con_id,
-+					line->args.fwnode);
- 
--			return scl;
-+			return line;
- 		}
--		list_add(&new_scl->list, &i2c_gpio_scl_list);
-+		list_add(&new_line->list, &i2c_gpio_line_list);
- 	}
- 
--	gpio = i2c_gpio_get_desc(dev, "scl", 1, gflags);
-+	gpio = i2c_gpio_get_desc(dev, con_id, index, gflags);
- 	if (IS_ERR(gpio)) {
--		scoped_guard(mutex, &i2c_gpio_scl_list_lock)
--			list_del(&new_scl->list);
--		i2c_gpio_free_scl(new_scl);
-+		scoped_guard(mutex, &i2c_gpio_line_list_lock)
-+			list_del(&new_line->list);
-+		i2c_gpio_free_line(new_line);
- 
- 		return ERR_CAST(gpio);
- 	}
- 
--	scoped_guard(mutex, &i2c_gpio_scl_list_lock)
--		new_scl->gpio = gpio;
-+	scoped_guard(mutex, &i2c_gpio_line_list_lock)
-+		new_line->gpio = gpio;
- 
--	if (new_scl->args.fwnode)
--		dev_dbg(dev, "registered shared SCL (%pfwP)\n", new_scl->args.fwnode);
-+	if (new_line->args.fwnode)
-+		dev_dbg(dev, "registered shared %s (%pfwP)\n", con_id, new_line->args.fwnode);
- 
--	return new_scl;
-+	return new_line;
- }
- 
--static void i2c_gpio_cleanup_scl(struct i2c_gpio_scl_data *scl)
-+static void i2c_gpio_cleanup_line(struct i2c_gpio_line_data *line)
- {
--	if (!refcount_dec_and_mutex_lock(&scl->ref, &i2c_gpio_scl_list_lock))
-+	if (!refcount_dec_and_mutex_lock(&line->ref, &i2c_gpio_line_list_lock))
- 		return;
- 
--	list_del(&scl->list);
--	mutex_unlock(&i2c_gpio_scl_list_lock);
--	gpiod_put(scl->gpio);
--	i2c_gpio_free_scl(scl);
-+	list_del(&line->list);
-+	mutex_unlock(&i2c_gpio_line_list_lock);
-+	gpiod_put(line->gpio);
-+	i2c_gpio_free_line(line);
- }
- 
- static int i2c_gpio_probe(struct platform_device *pdev)
-@@ -559,7 +594,7 @@ static int i2c_gpio_probe(struct platform_device *pdev)
- 		gflags = GPIOD_OUT_HIGH;
- 	else
- 		gflags = GPIOD_OUT_HIGH_OPEN_DRAIN;
--	priv->sda = i2c_gpio_get_desc(dev, "sda", 0, gflags);
-+	priv->sda = i2c_gpio_lookup_line(dev, "sda", 0, &i2c_gpio_sda_lock_key, gflags);
- 	if (IS_ERR(priv->sda))
- 		return PTR_ERR(priv->sda);
- 
-@@ -567,18 +602,18 @@ static int i2c_gpio_probe(struct platform_device *pdev)
- 		gflags = GPIOD_OUT_HIGH;
- 	else
- 		gflags = GPIOD_OUT_HIGH_OPEN_DRAIN;
--	priv->scl = i2c_gpio_lookup_scl(dev, gflags);
-+	priv->scl = i2c_gpio_lookup_line(dev, "scl", 1, &i2c_gpio_scl_lock_key, gflags);
- 	if (IS_ERR(priv->scl)) {
- 		ret = PTR_ERR(priv->scl);
- 		goto err_cleanup_sda;
- 	}
- 
--	if (gpiod_cansleep(priv->sda) || gpiod_cansleep(priv->scl->gpio))
-+	if (gpiod_cansleep(priv->sda->gpio) || gpiod_cansleep(priv->scl->gpio))
- 		dev_warn(dev, "Slow GPIO pins might wreak havoc into I2C/SMBus bus timing");
- 	else
- 		bit_data->can_do_atomic = true;
- 
--	bit_data->skip_bit_test = !!priv->scl->args.fwnode;
-+	bit_data->skip_bit_test = priv->scl->args.fwnode || priv->sda->args.fwnode;
- 	bit_data->setsda = i2c_gpio_setsda_val;
- 	bit_data->setscl = i2c_gpio_setscl_val;
- 
-@@ -607,7 +642,7 @@ static int i2c_gpio_probe(struct platform_device *pdev)
- 	else
- 		snprintf(adap->name, sizeof(adap->name), "i2c-gpio%d", pdev->id);
- 
--	/* Always use shared SCL aware locking */
-+	/* Always use shared SCL and SDA aware locking */
- 	adap->lock_ops = &i2c_gpio_lock_ops;
- 	adap->algo_data = bit_data;
- 	adap->class = I2C_CLASS_HWMON;
-@@ -627,7 +662,7 @@ static int i2c_gpio_probe(struct platform_device *pdev)
- 	 * from the descriptor, then provide that instead.
- 	 */
- 	dev_info(dev, "using lines %u (SDA) and %u (SCL%s)\n",
--		 desc_to_gpio(priv->sda), desc_to_gpio(priv->scl->gpio),
-+		 desc_to_gpio(priv->sda->gpio), desc_to_gpio(priv->scl->gpio),
- 		 pdata->scl_is_output_only
- 		 ? ", no clock stretching" : "");
- 
-@@ -636,9 +671,9 @@ static int i2c_gpio_probe(struct platform_device *pdev)
- 	return 0;
- 
- err_cleanup_scl:
--	i2c_gpio_cleanup_scl(priv->scl);
-+	i2c_gpio_cleanup_line(priv->scl);
- err_cleanup_sda:
--	gpiod_put(priv->sda);
-+	i2c_gpio_cleanup_line(priv->sda);
- 
- 	return ret;
- }
-@@ -652,8 +687,8 @@ static void i2c_gpio_remove(struct platform_device *pdev)
- 	adap = &priv->adap;
- 
- 	i2c_del_adapter(adap);
--	i2c_gpio_cleanup_scl(priv->scl);
--	gpiod_put(priv->sda);
-+	i2c_gpio_cleanup_line(priv->scl);
-+	i2c_gpio_cleanup_line(priv->sda);
- }
- 
- static const struct of_device_id i2c_gpio_dt_ids[] = {
-
----
-base-commit: 177501be260dae21d8b095a4ec4c98714a4d9c68
-change-id: 20261202-i2c-gpio-shared-sda-afbd172a9c74
+Yes, that's correct approach.
 
 Best regards,
---  
-Anatoliy Oleinikov <admin@wizle.tech>
-
-
+Krzysztof
