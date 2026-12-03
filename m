@@ -1,69 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284978;
-	b=3x6RXpkx+46P4HMPa/f7Mrc4ollYGBXJMKIIDL0bNxksiHXTzvX27fIzJlvjPdyPOwAH
-	 165Evv8atiBVtA2A+7AGgtjlue43D6H5L0dL53jJatr2vgIDCIH5Ek/EAKG5if9p/dn+c
-	 8/1h3WcZ+yRD2Fq9COPVeTvXP24JVGU8clL9438hV+nzSiqQY4k2wGQ0F2tzkktuHpVS7
-	 Z+xaprlnTpPGR0obzv/PXmAKqHro6MPfaImcWQME4KIQuz7R4s472iKuWYAul2bZfvyun
-	 0X6kJF3+ylSaTkKp8ILk2iSnotBRMx9O1CJitgSQEdNNroESJKa/x3mLRcxoJOXFS8w==
+	t=1796294960;
+	b=2HHI3XREf8F1/E6ERVsebdKKzeKY+RUI1cSXAxx/osJZmGumO5Ba1qE2hAsD/J5w/mnK
+	 5YoNiDFuqm7a2Wj3RigJuFXixWrEgOQCrhmCZ1WIZ/lEgIe65snSlpL1kfo3VB1ZiV4bt
+	 o3KBMoz4blNPrOHHHp6b8V0qlpfFhB1upU8C7d7ml76Kb61wsySZ94qjF79gfm+TIIG5B
+	 2G159RDr5lNkUsoNHb/L0uJpORcJS9o72LHqvpVy1I1T1ruxiXJKKyV2v+6oFDszmhBIk
+	 E22gSLrdcYNSPXuiwAEOLi7n/XZEJ2qUxSfX6Oyb3owipHddwBx5pbqi67/YnXLmRtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284978;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:
-	 X-Flowmailer-Platform:Feedback-ID;
-	bh=dnwxB2cnfi9uW76HPLgKTN4ZUezZN/BAWRayXXplluY=;
-	b=p5r5QiYSTEWCLr+sL7kPESRHWVtX3+V0nsk5ID6jF1pm4H5gbHWdGEIlD8N1NZiyPVU+
-	 8kk5PeJGV9WJg8FL5KD442WqqGy0jXY4HUez9TmCGs0ysJTBlGZ2uZu9OEShdBsQEninO
-	 WVkxstOxugKt7VZy36iHPWHSr6WojA8OK9J2eaFGH0fRFaZ8FVn5/lWPRt/tK8t3NoZc6
-	 2Rs0j7IlF5zHSs8SumRKksdfmpJkRGK2Brcp/QRUsB8/SmqRrmtyGPCbKR0Dv7ZBDacmn
-	 /wzK3YyxD5AefLNxjEbyMLuoPh3L4lK3Z6C2NARWYkcYgJFBjt0KU36af/lIbL2Vv8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294960;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=oO/c/BpECqBPu3tiwwf0LlylHiDALTQ35JO8tpWdO1c=;
+	b=Fkau912MI5QdQdCbRKlecaWIg+TCohCt5IHw+nbeOs6iUfZg+knC9GRP1pOHsszQopPq
+	 tyEQGDbNz8W/OuEqCaG7CUuIijvDaQO5xvyqY9tleJ7mxWbyJ/C7VhirOA4FWdIbgzSSE
+	 8sQuxuwt0D4BJRT6g85rHac7bO0LZfn3SlBMHHB++W3ZALI8upOyWV4rkE4nIj8r5EUZb
+	 UUoCktCTiNHcb2VcPvspSXltySsuOygFL4Bmcx9O5UFa/O4dfbuqezXdarUPEuqBwWsh9
+	 kl8pPqSX9UG2JScCX+HLNjbmES90zaF3feETnq7Z4JKdco4LtDvXjM8phKtTUhZ4LeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=SKOWzyKR;
-	arc=none smtp.remote-ip=185.136.64.228
-Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LyhomgTz;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3A3606A330
-	for <linux-i2c@vger.kernel.org>; Thu,  3 Dec 2026 08:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF3A3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B9A0606A330;
+	Thu,  3 Dec 2026 10:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B9A0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=SKOWzyKR
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 202612030802495ae8c7c7380002072f
-        for <linux-i2c@vger.kernel.org>;
-        Thu, 03 Dec 2026 09:02:49 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=alexander.sverdlin@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=dnwxB2cnfi9uW76HPLgKTN4ZUezZN/BAWRayXXplluY=;
- b=SKOWzyKRNX4oZ7FiXdJHdkRsDvJfNB8kFV21esLJm/U4Z4ybeNTFMLEj+VKvKF2qWRCERi
- bHvzD5ybkpNi9kGcs46Jgig+n5MgF/EinOlAD+NxYgogL4nw1q5ngck1zyw0z0DhQddh9Ztk
- ySW76R7zbp0i4ZSulglFPYpnJBPePrFcoI4AL5r0WeCgyuAT04joP0g6euyH7BwXnhUbKtkr
- hJbcDRG4kzXVAXk+zeemNdpBx07xXdbN0byCbXlnxd6HJ+XkIMlvZlhKX9ELCamYqRUmr07d
- QMo88riqWUITJ7ukdOSyvbDZesY0m3IZ9Ew4d1naszG8YPK03miylqmw==;
-From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
-To: linux-i2c@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Vignesh R <vigneshr@ti.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Tony Lindgren <tony@atomide.com>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LyhomgTz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796294961; x=1827830961;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=oO/c/BpECqBPu3tiwwf0LlylHiDALTQ35JO8tpWdO1c=;
+  b=LyhomgTzfxT7nITRFM5hxEhpD3UnPlnc05EkicZTO7u/1HFnhVMP+LcI
+   81YSs948EdkaFtJ+hKf8nUKIbZ93eo9EyYmFbmaCkLlUYK6Lm+xFdCVFp
+   kId5jLspSyJ3oCI2WGMnSRdl/eXoBSZL/YoW5nlVcmuO4N8w05wqLjibo
+   UuIbqWtrxGzwwr4cuj7BSxCga6RS7c44qnSRF/gMLqt0mOzkL0lvfPl3C
+   O7+eVwI7vXElgXmDE4dGQbwJc5qicyZ99FoCiN3PDuy8m706YZqhK9HTf
+   MnRw0+jFmWx/p4I+Ui5R15a0DJSysczTI2HhbbHsIuYXHdXS4Iw7FOEc2
+   g==;
+X-CSE-ConnectionGUID: pOH6HJV3R+WkOvJdHz6lGg==
+X-CSE-MsgGUID: Y/4VxnlZSTmPMhyqQqlUGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5222535"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5222535"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:49:20 -0800
+X-CSE-ConnectionGUID: DEiYZf8+QXWExDxoZKLA1Q==
+X-CSE-MsgGUID: JMr+WOOBSnyZcxkPJaL2EQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14100478"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:49:15 -0800
+Date: Thu, 3 Dec 2026 12:49:13 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Igor Korotin <igor.korotin@linux.dev>,
+	Danilo Krummrich <dakr@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Shubhrajyoti D <shubhrajyoti@ti.com>,
-	Felipe Balbi <balbi@ti.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	Alexander Kochetkov <al.kochet@gmail.com>,
-	linux-omap@vger.kernel.org,
-	Lukas Stockmann <lukas.stockmann@siemens.com>
-Subject: [PATCH 0/4] i2c: omap: Fix interrupt storms and overruns after bus disturbances
-Date: Thu,  3 Dec 2026 09:02:36 +0100
-Message-ID: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>, Mark Brown <broonie@kernel.org>,
+	Joshua Crofts <crofts@kernel.org>,
+	Markus Probst <markus.probst@posteo.de>,
+	Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v8 1/4] rust: io: add FallibleIoCapable
+Message-ID: <axFJKXaMzzkLcdXv@ashevche-desk.local>
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -73,68 +91,33 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-456497:519-21489:flowmailer
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201165508.39336-2-muchamadcoirulanwar@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+On Tue, Dec 01, 2026 at 11:55:05PM +0700, Muchamad Coirul Anwar wrote:
+> Add a fallible I/O capability for backends whose accesses may fail
+> independently of address validation.
+> 
+> Route try_read, try_write, try_write_reg, and try_update through the
+> fallible capability. Provide a blanket implementation for infallible
+> IoCapable backends so existing users retain their current behavior.
+> 
+> This allows transport-backed implementations such as I2C to expose only
+> fallible access while keeping infallible operations unavailable.
 
-On AM335x, a short disturbance on SCL while a device is being read can
-leave the controller in states the driver doesn't handle. It drops out
-of master mode while still requesting data, loses track of the byte
-count, or keeps the bus marked busy forever. Depending on the timing,
-this ends in an endless interrupt storm, reads past the end of the
-message buffer, a partially filled buffer reported as success, or the
-bus being unusable for seconds.
+> Link: https://lore.kernel.org/all/DJVQ852J7SOH.26YBIJTQ9B66G@kernel.org/
 
-The storm is the worst of these. The IRQ thread (SCHED_FIFO 50) is
-re-run immediately, finding nothing to do every time. If the transfer is
-done by an RT task of lower priority on a single core, that task, and
-with it the transfer timeout that would reset the controller, never runs
-again:
+Drop unreferred Link tag(s), if it's for Suggested-by, no need, it's implied
+that it was Suggested. Moreover, since the mentioned person is in Cc list
+they have to give a tag to confirm that.
 
-  omap_i2c 44e0b000.i2c: Arbitration lost
-  sched: DL replenish lagged too much
+> Suggested-by: Danilo Krummrich <dakr@kernel.org>
 
-  CPU:   0% usr 100% sys   0% nic   0% idle   0% io   0% irq   0% sirq
-    PID  PPID USER     STAT   VSZ %VSZ CPU %CPU COMMAND
-    887     2 root     RW       0   0%   0 100% [irq/35-44e0b000]
-
-  $ grep i2c /proc/interrupts; sleep 1; grep i2c /proc/interrupts
-   35:  192752     INTC  70 Level     44e0b000.i2c
-   35:  731004     INTC  70 Level     44e0b000.i2c
-
-Reproducer
-==========
-
-Read an EEPROM in a loop from an RT task:
-
-  chrt -f 40 watch -tn 0 \
-      hexdump -C -n 16 -s 0x120 /sys/bus/i2c/devices/0-0050/eeprom
-
-and briefly pull SCL to GND through a 1 kOhm resistor, a few times.
-
-Analysis & Testing
-==================
-
-The driver was instrumented to dump the controller registers on every
-unusual event. Four problems were found and fixed, one per patch.
-
-Tested on AM3352 on v6.18.60 with the reproducer above: with the series
-applied, neither the storm nor the stall after an arbitration loss could
-be reproduced, and transfers succeed again once the disturbance is gone.
-Build tested with W=1, patch by patch, on next-20261201.
-
-Alexander Sverdlin (4):
-  i2c: omap: Abort the transfer on persistent wrong-direction status
-  i2c: omap: Never move more bytes than the message has
-  i2c: omap: Fail the message on too much work in one IRQ
-  i2c: omap: Reset the controller after arbitration loss
-
- drivers/i2c/busses/i2c-omap.c | 126 +++++++++++++++++++++++++++-------
- 1 file changed, 100 insertions(+), 26 deletions(-)
-
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
