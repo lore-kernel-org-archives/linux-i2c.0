@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796267250;
-	b=MmNN7aDXC4shQDiJ0nEe/CwyXaYfmuG5BoA/emPYtKf6md4V9KpZHpIDp2PTxT9KtigZ
-	 NOtXrduDr4+puWn56//NMmlbBT5taBWQRWwKRdTXhTQr+AFuIB8kGgvgQc+L67P+fJjLN
-	 rQA0qfpkdwuZRi16jP1Q2XR655fpMLyZmBKOw/+ZrstkE5KeMzSKz9fQskMsrqD9GfhSb
-	 SM5VdLWUg7KCfJctiHIrbjDCg3UVIydT50wIkcRiJI6sHksTMmr0nxxzChPd3C7YV4wli
-	 Eo2r5qZJFqI81wmPdyO84D/yFGVc9XyXJj1CkBEOL/sHiRo/rMTQ3xI1B5qbUAN19eQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267250;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TPFG+lYosqmIv6D2K8pX05y2uD57VUWe9zSeuUa5hcY=;
-	b=m6ipQ5dFtS8IctWhEa5wB2pyuXcU8/zeZe+C1TgLHdjlPtlS46Phul3uL9irFqpftgCN
-	 T4u2HqcoZSCEP7qSlPHF6BsDr2NMPk9RU7xellUqv+OIs27YNuilt3Rv02XXpuigL4Zy8
-	 6B0xGK9bJOBjgdd/s2H7nj93WWc50OAqFUpJfGrtQ6qAUKrjZp75EIofX25Ud/OM+MJKF
-	 l6bc5hCegpMBzdCt77Y+ImhesdNzB8OhvA0KLdAIzVbOrK1JUxFUhc/qgnrSC/4Grp0W9
-	 aHujhJo/YBCMZbLUx0KVBgZTmTINstmzGy1y1rZF0krkpChEuuxZ7QsOWgAzWKc3uyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRJLi1Xu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CA0606A322;
-	Thu,  3 Dec 2026 03:07:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRJLi1Xu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796267250;
-	b=3TAerUdeBAOmG4ai3fCQynMhD6f6VqVsfkVhNlQxFoAJdnC/TN6a+W4U350Bg4QWWOhI
-	 f3ZJfzBniaAgzd5NFO1Dsce1PgRg9Qu0bI06PVwFw6yGRNcW5dA2ebuTWeqddtfHKOI6Q
-	 Ico+a8InsKGQcus0WCNB3aqwnWeSlSr4JnKWLOwlDD6LjBGxtJBlpdFnJfjN/8jAGLyFe
-	 lZmguVyfy0dU7VRK9c6yFmgqwVaommPUEOCiGBu4KfQKj7jhpGwM7gQFS/80AAAZIsClj
-	 Vp1RKi1NWrWRvxJqHMxrw13HG07FquTsAXIZTzhxe9EHuRWfjllgmbNps7V7/JrVWrA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796267250;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TPFG+lYosqmIv6D2K8pX05y2uD57VUWe9zSeuUa5hcY=;
-	b=YlYlaY77QfGAxKUN5bZznDLkAhbk9J3PjZzelZE3eJ0sUI/7c60IY8FGdBHQ68kEJy4L
-	 bTYGKcQBV03wu8FchEQvE74Qh5BVgq0sqqvfEXxfuqc862UnKVIxycRakhsmFfNO2GKx1
-	 PiUasocKTqvL5WPXGxT53EGIsVNX+h2tpqXZuj3eF9Jua0NRqXydR8PV9sI/MA7tXz2yw
-	 CAyV7qCiz/cek/uB7nIzCWEjmVSxnm4rP2h8te4+CwIm54iJG5mo96OlvLHNA5Lm7IPAK
-	 kE5yD6PM2KjarcOWAV+6SiPDtnmh7wBb+qacg1U1doxO8rUTo0V4RtDzH547DSni8pg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796267810;
+	b=p1eXDB+E7mbf5DKAKh1XY8M3oiX/9Q2ukZKV2flG0dqihtwEF2kp52LmIDrWtKJbYbOA
+	 GtVB/gULTUdV14LTze31mAfADCApd9s7r3nVkC8toVUyq/CemPYookKjJKrNqDO+WxDBk
+	 SfmCIX/gGim5egc8r9886jM+EbY0L+5HcC+kbqVWmfb+i+PAWu5V2Vkv5bgFFHbPdtphY
+	 UAiLSd5/Us4L0z3ti8HNTANDS72Y+V9jR9G/ORA3jpxU0074LhRgJaPRUmyJWTaQleklq
+	 CaRKVlN7EIibTb+S0q4NifRU8tZIk33KxpIIX+wENZR8cKtEnU8bl9ej8wgGTWbaXKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267810;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=NcoPcX4Ln+mVtOMavd4BYcci+1kJMiNyJnjoEOG9MX4=;
+	b=3ozLU5UqgZV5aB9tc3h4wvaP8MoAWtGDg71W2Cymo3H7u1GsJd1nh+UOAPYVgvNlNzye
+	 Koc7iePbU8/3L++XqZFfmcmB1hGwN42hLW7/lsAPxWxDpsxac3hbPd+yKunzhUH3vr97k
+	 gIItjHuSKVdlxasfEm6OSDiiDmcPEn9I//zLesdxorD5Bl15mdiruetss49+bDahI8jHz
+	 yWpVitX+Kvnyyxlsqk7P0aSFlDiPp+8MD57ijpFK83fU4dIVVWddzci82JfSg7yGwI7pQ
+	 483VEdkEtBiqzySnBF/27vRjrX89fMOLHth2XuYx1+DEuE8hrTQmSQq+zgAQ5NS5WXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA9421F000C1;
-	Thu,  3 Dec 2026 03:07:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267250;
-	bh=TPFG+lYosqmIv6D2K8pX05y2uD57VUWe9zSeuUa5hcY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nRJLi1Xu2tDV5MaP2hco+C9YMBDMInOmhJMvXd5h5q5pl5EmcZ+Dic+4paIPExaTd
-	 ubDHq2Hbq0/Py48qqsyqN39n4TSPr1zWKBESCOA+0o9xR8BVquPUQoYVezFeGz9RX5
-	 HRVgJttyP2Zl0JvmpQo7YtaCLU5hcwizOFSUK8/jdmxm0JXoPA9UQqzr/hMXvLkcSh
-	 JruQ+4poGtpkSkVvOVH2Dcd4qAV/l53QH+UQSdS7B5KDLkt7BGsXYZu8thsB5opnn7
-	 vkTKm8pz8FD7UhWKL86xGpNwl9WbTpMeiNV5p6MUDmU9qbjYWH97lqyI+Lb3guml8e
-	 GiPpdzrO7/Iig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A7884F76D;
-	Thu,  3 Dec 2026 03:07:29 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Thu, 03 Dec 2026 11:07:26 +0800
-Subject: [PATCH v2] dt-bindings: i2c: rk3x: Add RK3572
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83DD606A33F;
+	Thu,  3 Dec 2026 03:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83DD606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAC3wZIc3xBrZF9FAg--.1456S2;
+	Thu, 03 Dec 2026 11:16:44 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Fabrizio Castro <fabrizio.castro.jz@renesas.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] i2c: rzv2m: fail probe on reset and runtime-PM errors
+Date: Thu,  3 Dec 2026 11:16:42 +0800
+Message-ID: <20261203031642.49618-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <TYCPR01MB12093CE7BCF79C0226A971ECAC2A82@TYCPR01MB12093.jpnprd01.prod.outlook.com>
+References: <20260830140709.28745-1-pengpeng@iscas.ac.cn> <TYCPR01MB12093CE7BCF79C0226A971ECAC2A82@TYCPR01MB12093.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -82,73 +58,37 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-add-board-ok3572-c-i2c-v2-1-507083440946@qq.com>
-X-B4-Tracking: v=1; b=H4sIAO3cEGsC/22NQQ6CMBBFr0Jm7ZjONKC48h6GRWkHqUYqLRIN4
- e4Cbl2+5P/3JkgSvSQ4ZRNEGX3yoVuAdxnY1nRXQe8WBlZcECuNxjmsg4kOw13nB0aLni3qkqj
- IbWlKMrCcn1Ea/97El+rH6VXfxA6rbV20Pg0hfrbySOvuF1HM/yIjoUJVq8Ydc6NJ5Nz3exseU
- M3z/AWoYszoxwAAAA==
-X-Change-ID: 20261203-add-board-ok3572-c-i2c-391165c9a91a
-To: Heiko Stuebner <heiko@sntech.de>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-i2c@vger.kernel.org, 
- devicetree@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267248; l=1408;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=66i7jWqUxDJQ+rCKQVUr0J9nhCAAFfZJFLyWVxDXe3g=;
- b=uB67eWLP1RcWlS9kgE1+wA1OvtdNraHmwOXiEqb+UJI+ycmk7AeZM2p4g5a0p4JbzqgOT1Ndi
- y+F4mYqPhPPBPWocBoZbVR3BSfYTtRZt3jNDandwYNB1Zp4ua0rtO8d
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
-Reply-To: 1579567540@qq.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAC3wZIc3xBrZF9FAg--.1456S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
+	4I1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_JF0_Jw1l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
+	zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr
+	1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
+	sGvfC2KfnxnUUI43ZEXa7VUbKsjUUUUUU==
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-From: Cunhao Lu <1579567540@qq.com>
+Hi Fabrizio,
 
-Add the RK3572 I2C compatible using the RK3399 fallback.
+> Did you use an AI tool to generate this patch?
 
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
-Acked-by: Andi Shyti <andi.shyti@kernel.org>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
----
-This is one of the subsystem submissions for RK3572 support.
+This came from static analysis; the patch preparation was
+AI-assisted. I don't have a result from a RZ/V2M running the matching
+firmware. In particular, the shared reset isn't under Linux's
+exclusive control, so checking the API return alone doesn't tell us
+whether aborting probe is correct on a working board.
 
-This patch documents the RK3572 I2C controller compatible with
-rockchip,rk3399-i2c as its fallback in Devicetree.
----
-Changes in v2:
-- Split the original RK3572 support series by subsystem.
-- Link to v1:
-  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
----
- Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml | 1 +
- 1 file changed, 1 insertion(+)
+I'll hold the patch pending that evidence rather than change probe
+behavior on the strength of the static finding.
 
-diff --git a/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml b/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml
-index 91805fe8f393..bec2b9cfdd11 100644
---- a/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml
-+++ b/Documentation/devicetree/bindings/i2c/i2c-rk3x.yaml
-@@ -41,6 +41,7 @@ properties:
-               - rockchip,rk3528-i2c
-               - rockchip,rk3562-i2c
-               - rockchip,rk3568-i2c
-+              - rockchip,rk3572-i2c
-               - rockchip,rk3576-i2c
-               - rockchip,rk3588-i2c
-               - rockchip,rv1126-i2c
-
----
-base-commit: 289279370eae1cc84a77c2fd508482b09f17b480
-change-id: 20261203-add-board-ok3572-c-i2c-391165c9a91a
-
-Best regards,
---  
-Cunhao Lu <1579567540@qq.com>
-
+Thanks,
+Pengpeng
 
