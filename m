@@ -1,87 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258934;
-	b=5kFzdO0bt49u/s62vPxKYB2mg72XRgp2GmgfXEt7kT0bsNQu7gS4IS1l6UGOV8tQ1zZ5
-	 RlDlKpU963CXdKpfqObaoyALbGyYXToDLmjwnRU5rrhiUYAVYOp8q0cufYgTNKgYl6RqH
-	 NmKlX95hIMyMv1RrQqHWgKgpYx0PydQr0SB4W1eUi/Z6Cy8o/jYLn0gcBVeMcXJDgb4L7
-	 aAbuS9yV4lThL+qdsesayKbUbfEg5P0XvHNPHnGusfUFMgvKPRBRByMUmoqkScAzb/HQl
-	 /MBuDlBGpmMyYILIvpM9reFBrNRb96CD9wYxl3UWpwPOMZ7elpdcH+yueRGy8MZAVww==
+	t=1796263707;
+	b=Sk+k4uUnDWQoJXvFap0T8tORXlb2ep/1YimZeCobSfRwyqmLKP6wJHpyrTuxpYAitVFj
+	 T8/N8i1/dkKMzRlzKez4iMUELjdMsFO8fgd55ddtsjX7vrBwQKM/qxYsdsDfQbSCVZyPH
+	 G97aDUI25xwBd5GIz70WiRxpRX96h6pfR63iFABkRA6Mu8rkxM9IJAKvzgH7hPW4RqGPf
+	 0jRzNa0dMo9MnW51IstuZRR8jfSSxW1xnKDAX3MoOOaI8lzHKdbkBBm6IX63NNPXKGXWu
+	 Hb/E418pav2qME+vXrqJineGMjBxxgLi26BJ481Yzbz/MMn1VZfm+GvxHYlBVpHFolw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258934;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kMkkLi/jVHrtTw5cmGARtAJtOds4vIyD/XY2GkrYQpU=;
-	b=tGhTa5Bv7M31JsYYiYR/bB1w8zeoLDCpRlreFvoVd0tjuHnnXR3/HTp/vY266S5tX6nl
-	 oO8+1Qjg8iAnTXaGiGY2aN7nNrdZO53zcAwCBb+f56dDs3OGFbWYvBM1fJwGC9GMZ/0fF
-	 ijL2cFd1ezICwRYDPM2A+qSeDzChLgDel+efvXAXTkRnv82t/g1nHb5a/PAkULVrbH2dh
-	 uuZmYaVQK3wCAgPqvwYEt0Z6PraXPHcj9UXgmpgePtIZY/H7O6PgytI035Okh8Xr+wumC
-	 DyEi/kE2sdu/z5bIdhoUUnBkjZgjiJ6ZmtZJeGhRdlLS+3qJJA2WvXPcrdVeb/wEnZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263707;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
+	 In-Reply-To:X-QQ-mid;
+	bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	b=qbOQvRLJFEvgQTUal1dWqK/WeUIw8TRFod0Lsfsmu3BlFW6j6RlY7GtDyfW2hMZvURRs
+	 94OMf+HGS34mAzT9rlaokfW/VB1IWFJq1SI2RMiOPkKC6rUDS4rttGMV9VPLCuFPZeNu5
+	 nTBtNQ0wk8/mAGD3aa/SU4KluLjKx6fWRuVnm7YO8vaQxSlMWkFZ0KTiMaPpD86T0a3Jr
+	 /uNx12Wr/kL18ZuZuOGcnuuOZUSv8IhRfoR8EreWsdqFLrdzkABJSFu5UlCo4/HKoSp1k
+	 Y2gGlHwjS6mtsWKVvpCCSgiwAwrlOKwseI901ESeqe4GARGEsn3nWhztwl3KV/zz1vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZctO9qj+;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A470606A68C
-	for <linux-i2c@vger.kernel.org>; Thu,  3 Dec 2026 00:48:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A470606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F03A606A32D;
+	Thu,  3 Dec 2026 02:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F03A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZctO9qj+
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso2592827a91.3
-        for <linux-i2c@vger.kernel.org>; Wed, 02 Dec 2026 16:48:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796258934; x=1796863734; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kMkkLi/jVHrtTw5cmGARtAJtOds4vIyD/XY2GkrYQpU=;
-        b=ZctO9qj+34pVHoDXMUV60TJ6hkHgldx6HZ3gdyQNPN+qAZWOwRLeEFVFvR65dFu7fa
-         ON636qn9IupKcjHmc/yyzCtHnTykcKJsq9ZvmaVh9LLKKLvWEfsbDtZ3xVd3hdqdCfdn
-         oK886CWkeUEnnKiJwEyqbaDWHxFYJiCHZVKZL3fzaM+LLGG50aPhW6T3qsDpjz3qPBvN
-         vW7TY9fGyAEqcws47nncRv4QLYIBqWMMeZr90BXc8QDWv+7Xt9yRjGzoZJN2ycll6eEg
-         T4GhL/ewOX/C8QGAQgxXbc1PwPMEOWjFx4FZ6dZQ7zLGwAheqleGACsC111BbNGbCIS0
-         r38A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796258934; x=1796863734;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kMkkLi/jVHrtTw5cmGARtAJtOds4vIyD/XY2GkrYQpU=;
-        b=ckR+MVe7OOIx/PlUTaTXgH389tsHEXYRHpTLvFDZCRm4eLo+zyOrhj+OD7XxeSoigf
-         swaPdoMEOEFIC8TxHOkxZObLvm9Mc67CiDN9HJQ48lWvNKYasOA47H2vJBgW+CfVyDA8
-         ECSSx064JuX96GbjO4E0mU8IREZFfhzO6u5NvdiK9asXymM+F/1xRCSgn7NzlFdGAgBi
-         ue/fwnZTRNgcDHBTS5L6Rq+G+bLMNgMaAPrUQF2PhGdsIEmuWHUGlhoIo0Um7N3bwNwK
-         EZJE2JvDZShuVV2toEY2YBiHZZxL/CBnOhzWS/R5vxh5pdbIcGxKjzrL83rTbBlHWDEX
-         Wa3g==
-X-Gm-Message-State: APuU4Z9/KpfPh2ZboXo8aaGruqOsKeXk6ffoQVj4EQYeTro+jwQNhPpQ
-	y903EIs2ZnjMyDKDcyVHKRBTr0MBPcHPZHktH4XkPGxf2fhN3FpWY3co
-X-Gm-Gg: AZFdTZeX/HCFxxxZnfsVijWfEgnAUfMoCBtlUDRCDH/lOs6QXMY3AWAH7Kg8PuaAWEh
-	zED6N1ga6ZRNMq3XcFMKC+eBmKnP+djoXW+XFh6acR9YlRClvZH4IB3HENrYrt7hM8dMVtSRZxE
-	SJ9a/5u7InsZsTqyKX0fFzLhbpNQWxrKk44DQ8KBU1U4cL4up30SYtsL6c59VbUgawrd2F2c6ws
-	KEWx4Isq3V9FceNQCDD04Ajqt8Wi+4GfePalDIPEuHW8o81+cP0LlSyA6Zzvf8MK/XB6Mwfa9zE
-	MniINiFeGBgtcJVVbejaWoNjudkDrBzDEOL2jQ/pSo3yhwwRixqqOEct0GQQHUNbI66sA+0OUPk
-	H1J8ipfvOZa5zbIb/cG7ybETF9sIiBxicMK8SYO5R6qOXAq1syIz0IViKQ6uH7YP69f7HV00g3D
-	DpaHBDh/e4LTZXuOnElO6GeMg0MdZhiWLCdefla0+M7u6VSA3AKKEZhOKu6rfjgfBltenrX+hfq
-	2TtSPpvfggreR7qZ/xNgZB88xfRqd5T7Ipsn6SW99MFM5DM7B+kEXD63t/LNHcOzL/jWiSNV1TU
-	+g7IQsgUyav1p8WgkA428JeGJiI1cc49PxHJBZEW2phhObDsSbJaW87BqDES2VmW1yYLq42KHZZ
-	Q
-X-Received: by 2002:a17:90b:4cd0:b0:3ab:36c4:b4ff with SMTP id 98e67ed59e1d1-3b41c925a85mr43768792a91.24.1796258933559;
-        Wed, 02 Dec 2026 16:48:53 -0800 (PST)
-Received: from [172.19.1.48] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c784e6d1sm1482778a91.5.2026.12.02.16.48.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 16:48:53 -0800 (PST)
-Message-ID: <ac11805c-241a-4740-abcd-86423573e518@gmail.com>
-Date: Thu, 3 Dec 2026 08:48:48 +0800
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jKdNF+wx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796263700; bh=l0iB4f2ZudrlLUO4GtFN9AhmSt/bmBlP63My24t+IP4=;
+	h=From:To:Cc:Subject:Date:References:In-Reply-To;
+	b=jKdNF+wxmsrUF/9CSA3hB61WO2/4dgO3seEAgdN1KeyYnZiHn4XU1wFQ0Z0USu8ZJ
+	 h9QN+zuhDI7VrC2jtpyIJu48/eUCyBQUM06MW0whOFTTEFpVhlO5AASbsFYt7BW/1o
+	 PflzwaDY0iYrr1A6gHF8cXN3mkQyown4DDfUhOYI=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-XMAILINFO: Mu+Hfrw4jSMCskG3LciT+tEvOqKSFt3hMD/53FsOydrYS1mobHmaQB82SedfTZ
+	 xeDI65aODkvZcRHa/enT1Zhin2gSuH5h+7siTsIUyS5NdINkp9XaaBpYkXbNjIxxiFmJ5MPPrHJqI
+	 RE6OhkeedvDH5lMIr/0ZG9ojCm/IksqKshZYtjFmuN/E1j6BhAbeM+SdBn7ATWdBr7DG/MskaFQLA
+	 THOBeAuVu59JFpH/V4hrI41E3SybTL2iG8SD3VSodmRTE7XJCiyirrg6V3rwWs++TFFQhTMm8vcOM
+	 gkEm3Ir2P11M8xN1I+SegM8Swa2EKbFuKysv6MnSSi7a1kmCLP7+PJKobiWZ0zjqGjES6QWIOZ1LF
+	 nS1NldTi4Tq1QtDkjZYNrelIQgFz9cC8VZ6fMsgdRL9mhx8xxy0K+V8tyfuNPBWhmc/QW29/778Z/
+	 dlUYHQDyM0EHmQS6Em7rIO6/qFjv7xatwgTD+hMX/JDxa2UgQR9i20mncJhQ19Ghn9CENsOpZbgVs
+	 lnmuGqPcRYnItxCK6fya+/LameZv6gQ36qdyZkjUabUxb/nHRuGpmhvIW0zYjyPR/WM1MgDJQNB5v
+	 5XcKtEC5s7zmPFhDFqLAWhzcoPtRVqjBdcf1kB7mKMoXRtrd5B6kXPUAY8iofju5pOK/3E+/Qa2wF
+	 DtKEFJuVLp9lZe9OPcg1ky29hGrhUu+/rGjPfCOoSa5SYoWIQpLd+KqUeLNWLDAmDPE0QU/xpPFZ6
+	 cGcITghJWbREesctz+81hMBSjZEBfh+YJtLFoSEh0ypC0JLHIF7IRyXHiyPmX9idKuZILzy2KxtjW
+	 weZXKDZrPABLwWwYsxD3IBcTbJzPjM45Tbje60Eshzy21J5CtvdB/Dylp8J9yRmEosBnVVZfHMdBT
+	 OSTeElpRcAENTVOoqnexQoAFOud54zPcO4er1ytqyhrmGyETj1Mfp5rLpBcJ/68nG9N3+Bf8o8O23
+	 /hjJCZWu/1gSBalbtNPkzt0igWrl/p/TBGU/tDHlUgSbKuePvCgbbDODgDNdunSDF0nIsG7HyGrO2
+	 p7fUluWsUGlMXeGk1ixYuR+oxzXQAokcCfY5EnudJ4wydzXEVd9NQyzF7pFL2nxo8c+fER3mQJlPG
+	 Eyo=
+From: "=?utf-8?B?Q3VuaGFvIEx1?=" <1579567540@qq.com>
+To: "=?utf-8?B?Um9iIEhlcnJpbmc=?=" <robh@kernel.org>, "=?utf-8?B?TGludXMgV2FsbGVpag==?=" <linusw@kernel.org>
+Cc: "=?utf-8?B?U3RlcGhlbiBCb3lk?=" <sboyd@kernel.org>, "=?utf-8?B?QnJpYW4gTWFzbmV5?=" <bmasney+clk@redhat.com>, "=?utf-8?B?SmVyb21lIEJydW5ldA==?=" <jbrunet+clk@baylibre.com>, "=?utf-8?B?S3J6eXN6dG9mIEtvemxvd3NraQ==?=" <krzk+dt@kernel.org>, "=?utf-8?B?Q29ub3IgRG9vbGV5?=" <conor+dt@kernel.org>, "=?utf-8?B?SGVpa28gU3R1ZWJuZXI=?=" <heiko@sntech.de>, "=?utf-8?B?UGhpbGlwcCBaYWJlbA==?=" <p.zabel@pengutronix.de>, "=?utf-8?B?RWxhaW5lIFpoYW5n?=" <zhangqing@rock-chips.com>, "=?utf-8?B?TGVlIEpvbmVz?=" <lee@kernel.org>, "=?utf-8?B?QmFydG9zeiBHb2xhc3pld3NraQ==?=" <brgl@kernel.org>, "=?utf-8?B?UmljaGFyZCBDb2NocmFu?=" <richardcochran@gmail.com>, "=?utf-8?B?VWxmIEhhbnNzb24=?=" <ulfh@kernel.org>, "=?utf-8?B?QW5kaSBTaHl0aQ==?=" <andi.shyti@kernel.org>, 
+	"=?utf-8?B?R3JlZyBLcm9haC1IYXJ0bWFu?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>, "=?utf-8?B?SmlzaGVuZyBaaGFuZw==?=" <jszhang@kernel.org>, "=?utf-8?B?QW5kcmV3IEx1bm4=?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?RGF2aWQgUy4gTWlsbGVy?=" <davem@davemloft.net>, "=?utf-8?B?RXJpYyBEdW1hemV0?=" <edumazet@kernel.org>, "=?utf-8?B?SmFrdWIgS2ljaW5za2k=?=" <kuba@kernel.org>, "=?utf-8?B?UGFvbG8gQWJlbmk=?=" <pabeni@redhat.com>, "=?utf-8?B?RGF2aWQgV3U=?=" <david.wu@rock-chips.com>, "=?utf-8?B?UmFmYWVsIEouIFd5c29ja2k=?=" <rafael@kernel.org>, "=?utf-8?B?RGFuaWVsIExlemNhbm8=?=" <daniel.lezcano@kernel.org>, "=?utf-8?B?WmhhbmcgUnVp?=" <rui.zhang@intel.com>, "=?utf-8?B?THVrYXN6IEx1YmE=?=" <lukasz.luba@arm.com>, 
+	"=?utf-8?B?TWF4aW1lIENoZXZhbGxpZXI=?=" <maxime.chevallier@bootlin.com>, "=?utf-8?B?TWF4aW1lIENvcXVlbGlu?=" <mcoquelin.stm32@gmail.com>, "=?utf-8?B?QWxleGFuZHJlIFRvcmd1ZQ==?=" <alexandre.torgue@foss.st.com>, "=?utf-8?B?Vmlub2QgS291bA==?=" <vkoul@kernel.org>, "=?utf-8?B?TmVpbCBBcm1zdHJvbmc=?=" <neil.armstrong@linaro.org>, "=?utf-8?B?TWFuaXZhbm5hbiBTYWRoYXNpdmFt?=" <mani@kernel.org>, "=?utf-8?B?VGhpbmggTmd1eWVu?=" <Thinh.Nguyen@synopsys.com>, "=?utf-8?B?SmFlaG9vbiBDaHVuZw==?=" <jh80.chung@samsung.com>, "=?utf-8?B?U2hhd24gTGlu?=" <shawn.lin@rock-chips.com>, "=?utf-8?B?bGludXgtY2xr?=" <linux-clk@vger.kernel.org>, "=?utf-8?B?ZGV2aWNldHJlZQ==?=" <devicetree@vger.kernel.org>, "=?utf-8?B?bGludXgtYXJtLWtlcm5lbA==?=" <linux-arm-kernel@lists.infradead.org>, 
+	"=?utf-8?B?bGludXgtcm9ja2NoaXA=?=" <linux-rockchip@lists.infradead.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?bWZk?=" <mfd@lists.linux.dev>, "=?utf-8?B?bGludXgtZ3Bpbw==?=" <linux-gpio@vger.kernel.org>, "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>, "=?utf-8?B?bGludXgtcG0=?=" <linux-pm@vger.kernel.org>, "=?utf-8?B?bGludXgtaTJj?=" <linux-i2c@vger.kernel.org>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgtbW1j?=" <linux-mmc@vger.kernel.org>, "=?utf-8?B?bGludXgtc3RtMzI=?=" <linux-stm32@st-md-mailman.stormreply.com>, "=?utf-8?B?bGludXgtcGh5?=" <linux-phy@lists.infradead.org>, "=?utf-8?B?bGludXgtdXNi?=" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH 08/27] pinctrl: rockchip: Add RK3572 support
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -90,51 +71,40 @@ List-Subscribe: <mailto:linux-i2c+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C driver
- support
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Andrew Jeffery <andrew@codeconstruct.com.au>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
- <20261130032346.1720769-3-zychennvt@gmail.com>
- <axAxYeQGI5HEZ-yi@zenone.zhora.eu>
-Content-Language: en-US
-From: zychen <zychennvt@gmail.com>
-In-Reply-To: <axAxYeQGI5HEZ-yi@zenone.zhora.eu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 3 Dec 2026 10:08:16 +0800
+X-Priority: 3
+Message-ID: <tencent_CFD1DAAFB52980E65FA63981748425801305@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com>
+ <20261022-add-board-ok3572-c-v1-8-0b0fd85a31ee@qq.com>
+	<20261202164130.GA3326332-robh@kernel.org>
+In-Reply-To: <20261202164130.GA3326332-robh@kernel.org>
+X-QQ-mid: xmsezb41-0t1796263696tlqvvevjc
 
-
-
-Andi Shyti 於 2026/12/2 下午 11:09 寫道:
-> Hi Zi-Yu,
-> 
-> ...
-> 
->> +	if (!device_property_read_u32(dev, "clock-frequency", &val)) {
->> +		if (val != 0 && val <= MEGA)
->> +			busfreq = val;
->> +	}
->> +	/* Calculate divider based on the current peripheral clock rate */
->> +	clkdiv = DIV_ROUND_CLOSEST(clk_get_rate(i2c->clk), busfreq * 4) - 1;
-> 
-> I would use DIV_ROUND_UP() here: rounding the divisor to the
-> nearest integer can make SCL exceed the requested bus frequency.
-> 
-> Andi
-> 
-Agreed. DIV_ROUND_UP() is more appropriate here.
-
-Thanks,
-Zi-Yu
-
->> +	if (clkdiv < 0 || clkdiv > 0x3ff)
->> +		return dev_err_probe(dev, -EINVAL, "invalid clkdiv value: %d\n",
->> +				     clkdiv);
+SGksCgo+IE9uwqBUaHUswqBPY3TCoDIyLMKgMjAyNsKgYXTCoDEyOjExOjA1QU3CoCswODAw
+LMKgQ3VuaGFvwqBMdcKgdmlhwqBCNMKgUmVsYXnCoHdyb3RlOgo+ID7CoEZyb206wqBDdW5o
+YW/CoEx1wqA8MTU3OTU2NzU0MEBxcS5jb20+Cj4gPsKgCj4gPsKgU3VwcG9ydMKgUkszNTcy
+wqBwaW5tdXgswqBiaWFzLMKgZHJpdmUtc3RyZW5ndGgswqBhbmTCoFNjaG1pdHTCoGNvbnRy
+b2xzLgo+ID7CoEVuYWJsZcKgaW5wdXTCoGJ1ZmZlcnPCoGR1cmluZ8KgbXV4wqBjaGFuZ2Vz
+wqBmb3LCoHRoZcKgUkdNSUnCoHJlY2VpdmXCoGNsb2Nrcy4KPiA+wqAKPiA+wqBTaWduZWQt
+b2ZmLWJ5OsKgQ3VuaGFvwqBMdcKgPDE1Nzk1Njc1NDBAcXEuY29tPgo+ID7CoC0tLQo+ID7C
+oMKgZHJpdmVycy9waW5jdHJsL3BpbmN0cmwtcm9ja2NoaXAuY8KgfMKgMjMwwqArKysrKysr
+KysrKysrKysrKysrKysrKysrKysrKysrKysrKystCj4gPsKgwqBkcml2ZXJzL3BpbmN0cmwv
+cGluY3RybC1yb2NrY2hpcC5owqB8wqDCoMKgMcKgKwo+ID7CoMKgMsKgZmlsZXPCoGNoYW5n
+ZWQswqAyMzDCoGluc2VydGlvbnMoKykswqAxwqBkZWxldGlvbigtKQo+IAo+IAo+ID7CoEBA
+wqAtNDI5Niw2wqArNDUwMyw3wqBAQMKgc3RhdGljwqBjb25zdMKgc3RydWN0wqBwaW5jb25m
+X29wc8Kgcm9ja2NoaXBfcGluY29uZl9vcHPCoD3CoHsKPiA+wqDCoAo+ID7CoMKgc3RhdGlj
+wqBjb25zdMKgc3RydWN0wqBvZl9kZXZpY2VfaWTCoHJvY2tjaGlwX2JhbmtfbWF0Y2hbXcKg
+PcKgewo+ID7CoMKgIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAsZ3Bpby1iYW5rIsKg
+fSwKPiA+wqArIHvCoC5jb21wYXRpYmxlwqA9wqAicm9ja2NoaXAscmszNTcyLWdwaW8tYmFu
+ayLCoH0sCj4KPiBUaGlzIG5vdyB3YXJucyBhcyB1bmRvY3VtZW50ZWQgaW4gbGludXgtbmV4
+dCBiZWNhdXNlIHRoZSBHUElPIGJpbmRpbmcKPiBjaGFuZ2UgaGFzIG5vdCBiZWVuIHBpY2tl
+ZCB1cC4KClNvcnJ5IGFib3V0IHRoYXQuIEknbGwgcmVzZW5kIHRoZSBSSzM1NzIgR1BJTyBi
+aW5kaW5nIHBhdGNoIHJpZ2h0IGF3YXkuCgpCZXN0IHJlZ2FyZHMsCkN1bmhhbyBMdQo=
 
