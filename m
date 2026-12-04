@@ -1,85 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418483;
-	b=kXR7QKGS3+BxginjJUkioh23By/ZDXEaSxnDSko1ZrFw5gAJ5DudNSUShVBnqnNsvSJq
-	 U6cFxYLA4ekXWt0EtDe+XpCxkLaag7tUesR6Dskpv2DCCYQgwe+S8dCsTtzMYUVp34TGk
-	 F0Btt2EvfZsB3hCLZC96wWQ0Dkl+v7YMJGGykC736t/guLu8ExyEF9HDa4aBmd4j/+8UD
-	 yBQPeihGJ0bW6rLW0h+IP8KLEBq0n66T9GoyYaroi8PNQNqthFMON6+rLWAhfhc5eO28L
-	 jRKYCArbBnaa/IcbQo0omZURvYCCnucE0YJn4VOROjLIoDNIlva/eD2Jh35Qy1ZdQQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418483;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Stlij9pKQRem+DXng6fWvrU0mBimBQeGlTBNVGq8XvQ=;
-	b=dPP9/IDhTkJlFh6oBqsln8cuEi+6+hAlVWqWi1plsSJi0Eyc3soGL5DnbR1BQ5XMEPNP
-	 TtCN3O7W7Onnx8HVSz2huGVVQ99LBop5RHbbXV0MDnv3Y3DImSDRZKuP2jt4NGGg+Df+P
-	 DCq1UVfwT8hgYnIqNnBRtQ28hWuZ9a4iSwDgaifsvao+sqyVTLwdvv2BmRz3XmWjHLdMK
-	 XFKQ4ZCo9ZQi+lKuotxECnEFXAEY0E6/MiUfPQujgfJXilgHArD0A+ZK9JOpxXAgnTb8T
-	 3JuipH++gFyQ6mNsau5QnUJ/2DvCEWXPipeNSfrptRDP/2BjCzkokl2D2ql2BWSqjhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GHrneJg0;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796423370;
+	b=3CPWyQzQWv2XgPfqlh2ey3EjMb+pGyu1uZB3vdJ1MXnLu5MuwnPsQwQb+LJPM/W6uASZ
+	 yZ1kZo+5ONV3SV9p43omimq562Ij4R3jOxyOKQOW9Rt3slIghIcADVSEBlryYvcBhZSzn
+	 /PkoIvXdUNaH+45Eh9UkFFBrw9/HA8DLX/0EstgszMB1uFlcFn/YmjqGTpMkKbJaen161
+	 jZ8BuUx5PsRRPQEFaYoaqo6WK7t7AlSMWQ6x64rCtT2YyeqvjjGBdh4F1yne0JpCZgy+S
+	 HwwOjbzaN2QSS1yVO2EDyUhUvOkJP2IGQKSqslno+g8veqjP5g38o4vn1YZrtKMInUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+	b=m11OgMxY7mZBQFOSvNGUs+jEwfUrUHHEQRogO9rqHMwoDvmI3eAXcnfztDb5YTAzI+Nf
+	 6+LIxaEsqI8HMJy5YWZ4hm3VYYeN7G3dSJYgVQOeoZKgDdkD6ocpoOUqFMO9wiffpHBya
+	 dFC2s55kLc7+6ObPjKef4SbeIHsqy24FXurmhYiIj4l2wg5o/2TVTdvkej3mKuM7kj3DG
+	 oyLDLQeC1IZStcVHscPwUtitb4LKELhe2ggSdSfTOAsGqVuS09kOgFkiI/9ECpEMHmN6z
+	 wTOvKjiGX63NEsVR6u6GIJxm0rmieErQQ+BdgxcXMBNRdYvJvwdTwinpcj5WqzQDhCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gki2kuC1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68001606A32F;
-	Fri,  4 Dec 2026 21:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68001606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3926E606A32D
+	for <linux-i2c@vger.kernel.org>; Fri,  4 Dec 2026 22:29:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3926E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GHrneJg0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796418482; x=1827954482;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BcIoIqDgDIB47sxjAIvnQUTTTgJF2HM2WfUpO2VW+qw=;
-  b=GHrneJg0yZriwE9Rk6IIccZ7YArNV4c0eOsPwAXFXdy7NWcK19OTJMss
-   lpzFPR/MNwR42UHBJ3HGX7HsXgAfSv8hTQyLHMsdxtHrbXN60fVniyuJP
-   9OQcge+DEyR2Lnm9nfQF0MWQJYevxXrRy/1gNztPWuxkVzkulBZNRtVwW
-   bjNPXitn0UqwsNDoAHevKPNzRqJdbRZGzxA3XQAaNRYwj5je9HXLkYygP
-   1Ydr2rjbH2KZBanAlO3t9qN2cokuPXgA2jgGxrWI2EWTNWXYnaasSD1+a
-   aK/HpIr2yxtSPhx6tBvkx3v/XXDsNM7B9X1sqJpV0jBBusZ+GKq42T68O
-   g==;
-X-CSE-ConnectionGUID: me72TMsqR7ywpYKDZ0Y21w==
-X-CSE-MsgGUID: Xi1kdTiWRSyxmmWkjWZC2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="21109"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="21109"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:08:01 -0800
-X-CSE-ConnectionGUID: ndOza6EcQjiILiGF6SGFjg==
-X-CSE-MsgGUID: Mq7i+qpIQHme0DFJvulqqA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14067397"
-Received: from smoticic-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.90])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:07:59 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 251E111FC1B;
-	Fri, 04 Dec 2026 23:07:57 +0200 (EET)
-Date: Fri, 4 Dec 2026 23:07:57 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 07/10] i2c: usbio: Validate full reply length in
- split-read loop
-Message-ID: <axMrrfv3E0NOFdWj@kekkonen.localdomain>
-References: <20261203183214.1939736-1-lee@kernel.org>
- <20261203183214.1939736-8-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gki2kuC1
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5188e17487so250332266b.2
+        for <linux-i2c@vger.kernel.org>; Fri, 04 Dec 2026 14:29:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796423368; cv=none;
+        d=google.com; s=arc-20260327;
+        b=J/WxR0YNuyfAqoiWxnJz7W5TNMDu0YpSGC9ItcVRLqY1fyQI2I0qqlIjMC/zVt440/
+         5faMsVpUnZSXwrSaBlJd31pQ6P5eRYgvnRUgJd7WiVGx1tPiF/PpR/DOmVeMVJRGOy98
+         tLoItBul+MonFSCt465onSKmgT+DarzaL7iaSe2Gnvwz9Gos5BxXFYs+TenyCFyGPlax
+         WAC8TtuDFzILLzYz7+/xMWsL7W87YZHIe4yZcFjjCg68st3cvim5NUUuHyzRBryMhmOL
+         6MQjQTAZ8MGwPs4UnpRV5ejPR/+ix8DTb279aTrdJ3wPAB6z+k5DpObDOxL8MZ27OMOm
+         EgZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+        fh=3xh0D+SQpIJSZfIQUGeHB4LpQiMjKpW7ot+Am/z6jLA=;
+        b=cljsSiUOYsfnM6VHl4Hh5ImUcKyiWKvIPQbQlfYx8VUOaez9V8IFLgU232tLCtUd+l
+         TH/LmNkfx7+TN9z1VfZ+t3495VsZZQPgxmutBzQUAbyvXJqftNzPtE7CQQFETQeVNT7I
+         ZPhcJoQt2n1EKWG2mS4isHo/J8kAGPt2+kOP6I6xoUfqS1kjOhI7ppNJ2oE+NoCBkcy/
+         zaBH5zIJN5/pLf6OupuVFUaOVs/KdblaVkzPmH+I4/9JWCvOwdWumChcR0Wg59Yn+Dpb
+         0nU6+AG7UwQBvMWQMe1k65aBGV53xe6wHLbh3ngJ8xqcUM33Ok0aEYpDmHhUuoagwjAa
+         xYFg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796423368; x=1797028168; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+        b=Gki2kuC1zBHvbYNO0fNT3rXMJU6C5FFRQE9rq4KxaXt78WVysvFmn1GXBm1GjoJP+w
+         DvS93iefCDewzffPZy8igkN8WUKf3/3qJ0GWEv9+wVbekVQaoUYLIeWd/UTdt2hTSIA7
+         hUaq8maR/NPduri9mw+dCsvPXzZSocGZxbdBmSONV8BqOLKnt27gupDT5cCzlfcs733F
+         abGwsxasOkKlRos6KOjHSIGy/RotZf9SIO4L0aBlEYE7/ngu+31/3JCYesE/qtvEB2aV
+         +uKfAC8piMa+9rtUJGf8zmlX1CCkgx5SA+kZkmVJCXbHZR5oTP6t1AAtGJ/Z5NmLjXU9
+         Rg2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796423368; x=1797028168;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+        b=hCcssD1rkj8WmwRFIvTajio6nAbQc1mmUhsmIuEVMOWFLbeOlk8xxGItTTdEckpdh0
+         qSw5dYB5p6pjfXgkT77FYkhPrsjQrEFR9DSE7qSkR8/wqLUMXN5c5IZs3z89Wr6ddQYX
+         UOBI5BqwmHf6ymB/nx+hEfXbHiF2URKz9NsaG9xIRrUA5h/T1wX9CptJtgH01Sg2OQsH
+         Dd+6mWyBZ+tRQT5D24Cj6cjYXvGRhKJTXTwdN64bM7AVKu/zOsaHwjUI3Kat6YVDpFIn
+         dKy7DJlXiiASI5pHuQAZY3RW55n1EE6q4TY7FAIKDc4lL9blMJu20cS+ESfTRxXFeDGX
+         42LA==
+X-Forwarded-Encrypted: i=1; AL+hErHdXNwXyhDVAK6sOIY4MShVxefCv6Z4w4oRqbRi8iEjnY+BzrhUsU7CKr92IoeDtvexoxPoJTWUf+I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bjSStozuY9umkbuhUbYi4qSi2/h4eYp+HWjCbjhunYrQpkWeH
+	St16rnLBxkCeTKJpZWKy+FCc9G8p1dsBORh94w8KzkXHCGWSb8iQ/wOppYT+XPmEOYUJiyvK3gW
+	LO2OkyBY5W2d/pQojq76C3ZELZQCBygE=
+X-Gm-Gg: AZFdTZc0Hjv+T2VH6lFpvAq8aDe6yq8AbM++voRZkKYcNT+EWn7JGaqoWip0PivwC/D
+	PkFi9OKvDRIBYxqi9uIHgB4OgArW2io0cRqlj4AvEm0Db4i2XIeDz1ac3d4c+WEwmd+1wgvTOwb
+	6uHMQws+vAOrFCjkpp0oauJGoBbXbSmK/bCUxkYu1e5lpOrI4EO0cp5oLHNv7O/U1bhwdKOvm9H
+	Kia18dDIT+K9qCD1fqdg7qq6cycezGJOFqAYkcxLWFhT8ZJEnORR/i7Jze6uBzWI9Oq53UGAHeh
+	XV0B6xSoJWNjyyl9VkEqGn3Zu7FZj0HHrEPedBR2cmjmrQvvxh+7AwHk17Nz7G1Y3pXH1LjcuOI
+	RmFXzt/jXM3Avyide20yuswKMSZa1+OM/NSQMPjfhmEIKLFhLFFU=
+X-Received: by 2002:a17:906:ba97:b0:c3f:98d4:dfe2 with SMTP id
+ a640c23a62f3a-c5262207725mr239937666b.18.1796423367575; Fri, 04 Dec 2026
+ 14:29:27 -0800 (PST)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -89,26 +103,47 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203183214.1939736-8-lee@kernel.org>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+ <axMYwoqm-MtmhL6_@ashevche-desk.local> <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
+ <axMgrE_z6sGNbMg2@ashevche-desk.local> <axMh5IiENa75aWem@google.com>
+In-Reply-To: <axMh5IiENa75aWem@google.com>
+From: Julio Cesar Martinez Cibrian <cesarcibrian.ai@gmail.com>
+Date: Fri, 4 Dec 2026 14:29:14 -0800
+X-Gm-Features: Aa3M54o-9BvIwezHjnz6ODQhH6x2OcEXf0RuhVsZth60K3j8EWtQz-MNQg0iW50
+Message-ID: <CABvj1E2Qu-LY+kFKtDa1+fE04xgQn1cPJqNpyiAeNPN5P6GQgw@mail.gmail.com>
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Lee Jones <lee@kernel.org>, 
+	mfd@lists.linux.dev, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Johan Hovold <johan@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 03, 2026 at 06:31:11PM +0000, Lee Jones wrote:
-> In usbio_i2c_read(), the split-read loop checks only whether
-> usbio_bulk_msg() returned a negative error code before copying rxchunk
-> bytes from rbuf->data into msg->buf.  On a short USB bulk reply, stale
-> bytes remaining in the reused i2c->rwbuf buffer are copied into
-> msg->buf and leaked to callers.
-> 
-> Validate that usbio_bulk_msg() returns exactly sizeof(*rbuf) + rxchunk,
-> matching the non-split path.
-> 
-> Fixes: daf161343a39 ("i2c: Add Intel USBIO I2C driver")
-> Closes: https://sashiko.dev/#/bug/linux-68c6624e-612b-4fc9-94f7-ecb3df8ff838
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Hi Andy, Dmitry,
 
-Acked-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Thanks for the guidance. I applied Dmitry's series and tested the
+plain removal reorder in mfd_remove_devices_fn() (without the v1
+shared_fwnode workaround) on top of it on my Intel LPSS /
+i2c-designware system: 10 intel-lpss + 3 i2c_designware unbind/bind
+cycles, plus the platform-device-swnode, property-entry and
+software-node-links KUnit tests. Everything passes cleanly, with no
+sysfs duplicate-filename warnings and no -EBUSY on rebind.
 
--- 
-Sakari Ailus
+Dmitry, feel free to add to your series:
+
+Tested-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+
+Moving device_remove_software_node() after platform_device_unregister()
+strictly depends on Dmitry's patch 1/3: without it, a shared ACPI
+primary node is left with a dangling fn->secondary, leading to a
+use-after-free on rebind. So the two must not be applied out of order.
+
+How would you prefer to handle it? Dmitry, would you like to carry it
+as 4/4 in your v2? Otherwise I can send it separately with the hard
+dependency stated in the commit message. Lee, do you have a preference
+from the MFD side?
+
+Best regards,
+Cesar
