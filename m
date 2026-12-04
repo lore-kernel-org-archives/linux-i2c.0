@@ -1,107 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796418164;
-	b=TbenONTKMZ+hk6cneTgvWr2Wsw0++MnYiPUFVM2lWpUFsoKz63MlrEwWjAQEf1uJjFnK
-	 YuBDMmrQWkTac9s9vlBelnK+dCzQboaPkPNwJDSbj7LxEdU8zdNISSi1LTCyjUtSdyNwI
-	 6tTs/uVOlur9NRRncAwRP/we/XX8ZlX//WPZRwpqnEV6dMUS0/Ed6NOL4aatUXqtA39cz
-	 sd2ZZPIVVF23QzgY/vRjKUmYkXBtyWJwdsP0zwPrZ9NgATwpNkQlI9OfAR9pXpdBjCmqD
-	 eTrv06COXU1hEIA1R0nhurbc2hm7Qbggipb5pyUMxXBQ/wL41CH8+zTD48XLJmyPqGQ==
+	t=1796418483;
+	b=kXR7QKGS3+BxginjJUkioh23By/ZDXEaSxnDSko1ZrFw5gAJ5DudNSUShVBnqnNsvSJq
+	 U6cFxYLA4ekXWt0EtDe+XpCxkLaag7tUesR6Dskpv2DCCYQgwe+S8dCsTtzMYUVp34TGk
+	 F0Btt2EvfZsB3hCLZC96wWQ0Dkl+v7YMJGGykC736t/guLu8ExyEF9HDa4aBmd4j/+8UD
+	 yBQPeihGJ0bW6rLW0h+IP8KLEBq0n66T9GoyYaroi8PNQNqthFMON6+rLWAhfhc5eO28L
+	 jRKYCArbBnaa/IcbQo0omZURvYCCnucE0YJn4VOROjLIoDNIlva/eD2Jh35Qy1ZdQQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796418164;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
-	b=1/jNcQ4nJmUdSrN92zssY6WvgvBNDnkDSO62U04YJ5rP870oUQoyhftlp/eHOe/CE1Tg
-	 nwso7o/9jqQgx9frSKQaLX6wZDo61a8yguVr3TLbrnsCHhAKRKiUGPxUmCT6PrhqXFF34
-	 Jy+XGe8zzinj2RKUmEUXBtmUfnAQOPCUJXa0+vQ6BNfW7XHYW5vJcqztAKvbK8o+sgHZQ
-	 dYwv26JDJ1CQQkGzpR4LQV6kQ5ko057F6fUE+44ULaV7LivEJ5eUXMpBtnY7dsl7VEUEd
-	 U7eYZb7z9afXWPaflTzSeB9myJaHlQclokCICh8p3xqLL9dlCxJ7NWNDp4EivlCloWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418483;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Stlij9pKQRem+DXng6fWvrU0mBimBQeGlTBNVGq8XvQ=;
+	b=dPP9/IDhTkJlFh6oBqsln8cuEi+6+hAlVWqWi1plsSJi0Eyc3soGL5DnbR1BQ5XMEPNP
+	 TtCN3O7W7Onnx8HVSz2huGVVQ99LBop5RHbbXV0MDnv3Y3DImSDRZKuP2jt4NGGg+Df+P
+	 DCq1UVfwT8hgYnIqNnBRtQ28hWuZ9a4iSwDgaifsvao+sqyVTLwdvv2BmRz3XmWjHLdMK
+	 XFKQ4ZCo9ZQi+lKuotxECnEFXAEY0E6/MiUfPQujgfJXilgHArD0A+ZK9JOpxXAgnTb8T
+	 3JuipH++gFyQ6mNsau5QnUJ/2DvCEWXPipeNSfrptRDP/2BjCzkokl2D2ql2BWSqjhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GHrneJg0;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E0C606A333
-	for <linux-i2c@vger.kernel.org>; Fri,  4 Dec 2026 21:02:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E0C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68001606A32F;
+	Fri,  4 Dec 2026 21:08:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68001606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1184306f8f.1
-        for <linux-i2c@vger.kernel.org>; Fri, 04 Dec 2026 13:02:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796418162; x=1797022962; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
-        b=NxOFgkK+NEOBbUIwZLPxU8PzOxttAjsSJFay5B2Xt9YxOC6Sr1monwLEXn0yPhTMfC
-         cl1CZGSotgszUjWj4qDk9SdGfRrY5CD/vOTFvFPgqvq2kdCehY4t+5Vuvwz9aFAfY+w7
-         qPTGTOIWgkRMWGV6QtjePfJXzZtThOMAirR/T7F/c7uWy/Huv5J2yc8JT7yox6B5EXYu
-         xI3AyRBFgifzelZnJFFZmkLiCJxC3LFz/fGjV4xRak0X9VZY6ws+UMibPCBx5p8qSyKH
-         fiQHzoXo1DUNv3THfmJb2CdYofFCaD6VHo/VtmTPZ6UHHkU69jtdxy1+7Efi9NMPU+hK
-         dgGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418162; x=1797022962;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
-        b=dNzhzkTtQs+bQCtZ9zdPyjEeIfdnQ6iUZQNNRWJPJ+WtUKa+Q31tIvDG+Y0+LRSYvK
-         rAERchp2b7QsQJpRqFV/poaPi5oR3lOy8rPAPvUhMCn+9brw6A/ZP/wn1EQPFionn9QP
-         0QzBtZqOaPtn2eRIae4br5NRfD1zMfruWqYrLyVitpZ2cHBDN5eSbY9ZREYZSLa1VQEk
-         M1mbOIqe77ytSQep6yYeVLJNc/Jme8q5h8dLNdz8AwpkJSNWNDdKMb2PxQqsalFkvN4o
-         fvxPFjmFtrbvNn1Pxf1nWfwH7u/GfK6QFeGiIcb+TO2hq72wr5v3pVhzakZOypmCHZDO
-         kOWQ==
-X-Forwarded-Encrypted: i=1; AL+hErG6OsnLl0h0StJLHPdOSAHcQjTHrdTWoKPCf2WB3JtIPKkz0tRZQvv7ImlSRtegTMQpK+VTgN8LJ3o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqis3+vrXLbAiYNrHcDR0u40b7qcHJ1iL92Qxpa1EjVgSr3pOd
-	5HGkZr8tITzUIKTJYAjg17lEj457BmJR6d7YO+xHuzMD3xGXg3btbYcJ
-X-Gm-Gg: AZFdTZeH0KWbeunRJhg3p8rvjqcTOrh43pFvtTFa+d+EX8YAmdf3E5ITZ1V9T2H6Svy
-	Gk7PGMuTCiE3MRbtUlqSxiFAEHCxVdGjCIVYzsXYlT30JrrDNnU/+D5Pj/v/LPh2cazykiotsUl
-	puqTA+lGmHRNf5ChBERUBf32bXWNTGjDomkKptDYnO8IhN3WUikNYGevQ5Gjpj//ClKexvorVUg
-	cYRvJMJNCOE6NFyGIdxLmc3QJ8DozR0xSw0Xw/LopQPAvqZX2x3g2t+ZPoXo09ThriXLXmCYMR5
-	oXdmToKk3pOUw6MDw+OajTc0olAXj4kr5POhpuGpS2gVb8Q36zGxOu6VgFW/5sv7tiI7+PPFc2v
-	27pHMm7jJpLCVdrFHN4P99PeNFW/h6/HAp6SA+QKbuRZqwyrckf2rfUrQTXrWjeeWMn9xUKFuva
-	HLeXa35E7TrCMwmIzICEk418S1mrshynFoicmG0kBkl+p/VZp8eGBJo4SlxxtiCSkqscZ3Elb4I
-	2KtQr4TlfnX4LDCTOQXtFi3Rxf9LQyTPOJAiJIHn9NUa0QJz3HpyCnjbJnZyTKjXh58SQuRSfgy
-	PUjXzW00G/RQ90B/G2r6ywuHJ0x/
-X-Received: by 2002:a5d:5f8a:0:b0:4a9:3fba:5eef with SMTP id ffacd0b85a97d-4d1e974df14mr6412927f8f.24.1796418161963;
-        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
-Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm7225027f8f.0.2026.12.04.13.02.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
-From: Michael Zaidman <michael.zaidman@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Michael Zaidman <michael.zaidman@gmail.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GHrneJg0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796418482; x=1827954482;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BcIoIqDgDIB47sxjAIvnQUTTTgJF2HM2WfUpO2VW+qw=;
+  b=GHrneJg0yZriwE9Rk6IIccZ7YArNV4c0eOsPwAXFXdy7NWcK19OTJMss
+   lpzFPR/MNwR42UHBJ3HGX7HsXgAfSv8hTQyLHMsdxtHrbXN60fVniyuJP
+   9OQcge+DEyR2Lnm9nfQF0MWQJYevxXrRy/1gNztPWuxkVzkulBZNRtVwW
+   bjNPXitn0UqwsNDoAHevKPNzRqJdbRZGzxA3XQAaNRYwj5je9HXLkYygP
+   1Ydr2rjbH2KZBanAlO3t9qN2cokuPXgA2jgGxrWI2EWTNWXYnaasSD1+a
+   aK/HpIr2yxtSPhx6tBvkx3v/XXDsNM7B9X1sqJpV0jBBusZ+GKq42T68O
+   g==;
+X-CSE-ConnectionGUID: me72TMsqR7ywpYKDZ0Y21w==
+X-CSE-MsgGUID: Xi1kdTiWRSyxmmWkjWZC2w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="21109"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="21109"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:08:01 -0800
+X-CSE-ConnectionGUID: ndOza6EcQjiILiGF6SGFjg==
+X-CSE-MsgGUID: Mq7i+qpIQHme0DFJvulqqA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14067397"
+Received: from smoticic-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.90])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:07:59 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 251E111FC1B;
+	Fri, 04 Dec 2026 23:07:57 +0200 (EET)
+Date: Fri, 4 Dec 2026 23:07:57 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
-	Germain Hebert <germain.hebert@ca.abb.com>,
-	Christina Quast <contact@christina-quast.de>,
-	Rio Liu <rio@r26.me>,
-	Bruno Giacomazzi <brunoceg1@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-Date: Fri,  4 Dec 2026 23:02:31 +0200
-Message-ID: <20261204210233.11284-1-michael.zaidman@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
-References: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 07/10] i2c: usbio: Validate full reply length in
+ split-read loop
+Message-ID: <axMrrfv3E0NOFdWj@kekkonen.localdomain>
+References: <20261203183214.1939736-1-lee@kernel.org>
+ <20261203183214.1939736-8-lee@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -111,38 +89,26 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203183214.1939736-8-lee@kernel.org>
 
-Hi Linus,
+On Thu, Dec 03, 2026 at 06:31:11PM +0000, Lee Jones wrote:
+> In usbio_i2c_read(), the split-read loop checks only whether
+> usbio_bulk_msg() returned a negative error code before copying rxchunk
+> bytes from rbuf->data into msg->buf.  On a short USB bulk reply, stale
+> bytes remaining in the reused i2c->rwbuf buffer are copied into
+> msg->buf and leaked to callers.
+> 
+> Validate that usbio_bulk_msg() returns exactly sizeof(*rbuf) + rxchunk,
+> matching the non-split path.
+> 
+> Fixes: daf161343a39 ("i2c: Add Intel USBIO I2C driver")
+> Closes: https://sashiko.dev/#/bug/linux-68c6624e-612b-4fc9-94f7-ecb3df8ff838
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-On Tue, Dec 01, 2026 at 10:12:25PM +0100, Linus Walleij wrote:
-> > Documentation/driver-api/pin-control.rst describes no such interface.
->
-> I mean literally what I say, that you should implement it,
-> as opt-in, per-driver, in the pin control core. I could help, of
-> course.
+Acked-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 
-Thanks. I'll look into this as part of the MFD rework after this series
-is merged. Your help will be very welcome then.
-
-> > - Patch 3 adds the gpiochip without the four files. The gpiochip uses
-> >   the pin functions that the chip reports at probe.
->
-> Fair enough.
->
-> > - The four files move to a separate patch at the end of the series,
-> >   with an entry in Documentation/ABI/testing/. No other patch
-> >   depends on it.
->
-> I would NACK that patch, so I recommend not sending it.
-
-Understood. v5 will not include that patch. Patch 3 adds the gpiochip
-without the four files.
-
-> You are advising the HID maintainers to merge a custom pin
-> control ABI that the pin control maintainer is opposed to?
-
-No, that was not my intention. Sorry if my wording gave that impression.
-
-Thanks,
-Michael
+-- 
+Sakari Ailus
