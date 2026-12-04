@@ -1,109 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796393504;
-	b=eX7FYliYhp/E1mph/Xh1UhOVS7//gTG1Mm55KeJIVvlAgYq8Z5rbvejFp21Bgm1FNWG3
-	 4mCpaldwtBqB65HsUC3DC2XiDNSMbZZNQ3y48Hasw+pQ5NrTUGedWEudurDiENkreS2UB
-	 2v2eySQ9Gy57UEGrYbfPKTz83cQIAiN7xQirrgjCWJtjX8IEwbOK3oCHarhmExZhucj+i
-	 Wrg069lUqu8XjQZzZkZKnZQPV3vti7UNA2DioM3W3bOtn+abLt499ZtER2woKelo2qJI+
-	 umvB7pQavJPWBsua0nUj8QZ5ABm/1VmdsV0VOLcKQpPIZjqrF0QMIcygSvp3bnjc9mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393504;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TIVn4+jqKRNCG9KInD09w1LiRjbyqTIqI0exCHk3qHk=;
-	b=KFvgauY6C8npKEFB5ffVTuKT360tWesFgSJFT35qhlYkJ5ad98qs5muZAbpgRjYmWof5
-	 AggmJtOtOQyKfIbDugTu5xNmJSDwkhtx/q/K12j13qjusD9g21xUHmOntQvQIqoNbEan3
-	 H031GBM6iGsbLto1IbVnERe6ueBQ7f1U9xri83DVKpcFSO6k5HewjrmsS2U6Mtwjf1ezW
-	 6GyBXRWH1gBeoxpPKmeIsICLUZVgeORUJxFFKIjlvZURQMS+gMf4P2MQoFiKhRbeY7eZW
-	 6ZKPvSEPnU8mdJOZ9OHbpfJqN7O3d2Z67zsyRPCMAnN7nv/bOW2d+S6XaVgcehqzowA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=GuIdgKSX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.4
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011004.outbound.protection.outlook.com [52.101.125.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796402158;
+	b=MAL2keDY+pRg8XwO5D66wdyNbgjBmugLvGiUdNSR8jB4BJumn8IyqoEii1QlU9HQ49lU
+	 cKVOEpNvWKUMltxR6Lys9b4hgH9WGrHOy8+jsAGlLGpHI50Fx0w3LTTh2SvanqopNj03J
+	 RmP5vQkB+26k4Xtz3QeKkxZ/bTuEuTB+/YKbt1FbGzivYD2fXNL7hM4F65DwO0+XSK8ZD
+	 LBuhzomx810t8xpv+6jGXTOCPubtt6dZKMPpC87KBYezhvacI3IPt+O4lKUNHjnxLjeuZ
+	 MAQ8bUMUP6o90hH/fbGz7kP2/qFT4Lz5OOs82YEIPvKGnmQ5AAFeRn7wZ2n8pIYgK6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402158;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=yTiM207+SiEI+4aKVHAnSWYFenoadB58+V1u2na00G8=;
+	b=r/MQ9K8KMpJ8ARUH/U3tl2NB4g06/TvhXMZnmpx77TOU5/h9CfCiTi3yIuOA+bzE6Lsq
+	 iw+ICNvgSqz3yA/wDiCId31XaXaqtd414fLvMTwI+phsIzbgvSgzpZpdi/y36Kgjg/4dG
+	 F2BTrDkXbg3Ccb44uMvakaNiqZKYZ0tDC4NNx/3vsYR22A4eQ4WWkAG75cP3ZVrmWD287
+	 uzmleaKnBhe/Mavd7mqOA9cY3pKbdMwN2Y+pG7cUXcQI2PgByD7Gc3WSfLBuA32evdnqA
+	 cKeIlyxC8Pg2vLPtgXsfOk+EcUArlEr8/fBK93gpNCnmE9oVML3Q+/0Y5RFIeWFjMLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gcPNUo/k";
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4B4606A32C;
-	Fri,  4 Dec 2026 14:11:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4B4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BC5606A32F;
+	Fri,  4 Dec 2026 16:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BC5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=GuIdgKSX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rNOWYRbUQbbIiPpVCds0Rhaoq6ViY6eCK+MrahMJ4T7sZ9hSyYMoZQcYjCptb8tI97+USLph/S0g9OmHmY3QZdi1hOUgcBz+ZJkLvVlMPhISCr6zYSFsDzJU2UpjwfnWforTrnVWd4ixgOrL3ViME5HrQg3SfVTL8qCBhtdtgPn2TNAWWxLniyDhUKERTDsESONzV9BERlHSYHH2F/fHLGFn/0170gnWmEQxzjqPD1GLFYC9+bLEj5aj/Mbz0WCTyZS4xdFhlMD4uOOuQPGOvDRRFLk+I3XYhM9rYVW+jBX6svwmTuFG4Seg7/pR8anXWu77bfS8EL8s367GSlFkPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TIVn4+jqKRNCG9KInD09w1LiRjbyqTIqI0exCHk3qHk=;
- b=MwkiC60erp0A+V5g3O7jH44HJ3gY9lvFL6w2yt03NNoxBG8M9EyoAGb2ZUkXk8JZ46//uBSUTS8U8sQ+GHn1ZU7weiHqztq7PdVq5tAmhV+QoLbfwn1u7EZbuV8P6l4iJ8mQvOmuHRLbBlZsGZNbWWMouFzbWH0BzO5HWW1WBpRi1NzcYxXaG8KVO5W+48PMHieZL7p1JYJYGxpgYAA/QeIy1NDO89zoIRCT/LVhge5wIHGfLJYiRhEuqmamCHmR+DmI8cVacIHUku+HdsPATWMgIyzVeYguIBHVMfc85yftOGXzP2lyfVpEJ+OHOiSZesrMriVyIZGfyGOy0De0qQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TIVn4+jqKRNCG9KInD09w1LiRjbyqTIqI0exCHk3qHk=;
- b=GuIdgKSXkhn8A2dCWQoNGicFrdbQb1XIANS6RvVeCtdzoddirESis02xNJfIkLJrhZGJvPRy/yVkBFJhwtgk5Q/1c6b2xlIFD9qe5/SPWuoIJzczUkj2SvQP8HUA1LR3gKKklWW3SEpFzFXfoJFeJFNTmMUiTWGOG/eywineJwM=
-Received: from TY4P286CA0014.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:26d::8)
- by TYCPR01MB7895.jpnprd01.prod.outlook.com (2603:1096:400:184::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 14:11:39 +0000
-Received: from TYO1EPF00005020.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:26d:cafe::32) by TY4P286CA0014.outlook.office365.com
- (2603:1096:405:26d::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 14:11:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
-Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- TYO1EPF00005020.mail.protection.outlook.com (10.167.240.5) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 4 Dec 2026 14:11:39 +0000
-Received: from ramesh-linux-pc.adwin.renesas.com (deu-5cg1076prj.diasemi.com [10.24.1.38])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id ED9B33000245;
-	Fri,  4 Dec 2026 23:11:36 +0900 (JST)
-From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-To: chris.brandt@renesas.com,
-	andi.shyti@kernel.org
-Cc: wsa+renesas@sang-engineering.com,
-	claudiu.beznea.uj@bp.renesas.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com,
-	andy@kernel.org,
-	geert+renesas@glider.be,
-	fabrizio.castro.jz@renesas.com,
-	linux-renesas-soc@vger.kernel.org,
-	linux-i2c@vger.kernel.org
-Subject: [PATCH 2/2] i2c: riic: Wait for bus free after bus recovery
-Date: Fri,  4 Dec 2026 14:11:29 +0000
-Message-ID: <20261204141129.65937-3-ramesh.shanmugasundaram.vt@renesas.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gcPNUo/k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796402158; x=1827938158;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=yTiM207+SiEI+4aKVHAnSWYFenoadB58+V1u2na00G8=;
+  b=gcPNUo/kVwAWU79WU5z0/eHFMSI12WcK5bRjfmZg0qcHorJidcWcP5y2
+   8C0P6vWJPykw3RblYcXop3EmzQCcK4dw4YFTCDFrHQSZ3ipCUpWcxpCpC
+   i35cYvLDooEwHbfVr9oA+LCfkIUd4J5/L7z3wmKgpB8t0es6LzL2tuKu1
+   Z/VzwkjSbfx4rFLPV29o2Y29FuKY7hfRllzTrP4eW/ubBU+rmOQa075XJ
+   +3xNk8yeqKj54O9683AdUbmuYp/257owM4rfonYnDbxJfzM5Bh5BWeiKC
+   cVqj5hB/nF2IqMfVVEpwhCZ81rVsY4orufhmq9cyF52meA59AoUYEX8hB
+   g==;
+X-CSE-ConnectionGUID: HQNHm2MrQfWST+zVt2AI0Q==
+X-CSE-MsgGUID: yeafj4CsTIi05VQ2J14ajw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5466086"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5466086"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:35:57 -0800
+X-CSE-ConnectionGUID: dolrMo8ZRcmuYGxVV1QX2g==
+X-CSE-MsgGUID: N+DNLAY1T82tflE2qMeYNA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="16087421"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:35:54 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Fri, 4 Dec 2026 18:35:51 +0200 (EET)
+To: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
+cc: andi.shyti@kernel.org, Hans de Goede <hansg@kernel.org>, 
+    baocheng.su@siemens.com, tobias.schaffner@siemens.com, 
+    LKML <linux-kernel@vger.kernel.org>, linux-i2c@vger.kernel.org, 
+    platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] platform/x86/siemens: simatic-ipc: enable support
+ for RW-548A
+In-Reply-To: <20261116142351.1228943-4-benedikt.niedermayr@siemens.com>
+Message-ID: <8ec61b93-6f11-7587-ee4d-740f4c0620ac@linux.intel.com>
+References: <20261116142351.1228943-1-benedikt.niedermayr@siemens.com> <20261116142351.1228943-4-benedikt.niedermayr@siemens.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -113,119 +81,80 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYO1EPF00005020:EE_|TYCPR01MB7895:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 742af116-743f-4f6e-65ff-08df52108409
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|376014|1800799024|23010399003|11063799006|261009220027099003|261009223027099003|261009223327099003|261009221227099003|261009221727099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261022105027099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	0aFyTZkhC0o7j8iMD8cIuW6tI9W6ptyfaXKGu0fgUOcLOvdQ6OC5y6Hi6pKdfSPN3El5DEcYakIuhrq7+DisHWJCGzTBljxSJVhJ1fS3Z0EJDuOZQIAuRUQ+sR6FZB/rEF0RQi/kquhDfYf/gyZFWPvwVjZGRltWNJcm2KJ16rgnurSvqcQCFixRGt0RqrONV4K1V8j9ZLuSNHIm1o7xRUxpT68vaoYt7+2E1kJq9kVvI/YwFQq9ODU7XwMkXJHLl6Ctfx3UkAzyxyxCKm2D/wsYMQQTmlG398AlA3KZfW5uIiJ0M9CK+javwtzEDgiOBda1yMjB5hOUTadDjXf1+UDow6GcN7WFXlnzOHWk/zHbXOFv51a4gCPNk89cmfTpLO/ceDbp+p+52mee5Z4f6cF5tuI+Up19hsBIMrlPHbclQXlUL7htW9Ry6AlsB0CSCfHp3GtJcwEIZNZ9tv+AHCC7bKIFixS+coNCM+dqvdD9lL/ro0JceAARnrw38UqiSX1ocsQrNzgVwfsxPOkXPExieNEQNeWBkcvRQkQ8PVRyta30lpqGTfXIJKq+gt/Dk+rQfccbEQWn31n0EeynSu1wwG6kOt0X5+eEaKo1NvKBvC8zHIlt/8venU3LZNwLHjQPfidvl1HUmPpr6IPVUqsmVYmEl/lK9WvSMeMYYjhtJ3cmDwM1sVUC5XKZBBcGzv+K/WhGpwxFoh5+BEOoVg==
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(376014)(1800799024)(23010399003)(11063799006)(261009220027099003)(261009223027099003)(261009223327099003)(261009221227099003)(261009221727099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	P8KJwDaR12wMwWWVqCTFxmO3RauOTkGkn4QWu8VzLRc309QfzoCd6GZdgrBpb1i3WDvEDTYi3XicPfywHR+Xa4s2hTtYXqTkcI4eOasOBFTL4RkUC9reZh+sgwwTUWGZq6Ntyxdrr0SQaVk7g75za1v9eZTpLrJ61m9NtnJSmnZ0mFLtR8Sg/ufosKRKQaiU8wOBbMIuLv6Rjg+CvlcDYNbn2S6IJ+CFpclXYZ2maEV+MF4ZaqNrNB+wDTIVOAQC4AweHLK/yjve/xNsSMq9XMZixgEXXnqE+qjZbG5mMpr+wHIRnV18KWUvZtVJey7f7krF2xVOXuBI13F9lYtXoOOMbSM+DeHNzpyAHYQnL9SDi7O2xrB9IKn9f5eEPztF3aLl+tAOa/xWviNjh2BqFQwfyYFcxw1txHAhzqUF8XrKa07047x5VrkddZlAK1Q/
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:11:39.7549
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 742af116-743f-4f6e-65ff-08df52108409
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: TYO1EPF00005020.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB7895
+Content-Type: multipart/mixed; boundary="8323328-987686318-1796402151=:1171"
 
-riic_bus_barrier() returns as soon as i2c_recover_bus() succeeds, and
-riic_xfer() then sets ICCR2.ST right away. The recovery ends with a
-STOP condition, but the controller clears ICCR2.BBSY only after the bus
-free time has passed since that STOP. The hardware manual says ST must
-be set only when BBSY is 0, otherwise arbitration may be lost.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-This is what happens after a recovery from a slave holding SDA low. ST
-is set while BBSY is still 1, the controller loses arbitration
-(ICSR2.AL set), drops the start request and BBSY stays set even though
-the bus is idle. As the arbitration lost interrupt is not enabled, the
-transfer just times out with -ETIMEDOUT. Every following transfer sees
-BBSY set, runs the recovery again and hits the same problem, so the bus
-stays unusable until the controller is reset.
+--8323328-987686318-1796402151=:1171
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Move the BBSY poll into a helper, riic_wait_bus_free(), and use it both
-before the transfer and after a successful recovery. Return -EBUSY if
-the bus does not become free.
+On Mon, 16 Nov 2026, Benedikt Niedermayr wrote:
 
-Fixes: ba9e1b525478 ("i2c: riic: Implement bus recovery")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
----
- drivers/i2c/busses/i2c-riic.c | 38 +++++++++++++++++++++++++++--------
- 1 file changed, 30 insertions(+), 8 deletions(-)
+> This patch enables the platform detection of Siemens Simatic
+> RW-548A IPCs.
+>=20
+> The nct6775 driver is used for hwmon support and needs to be loaded
+> during platform detection.
+>=20
+> Signed-off-by: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
 
-diff --git a/drivers/i2c/busses/i2c-riic.c b/drivers/i2c/busses/i2c-riic.c
-index 5fb32dcd2b30..d263f5861531 100644
---- a/drivers/i2c/busses/i2c-riic.c
-+++ b/drivers/i2c/busses/i2c-riic.c
-@@ -145,24 +145,46 @@ static inline void riic_clear_set_bit(struct riic_dev *riic, u8 clear, u8 set, u
- 	riic_writeb(riic, (riic_readb(riic, reg) & ~clear) | set, reg);
- }
- 
--static int riic_bus_barrier(struct riic_dev *riic)
-+static int riic_wait_bus_free(struct riic_dev *riic)
- {
--	int ret;
- 	u8 val;
- 
-+	if (readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
-+			       !(val & ICCR2_BBSY), 10,
-+			       jiffies_to_usecs(riic->adapter.timeout)))
-+		return -EBUSY;
-+
-+	return 0;
-+}
-+
-+static int riic_recover_bus(struct riic_dev *riic)
-+{
-+	int ret;
-+
-+	ret = i2c_recover_bus(&riic->adapter);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Recovery ends with a STOP condition, but BBSY is only cleared after
-+	 * the bus free time. Setting ST while BBSY is still set makes the
-+	 * controller lose arbitration and leaves BBSY set, so wait for it.
-+	 */
-+	return riic_wait_bus_free(riic);
-+}
-+
-+static int riic_bus_barrier(struct riic_dev *riic)
-+{
- 	/*
- 	 * The SDA line can still be low even when BBSY = 0. Therefore, after checking
- 	 * the BBSY flag, also verify that the SDA and SCL lines are not being held low.
- 	 */
--	ret = readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
--				 !(val & ICCR2_BBSY), 10,
--				 jiffies_to_usecs(riic->adapter.timeout));
--	if (ret)
--		return i2c_recover_bus(&riic->adapter);
-+	if (riic_wait_bus_free(riic))
-+		return riic_recover_bus(riic);
- 
- 	if ((riic_readb(riic, RIIC_ICCR1) & (ICCR1_SDAI | ICCR1_SCLI)) !=
- 	     (ICCR1_SDAI | ICCR1_SCLI))
--		return i2c_recover_bus(&riic->adapter);
-+		return riic_recover_bus(riic);
- 
- 	return 0;
- }
--- 
-2.53.0
+Acked-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
 
+--=20
+ i.
+
+> ---
+>  drivers/platform/x86/siemens/simatic-ipc.c         | 3 +++
+>  include/linux/platform_data/x86/simatic-ipc-base.h | 2 ++
+>  include/linux/platform_data/x86/simatic-ipc.h      | 1 +
+>  3 files changed, 6 insertions(+)
+>=20
+> diff --git a/drivers/platform/x86/siemens/simatic-ipc.c b/drivers/platfor=
+m/x86/siemens/simatic-ipc.c
+> index 8f99032897dd..2efaf9ac2be5 100644
+> --- a/drivers/platform/x86/siemens/simatic-ipc.c
+> +++ b/drivers/platform/x86/siemens/simatic-ipc.c
+> @@ -84,6 +84,9 @@ static struct {
+>  =09{SIMATIC_IPC_IPCBX_59A,
+>  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
+VICE_BX_59A,
+>  =09=09{ "i2c-nct6126", "nct6775", "adt7475", "emc1403", "w83627hf_wdt"  =
+}},
+> +=09{SIMATIC_IPC_IPCRW_548A,
+> +=09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
+CE_NONE,
+> +=09=09{ "nct6775" }},
+>  };
+> =20
+>  static int register_platform_devices(u32 station_id)
+> diff --git a/include/linux/platform_data/x86/simatic-ipc-base.h b/include=
+/linux/platform_data/x86/simatic-ipc-base.h
+> index 2d7f7120ba6b..214a13d42ef2 100644
+> --- a/include/linux/platform_data/x86/simatic-ipc-base.h
+> +++ b/include/linux/platform_data/x86/simatic-ipc-base.h
+> @@ -23,6 +23,8 @@
+>  #define SIMATIC_IPC_DEVICE_BX_21A 6
+>  #define SIMATIC_IPC_DEVICE_BX_39A 7
+>  #define SIMATIC_IPC_DEVICE_BX_59A 8
+> +#define SIMATIC_IPC_DEVICE_RW_548A 9
+> +
+> =20
+>  struct simatic_ipc_platform {
+>  =09u8=09devmode;
+> diff --git a/include/linux/platform_data/x86/simatic-ipc.h b/include/linu=
+x/platform_data/x86/simatic-ipc.h
+> index 8d8b3b919674..4cdcf865a7f1 100644
+> --- a/include/linux/platform_data/x86/simatic-ipc.h
+> +++ b/include/linux/platform_data/x86/simatic-ipc.h
+> @@ -38,6 +38,7 @@ enum simatic_ipc_station_ids {
+>  =09SIMATIC_IPC_IPCBX_21A =3D 0x00001101,
+>  =09SIMATIC_IPC_IPCBX_56A =3D 0x00001201,
+>  =09SIMATIC_IPC_IPCBX_59A =3D 0x00001202,
+> +=09SIMATIC_IPC_IPCRW_548A =3D 0x00001402,
+>  };
+> =20
+>  static inline u32 simatic_ipc_get_station_id(u8 *data, int max_len)
+>=20
+--8323328-987686318-1796402151=:1171--
