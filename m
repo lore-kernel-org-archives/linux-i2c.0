@@ -1,77 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402177;
-	b=BlTy8G48yJU/YWoaAPyPzsC5+GqTId+aXOPxPGZvCWxTm9Ef+3zUHRuxTtm/7GiZT9uq
-	 nXSSuMMMWP92JKbQCUCCiKTFbLAyaarAdckWnINsj4xjh2RyYy8F2YUejkfFs02XzLOyv
-	 dZzYPkszmC9RpcVBMF3g0IDqdTV37ZkM6rRR2cc3O0k7t64kOhVi/xq978nefGH7ENMnQ
-	 a4Q8W11xR33Ku78VgVbvFGCcvvcyG0Yjm/Vvx/VJHjchatLPJBtCVE8kHnM7LRRlOHw9C
-	 xB+T2iqRNBpjf4mtatntRUnDOvzTASWHxe8NISj6VzRXHzrSS82GOkrqqFs3IXuRKxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402177;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=NmEn7mZ4hvEWHqj0O9/ljBnPGm/cTEhrk2APAZJjOYU=;
-	b=ihA4lm2HUChhnZRgH2/yMZVE61KLDnLa6Cg7SHUHoNvxe+BWY6RYR8q8uWhtFA2Dlllg
-	 wrGjcQGRBcSvuwBAahPcawc/yO5wJBq3Y4jk8ubVNoPcqjj6JoIoS/hywuMlLkL+apHez
-	 P8EYL2VoI75MYiDIKFZ59Qh+Rrz3DJZMq/eVdP76RxwB2WS9GEHTuR69YBN733oa3pc3+
-	 tsNSNcMJiTDTKAMccNG5EDKi28CFBMayIY76v8YWcYQbZXrsIcB91StdKp4siVUv1drdN
-	 Y38Pyj+SpImP5aDBPbkjwYRxDkZDx4balComael7i2ha0OY8pxnoR+MaQoWYMpr+WVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELtLYBtV;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796403098;
+	b=q/7UX0rxAztC43gpQSJnpOgQMWHSnVsjsxCdTscKWvP4IsLlDX7t5neJopLUUfkQtXps
+	 j/3mI4Tx018ky8yG/6H/KfqN4lkMhcdVyGkGX+rUash/7vdjs3LwjyAclaZ6y4kgBstWd
+	 jqheCx9LaLuiMMkbwJadG9fniRa7JFogEMxYKOw7df8OGCSqEYRQsEiE6db1B5Falvnks
+	 SNyXLSWSj/CARC40R2kIwZCgb0arwPSNkzNObVsuVFAvYb0WguAs3AIOlJkxQhcT6+5GK
+	 2VWcgJmFEt67lAbcH7+gBUrGMfT9yQu4AZ18es/N0EP6l+fVRG0vAbgI6pMqhB69gXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403098;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
+	b=HpIons0ROnZisFEcTqBbTXDSyrLHoAusCNERCM5vTd2SXCdL8qbOGBajhLaXI2IoPtr9
+	 hc/H52Xelc4jKnD0wC/hhFRwVszEK5Fo55bSzEej/nRKYENCnrk1lAhozkIduw6xM6/PG
+	 Dz+7HbBssNwof33Glt9iejpqBy35HjA1fQCHnXkiBbS0MWg+iv+9+i3OaEXAxJifstV9d
+	 x+YCX5b9k8PzXNSt7nEXywLmfRcyeg+/nlOzqTTNdP2Neiyqp8bT1ulxUg+8KcRD3CKnH
+	 Fe37tggJUPWSTBXsPWlag5G/9m4LYyYIW/OUGv9hEJFI+Xg7hlgg3iPW68Dn9hEyJXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUSZP06Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAEFE606A32C;
-	Fri,  4 Dec 2026 16:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAEFE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E0C7606A332
+	for <linux-i2c@vger.kernel.org>; Fri,  4 Dec 2026 16:51:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E0C7606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELtLYBtV
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUSZP06Z
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso1429023a12.1
+        for <linux-i2c@vger.kernel.org>; Fri, 04 Dec 2026 08:51:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796403096; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lbg3G37QKtEXT6MwAJO3gT/T4Ci4LtxbfoHble1Qrn3qyy3jbIDidoUN4ifz4Jeb8r
+         kklSumBNaiMcOpYokCOgP/DD/XbycaYsUgHufKOhkBsfa/iticbdAsl+jh2DsDJqyarc
+         sMvTpUIy5tE2GCH7zUvpUujTs6NRGjlTX3T32TcAjAU1jOrTU0UBCpT+tn2Jbdq3cCdD
+         cmw2p7EwT5B+Udn4ftL4YHctMX7O26tzziDN+WwbCP59ozYkVMCtAlp8xKdqxlPBVxKN
+         Amuu0rFoMMaok1JT/BTogM6M+JhWDvnkDebg7XKlZ5gW+meszJb4wFn0MENUgz+Fn331
+         ULaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
+        fh=/dR4Q4IsPKp8mhdcB85PqqFHPxtq8dKHS53nUtoI5Q4=;
+        b=TsKG41y1d16uCh7dncqistZVKtTz0zK8nWC0bhfAAlddWeVydSJvCzvmA6aN5ltZ9L
+         r/WCwePAJjN0z7pZPMKp5X3bsgg7+uD7+VwTa1Tt4iIH+g/p97UHf3ENbtOGAxp+0Kud
+         YfP4pyaIvw56EWF55RcFVFVKXEpR6U9aGCGaSLrS7jJOb59Acr4i3rqWnU/Y4W2vMd4G
+         QFX+/p5I/7MboK00se6k+ynElLIiW61MdHzaLLc9sIZpOKu/tGQ9vhh591TDk298HsTj
+         NoTKmqtUr/D0Ar0NAQRkPxZGggvSiwOZ4Q1WMTJGr/sjk+/XGBswf6S9zDjoYsK13yM4
+         Sxtg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796402177; x=1827938177;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=NmEn7mZ4hvEWHqj0O9/ljBnPGm/cTEhrk2APAZJjOYU=;
-  b=ELtLYBtVrhEB7883wByh0tArmiGioweCtvxLDB4pWp2YaO5IYvKG+xvT
-   LdiXghPXdEuK7mf+fsgKsMN36FpDb+J7BGN6sD8/rDbScbacEkBOqK7Sm
-   RTtBT+P/11p4j+63QfYW3iRFjhYMR7ppJAttsYV2vNE/XKi7ydXMAdtUs
-   tMZ8UJpNuz6mrPDwgO565CKIfEbM/55yivrzhkjbKBZrj+zG9jrN4kHyN
-   uMsgbjx/OvWFWp8A0DpTz6yqrcgCUgp5YuE+J8SCU48bMSeDnYlmIFxTP
-   TfqQim0M0nMG/icSLWvOTGpuc1a8gA3Z3RpywtrGcBwYJcLmqLM56J+xM
-   g==;
-X-CSE-ConnectionGUID: 1cLpI3liTUWvinYL/ucyPA==
-X-CSE-MsgGUID: qLwnATkHQ0SVm7/yZyy3Eg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5492288"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5492288"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:36:16 -0800
-X-CSE-ConnectionGUID: i3O9w4+BSLWqU59xUqutFQ==
-X-CSE-MsgGUID: XXEXORK4S52H8PQ/0zDYDw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13985118"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:36:13 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 18:36:10 +0200 (EET)
-To: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
-cc: andi.shyti@kernel.org, Hans de Goede <hansg@kernel.org>, 
-    baocheng.su@siemens.com, tobias.schaffner@siemens.com, 
-    LKML <linux-kernel@vger.kernel.org>, linux-i2c@vger.kernel.org, 
-    platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] platform/x86/siemens: simatic-ipc: add fan
- monitoring support for BX-59A
-In-Reply-To: <20261116142351.1228943-3-benedikt.niedermayr@siemens.com>
-Message-ID: <66037d75-4f83-95fb-af9f-aa10b00398c2@linux.intel.com>
-References: <20261116142351.1228943-1-benedikt.niedermayr@siemens.com> <20261116142351.1228943-3-benedikt.niedermayr@siemens.com>
+        d=gmail.com; s=20260707; t=1796403096; x=1797007896; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
+        b=mUSZP06ZF8K2iB/GSep3t/DWm+aTFJ86VUJbJ/o7kZP/uvBXu48eRvlHk8A5XQMwca
+         mjcMCLZAwnVGnawByXj8ho4oxiqoKt4+LHqF8WYRDwNiLKc9FxO1KqmGrmbvBjGV0kvq
+         lIiWSfkGDxl+izg2qWesXPVHV3tvjDTPMONvY1dhUtqlYSsICvG19nksxENoG7cilPTt
+         Y9p7Py0995Be70uRFvRkfYFpirLuk7fg/f+1PjabywVY4tyPdqJPX4AtofZ/hUwt07F4
+         SK9AXbLW1WpdN+HcjAnygtHJvdNhxyM3LJlAIyRhwg+DSiu9T/1em5Pk2NKqJkU9nyek
+         ay0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796403096; x=1797007896;
+        h=content-type:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OrcddwQWiXLOJVssfDe/f0TQZAtYRHpVQsg2Hz+ds74=;
+        b=eowXbYiIRTdrM5B2OA3ZfO1W52rHDcYZanxCIvZU1z0wtXLp+s57K57jrYRNbzvvhB
+         ZtbsxGiwGUMStIZGCEct6myHV3z81IzI5sqrH24Vc/qykKx4uAzYGMRCkZvTjAQaLJYx
+         OPGxOA7vygY7+o6UhoEShhTJz++7+TmHFgben3LWRYAq3swLq9V8X5DLdeO3dAu1vk1X
+         ReGlZpsSipyyTJDvI1ZV4bs67fqgXukud/qO5Asr7+f9QCndDdqXNfXXoPeO3s8pwcF9
+         9eRgFjMOcjDOLFBdLgNaOa5A+860yrd3uZMyy90zTe7IWkQlz6WmzOcLGOiYVWVlKvI+
+         g9Qg==
+X-Forwarded-Encrypted: i=1; AL+hErFwRvAmICukYZSURAErIf2/1IfyGV/Ky8z48vxH678dJAqMW2Rn9u9AE/hsmZJiPf0PrOvP1wVvuO4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z828kuvhs6pQAdTHaT9TCUWJdKLnM/2/FL5UQCOGiv8VQaP9QSv
+	pgkOOpqlkOXLhcDjcyH2pAchdsHGE6Ic0+/UJK29/TDfdDlqoClpNLeYWtG/kvjQLdbeRclkckV
+	DNqOlXY59XWMms51arb1BZHRIdrzYV/w=
+X-Gm-Gg: AZFdTZdzS23C39j8Gua4Vnb/SeMCWyYmpxTIhbsKDt5c0AUVpZMqIMoU+eFOUXqnZt4
+	gmgGYvc+d/4OmkK5liXSoCtRkL0o/NL80oqATMw0REXQmRU0y/W7XT7HizoBhafUAKz2bFAKG8M
+	Ht9Z6Lngz9+LT/IDXvOhpTnxopsg55aO36BICvIKCwknXv0HEaYYuVeGi2NwObyCuTEDKEMCtmY
+	L8rK3A5Z49NIXJ21tWfGgUvG3gMp/G32iKTSH3dpQf1ZQeeQOACKBVDQh6FvnSgoIZZNUSszEyl
+	AuwLb7h6Eg30sdxNK+1IYdI5dJhvRBfXn89AMjCBb920KWM56k4Tx0R00JB35TQSSw/4ED55L08
+	yEE2xJQLKfj4TSspTcAhKqHZulYWBlvfvWvg=
+X-Received: by 2002:a05:6402:4445:b0:6ba:85f6:9b4b with SMTP id
+ 4fb4d7f45d1cf-6bcc125d15fmr1850886a12.41.1796403095743; Fri, 04 Dec 2026
+ 08:51:35 -0800 (PST)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -81,97 +103,143 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-264666775-1796402170=:1171"
+References: <20261118104935.1716-1-linux.amoon@gmail.com> <20261118104935.1716-2-linux.amoon@gmail.com>
+ <awS8c3RFkv1D07dc@aurel32.net>
+In-Reply-To: <awS8c3RFkv1D07dc@aurel32.net>
+From: Anand Moon <linux.amoon@gmail.com>
+Date: Fri, 4 Dec 2026 22:21:19 +0530
+X-Gm-Features: Aa3M54q8QL3GEx5LtmV91E_Y2ckxKIY5BCaYULjfx5j4VnsA84tG-f-ny5C8eKQ
+Message-ID: <CANAwSgSbA4h72k33EsHk22eVez8=UG3RBEaP1KmQJvJoAPLTQQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] riscv: sbi: Register SRST handlers with firmware priority
+To: Anand Moon <linux.amoon@gmail.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Andi Shyti <andi.shyti@kernel.org>, Sebastian Reichel <sre@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	=?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <rkrcmar@ventanamicro.com>, 
+	"open list:RISC-V ARCHITECTURE" <linux-riscv@lists.infradead.org>, open list <linux-kernel@vger.kernel.org>, 
+	"open list:I2C SUBSYSTEM HOST DRIVERS" <linux-i2c@vger.kernel.org>, 
+	"open list:SYSTEM RESET/SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
+	"open list:RISC-V SPACEMIT SoC Support" <spacemit@lists.linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi All,
 
---8323328-264666775-1796402170=:1171
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Gentle ping. Any more review comments on this patch?
 
-On Mon, 16 Nov 2026, Benedikt Niedermayr wrote:
-
-> Some fans on the BX59-A are connected to the ADT7475 fan controller
-> which is connected to the NCT6126D Super I/O chip's SMBus interface
-> (supported by the i2c-nct6126 driver).
->=20
-> Other fans on the BX59-A are connected to the NCT6126Ds hwmon interface
-> which is controlled by the nct6775 driver.
->=20
-> This patch enables the required drivers.
->=20
-> Signed-off-by: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
-> ---
->  drivers/platform/x86/siemens/simatic-ipc.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
->=20
-> diff --git a/drivers/platform/x86/siemens/simatic-ipc.c b/drivers/platfor=
-m/x86/siemens/simatic-ipc.c
-> index 4a4509fc9263..8f99032897dd 100644
-> --- a/drivers/platform/x86/siemens/simatic-ipc.c
-> +++ b/drivers/platform/x86/siemens/simatic-ipc.c
-> @@ -33,7 +33,7 @@ static const struct dmi_system_id simatic_ipc_whitelist=
-[] =3D {
-> =20
->  static struct simatic_ipc_platform platform_data;
-> =20
-> -#define SIMATIC_IPC_MAX_EXTRA_MODULES 2
-> +#define SIMATIC_IPC_MAX_EXTRA_MODULES 5
-> =20
->  static struct {
->  =09u32 station_id;
-> @@ -53,10 +53,10 @@ static struct {
->  =09=09{ "emc1403", NULL }},
->  =09{SIMATIC_IPC_IPC227G,
->  =09=09SIMATIC_IPC_DEVICE_227G, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_227G,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPC277G,
->  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_227G,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPC277E,
->  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_227E, SIMATIC_IPC_DEVI=
-CE_227E,
->  =09=09{ "emc1403", NULL }},
-> @@ -71,19 +71,19 @@ static struct {
->  =09=09{ "emc1403", NULL }},
->  =09{SIMATIC_IPC_IPCBX_39A,
->  =09=09SIMATIC_IPC_DEVICE_227G, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_BX_39A,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPCPX_39A,
->  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_BX_39A,
-> -=09=09{ "nct6775", "w83627hf_wdt" }},
-> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPCBX_21A,
->  =09=09SIMATIC_IPC_DEVICE_BX_21A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
-VICE_BX_21A,
->  =09=09{ "emc1403", NULL }},
->  =09{SIMATIC_IPC_IPCBX_56A,
->  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
-VICE_BX_59A,
-> -=09=09{ "emc1403", "w83627hf_wdt" }},
-> +=09=09{ "emc1403", "w83627hf_wdt", NULL }},
->  =09{SIMATIC_IPC_IPCBX_59A,
->  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
-VICE_BX_59A,
-> -=09=09{ "emc1403", "w83627hf_wdt" }},
-> +=09=09{ "i2c-nct6126", "nct6775", "adt7475", "emc1403", "w83627hf_wdt"  =
-}},
->  };
-> =20
->  static int register_platform_devices(u32 station_id)
->=20
-
-Acked-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
-
---=20
- i.
-
---8323328-264666775-1796402170=:1171--
+On Tue, 24 Nov 2026 at 03:51, Aurelien Jarno <aurelien@aurel32.net> wrote:
+>
+> On 2026-11-18 16:19, Anand Moon wrote:
+> > The SBI System Reset (SRST) extension currently registers its poweroff
+> > handler using register_platform_power_off(), which assigns it a lower
+> > priority than the default PMIC poweroff handlers.
+> >
+> > On platforms where OpenSBI handles system poweroff, a PMIC handler may
+> > run first and perform I2C-backed regmap operations in atomic context,
+> > triggering invalid wait context and scheduling-while-atomic warnings.
+> >
+> > Register both SBI SRST restart and poweroff handlers using
+> > register_sys_off_handler() with SYS_OFF_PRIO_FIRMWARE. This gives firmware
+> > handlers precedence over default-priority PMIC handlers and avoids
+> > board-specific workarounds in individual PMIC drivers.
+> >
+> > Defer handler registration to a device initcall because sbi_init() runs
+> > during early architecture initialization, before dynamic memory
+> > allocation required by register_sys_off_handler() is available.
+> >
+> > Preserve warm and cold reboot selection, retain the existing legacy
+> > poweroff fallback, and report handler registration failures.
+> >
+> > Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> > Cc: Aurelien Jarno <aurelien@aurel32.net>
+> > Suggested-by: Aurelien Jarno <aurelien@aurel32.net>
+> > Signed-off-by: Anand Moon <linux.amoon@gmail.com>
+> > ---
+> > New patch:
+> >    Link: https://lore.kernel.org/all/20261110061429.2036-2-linux.amoon@gmail.com/
+> > ---
+> >  arch/riscv/kernel/sbi.c | 43 +++++++++++++++++++++++++++++++----------
+> >  1 file changed, 33 insertions(+), 10 deletions(-)
+> >
+> > diff --git a/arch/riscv/kernel/sbi.c b/arch/riscv/kernel/sbi.c
+> > index af1ccea222f1..ab6e5bf25411 100644
+> > --- a/arch/riscv/kernel/sbi.c
+> > +++ b/arch/riscv/kernel/sbi.c
+> > @@ -512,23 +512,50 @@ static void sbi_srst_reset(unsigned long type, unsigned long reason)
+> >               __func__, type, reason);
+> >  }
+> >
+> > -static int sbi_srst_reboot(struct notifier_block *this,
+> > -                        unsigned long mode, void *cmd)
+> > +static int sbi_srst_reboot(struct sys_off_data *data)
+> >  {
+> > -     sbi_srst_reset((mode == REBOOT_WARM || mode == REBOOT_SOFT) ?
+> > +     sbi_srst_reset((reboot_mode == REBOOT_WARM ||
+> > +                     reboot_mode == REBOOT_SOFT) ?
+> >                      SBI_SRST_RESET_TYPE_WARM_REBOOT :
+> >                      SBI_SRST_RESET_TYPE_COLD_REBOOT,
+> >                      SBI_SRST_RESET_REASON_NONE);
+> > +
+> >       return NOTIFY_DONE;
+> >  }
+> >
+> > -static struct notifier_block sbi_srst_reboot_nb;
+> > -
+> > -static void sbi_srst_power_off(void)
+> > +static int sbi_srst_power_off(struct sys_off_data *data)
+> >  {
+> >       sbi_srst_reset(SBI_SRST_RESET_TYPE_SHUTDOWN,
+> >                      SBI_SRST_RESET_REASON_NONE);
+> > +
+> > +     return NOTIFY_DONE;
+> > +}
+> > +
+> > +static int __init sbi_srst_sys_off_init(void)
+> > +{
+> > +     struct sys_off_handler *handler;
+> > +
+> > +     if (sbi_spec_version < sbi_mk_version(0, 3) ||
+> > +         !sbi_probe_extension(SBI_EXT_SRST))
+> > +             return 0;
+> > +
+> > +     handler = register_sys_off_handler(SYS_OFF_MODE_RESTART,
+> > +                                        SYS_OFF_PRIO_FIRMWARE,
+> > +                                        sbi_srst_reboot, NULL);
+> > +     if (IS_ERR(handler))
+> > +             pr_warn("Failed to register SBI SRST restart handler: %ld\n",
+> > +                     PTR_ERR(handler));
+> > +
+> > +     handler = register_sys_off_handler(SYS_OFF_MODE_POWER_OFF,
+> > +                                        SYS_OFF_PRIO_FIRMWARE,
+> > +                                        sbi_srst_power_off, NULL);
+> > +     if (IS_ERR(handler))
+> > +             pr_warn("Failed to register SBI SRST poweroff handler: %ld\n",
+> > +                     PTR_ERR(handler));
+> > +
+> > +     return 0;
+> >  }
+> > +device_initcall(sbi_srst_sys_off_init);
+> >
+> >  /**
+> >   * sbi_probe_extension() - Check if an SBI extension ID is supported or not.
+> > @@ -677,11 +704,7 @@ void __init sbi_init(void)
+> >               if (sbi_spec_version >= sbi_mk_version(0, 3) &&
+> >                   sbi_probe_extension(SBI_EXT_SRST)) {
+> >                       pr_info("SBI SRST extension detected\n");
+> > -                     register_platform_power_off(sbi_srst_power_off);
+> >                       srst_power_off = true;
+> > -                     sbi_srst_reboot_nb.notifier_call = sbi_srst_reboot;
+> > -                     sbi_srst_reboot_nb.priority = 192;
+> > -                     register_restart_handler(&sbi_srst_reboot_nb);
+> >               }
+> >               if (sbi_spec_version >= sbi_mk_version(2, 0) &&
+> >                   sbi_probe_extension(SBI_EXT_DBCN) > 0) {
+>
+> Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
+> Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+Thanks for your testing.
+>
+> --
+> Aurelien Jarno                          GPG: 4096R/1DDD8C9B
+> aurelien@aurel32.net                     http://aurel32.net
+Thanks
+-Anand
