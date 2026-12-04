@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376996;
-	b=eEAknHPPecKNDvNecwNpcjjzdyX3Yimf0eMeGSgmQSPThqG6VTJsHgRz+FCyfaJijcwr
-	 eECCtfGawFIu59ntYAZo0jdsMJSf6sS0izAa2bM683U9EOXGgjH1lWWlqhRx/L0eRxIpj
-	 4kh463f1QUk0KZvcyB/RDXbvpiIpMMsY3firgM105lQ99jQdWTOnWbTxNmcqAJIRq9WlG
-	 qjso8UDd0qQgdxLi+qI16nV1X8XXNs14zHgx6dkH4LEE8s2M/76T+JUlC6LCvT1EllKYa
-	 WXt0Vwy+G/rPL9M/HnElA8+vvF/uaFGOJcqCMGP+1nbVrMM/v4gv9O5jkptkoB4ovPQ==
+	t=1796378489;
+	b=ZgeCpd/+VmldB5GKNQs+JVOOr+hmLZNxxyxf/HLWTq48QfkxGwaL7rYBZtKmpdYOPDhq
+	 I2LJURozcu1+OKzBfXzg7FA6u4F4xSlHjS1L4nCX70+IG9+eDoHPT6BC1oU/JkYkHUdZ6
+	 HVLKLzDBHjh0XczAmzZ5BwUpVCiWoZeIz2nCSv8elWwE5bKB71ZAufhM75ekioypKeIue
+	 Ru87/kdmyrf+RwNjVnjnqAnrJMI/Z1uj0p0gSf3DNNdWp/C93uwRzZswj/Fpzxdswviss
+	 d9Mfic/T4U0tWQ5KYbnA5MiosFk5DFUdKPrfRQlhVp0KjXqgthckty5IXhQ4Vnl4weg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376996;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=mXr55p/uAUB9E6wMzJXITg80dvTBSIxeyn+NUzMKnUQ=;
-	b=ya7uGmC5rJWK10+0lDO6BS0w0upuOKNmxR0y9TyMPYMKw+tj4oBO6+yhEVL8CU6lrifV
-	 4+c4tEVuqgrBZzK/5KzyL7oA1vxQgMu+YbHO8LO5gTCyFuQyPXmpFQfoICnoHk42sxD3f
-	 mcI6Fy+vsSp3q1lTzClStVmvu/OmVzdmGwrrY+b+3CCIaBFkciRgH9ITiPYLO0yFmV2GD
-	 dyfM1WaxosLHX6H75Tic7Ix9uU9t3/gdpiveHzBSc82/Go/ebAtWV7fHeMS0ynUtKnb/Y
-	 aRU31rXUyPOlaUBxWDtMrRRS0Yh7B01+sxvl5YarRO0uiFC+Ev0k/nHmBKKCg1cka7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378489;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
+	b=3IkITdFhYVgeqqDhIycs4gqNAV/P58EKIdrn6XSykzVzpV1Yp17eUVSQAYHbia+ADOIA
+	 0KHfJNO9xzE05CCbHLN2veiQLgunP7Ks7qPwuI+y3mj3MYocIuiBo0ouA8ZDYhUsETgPl
+	 5l3CiC71pZoipEe8eWtb9nLwSWJXYUntkD8kzYVY0iAMzmKlO2SmCknnJAd06+1r80CEC
+	 MBWY1TgwKU4EHL+YXGpz6mRa2GCJKnG695+5pcb7NBjNd36cEWHcyOZx9LfCg6tWU8a0v
+	 IjrhpEGQbCj4Q7pY1uh1pSu3eqbv123BU+nf3nmSZC42R/F/I/XFN5kww9tfSAgNvQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nKrGXqfT;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UtP3px/M";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0463606A32D
-	for <linux-i2c@vger.kernel.org>; Fri,  4 Dec 2026 09:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0463606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE8B606A322;
+	Fri,  4 Dec 2026 10:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nKrGXqfT
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 913B3C026D1;
-	Fri,  4 Dec 2026 09:36:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B5528603C4;
-	Fri,  4 Dec 2026 09:36:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D22111EA187F;
-	Fri, 04 Dec 2026 10:36:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796376993; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=mXr55p/uAUB9E6wMzJXITg80dvTBSIxeyn+NUzMKnUQ=;
-	b=nKrGXqfT1gMFUViNDYhkN5SwYDtV6E7GkB4sV0P2jpD/8Y4ysIwAVbdmv2xK+wLnysZPEb
-	LlaCydhQQKxUZBr5Jh44KJsaqsMekjsG4QBCsPR+J/ZstmOYrRhkh0zdGfPfa3ezKaKPlE
-	2t7ngJbIbK6U46aBN9zAjfnRASGoAMtSjM45ss4eEcxCNCFTwXDiuw4GPqjftRdTYODGzJ
-	FzFoI8IKtkgN0cyak6F++2cND3qRVyiuBQIGmCGbz71bPINzpsuGP4cLPv3zqViVIjEWHL
-	aVLUja3LvUOA7hcvDrBm/09hOGooAl7q534pMqympTzCMEbmCBP9+z5C8ClBMw==
-Message-ID: <5044bc7b-5e72-4a64-8ad3-ecbb78dcb875@bootlin.com>
-Date: Fri, 4 Dec 2026 10:36:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtP3px/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D02E1F000C2;
+	Fri,  4 Dec 2026 10:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796378488;
+	bh=G8fvQINNirnf3KQ4/p2UTCC40BE+jLVixHHMgadb6As=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=UtP3px/MzW3j1W9ZzV7Y/VS3ACCgtdCO+NLQfq93ta6OoPmCtT3Xq+pT12mEj13rc
+	 dJNQL3YFIFgII3FGGBLvjfJTqFAohx29SsejnqDs/s1b1keIQN9LuQW4JUuFvKNQaT
+	 zASonUobC8hrjbHxbZ5oMAy5pcFs0KqOJu4ZAO3sPkJI522dM3UQla0FAYvTLPstja
+	 Ax0suoBfzhdGDJL8rL4n+Mnr+GKrD4VUIPHbyP/MLutFTsb5zB2RbwXpl812gkwi7E
+	 VksXz3VASr9i36LD31RyCqRNSrx2F7r7NNwX3FFYifznEKzFAxduiFUw5VwUhDssqL
+	 5rv96EmhEe3rQ==
+Message-ID: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
+Date: Fri, 4 Dec 2026 11:01:21 +0100
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -62,40 +51,74 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 05/11] i2c: cgbc: Use plateform data to get bus ID and
- adapter name
-To: Peter Korsgaard <peter@korsgaard.com>, Andi Shyti <andi.shyti@kernel.org>
-Cc: Lee Jones <lee@kernel.org>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
-References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
- <20261130-cgbc-i2c-storage-devices-support-v8-5-83734a668a98@bootlin.com>
- <axAkO0pVqJYOlm5x@zenone.zhora.eu> <87ld67v1mv.fsf@dell.be.48ers.dk>
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+ Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, Alice Ryhl <aliceryhl@google.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Mark Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org,
+ linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+ <d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
+ <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
 Content-Language: en-US
-From: Thomas Richard <thomas.richard@bootlin.com>
-In-Reply-To: <87ld67v1mv.fsf@dell.be.48ers.dk>
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/2/26 10:00 PM, Peter Korsgaard wrote:
->>>>>> "Andi" == Andi Shyti <andi.shyti@kernel.org> writes:
+On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
+> On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:
+>>
+>> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:
+>> >  create mode 100644 drivers/iio/position/as5600.rs
+>> >  create mode 100644 rust/kernel/iio.rs
+>>
+>> How about adding entries to MAINTAINERS for the driver and for the abstraction?
+>> Would be good for you to get Cc'd on Rust related stuff for IIO.
 > 
->  > Hi Thomas,
->  > On Mon, Nov 30, 2026 at 03:28:13PM +0100, Thomas Richard (congatec GmbH) wrote:
->  >> Obtain the bus ID (from the BC point of view) and adapter name from
->  >> platform data. This allows the specific definitions to be removed, leaving
->  >> only a generic adapter definition.
->  >> 
->  >> Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+> Hi Joshua,
 > 
-> NIT: s/plateform/platform/ in the title.
+> That sounds interesting, and I am available to maintain the Rust IIO
+> abstractions and the AS5600 driver, though I am not sure where to add
+> them in MAINTAINERS.
+> 
+> What do the other IIO maintainers think? Maybe they could give some
+> guidance on whether these entries should go under the existing IIO entry
+> or a separate [RUST] section, and whether I should list myself as M: or
+> R:.
 
-Oh nice catch. It was not found by 'checkpatch --codespell' nor Sashiko.
-Lee, should I send a new version, or can you fix it while applying it?
+For the bindings and Rust drivers I'd do something like (only a suggestion):
 
-Best Regards,
-Thomas Richard
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 02015eaec312..9f4f09dff554 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12983,6 +12983,12 @@ S:     Maintained
+ F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
+ F:     drivers/iio/multiplexer/iio-mux.c
 
++IIO RUST SUPPORT
++M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
++S:     Maintained
++F:     drivers/iio/*/*.rs
++F:     rust/kernel/iio.rs
++
+ IIO SCMI BASED DRIVER
+ M:     Jyoti Bhayana <jbhayana@google.com>
+ L:     linux-iio@vger.kernel.org
+@@ -13007,6 +13013,7 @@ F:      drivers/iio/
+ F:     drivers/staging/iio/
+ F:     include/dt-bindings/iio/
+ F:     include/linux/iio/
++F:     rust/kernel/iio.rs
+ F:     tools/iio/
+
+Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
+
+-- 
+Kind regards,
+Joshua Crofts
