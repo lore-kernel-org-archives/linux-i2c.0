@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406535;
-	b=xhEg23GxTGW//WSWUzDzjzRuUc62KGHxtNvaEGSCBs9Mt30bqIUTPprb5GZNOGZ10dwh
-	 xdo+mrO4bxcjNTISe83je/3381wViap5NNvqtKQe4m2FBTLUPGP61+6zetrxrGrdwLyJe
-	 tiHyAxWR9ldrh4+HJAZ1j195QRz+3DLbpLsOMwtXUAMHDSs0gDh7H7u5KumttZqlJbzsP
-	 pivYrfxoRTuYwwodnEu5osttHEE+jxW3Jh4omJPRm3GQYGNV6U4RiDwtqXj3KTjERGlWV
-	 i1yXQVfO0JYyhZs04+WZ6xf3xDQbHSWJWGCkilA23s9ePd28WsJkj9wG4yGtuYa2rDA==
+	t=1796408183;
+	b=qajn34Q8xuLoRKZbCrWvA0EC8IVpuftEifi/INKPUCBF/9avP6sAByX7ey2AFjhoC0Xr
+	 Sh/Tigg37vDxAFyQje59DnfruNI3pzq11poYgMZU+MkGSC4feRdLHIk6Z1gldd0G1qUqp
+	 h/8xJxgoRudLdrZ/KkPrnkAoyKZ1PIFhfoH0rWP7apRHWGwBSbH2SHyEarL8Z/6i8GOzV
+	 UIeMhtp5w8GjCO0z6jOMdhW9kXPGvn/i6kTvTRVbr7DruMh+ChR5TpVpiCW6PmFBegj72
+	 KxR83IewyOPVGv4hrVwlFc0WAK328mZANDoOF1Cot2uwRYxhu0yOq0TKlVRjfvjFDzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406535;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=WI/X7haTD34g4cUCvXPsRqtODP60rcy5Ek0CfBRuPF0=;
-	b=m6uprqQDmJp8Bm0zswFQ+L3jcPe96qvKmfAtLDwCDNftacVnrhkLDP7lXsgrYfXY5/n9
-	 vQOhD7UjO0i9IKakzK4DggLaOHX8pzdmEcCKdf/26YhK8dfFS+t+nBpnTXE397kOwp42H
-	 c7Gjj+AYFQL1PiY0PgHi1txBuj7QTNxUV/J243b1ahG5oQYDYLlB9V3vvbhK59Di4Y4LO
-	 3srJFjAX3eaQQSw5NNZndN8o4Gy7K1X/T6uGa8BKoYtfQhtqU1c3dNq3tvtQOAawWlj7V
-	 m/ShCImp/hizK+q5I/wutY5kFmVBbiPiNcKMsLd3xbFLPjcCRFwzpma+gKsacKheOeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408183;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+	b=Z3QMa8Ex1JxYfVhCMbYLVjUB05a1cPbFb2eo+pRjOrEjpFGXwfh/SNVhp7AByuRx4d2V
+	 kAUcXAKk/y7xG4jnEjcuzu9ScHZjcpiU+kX66PGdZXlMJ/qRB7e+8PVtxA4Tq4YuCft/H
+	 rqrXrvBqvzZNI5w31J6h22PZop/Ol2QF4TpKC2+K6cUq0JN8jmjQZVPcBeIbDiVBnDC4b
+	 QzJPuP1pEjxI9V4Gax8jOtL9GQ0NBLNVN6rjTc/JG0WKlkaxNuJ+vPZolXG3HgOdjnVWz
+	 YxiXm0U68SoGqQSDPyqmyvoUZjuwniXn9ewYiDe/nGTlxp7Z4qZYkFx15Kx5H3fIGmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="hFQv/cKy";
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDjgjexv;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C5E9606A322;
-	Fri,  4 Dec 2026 17:48:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C5E9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7C5606A682
+	for <linux-i2c@vger.kernel.org>; Fri,  4 Dec 2026 18:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7C5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hFQv/cKy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDjgjexv
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386bd881d39so2226499eec.1
+        for <linux-i2c@vger.kernel.org>; Fri, 04 Dec 2026 10:16:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796406536; x=1827942536;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=WI/X7haTD34g4cUCvXPsRqtODP60rcy5Ek0CfBRuPF0=;
-  b=hFQv/cKyBD6HDmnPBo1Ayj9tmbYal4WTGskxWpt70It4KN6qGWr4Ngby
-   UtkW7C7ALrlkrxPigL3Y0WR8My2EQS5mqH1xG6TpVHrYItkQJ5p8wpDW/
-   yAoVxx0GOYycpAkOeLMMZzm1YHOek8h+sZVCED5XzWMR1XhBmpgYcsqqm
-   /wNJeE1DV54Sb/dihS8D/LVguySsjNF5TPhRB+EcsF6HxjNiYqUB75aB4
-   8mgeCp7hsdZR+uXdbKp0ZVHJWJ9H43I62EBDQZ+MSaGsXFo9eVnstVoxj
-   i4p0cESScgfJbCJ0Abtqym61SiKZAvjeQt68qlRIvdSnKCZ6hFDwyvZDa
-   w==;
-X-CSE-ConnectionGUID: 0VBYOw4/SRK1ewa5NJWqNQ==
-X-CSE-MsgGUID: PT9ZgtoFT7iwx9almHZqFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5370183"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5370183"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:48:55 -0800
-X-CSE-ConnectionGUID: +dJZUZUlTluiT6yYlb5I2A==
-X-CSE-MsgGUID: 6xxj0gV1SS+tzMKNzsUAZw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13930225"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 09:48:52 -0800
-Date: Fri, 4 Dec 2026 19:48:49 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: chris.brandt@renesas.com, andi.shyti@kernel.org,
-	wsa+renesas@sang-engineering.com, claudiu.beznea.uj@bp.renesas.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org,
-	geert+renesas@glider.be, fabrizio.castro.jz@renesas.com,
-	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH 2/2] i2c: riic: Wait for bus free after bus recovery
-Message-ID: <axL9ASkPGAL0OmV0@ashevche-desk.local>
-References: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261204141129.65937-3-ramesh.shanmugasundaram.vt@renesas.com>
+        d=gmail.com; s=20260707; t=1796408182; x=1797012982; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+        b=dDjgjexvMkI96nExmqgpfKCdNY+ciPr2Og7O1h7wbbuUH+jIrvR5t0ASM81Ni1NFoh
+         PHkrFKticP8DIy47hL/YoRv7NFIciZjxhD2qFxmmLWe73hU9O57oXnsYb3vynxZqfqIR
+         GVhhMT4aJJQ09OTLE9YHoM5Y04Ab156dWHlHTfMUpGiqbLMGCY+bqhdFSxLe8PPAkVXj
+         gVGodoY9i7QktImjhJJ7/zd/ucJBAuKx58Pj1RofH/H4dc2mHnwUj4q3NoUe4EUb+mTm
+         XPrxsxIXgOuH4m8QkMsE4SgbwupvRRfZ2st8WQynYrNQ8Wm1es2LrR3VULruKeeypYFn
+         5rmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796408182; x=1797012982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+        b=Z95uTZrWl0imJKO1MT0AR+viP+HdLTTA3JjG4IofxesunHdx+YyfK7s1gE+H+g6cyK
+         tf9xALKgZCFSKRtkuybZrvmjoWNm3WkCnlYpSajLa18dY7/lC/W/3AwbcOTclrFXiUdd
+         QsNnGBuZPqxT+ClAiIpdtFoePtlJxnkDXyUVoffHGV7AERSnGMUTrHXsosS7Uzki3RX+
+         1rN4YNDNPOu5FX0PibHKymrmZLpvWb+mn2AZ1negp2iSMZXy58wKK/tpgqkiK9KVMHEP
+         pwKaWZqIG6L9qYwfX9iCWfkxLd6FkrYrK68IauOVWEQBZRCWeR+ZT9S++/H6K/Ra38Wn
+         jT3A==
+X-Forwarded-Encrypted: i=1; AL+hErGqAqymXq12tHZIyusAWW1dgvyoLhJJ82ZnmF8MSlX1VtIpUTa7omhnh3YRuNgUHmKNtXfR2evsQiY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFx3Pyqs40VMy8oZGEQz6NSHy7+sIdyumwCZEFMIyL/wOzwDBla
+	2iDHJarQ4DJq5eUlDjd7VQ8DAtCPq/YwNLhXChfY/repA6t/t5xyeP7A
+X-Gm-Gg: AZFdTZenEw5CXPE1U+9MDgk4rbdMgjAUJ8buhXXqxn837HJLkypYGQS0VKw7PNz6vl1
+	PvMgUQWPKawOYSk+Z75iPZkGz6qorjsJvgOZKYA0ppm7m6xUJIUeKoiF8Dff/B/3CqoNTQvsknE
+	+ycj9ccQ1hKtScYDGsu2dH66KnM0JVqtEvsDGq3OrRL+6KdcyM++Yw5jJV8+ABz6fj5Eq/uRcaG
+	76MneUOttB7TAF9mJhm5iCk2KuOHOk0hudiidTwxTa3ZduAyO6CBM++kzCwPNi9Xudof3JxA1MZ
+	vjFWK7OjRlx88WdyYoZgIK+cXjfehvqWEWC+ZzqNo8cgKBYy7RQKb5U4ujCUZkoWMyRzX8jzsnP
+	V557amb0l5XbetPFHK/YO/uyXv6VCSwDy34pB8BmpQ7v0vRKZsuOdkY9nthHmsdfIf4gRJ8ZDbX
+	0cEB2FhHeJ68iNprXvLLOTWghW+76gZtOD/OSDCiH/VwP20M2tSfXlv/dmwomxtzoulCtXHXPC9
+	Gqvxm4GsU65RQl33Q8qW3zDBrQklVdQvEVz5XqEJEsBve9Xygx/JVNyNGzX4ULuKzotQpUcObJX
+	BmH567BbjLeYLgpZR5jp
+X-Received: by 2002:a05:693c:65ca:b0:36c:b138:651e with SMTP id 5a478bee46e88-3875212d2a9mr2559864eec.22.1796408182021;
+        Fri, 04 Dec 2026 10:16:22 -0800 (PST)
+Received: from cachybull ([2a09:bac5:49fa:2da5::48c:65])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10150311eec.5.2026.12.04.10.16.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:16:21 -0800 (PST)
+From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Subject: [PATCH] mfd: core: Remove software node after unregistering platform device
+Date: Fri,  4 Dec 2026 10:16:05 -0800
+Message-ID: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -82,52 +99,77 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204141129.65937-3-ramesh.shanmugasundaram.vt@renesas.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 02:11:29PM +0000, Ramesh Shanmugasundaram wrote:
-> riic_bus_barrier() returns as soon as i2c_recover_bus() succeeds, and
-> riic_xfer() then sets ICCR2.ST right away. The recovery ends with a
-> STOP condition, but the controller clears ICCR2.BBSY only after the bus
-> free time has passed since that STOP. The hardware manual says ST must
-> be set only when BBSY is 0, otherwise arbitration may be lost.
-> 
-> This is what happens after a recovery from a slave holding SDA low. ST
-> is set while BBSY is still 1, the controller loses arbitration
-> (ICSR2.AL set), drops the start request and BBSY stays set even though
-> the bus is idle. As the arbitration lost interrupt is not enabled, the
-> transfer just times out with -ETIMEDOUT. Every following transfer sees
-> BBSY set, runs the recovery again and hits the same problem, so the bus
-> stays unusable until the controller is reset.
-> 
-> Move the BBSY poll into a helper, riic_wait_bus_free(), and use it both
-> before the transfer and after a successful recovery. Return -EBUSY if
-> the bus does not become free.
+mfd_add_device() attaches cell->swnode before calling
+platform_device_add(), but mfd_remove_devices_fn() calls
+device_remove_software_node() before platform_device_unregister().
 
-...
+If the child driver propagates dev_fwnode() to a sub-device (for
+example, i2c-designware sharing its fwnode with the i2c_adapter
+device on Intel LPSS), removing the software node first clears
+fwnode->secondary while the sub-device is still registered. When
+platform_device_unregister() subsequently tears down the child,
+software_node_notify_remove() sees dev_to_swnode() == NULL on the
+sub-device and skips cleanup, leaking a swnode reference and
+leaving a stale sysfs symlink that triggers a warning on rebind:
 
-> -static int riic_bus_barrier(struct riic_dev *riic)
-> +static int riic_wait_bus_free(struct riic_dev *riic)
->  {
-> -	int ret;
->  	u8 val;
->  
-> +	if (readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
-> +			       !(val & ICCR2_BBSY), 10,
-> +			       jiffies_to_usecs(riic->adapter.timeout)))
-> +		return -EBUSY;
+sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
 
-Why the original error code is shadowed?
-Same comment as per patch 1 applies here as well.
+Move device_remove_software_node() after platform_device_unregister()
+(device_for_each_child_reverse() holds a reference on dev throughout
+mfd_remove_devices_fn()). Because acpi_unbind_one() calls
+set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
+when fn == dev->parent->fwnode, also clear the parent's secondary
+fwnode when the child shared its parent's fwnode so rebinding does
+not fail with -EBUSY.
 
-> +	return 0;
-> +}
+Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+---
+ drivers/mfd/mfd-core.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26..aa479c2ea 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -358,6 +358,7 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	const struct mfd_cell *cell;
+ 	struct mfd_of_node_entry *of_entry, *tmp;
+ 	int *level = data;
++	bool shared_fwnode;
+ 
+ 	if (dev->type != &mfd_dev_type)
+ 		return 0;
+@@ -368,9 +369,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	if (level && cell->level > *level)
+ 		return 0;
+ 
+-	if (cell->swnode)
+-		device_remove_software_node(&pdev->dev);
+-
+ 	scoped_guard(mutex, &mfd_of_node_mutex) {
+ 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
+ 			if (of_entry->dev == &pdev->dev) {
+@@ -382,7 +380,17 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	regulator_bulk_unregister_supply_alias(dev, cell->parent_supplies,
+ 					       cell->num_parent_supplies);
+ 
++	shared_fwnode = dev->parent && dev_fwnode(dev) &&
++			dev_fwnode(dev) == dev_fwnode(dev->parent);
++
+ 	platform_device_unregister(pdev);
++
++	if (cell->swnode) {
++		if (shared_fwnode)
++			set_secondary_fwnode(dev->parent, NULL);
++		device_remove_software_node(&pdev->dev);
++	}
++
+ 	return 0;
+ }
+ 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
