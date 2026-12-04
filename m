@@ -1,80 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413648;
-	b=PpUkEMNWHB0rS9Sby83SK8CeSddGiCtW3ADfd2+ykgUXEAFJ/yqPniHaLFpb8+oFhU/x
-	 WZ+ZlxOUhpA+GMrF7Ju5Hf59bc/QE0csjGXGaaX5AWtJkMx3J8J2+MOkE02v7qeHU4jEf
-	 /t298Wh/3gYodXgdUrsD7WbRHEPgGUYfonO8Q2nhsCDWl4Tn9EsmqZ07uLQIhYkq3sQMM
-	 87uZEbxRCZfOUepv05JMt+QtskaN3IVDDs4d1IjOLUJnNIH22PEkDh/i01rQmQir9obPU
-	 uRM8UkZGzhEIqGT5qUYU7meqfi2AVUQ6Rx7kpzedwJIdqKQykZ+4NNImSkfBAibSfgA==
+	t=1796414634;
+	b=yvQU+82lUqi/DJf4tD/Dx1Rw5z9WuqVQsb9NHUK5LgejRYfL8m1HxTWVQZfQbEYzBU2d
+	 3lZFGBWEliO7JfXMc55AJs07KJFdOhAjcsNJcNoMmecBxdAHCTxJE8bBg/pdV7kpohh0q
+	 4gLKPm025ohsIpwQohflR4rOO3LlgZGTVdMXxke2MTHT/kYcF1Fw7n0NMKxUj9BmwD6PU
+	 ue8Yo8/fOzPHfFPuJKnOVLqxlpNn0m8O5fg5pIYFY4oRAen0rvQ2j5GNR8ExUTCS9bkAG
+	 ybYDglSbdZBUUqlhT+Fjrs4KGx/CXhSvGRoIdQRexKfwINEEPpwNo06wtfR64CFKHkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413648;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
-	b=mjGnoqBlZzB/0z3PAr6U7263QV+sZ1Qi8bf3pi4T1lXhOzuIFnOf1/BXNNdVgkoiqb9m
-	 BDOVp8NHEu95elDmCLluFjXs6JrpvtmvLSM/NMuC85OHAcM8ITpLkVABTXAK1fO+HhTwb
-	 FrMYl7XFdqsO6xCCnxwrYIWw/VIersi1w4sds0X4DzrlJKCWF2AjvAuTQvEMa+9XOLA3i
-	 FoSAKJNOKMshNWu/A6Or5Z/rwb5xxS+CYKuVTTZPd+hgX+O1if4Co5+RRozKdXzitDYtn
-	 WL0M5koP2tlwa2fvwxcRf7sSrrmyjkAAAdJEJv7emB3hEI61WMSevrQbIHouZ+KHc4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414634;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
+	b=tqk0PD8qUaFK+xkP7OMDRZiUv12HDcZGbu0iJbJi6EhgL0+nyItjqfdFgvYuWYWvA9d7
+	 Y1M7+VYVRBYY0GlV/ot0Y82Ew3OyWfFWaE6Pov4iLGJfVq3n4zOBUrohNKQCZcUYZpIDY
+	 gPnD09ti7sqRWIa3dWLpjwbySRHT7Aok5RIURhxAkjJMZQxwqr/w2YXaHyphYAZR9XVw/
+	 JOv9/f9Duy7GCKBMguBkzBlBXB6tUJ+KxxcTUL+l6R4pc5SGKJtEY3x5KaaBHGSvp6x5P
+	 Q4MNRlUwMQOQMgRXiMiPtp+Y89iAeGPlNrDlgNyWhNSil7QgPkm+F9xW2EOrvLDVg4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC23606A336;
-	Fri,  4 Dec 2026 19:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC23606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDBF606A32D;
+	Fri,  4 Dec 2026 20:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796413648; x=1827949648;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
-  b=nxvc7uKGGjDTe5FNsj0ZNVnb+g0aQFOidy7JLwlELK2QFMp+bqfbagzm
-   XsG/a3bOdVXd7Y1tXBFaYigt/a1wL+AgahFUdY7VMU2yZirkTUn3STiAi
-   KOY7ZhE4zsSgsw4tr1xJsz+oUjy4bFBUTu7N9qoG1nbWp19+pypfSOp65
-   7QB25XDUuOxX8CN3w8S0TW0w7HDozi1grt/+hUXLcdRR40gzDcngSJT/6
-   yAQTKk/jQozTzR5Zuw5yF1wP8s1KG4KRbIqEve1A6LbItylclRcJfFbUW
-   HImRj3fx0FJO3S4NbQQ8nj1410sM6lVFD1VW2x1TXP3K3lnlzfHQPIDOk
-   g==;
-X-CSE-ConnectionGUID: ZnPIqfeURriDWNMDOHpS9w==
-X-CSE-MsgGUID: 9gEjTlKtRYi+pNRSIXmp0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5411996"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5411996"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:21 -0800
-X-CSE-ConnectionGUID: QYswNzctQougC5NKled7Iw==
-X-CSE-MsgGUID: oKW2u2rKQvyHswl9qTW3xw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14722378"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:17 -0800
-Date: Fri, 4 Dec 2026 21:47:14 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <axMYwoqm-MtmhL6_@ashevche-desk.local>
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnMPLosE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AFD1F0093B;
+	Fri,  4 Dec 2026 20:03:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796414634;
+	bh=ztWsWpF8RVetU4VLkWCY8jJJVbSIKICBPuoOhmu1/nE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MnMPLosEvjIbde8NLOjm7+Z6ls+u42m6BWv4tEj94SOvGkAaZ6ofAkLF6NUuxmEId
+	 WJHU3ZyjgK2laU4738cbwtKQZjV/OmjH9pyR5cIxwxvPNrGHdIrDJXyrQ8sy3bmyra
+	 Zq5+pmxmNrTLozxjXdmQovUWOv2e/rTuqerisTGPRUgUcxKQEsFDFij3CH3bVYWklz
+	 VKxRNECNg6CrHjWWETRnQytnO0Qfy6UiCUHkhr2HhFP+LdX1bpFBqSGpmzh/FjrmZu
+	 4XybU09+NWr5fx6wLp6/YduKKTgRJnQpCqPlWj4Rafpkr/XGlXMU423B2Q33qFalit
+	 ZNcI/4Gz3tq9g==
+Date: Fri, 4 Dec 2026 20:03:44 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>, Miguel Ojeda
+ <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich
+ <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, Alice Ryhl
+ <aliceryhl@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, Mark
+ Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Shuai Liu
+ <847807867@qq.com>, linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams
+ AS5600
+Message-ID: <20261204200344.0d979b1d@jic23-hlaptop>
+In-Reply-To: <877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+	<d644f5de-42e4-481e-a2d6-799f5bd1fb3d@kernel.org>
+	<CAO26r3TC6E=Fp41r+EkwCdxSj+Hf77Tj0qTOM9Vztg=D4F5Nfw@mail.gmail.com>
+	<877eb91f-6116-4c25-b61b-5896e892b445@kernel.org>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,44 +69,63 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
+On Fri, 4 Dec 2026 11:01:21 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
+
+> On 01-Dec-26 18:09, Muchamad Coirul Anwar wrote:
+> > On Mon, 30 Nov 2026 at 18:42, Joshua Crofts <crofts@kernel.org> wrote:  
+> >>
+> >> On 09-Nov-26 16:57, Muchamad Coirul Anwar wrote:  
+> >> >  create mode 100644 drivers/iio/position/as5600.rs
+> >> >  create mode 100644 rust/kernel/iio.rs  
+> >>
+> >> How about adding entries to MAINTAINERS for the driver and for the abstraction?
+> >> Would be good for you to get Cc'd on Rust related stuff for IIO.  
+> > 
+> > Hi Joshua,
+> > 
+> > That sounds interesting, and I am available to maintain the Rust IIO
+> > abstractions and the AS5600 driver, though I am not sure where to add
+> > them in MAINTAINERS.
+> > 
+> > What do the other IIO maintainers think? Maybe they could give some
+> > guidance on whether these entries should go under the existing IIO entry
+> > or a separate [RUST] section, and whether I should list myself as M: or
+> > R:.  
 > 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
+> For the bindings and Rust drivers I'd do something like (only a suggestion):
 > 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 02015eaec312..9f4f09dff554 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12983,6 +12983,12 @@ S:     Maintained
+>  F:     Documentation/devicetree/bindings/iio/multiplexer/io-channel-mux.yaml
+>  F:     drivers/iio/multiplexer/iio-mux.c
 > 
-> Move device_remove_software_node() after platform_device_unregister()
-> (device_for_each_child_reverse() holds a reference on dev throughout
-> mfd_remove_devices_fn()). Because acpi_unbind_one() calls
-> set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
-> when fn == dev->parent->fwnode, also clear the parent's secondary
-> fwnode when the child shared its parent's fwnode so rebinding does
-> not fail with -EBUSY.
+> +IIO RUST SUPPORT
+> +M:     Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+> +S:     Maintained
+> +F:     drivers/iio/*/*.rs
+> +F:     rust/kernel/iio.rs
+> +
+>  IIO SCMI BASED DRIVER
+>  M:     Jyoti Bhayana <jbhayana@google.com>
+>  L:     linux-iio@vger.kernel.org
+> @@ -13007,6 +13013,7 @@ F:      drivers/iio/
+>  F:     drivers/staging/iio/
+>  F:     include/dt-bindings/iio/
+>  F:     include/linux/iio/
+> +F:     rust/kernel/iio.rs
+>  F:     tools/iio/
+> 
+> Shame I don't know Rust, I'd offer to help with maintaining/reviewing this!
+> 
+The suggested changes look good to me.
 
-I believe it's a local hack against bigger issue which is discussed here
-https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
-
-I Cc'ed people from that thread. Meanwhile, can you test the proposed series
-and confirm if it fixes your issue or not?
-
--- 
-With Best Regards,
-Andy Shevchenko
+Jonathan
 
 
