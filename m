@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402158;
-	b=MAL2keDY+pRg8XwO5D66wdyNbgjBmugLvGiUdNSR8jB4BJumn8IyqoEii1QlU9HQ49lU
-	 cKVOEpNvWKUMltxR6Lys9b4hgH9WGrHOy8+jsAGlLGpHI50Fx0w3LTTh2SvanqopNj03J
-	 RmP5vQkB+26k4Xtz3QeKkxZ/bTuEuTB+/YKbt1FbGzivYD2fXNL7hM4F65DwO0+XSK8ZD
-	 LBuhzomx810t8xpv+6jGXTOCPubtt6dZKMPpC87KBYezhvacI3IPt+O4lKUNHjnxLjeuZ
-	 MAQ8bUMUP6o90hH/fbGz7kP2/qFT4Lz5OOs82YEIPvKGnmQ5AAFeRn7wZ2n8pIYgK6Q==
+	t=1796402177;
+	b=BlTy8G48yJU/YWoaAPyPzsC5+GqTId+aXOPxPGZvCWxTm9Ef+3zUHRuxTtm/7GiZT9uq
+	 nXSSuMMMWP92JKbQCUCCiKTFbLAyaarAdckWnINsj4xjh2RyYy8F2YUejkfFs02XzLOyv
+	 dZzYPkszmC9RpcVBMF3g0IDqdTV37ZkM6rRR2cc3O0k7t64kOhVi/xq978nefGH7ENMnQ
+	 a4Q8W11xR33Ku78VgVbvFGCcvvcyG0Yjm/Vvx/VJHjchatLPJBtCVE8kHnM7LRRlOHw9C
+	 xB+T2iqRNBpjf4mtatntRUnDOvzTASWHxe8NISj6VzRXHzrSS82GOkrqqFs3IXuRKxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402177;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
 	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=yTiM207+SiEI+4aKVHAnSWYFenoadB58+V1u2na00G8=;
-	b=r/MQ9K8KMpJ8ARUH/U3tl2NB4g06/TvhXMZnmpx77TOU5/h9CfCiTi3yIuOA+bzE6Lsq
-	 iw+ICNvgSqz3yA/wDiCId31XaXaqtd414fLvMTwI+phsIzbgvSgzpZpdi/y36Kgjg/4dG
-	 F2BTrDkXbg3Ccb44uMvakaNiqZKYZ0tDC4NNx/3vsYR22A4eQ4WWkAG75cP3ZVrmWD287
-	 uzmleaKnBhe/Mavd7mqOA9cY3pKbdMwN2Y+pG7cUXcQI2PgByD7Gc3WSfLBuA32evdnqA
-	 cKeIlyxC8Pg2vLPtgXsfOk+EcUArlEr8/fBK93gpNCnmE9oVML3Q+/0Y5RFIeWFjMLg==
+	bh=NmEn7mZ4hvEWHqj0O9/ljBnPGm/cTEhrk2APAZJjOYU=;
+	b=ihA4lm2HUChhnZRgH2/yMZVE61KLDnLa6Cg7SHUHoNvxe+BWY6RYR8q8uWhtFA2Dlllg
+	 wrGjcQGRBcSvuwBAahPcawc/yO5wJBq3Y4jk8ubVNoPcqjj6JoIoS/hywuMlLkL+apHez
+	 P8EYL2VoI75MYiDIKFZ59Qh+Rrz3DJZMq/eVdP76RxwB2WS9GEHTuR69YBN733oa3pc3+
+	 tsNSNcMJiTDTKAMccNG5EDKi28CFBMayIY76v8YWcYQbZXrsIcB91StdKp4siVUv1drdN
+	 Y38Pyj+SpImP5aDBPbkjwYRxDkZDx4balComael7i2ha0OY8pxnoR+MaQoWYMpr+WVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="gcPNUo/k";
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELtLYBtV;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BC5606A32F;
-	Fri,  4 Dec 2026 16:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35BC5606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAEFE606A32C;
+	Fri,  4 Dec 2026 16:36:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAEFE606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gcPNUo/k
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELtLYBtV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796402158; x=1827938158;
+  t=1796402177; x=1827938177;
   h=from:date:to:cc:subject:in-reply-to:message-id:
    references:mime-version;
-  bh=yTiM207+SiEI+4aKVHAnSWYFenoadB58+V1u2na00G8=;
-  b=gcPNUo/kVwAWU79WU5z0/eHFMSI12WcK5bRjfmZg0qcHorJidcWcP5y2
-   8C0P6vWJPykw3RblYcXop3EmzQCcK4dw4YFTCDFrHQSZ3ipCUpWcxpCpC
-   i35cYvLDooEwHbfVr9oA+LCfkIUd4J5/L7z3wmKgpB8t0es6LzL2tuKu1
-   Z/VzwkjSbfx4rFLPV29o2Y29FuKY7hfRllzTrP4eW/ubBU+rmOQa075XJ
-   +3xNk8yeqKj54O9683AdUbmuYp/257owM4rfonYnDbxJfzM5Bh5BWeiKC
-   cVqj5hB/nF2IqMfVVEpwhCZ81rVsY4orufhmq9cyF52meA59AoUYEX8hB
+  bh=NmEn7mZ4hvEWHqj0O9/ljBnPGm/cTEhrk2APAZJjOYU=;
+  b=ELtLYBtVrhEB7883wByh0tArmiGioweCtvxLDB4pWp2YaO5IYvKG+xvT
+   LdiXghPXdEuK7mf+fsgKsMN36FpDb+J7BGN6sD8/rDbScbacEkBOqK7Sm
+   RTtBT+P/11p4j+63QfYW3iRFjhYMR7ppJAttsYV2vNE/XKi7ydXMAdtUs
+   tMZ8UJpNuz6mrPDwgO565CKIfEbM/55yivrzhkjbKBZrj+zG9jrN4kHyN
+   uMsgbjx/OvWFWp8A0DpTz6yqrcgCUgp5YuE+J8SCU48bMSeDnYlmIFxTP
+   TfqQim0M0nMG/icSLWvOTGpuc1a8gA3Z3RpywtrGcBwYJcLmqLM56J+xM
    g==;
-X-CSE-ConnectionGUID: HQNHm2MrQfWST+zVt2AI0Q==
-X-CSE-MsgGUID: yeafj4CsTIi05VQ2J14ajw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5466086"
+X-CSE-ConnectionGUID: 1cLpI3liTUWvinYL/ucyPA==
+X-CSE-MsgGUID: qLwnATkHQ0SVm7/yZyy3Eg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5492288"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5466086"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:35:57 -0800
-X-CSE-ConnectionGUID: dolrMo8ZRcmuYGxVV1QX2g==
-X-CSE-MsgGUID: N+DNLAY1T82tflE2qMeYNA==
+   d="scan'208";a="5492288"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:36:16 -0800
+X-CSE-ConnectionGUID: i3O9w4+BSLWqU59xUqutFQ==
+X-CSE-MsgGUID: XXEXORK4S52H8PQ/0zDYDw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="16087421"
+   d="scan'208";a="13985118"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:35:54 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:36:13 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 4 Dec 2026 18:35:51 +0200 (EET)
+Date: Fri, 4 Dec 2026 18:36:10 +0200 (EET)
 To: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
 cc: andi.shyti@kernel.org, Hans de Goede <hansg@kernel.org>, 
     baocheng.su@siemens.com, tobias.schaffner@siemens.com, 
     LKML <linux-kernel@vger.kernel.org>, linux-i2c@vger.kernel.org, 
     platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] platform/x86/siemens: simatic-ipc: enable support
- for RW-548A
-In-Reply-To: <20261116142351.1228943-4-benedikt.niedermayr@siemens.com>
-Message-ID: <8ec61b93-6f11-7587-ee4d-740f4c0620ac@linux.intel.com>
-References: <20261116142351.1228943-1-benedikt.niedermayr@siemens.com> <20261116142351.1228943-4-benedikt.niedermayr@siemens.com>
+Subject: Re: [PATCH v3 2/3] platform/x86/siemens: simatic-ipc: add fan
+ monitoring support for BX-59A
+In-Reply-To: <20261116142351.1228943-3-benedikt.niedermayr@siemens.com>
+Message-ID: <66037d75-4f83-95fb-af9f-aa10b00398c2@linux.intel.com>
+References: <20261116142351.1228943-1-benedikt.niedermayr@siemens.com> <20261116142351.1228943-3-benedikt.niedermayr@siemens.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -81,80 +81,97 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-987686318-1796402151=:1171"
+Content-Type: multipart/mixed; boundary="8323328-264666775-1796402170=:1171"
 
   This message is in MIME format.  The first part should be readable text,
   while the remaining parts are likely unreadable without MIME-aware tools.
 
---8323328-987686318-1796402151=:1171
+--8323328-264666775-1796402170=:1171
 Content-Type: text/plain; charset=ISO-8859-15
 Content-Transfer-Encoding: QUOTED-PRINTABLE
 
 On Mon, 16 Nov 2026, Benedikt Niedermayr wrote:
 
-> This patch enables the platform detection of Siemens Simatic
-> RW-548A IPCs.
+> Some fans on the BX59-A are connected to the ADT7475 fan controller
+> which is connected to the NCT6126D Super I/O chip's SMBus interface
+> (supported by the i2c-nct6126 driver).
 >=20
-> The nct6775 driver is used for hwmon support and needs to be loaded
-> during platform detection.
+> Other fans on the BX59-A are connected to the NCT6126Ds hwmon interface
+> which is controlled by the nct6775 driver.
+>=20
+> This patch enables the required drivers.
 >=20
 > Signed-off-by: Benedikt Niedermayr <benedikt.niedermayr@siemens.com>
+> ---
+>  drivers/platform/x86/siemens/simatic-ipc.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+>=20
+> diff --git a/drivers/platform/x86/siemens/simatic-ipc.c b/drivers/platfor=
+m/x86/siemens/simatic-ipc.c
+> index 4a4509fc9263..8f99032897dd 100644
+> --- a/drivers/platform/x86/siemens/simatic-ipc.c
+> +++ b/drivers/platform/x86/siemens/simatic-ipc.c
+> @@ -33,7 +33,7 @@ static const struct dmi_system_id simatic_ipc_whitelist=
+[] =3D {
+> =20
+>  static struct simatic_ipc_platform platform_data;
+> =20
+> -#define SIMATIC_IPC_MAX_EXTRA_MODULES 2
+> +#define SIMATIC_IPC_MAX_EXTRA_MODULES 5
+> =20
+>  static struct {
+>  =09u32 station_id;
+> @@ -53,10 +53,10 @@ static struct {
+>  =09=09{ "emc1403", NULL }},
+>  =09{SIMATIC_IPC_IPC227G,
+>  =09=09SIMATIC_IPC_DEVICE_227G, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
+CE_227G,
+> -=09=09{ "nct6775", "w83627hf_wdt" }},
+> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
+>  =09{SIMATIC_IPC_IPC277G,
+>  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
+CE_227G,
+> -=09=09{ "nct6775", "w83627hf_wdt" }},
+> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
+>  =09{SIMATIC_IPC_IPC277E,
+>  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_227E, SIMATIC_IPC_DEVI=
+CE_227E,
+>  =09=09{ "emc1403", NULL }},
+> @@ -71,19 +71,19 @@ static struct {
+>  =09=09{ "emc1403", NULL }},
+>  =09{SIMATIC_IPC_IPCBX_39A,
+>  =09=09SIMATIC_IPC_DEVICE_227G, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
+CE_BX_39A,
+> -=09=09{ "nct6775", "w83627hf_wdt" }},
+> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
+>  =09{SIMATIC_IPC_IPCPX_39A,
+>  =09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
+CE_BX_39A,
+> -=09=09{ "nct6775", "w83627hf_wdt" }},
+> +=09=09{ "nct6775", "w83627hf_wdt", NULL }},
+>  =09{SIMATIC_IPC_IPCBX_21A,
+>  =09=09SIMATIC_IPC_DEVICE_BX_21A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
+VICE_BX_21A,
+>  =09=09{ "emc1403", NULL }},
+>  =09{SIMATIC_IPC_IPCBX_56A,
+>  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
+VICE_BX_59A,
+> -=09=09{ "emc1403", "w83627hf_wdt" }},
+> +=09=09{ "emc1403", "w83627hf_wdt", NULL }},
+>  =09{SIMATIC_IPC_IPCBX_59A,
+>  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
+VICE_BX_59A,
+> -=09=09{ "emc1403", "w83627hf_wdt" }},
+> +=09=09{ "i2c-nct6126", "nct6775", "adt7475", "emc1403", "w83627hf_wdt"  =
+}},
+>  };
+> =20
+>  static int register_platform_devices(u32 station_id)
+>=20
 
 Acked-by: Ilpo J=E4rvinen <ilpo.jarvinen@linux.intel.com>
 
 --=20
  i.
 
-> ---
->  drivers/platform/x86/siemens/simatic-ipc.c         | 3 +++
->  include/linux/platform_data/x86/simatic-ipc-base.h | 2 ++
->  include/linux/platform_data/x86/simatic-ipc.h      | 1 +
->  3 files changed, 6 insertions(+)
->=20
-> diff --git a/drivers/platform/x86/siemens/simatic-ipc.c b/drivers/platfor=
-m/x86/siemens/simatic-ipc.c
-> index 8f99032897dd..2efaf9ac2be5 100644
-> --- a/drivers/platform/x86/siemens/simatic-ipc.c
-> +++ b/drivers/platform/x86/siemens/simatic-ipc.c
-> @@ -84,6 +84,9 @@ static struct {
->  =09{SIMATIC_IPC_IPCBX_59A,
->  =09=09SIMATIC_IPC_DEVICE_BX_59A, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DE=
-VICE_BX_59A,
->  =09=09{ "i2c-nct6126", "nct6775", "adt7475", "emc1403", "w83627hf_wdt"  =
-}},
-> +=09{SIMATIC_IPC_IPCRW_548A,
-> +=09=09SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVICE_NONE, SIMATIC_IPC_DEVI=
-CE_NONE,
-> +=09=09{ "nct6775" }},
->  };
-> =20
->  static int register_platform_devices(u32 station_id)
-> diff --git a/include/linux/platform_data/x86/simatic-ipc-base.h b/include=
-/linux/platform_data/x86/simatic-ipc-base.h
-> index 2d7f7120ba6b..214a13d42ef2 100644
-> --- a/include/linux/platform_data/x86/simatic-ipc-base.h
-> +++ b/include/linux/platform_data/x86/simatic-ipc-base.h
-> @@ -23,6 +23,8 @@
->  #define SIMATIC_IPC_DEVICE_BX_21A 6
->  #define SIMATIC_IPC_DEVICE_BX_39A 7
->  #define SIMATIC_IPC_DEVICE_BX_59A 8
-> +#define SIMATIC_IPC_DEVICE_RW_548A 9
-> +
-> =20
->  struct simatic_ipc_platform {
->  =09u8=09devmode;
-> diff --git a/include/linux/platform_data/x86/simatic-ipc.h b/include/linu=
-x/platform_data/x86/simatic-ipc.h
-> index 8d8b3b919674..4cdcf865a7f1 100644
-> --- a/include/linux/platform_data/x86/simatic-ipc.h
-> +++ b/include/linux/platform_data/x86/simatic-ipc.h
-> @@ -38,6 +38,7 @@ enum simatic_ipc_station_ids {
->  =09SIMATIC_IPC_IPCBX_21A =3D 0x00001101,
->  =09SIMATIC_IPC_IPCBX_56A =3D 0x00001201,
->  =09SIMATIC_IPC_IPCBX_59A =3D 0x00001202,
-> +=09SIMATIC_IPC_IPCRW_548A =3D 0x00001402,
->  };
-> =20
->  static inline u32 simatic_ipc_get_station_id(u8 *data, int max_len)
->=20
---8323328-987686318-1796402151=:1171--
+--8323328-264666775-1796402170=:1171--
