@@ -1,80 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416242;
-	b=kyDa+fipW4zmx9wRC9w+5fmn7j3JB9S5DOM4AARnpypkAodBiafPXcn4n5bvwYtPHjEY
-	 REpsRBWycL6N6SMlk8jEF+WbAGHrn6XIb02Sx7b2J0Qh1OHF7lVf8fm5J2GolCo5bNtO7
-	 Q1aK2QEjrlYZPmhsQmg7GaOkhG4tZFRsNlN2eaxs6T3nZDaXpOstsvwbaWAQlgLEoGxe7
-	 lVKMaQZ0mWbzNKpzGYNApXUSoKqSreakZvr5qOi4KrzGlRIbp6YWlBS0kuTt+qTaZTQl8
-	 h0MwBHkNAM82NpwDZ24WAQ1rLO59WuPy2me285EyVP0O71jpWpsENUGa8JZWj7B1LpA==
+	t=1796418164;
+	b=TbenONTKMZ+hk6cneTgvWr2Wsw0++MnYiPUFVM2lWpUFsoKz63MlrEwWjAQEf1uJjFnK
+	 YuBDMmrQWkTac9s9vlBelnK+dCzQboaPkPNwJDSbj7LxEdU8zdNISSi1LTCyjUtSdyNwI
+	 6tTs/uVOlur9NRRncAwRP/we/XX8ZlX//WPZRwpqnEV6dMUS0/Ed6NOL4aatUXqtA39cz
+	 sd2ZZPIVVF23QzgY/vRjKUmYkXBtyWJwdsP0zwPrZ9NgATwpNkQlI9OfAR9pXpdBjCmqD
+	 eTrv06COXU1hEIA1R0nhurbc2hm7Qbggipb5pyUMxXBQ/wL41CH8+zTD48XLJmyPqGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416242;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=wfLTl75xWPDbMEIPknr7/vrmVuQutwEpTIuIpG3ryGc=;
-	b=kkLb4OIgF+U/0nOUBl8C2vebnJFcj0JsRzfWApzR+rkXExmHmxjaA8zL5EY5R2lZmPVz
-	 TT9DluTA1PCQpmegxRcQmrOsfgK2Kh6laiinOfGLONup/PHulHkDFRSK+HwqlOzfhX+rh
-	 T/x/QjKPNztdykxRa7kDnNExiCo0CQ0bb7yzz29hxz/BGQoj5e1yUZ1qfolWdBZlb4Nqk
-	 HADqjUBIqk+cYfm9mZY936tuvrNvr7YKicBALHn06rg9d2AwtgiQL2S37/4cqIc69Ag3i
-	 DqQUffGS/SkVGrMdkyklgYhl2dDFvSVWN5MVTKCkWv237r7ki1w3Y48ZUEEeo0vsECw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
+	b=1/jNcQ4nJmUdSrN92zssY6WvgvBNDnkDSO62U04YJ5rP870oUQoyhftlp/eHOe/CE1Tg
+	 nwso7o/9jqQgx9frSKQaLX6wZDo61a8yguVr3TLbrnsCHhAKRKiUGPxUmCT6PrhqXFF34
+	 Jy+XGe8zzinj2RKUmEUXBtmUfnAQOPCUJXa0+vQ6BNfW7XHYW5vJcqztAKvbK8o+sgHZQ
+	 dYwv26JDJ1CQQkGzpR4LQV6kQ5ko057F6fUE+44ULaV7LivEJ5eUXMpBtnY7dsl7VEUEd
+	 U7eYZb7z9afXWPaflTzSeB9myJaHlQclokCICh8p3xqLL9dlCxJ7NWNDp4EivlCloWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ff8yDgLX;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B57606A322;
-	Fri,  4 Dec 2026 20:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B57606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E0C606A333
+	for <linux-i2c@vger.kernel.org>; Fri,  4 Dec 2026 21:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E0C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ff8yDgLX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NxOFgkK+
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1184306f8f.1
+        for <linux-i2c@vger.kernel.org>; Fri, 04 Dec 2026 13:02:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796416241; x=1827952241;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wfLTl75xWPDbMEIPknr7/vrmVuQutwEpTIuIpG3ryGc=;
-  b=ff8yDgLXmEpWs1yKRzbVseA5/TGRPfDZr0l3jFIhBb+y5UFN/hlZNAyY
-   eqwy4C6pbYBwSbqasM3SzwjMHttyyHtTkjEzvcFiO4kO6ksCCRPsW4FuW
-   EuDVNKJSDx9EhihQs2Lz4Dfg4k75/gnrk7UUddMhJpfLCoC60KWFGKyuq
-   dwS7z8LkP0bjZAHsALks7/QNlprMYZNEztDWQ3sV3mI+5jZDl2dlIw+mo
-   7O/qdjb9mV1MPK72J3wOPRvrprEunJS6IxVwAU4vUp2JtmfA5pBObSZsS
-   ZWJ1FCDgEGU4WpOD96zwdfpBk01nK/8QgXDu2lDrJYMBNMfMbYJFk9p2/
-   g==;
-X-CSE-ConnectionGUID: bjqWJQBWRUy+FOaydl6j9w==
-X-CSE-MsgGUID: 3Re8oNQ+RyymN4jlji07FQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5418787"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5418787"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:30:40 -0800
-X-CSE-ConnectionGUID: fgDWs893Q66a+rNoDy34ig==
-X-CSE-MsgGUID: mBZUzRfwTLKTgV5hAxkmTQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14423471"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:30:38 -0800
-Date: Fri, 4 Dec 2026 22:30:35 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: chris.brandt@renesas.com, andi.shyti@kernel.org,
-	wsa+renesas@sang-engineering.com, claudiu.beznea.uj@bp.renesas.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org,
-	geert+renesas@glider.be, fabrizio.castro.jz@renesas.com,
-	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH 2/2] i2c: riic: Wait for bus free after bus recovery
-Message-ID: <axMi6zrCPhrWEh4s@ashevche-desk.local>
-References: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261204141129.65937-3-ramesh.shanmugasundaram.vt@renesas.com>
- <axL9ASkPGAL0OmV0@ashevche-desk.local>
- <20261204183529.113092-1-ramesh.shanmugasundaram.vt@renesas.com>
+        d=gmail.com; s=20260707; t=1796418162; x=1797022962; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
+        b=NxOFgkK+NEOBbUIwZLPxU8PzOxttAjsSJFay5B2Xt9YxOC6Sr1monwLEXn0yPhTMfC
+         cl1CZGSotgszUjWj4qDk9SdGfRrY5CD/vOTFvFPgqvq2kdCehY4t+5Vuvwz9aFAfY+w7
+         qPTGTOIWgkRMWGV6QtjePfJXzZtThOMAirR/T7F/c7uWy/Huv5J2yc8JT7yox6B5EXYu
+         xI3AyRBFgifzelZnJFFZmkLiCJxC3LFz/fGjV4xRak0X9VZY6ws+UMibPCBx5p8qSyKH
+         fiQHzoXo1DUNv3THfmJb2CdYofFCaD6VHo/VtmTPZ6UHHkU69jtdxy1+7Efi9NMPU+hK
+         dgGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796418162; x=1797022962;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sow3NX2bFiPzDSP6Sq8egKNyAJkNKfe665JWVQKEUmI=;
+        b=dNzhzkTtQs+bQCtZ9zdPyjEeIfdnQ6iUZQNNRWJPJ+WtUKa+Q31tIvDG+Y0+LRSYvK
+         rAERchp2b7QsQJpRqFV/poaPi5oR3lOy8rPAPvUhMCn+9brw6A/ZP/wn1EQPFionn9QP
+         0QzBtZqOaPtn2eRIae4br5NRfD1zMfruWqYrLyVitpZ2cHBDN5eSbY9ZREYZSLa1VQEk
+         M1mbOIqe77ytSQep6yYeVLJNc/Jme8q5h8dLNdz8AwpkJSNWNDdKMb2PxQqsalFkvN4o
+         fvxPFjmFtrbvNn1Pxf1nWfwH7u/GfK6QFeGiIcb+TO2hq72wr5v3pVhzakZOypmCHZDO
+         kOWQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6OsnLl0h0StJLHPdOSAHcQjTHrdTWoKPCf2WB3JtIPKkz0tRZQvv7ImlSRtegTMQpK+VTgN8LJ3o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqis3+vrXLbAiYNrHcDR0u40b7qcHJ1iL92Qxpa1EjVgSr3pOd
+	5HGkZr8tITzUIKTJYAjg17lEj457BmJR6d7YO+xHuzMD3xGXg3btbYcJ
+X-Gm-Gg: AZFdTZeH0KWbeunRJhg3p8rvjqcTOrh43pFvtTFa+d+EX8YAmdf3E5ITZ1V9T2H6Svy
+	Gk7PGMuTCiE3MRbtUlqSxiFAEHCxVdGjCIVYzsXYlT30JrrDNnU/+D5Pj/v/LPh2cazykiotsUl
+	puqTA+lGmHRNf5ChBERUBf32bXWNTGjDomkKptDYnO8IhN3WUikNYGevQ5Gjpj//ClKexvorVUg
+	cYRvJMJNCOE6NFyGIdxLmc3QJ8DozR0xSw0Xw/LopQPAvqZX2x3g2t+ZPoXo09ThriXLXmCYMR5
+	oXdmToKk3pOUw6MDw+OajTc0olAXj4kr5POhpuGpS2gVb8Q36zGxOu6VgFW/5sv7tiI7+PPFc2v
+	27pHMm7jJpLCVdrFHN4P99PeNFW/h6/HAp6SA+QKbuRZqwyrckf2rfUrQTXrWjeeWMn9xUKFuva
+	HLeXa35E7TrCMwmIzICEk418S1mrshynFoicmG0kBkl+p/VZp8eGBJo4SlxxtiCSkqscZ3Elb4I
+	2KtQr4TlfnX4LDCTOQXtFi3Rxf9LQyTPOJAiJIHn9NUa0QJz3HpyCnjbJnZyTKjXh58SQuRSfgy
+	PUjXzW00G/RQ90B/G2r6ywuHJ0x/
+X-Received: by 2002:a5d:5f8a:0:b0:4a9:3fba:5eef with SMTP id ffacd0b85a97d-4d1e974df14mr6412927f8f.24.1796418161963;
+        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
+Received: from m2.. ([37.142.157.219])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm7225027f8f.0.2026.12.04.13.02.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 13:02:41 -0800 (PST)
+From: Michael Zaidman <michael.zaidman@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Michael Zaidman <michael.zaidman@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
+	Germain Hebert <germain.hebert@ca.abb.com>,
+	Christina Quast <contact@christina-quast.de>,
+	Rio Liu <rio@r26.me>,
+	Bruno Giacomazzi <brunoceg1@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+Date: Fri,  4 Dec 2026 23:02:31 +0200
+Message-ID: <20261204210233.11284-1-michael.zaidman@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
+References: <CAD++jL=ztsS+czHukvjWCPTK2Sw__=MZxy7YRt0FMbdUOW6YoA@mail.gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,41 +111,38 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204183529.113092-1-ramesh.shanmugasundaram.vt@renesas.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 06:35:29PM +0000, Ramesh Shanmugasundaram wrote:
-> On Fri, Dec 04, 2026 at 07:48:49PM +0200, Andy Shevchenko wrote:
-> > On Fri, Dec 04, 2026 at 02:11:29PM +0000, Ramesh Shanmugasundaram wrote:
+Hi Linus,
 
-...
+On Tue, Dec 01, 2026 at 10:12:25PM +0100, Linus Walleij wrote:
+> > Documentation/driver-api/pin-control.rst describes no such interface.
+>
+> I mean literally what I say, that you should implement it,
+> as opt-in, per-driver, in the pin control core. I could help, of
+> course.
 
-> > > +	if (readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
-> > > +			       !(val & ICCR2_BBSY), 10,
-> > > +			       jiffies_to_usecs(riic->adapter.timeout)))
-> > > +		return -EBUSY;
-> >
-> > Why the original error code is shadowed?
-> 
-> Thanks for taking a look. I used -EBUSY because if the post-recovery
-> poll expires, the controller still reports the bus busy and the
-> transfer hasn't started. That seemed to fit the bus-busy case in
-> Documentation/i2c/fault-codes.rst. I'm happy to pass through
-> -ETIMEDOUT in v2 if you think that's clearer.
+Thanks. I'll look into this as part of the MFD rework after this series
+is merged. Your help will be very welcome then.
 
-It's fine to shadow the error code when it's justified. Since it's documented
-behaviour I would write in the following form
+> > - Patch 3 adds the gpiochip without the four files. The gpiochip uses
+> >   the pin functions that the chip reports at probe.
+>
+> Fair enough.
+>
+> > - The four files move to a separate patch at the end of the series,
+> >   with an entry in Documentation/ABI/testing/. No other patch
+> >   depends on it.
+>
+> I would NACK that patch, so I recommend not sending it.
 
-	ret = readb_poll_timeout(...);
-	if (ret)
-		/* ...a comment summarizing the error code shadowing is here... */
-		return -EBUSY;
+Understood. v5 will not include that patch. Patch 3 adds the gpiochip
+without the four files.
 
--- 
-With Best Regards,
-Andy Shevchenko
+> You are advising the HID maintainers to merge a custom pin
+> control ABI that the pin control maintainer is opposed to?
 
+No, that was not my intention. Sorry if my wording gave that impression.
 
+Thanks,
+Michael
