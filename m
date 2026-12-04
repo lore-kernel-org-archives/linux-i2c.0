@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796393501;
-	b=QVKlma9c2zjlwSXULp9yKKU8BgSo7yudIuFwl/wAyoytW4eQqPcyRhvSqsbC3QyMHLyh
-	 AzeIOweslgdpYmzJoM/2BWaqhQ+4CCWsX6mb3peP6Slm8yGC4FvChWu61vXU4NlCj0xC/
-	 hAO0Cd2Zl35f2Lt5AhG2Z/KPb5KE+W+PiC4ugsZbglbylhbAt6fNZYcDR3yffdTjEbC60
-	 X+95f/f/RjLAB2tFMInX248qLenyYvE6idw/UALoFEOolA5dnXh0RCYPCA7TheE39YXp0
-	 KesUcTBpg7dz7qKUi3g02uDmB3wRv2HR0Lk1K3Zs/RKdLjnpYey+t60OHg0CEFaswEw==
+	t=1796393504;
+	b=eX7FYliYhp/E1mph/Xh1UhOVS7//gTG1Mm55KeJIVvlAgYq8Z5rbvejFp21Bgm1FNWG3
+	 4mCpaldwtBqB65HsUC3DC2XiDNSMbZZNQ3y48Hasw+pQ5NrTUGedWEudurDiENkreS2UB
+	 2v2eySQ9Gy57UEGrYbfPKTz83cQIAiN7xQirrgjCWJtjX8IEwbOK3oCHarhmExZhucj+i
+	 Wrg069lUqu8XjQZzZkZKnZQPV3vti7UNA2DioM3W3bOtn+abLt499ZtER2woKelo2qJI+
+	 umvB7pQavJPWBsua0nUj8QZ5ABm/1VmdsV0VOLcKQpPIZjqrF0QMIcygSvp3bnjc9mg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393504;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kKYnvDDX6N2lhZFAZyfz5bzR9tGYbEBdK6d79qoD5WQ=;
-	b=jYqwfUoq4gsUH4zvjz+TeMAagIEfiqgiIz6EyP26C5p2mi8NxvD42ZRZqrqaaDpHSLCi
-	 +rnj0/CGaVlSyAU2LdVzHTC29WXLE2oZbQY0TjyrEHA0vkUt7HkrBwUfVmxKRR9DQtfu4
-	 84AvHgofsVyf3OL92JKvHw2hhbLQmuKU7Q23/RbER0euWns/PS06I+0fryYlUEb4mhLWk
-	 YKMzJpXAoek9DPpeBEi/+gWO85Fbp+BxDu02rJtnr8Af1APj4jBFI/A0+nySl4UuqbrdN
-	 vp/C4dbhpGj/JYRnNV/Rq0P3IGRvF7aH1isDu38+V+MLYNZvm5MTgOEmVfffN/ZnDnA==
+	bh=TIVn4+jqKRNCG9KInD09w1LiRjbyqTIqI0exCHk3qHk=;
+	b=KFvgauY6C8npKEFB5ffVTuKT360tWesFgSJFT35qhlYkJ5ad98qs5muZAbpgRjYmWof5
+	 AggmJtOtOQyKfIbDugTu5xNmJSDwkhtx/q/K12j13qjusD9g21xUHmOntQvQIqoNbEan3
+	 H031GBM6iGsbLto1IbVnERe6ueBQ7f1U9xri83DVKpcFSO6k5HewjrmsS2U6Mtwjf1ezW
+	 6GyBXRWH1gBeoxpPKmeIsICLUZVgeORUJxFFKIjlvZURQMS+gMf4P2MQoFiKhRbeY7eZW
+	 6ZKPvSEPnU8mdJOZ9OHbpfJqN7O3d2Z67zsyRPCMAnN7nv/bOW2d+S6XaVgcehqzowA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=renesas.com;
 	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZUi0EmCV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.39
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010039.outbound.protection.outlook.com [52.101.228.39])
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=GuIdgKSX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.4
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011004.outbound.protection.outlook.com [52.101.125.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B93C606A330;
-	Fri,  4 Dec 2026 14:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B93C606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4B4606A32C;
+	Fri,  4 Dec 2026 14:11:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4B4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZUi0EmCV
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=GuIdgKSX
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dlZWTPKYGw0+Nv3DoEChVO1mEawMmhz99hV34DW1K5h7G1I6TyPMxylurAYpdipB8Rnt5TE3l2QaxcTHNoYE9uOY6Gl9NCyjd7oOuecIklVspbK4kYjp8W286vi+JySH04rmSFLVFD6sy8/phk1QBjCiaVgOSex403YJElwKVRtsAC/L1/Jl1vd1cQyMdzyJqyHiwZcp8s2OVdfwdRL0GW11BJqjyowCpFYYFYbm1I2Tz8TdTXGfSBFM6aQViZ8tRRS8G6d6NT42L+awOx+SDxzxMP99Y27jxZ1kGBIEERIYH3aNntcihT3uN8WHJPM3kwGrlz2gIr2Sh26+GP8D4A==
+ b=rNOWYRbUQbbIiPpVCds0Rhaoq6ViY6eCK+MrahMJ4T7sZ9hSyYMoZQcYjCptb8tI97+USLph/S0g9OmHmY3QZdi1hOUgcBz+ZJkLvVlMPhISCr6zYSFsDzJU2UpjwfnWforTrnVWd4ixgOrL3ViME5HrQg3SfVTL8qCBhtdtgPn2TNAWWxLniyDhUKERTDsESONzV9BERlHSYHH2F/fHLGFn/0170gnWmEQxzjqPD1GLFYC9+bLEj5aj/Mbz0WCTyZS4xdFhlMD4uOOuQPGOvDRRFLk+I3XYhM9rYVW+jBX6svwmTuFG4Seg7/pR8anXWu77bfS8EL8s367GSlFkPg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kKYnvDDX6N2lhZFAZyfz5bzR9tGYbEBdK6d79qoD5WQ=;
- b=eLAMSyjFV1eIkqcIvnY93IZDZ43mfwMJFsOT2IsNkBFxwsEU8WuLb1Iy2Ij+tGxl9EkbUaPvQCCU/f4XuEjNVgfyj31iaXxl+D5xi22gbgZuTfE3riAIRxHCW2hPUKaYORua34p7OOzvhe8oE6w/Ljfe3uBq4zi/nVFnTABRgfGqHl0hUA6gnIJCBQPUhzUvD5SDciWOBAPLvQa5TxO8wdbY9EnRdyQr3V2WfJFpodYHsFxw+IWCijbHeb5jdPtpcra0T/Ytt4sq4jdAXrw9QE5WydSUtDf1YykJ3cbHDISPDb2d/l7EiRyWeKi2FlBpFt50SshqFSNF/c0TQwMV1Q==
+ bh=TIVn4+jqKRNCG9KInD09w1LiRjbyqTIqI0exCHk3qHk=;
+ b=MwkiC60erp0A+V5g3O7jH44HJ3gY9lvFL6w2yt03NNoxBG8M9EyoAGb2ZUkXk8JZ46//uBSUTS8U8sQ+GHn1ZU7weiHqztq7PdVq5tAmhV+QoLbfwn1u7EZbuV8P6l4iJ8mQvOmuHRLbBlZsGZNbWWMouFzbWH0BzO5HWW1WBpRi1NzcYxXaG8KVO5W+48PMHieZL7p1JYJYGxpgYAA/QeIy1NDO89zoIRCT/LVhge5wIHGfLJYiRhEuqmamCHmR+DmI8cVacIHUku+HdsPATWMgIyzVeYguIBHVMfc85yftOGXzP2lyfVpEJ+OHOiSZesrMriVyIZGfyGOy0De0qQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kKYnvDDX6N2lhZFAZyfz5bzR9tGYbEBdK6d79qoD5WQ=;
- b=ZUi0EmCVK6FkP0z28kY6qR3zFrPbClrFA2PEWPMTXZpJVpPumXa2CFVu/zQjo7Pvs3ttkZNY88cXc54NI0DBveR2b+r/XYH7tnZrWm7Ht37gmNGG+IJxXD+ZLVS+WCs0gqvZMOtOWiHzOdoGrbNU3tgPQQsZR97CQKGQDLVHG8g=
+ bh=TIVn4+jqKRNCG9KInD09w1LiRjbyqTIqI0exCHk3qHk=;
+ b=GuIdgKSXkhn8A2dCWQoNGicFrdbQb1XIANS6RvVeCtdzoddirESis02xNJfIkLJrhZGJvPRy/yVkBFJhwtgk5Q/1c6b2xlIFD9qe5/SPWuoIJzczUkj2SvQP8HUA1LR3gKKklWW3SEpFzFXfoJFeJFNTmMUiTWGOG/eywineJwM=
 Received: from TY4P286CA0014.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:26d::8)
- by OS9PR01MB16184.jpnprd01.prod.outlook.com (2603:1096:604:3dd::5) with
+ by TYCPR01MB7895.jpnprd01.prod.outlook.com (2603:1096:400:184::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 14:11:36 +0000
+ 2026 14:11:39 +0000
 Received: from TYO1EPF00005020.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:26d:cafe::9a) by TY4P286CA0014.outlook.office365.com
+ (2603:1096:405:26d:cafe::32) by TY4P286CA0014.outlook.office365.com
  (2603:1096:405:26d::8) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 14:11:36 +0000
+ Dec 2026 14:11:39 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=renesas.com;
@@ -83,10 +83,10 @@ Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
 Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
  TYO1EPF00005020.mail.protection.outlook.com (10.167.240.5) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Fri, 4 Dec 2026 14:11:36 +0000
+ via Frontend Transport; Fri, 4 Dec 2026 14:11:39 +0000
 Received: from ramesh-linux-pc.adwin.renesas.com (deu-5cg1076prj.diasemi.com [10.24.1.38])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id C0D273000245;
-	Fri,  4 Dec 2026 23:11:33 +0900 (JST)
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id ED9B33000245;
+	Fri,  4 Dec 2026 23:11:36 +0900 (JST)
 From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
 To: chris.brandt@renesas.com,
 	andi.shyti@kernel.org
@@ -98,9 +98,9 @@ Cc: wsa+renesas@sang-engineering.com,
 	fabrizio.castro.jz@renesas.com,
 	linux-renesas-soc@vger.kernel.org,
 	linux-i2c@vger.kernel.org
-Subject: [PATCH 1/2] i2c: riic: Fix the bus busy poll timeout units
-Date: Fri,  4 Dec 2026 14:11:28 +0000
-Message-ID: <20261204141129.65937-2-ramesh.shanmugasundaram.vt@renesas.com>
+Subject: [PATCH 2/2] i2c: riic: Wait for bus free after bus recovery
+Date: Fri,  4 Dec 2026 14:11:29 +0000
+Message-ID: <20261204141129.65937-3-ramesh.shanmugasundaram.vt@renesas.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
 References: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
@@ -116,71 +116,116 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYO1EPF00005020:EE_|OS9PR01MB16184:EE_
+X-MS-TrafficTypeDiagnostic: TYO1EPF00005020:EE_|TYCPR01MB7895:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: cef2fd94-2440-4555-009c-08df52108225
+X-MS-Office365-Filtering-Correlation-Id: 742af116-743f-4f6e-65ff-08df52108409
 X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|261009223327099003|261009220027099003|261009221227099003|261009221727099003|22082099003|18002099003|10067099003|56012099006|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261026121527099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|376014|1800799024|23010399003|11063799006|261009220027099003|261009223027099003|261009223327099003|261009221227099003|261009221727099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261022105027099003|261021123027099003|261028144727099003|261026140227099003|261026121527099003;
 X-Microsoft-Antispam-Message-Info:
-	6/YgtjaKDqBAoqp//uAn5Vkt97Zj5jLEQNagtAHRj3ESLNGFYNlEDd5X1nDNDPQS8SWJwVGk0LQLtXn3SkloxNlWQr+3CaYAmnwatcEQrF/lcicO6XExDirdiYuR+Q1X7XfxMPgLeUUFzqNH8OcX7Gk2V6+5f1EWwJjnVEZUXqBvlx4HLtyvWZrJCJ41A0MmyZrfdujQ+B7mFo9bkBAzDLzES7cH6WfRGG7IdZDI+5/A7G4vSh91Yb4oVS+tfAg1nfoBSiQDO898QWWnXGfYpxLo1phjDHJ31nZGI9GFsVlcU22afWdu/GZuo+hgdkc5dWoOChqwCZjFQvPcb+N2E1Y1S6rD8ft6uzGFytjCX1pnq1JfQ0/5pwN3mA5YNer8yTCXVyrYFyH5BmTheyit1Ihcd3bjTGfSxncK61Y2Xticb7PIzTNyVrVImtIkPZwx3f4gYmiK6oPpto9keJARmr3b4aRauVFHuXR9DllLvscblr5mBPGz2WN2jwhJAHU8ARyG1fOmDu9G4ufQTSv3PvXk5c6IbJda15jQNRfm5sr3KFF5k5xKgH20XI9UPD5NIU3ZqzkypHIjlIVubmg3qZHOPQAOsVYWio6TL2AreAphxkg1ljYoVzDSF6zU2fSqhX1cU8I9WuwhTfyFj37S65XuLNsgVnLvnzhOshnkaRwSl+LVdyij8IMENYzRgRHHB4RiulWhF24Vev45Rq0kFw==
+	0aFyTZkhC0o7j8iMD8cIuW6tI9W6ptyfaXKGu0fgUOcLOvdQ6OC5y6Hi6pKdfSPN3El5DEcYakIuhrq7+DisHWJCGzTBljxSJVhJ1fS3Z0EJDuOZQIAuRUQ+sR6FZB/rEF0RQi/kquhDfYf/gyZFWPvwVjZGRltWNJcm2KJ16rgnurSvqcQCFixRGt0RqrONV4K1V8j9ZLuSNHIm1o7xRUxpT68vaoYt7+2E1kJq9kVvI/YwFQq9ODU7XwMkXJHLl6Ctfx3UkAzyxyxCKm2D/wsYMQQTmlG398AlA3KZfW5uIiJ0M9CK+javwtzEDgiOBda1yMjB5hOUTadDjXf1+UDow6GcN7WFXlnzOHWk/zHbXOFv51a4gCPNk89cmfTpLO/ceDbp+p+52mee5Z4f6cF5tuI+Up19hsBIMrlPHbclQXlUL7htW9Ry6AlsB0CSCfHp3GtJcwEIZNZ9tv+AHCC7bKIFixS+coNCM+dqvdD9lL/ro0JceAARnrw38UqiSX1ocsQrNzgVwfsxPOkXPExieNEQNeWBkcvRQkQ8PVRyta30lpqGTfXIJKq+gt/Dk+rQfccbEQWn31n0EeynSu1wwG6kOt0X5+eEaKo1NvKBvC8zHIlt/8venU3LZNwLHjQPfidvl1HUmPpr6IPVUqsmVYmEl/lK9WvSMeMYYjhtJ3cmDwM1sVUC5XKZBBcGzv+K/WhGpwxFoh5+BEOoVg==
 X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(261009223327099003)(261009220027099003)(261009221227099003)(261009221727099003)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261026121527099003);DIR:OUT;SFP:1101;
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(376014)(1800799024)(23010399003)(11063799006)(261009220027099003)(261009223027099003)(261009223327099003)(261009221227099003)(261009221727099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	bGwVrL0WT7RuEfbm5i8JeDdaVSiK/JR53GfFTa6WZu5Vxybr3J5uteRx9P2icNbWx6K3dkVcqyDuimlyGOSJchUyxweyTNETANgRdX9bMNCQan72IOCCPaVSjScAWtwBrmd73Bkia09/em67z+slVlqxXmOMwaSn+qdaeZ7XXMD6Cr/8CTa+5oKMMO+mioC6LXNy/pjzsgYwx4viAmvT5jLeRqsZj3SuMQX0gaYLCopXAwd239OVvGOMFshpiIemiAcbfh/HKO39qLqzIEU938z3dRwRv4C/5Qbyii0qrWFVVzgwZXdZKev8ZK9UOVlPT4PNdPsUaUeowL7iiRTkJq1sKudKNIl29RDAlY8wDwnvXkBKH/87+4KoEZSexKuMD9BcmjEVwHgifiv4HehcGUd2um3IHONzdSroi9gNtS6oUIDbiDy3M+gLU7iSo4iT
+	P8KJwDaR12wMwWWVqCTFxmO3RauOTkGkn4QWu8VzLRc309QfzoCd6GZdgrBpb1i3WDvEDTYi3XicPfywHR+Xa4s2hTtYXqTkcI4eOasOBFTL4RkUC9reZh+sgwwTUWGZq6Ntyxdrr0SQaVk7g75za1v9eZTpLrJ61m9NtnJSmnZ0mFLtR8Sg/ufosKRKQaiU8wOBbMIuLv6Rjg+CvlcDYNbn2S6IJ+CFpclXYZ2maEV+MF4ZaqNrNB+wDTIVOAQC4AweHLK/yjve/xNsSMq9XMZixgEXXnqE+qjZbG5mMpr+wHIRnV18KWUvZtVJey7f7krF2xVOXuBI13F9lYtXoOOMbSM+DeHNzpyAHYQnL9SDi7O2xrB9IKn9f5eEPztF3aLl+tAOa/xWviNjh2BqFQwfyYFcxw1txHAhzqUF8XrKa07047x5VrkddZlAK1Q/
 X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:11:36.5818
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:11:39.7549
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cef2fd94-2440-4555-009c-08df52108225
+X-MS-Exchange-CrossTenant-Network-Message-Id: 742af116-743f-4f6e-65ff-08df52108409
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
 X-MS-Exchange-CrossTenant-AuthSource: TYO1EPF00005020.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB16184
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB7895
 
-The I2C adapter stores its timeout in jiffies, but readb_poll_timeout()
-expects microseconds. At HZ=250, the default one-second timeout is
-interpreted as 250 microseconds. If another master is using the bus, or
-a slave is still holding SDA low and is about to release it, the driver
-gives up waiting too early and starts a bus recovery it does not need.
+riic_bus_barrier() returns as soon as i2c_recover_bus() succeeds, and
+riic_xfer() then sets ICCR2.ST right away. The recovery ends with a
+STOP condition, but the controller clears ICCR2.BBSY only after the bus
+free time has passed since that STOP. The hardware manual says ST must
+be set only when BBSY is 0, otherwise arbitration may be lost.
 
-Convert the adapter timeout to microseconds before polling BBSY. With
-the default timeout, the poll can now wait up to one second before
-attempting recovery, including when the bus is genuinely stuck.
+This is what happens after a recovery from a slave holding SDA low. ST
+is set while BBSY is still 1, the controller loses arbitration
+(ICSR2.AL set), drops the start request and BBSY stays set even though
+the bus is idle. As the arbitration lost interrupt is not enabled, the
+transfer just times out with -ETIMEDOUT. Every following transfer sees
+BBSY set, runs the recovery again and hits the same problem, so the bus
+stays unusable until the controller is reset.
 
-Fixes: b31addf2a08b ("i2c: riic: Add `riic_bus_barrier()` to check bus availability")
+Move the BBSY poll into a helper, riic_wait_bus_free(), and use it both
+before the transfer and after a successful recovery. Return -EBUSY if
+the bus does not become free.
+
+Fixes: ba9e1b525478 ("i2c: riic: Implement bus recovery")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
 ---
- drivers/i2c/busses/i2c-riic.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-riic.c | 38 +++++++++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-riic.c b/drivers/i2c/busses/i2c-riic.c
-index 26b9d608fa28..5fb32dcd2b30 100644
+index 5fb32dcd2b30..d263f5861531 100644
 --- a/drivers/i2c/busses/i2c-riic.c
 +++ b/drivers/i2c/busses/i2c-riic.c
-@@ -42,6 +42,7 @@
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
-+#include <linux/jiffies.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-@@ -154,7 +155,8 @@ static int riic_bus_barrier(struct riic_dev *riic)
+@@ -145,24 +145,46 @@ static inline void riic_clear_set_bit(struct riic_dev *riic, u8 clear, u8 set, u
+ 	riic_writeb(riic, (riic_readb(riic, reg) & ~clear) | set, reg);
+ }
+ 
+-static int riic_bus_barrier(struct riic_dev *riic)
++static int riic_wait_bus_free(struct riic_dev *riic)
+ {
+-	int ret;
+ 	u8 val;
+ 
++	if (readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
++			       !(val & ICCR2_BBSY), 10,
++			       jiffies_to_usecs(riic->adapter.timeout)))
++		return -EBUSY;
++
++	return 0;
++}
++
++static int riic_recover_bus(struct riic_dev *riic)
++{
++	int ret;
++
++	ret = i2c_recover_bus(&riic->adapter);
++	if (ret)
++		return ret;
++
++	/*
++	 * Recovery ends with a STOP condition, but BBSY is only cleared after
++	 * the bus free time. Setting ST while BBSY is still set makes the
++	 * controller lose arbitration and leaves BBSY set, so wait for it.
++	 */
++	return riic_wait_bus_free(riic);
++}
++
++static int riic_bus_barrier(struct riic_dev *riic)
++{
+ 	/*
+ 	 * The SDA line can still be low even when BBSY = 0. Therefore, after checking
  	 * the BBSY flag, also verify that the SDA and SCL lines are not being held low.
  	 */
- 	ret = readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
--				 !(val & ICCR2_BBSY), 10, riic->adapter.timeout);
-+				 !(val & ICCR2_BBSY), 10,
-+				 jiffies_to_usecs(riic->adapter.timeout));
- 	if (ret)
- 		return i2c_recover_bus(&riic->adapter);
+-	ret = readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
+-				 !(val & ICCR2_BBSY), 10,
+-				 jiffies_to_usecs(riic->adapter.timeout));
+-	if (ret)
+-		return i2c_recover_bus(&riic->adapter);
++	if (riic_wait_bus_free(riic))
++		return riic_recover_bus(riic);
  
+ 	if ((riic_readb(riic, RIIC_ICCR1) & (ICCR1_SDAI | ICCR1_SCLI)) !=
+ 	     (ICCR1_SDAI | ICCR1_SCLI))
+-		return i2c_recover_bus(&riic->adapter);
++		return riic_recover_bus(riic);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
