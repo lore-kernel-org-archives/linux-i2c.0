@@ -1,105 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.36
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796380583;
-	b=ZVnbG0V1HuT+JbGc69sel5SYTH3EDPTJ6pCPIYbCrIBeHPMR2gXeVi8IEhLhY+O8lL+Z
-	 RCs0k+Ek24yjgye5YbkHkcCobc1dPfFwiujl9nnkj9yWz6kl1cAd1jJzfvxOUOo+s7mii
-	 ut9wo6wF1OaSfyc+RnGyiQbUFsthoZDDsJaol12L+Ral1e9zMw+W7KvCCgUP0TZW3qgZG
-	 4Ym51Dr7cuGZE8EBz0tF7dPGpq7OiqHRvo8B0inFltsKGh6C4PZmWaWrUUYXJkmqTFILX
-	 wum0p9zA3iLq1PjBmdD/+2XY0eogm7F2Ewxn+2kxzU25iQ7LeHNrOsOrOv6YP3sIGmA==
+	t=1796393500;
+	b=RU2JXijBjTkBDfE+heVW7OVNrTicd7N5t9yYgEGdjCbGs8BYhXRHP6egBGFD+iCkC/v0
+	 9Yp8f7MW7UEMOZfUgkQ+d+YROdQTqDIV5Hn/xFWcsbQ5ei5UnP0Wb6Vd/p8xuunBKAFoo
+	 cfBgimgv7rgxEEuSFOSBBtHyBeV65gbOZ0VnyEt7lUAxG4n27ssYUEZ4j34PwEZ3ehakx
+	 KS6rTqWKzjPm6I/XSNF4A61xxciuF99ZJyfzIIuMqBKqpi8syfJCWiZD1WnQjjkSK4j0e
+	 UdRMJ++TBA4styW9iT6tCy35hSbo1N+XypSu93X1jMR+gCmYayRxU932U3rOewp+Gmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380583;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393500;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eb+LV1G/ItPgg/u9N+dodg4YZ2O0S19xba5OQJ33g5Y=;
-	b=RAHEcxNbAl3JCZtm8or8OiDP95fCm0aSZwKNw/f2ZXA4KiVTDSL6oWoKUDUtvfWy8fLD
-	 gV0ehC9U6CLLclFeWpTtteudMsbq5JYspgKqiLPu6OPDED9LBf0ekcpL1OAAh/HynXd2x
-	 3g3QyUz68ccVp0Q/tXpcxd9nxLTNG1XG/hsuRuMwIhu4B29TzXafemvHeUWnHEfEsWjEC
-	 woPYTzneE24H2pmSp5Ocaxq0RAuZAbgsDyTZ2W+/zAniYo2RQJ9sxmKg3EFcEr9WU22Ny
-	 0CI2osa4uaRCJT+mu2nLUBYrLMeQRa1CEy76pDN4sChZmLovPbhQBtxx8oTM00Dg4Yg==
+	bh=C8JoH/6UWCVtlH8XNlaXR5/ViDdR6g5P4br5wVkIIbQ=;
+	b=WUjUrtk3q6QfBrrc0XzjvJ6fbVAEUYDwBSVHEmuhkUW8e6FzngHy09NTzWVrzV8AQ92t
+	 JreVzYdd4v4LRCXoQlWTBObilf+xDDhiPLSGJovQASp5glgB62+TwkC5MtKRK4ja9lPIa
+	 UX3jsTiG+aep7QwLa/WtsDCfMLmXAsZbWTeM8NR2occmOoPlmBZITvT7TKFI+zOkjSv+P
+	 +qMp5xDQj8UM8E0x8Hh4ocuh+UsbcI1tNeluvkvyonuUsXO7OMrn4W0joXYkI7BEjAQnc
+	 xmbYHIJzNloFeGfURBdNaoshlkBFWri8mc07nl3tM7pPN7ooa6/bEhRL7XPjF072BVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rHCZ5LL1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.20
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013020.outbound.protection.outlook.com [52.101.72.20])
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=dfqv0NAi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.36
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011036.outbound.protection.outlook.com [40.107.74.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3AD606A681;
-	Fri,  4 Dec 2026 10:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F3AD606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3801606A322;
+	Fri,  4 Dec 2026 14:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3801606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rHCZ5LL1
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=dfqv0NAi
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pmmZTmWwRKIFGfK1CmmXo8EYqDcMCeDJNMqZqG8Dkc/SmqOEnodBKbd/ilJcWXRoV+WVC2J/b1/CBjBnoBJlnDKfpXbw9XEa6CzjaSelVvm9kpwWmsJVlsspKAPmSwOeVyK8sfAfmV5MrIcAqpF3zurxWj1x/J6872XMuGCzTzpNJTfCYTWVdMoV+zVoWDE4WwK2M9QxRsh7GQ0QFXhYD0z9wM0QlXm+jxWF2xCba8WOv3kHwCQy/wNpajHL+Pps4DyzYw1NbncyVZbRxist6lEDZPocEL4I6x0xcG2SQAvS6s22J1oWvRGPlsM2GQlUrqwISGveFkwSEwChDHt65Q==
+ b=eyIg6r/K0/aDAXTfBeu5P2Q9NRxNNHzYeSJTUtw1Sljfz7rKQ2Z2h157ChGrlQN40M+lqbdk+jxpcK5p+i2ljLl9zcbbmqI7GK41d0a66luTxpsFaq8mzOWS9/O+gPqcLb48pEtnuxr58UfiE7HUm6YmXuVmNubl8OYRHoqstOqTpjokQenCvselkqIEhgqnOvoamDiL3Ae0kjChegkIvFncjb0w/+UZnQM87fWVHrpgdflyDhdq/dDdxge8Khm2GTfpuWW4YG8qudg9XQaqs4xCZh3CpK48dwxN5BF2JFMbTVykXLblrlo7R94y/KqZw+nbrPa6Z6nD2qpmRW3biw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eb+LV1G/ItPgg/u9N+dodg4YZ2O0S19xba5OQJ33g5Y=;
- b=QossPfta38o7WXjcnnuGdQ0i/Y6805R0lV/IerYtjBKeop9FsAACWndRypBslFg4wzkwqv4IgiSLvvVZkCmG7F6zLpSqryIBZaVeBrW6fh1uGKi4AdoeZFA+tcE80rdEGD69pwNgpCOgx+zIB4NScDzcoXnrjfKs/oLyclY22ebJeDAaJ8rfBe+rgRVn+pHuGv+aQ6aJdZR6O9YTokMg79ntVzTOznJEPt7wLZ5rD1kno6ku3IQtBQ1lKPpMy2Q83if7BT1CU60O31RkLufm7iBOa13bLb9pNJ1B0QWxOygzkzfwviNX+zVfepFyUWPsorlwseD6qPq7ljGFL5ezcQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
+ bh=C8JoH/6UWCVtlH8XNlaXR5/ViDdR6g5P4br5wVkIIbQ=;
+ b=r35Q2LV76sjYLRPLrQXJwpPKoOZjveyVUG6yl281+4cyToef+WkIs1hRV+LgaJa1VzBAFkpAvHnae6K544RtW59GOxa6e9GZbr0F8nMHhPwNeggaA4md83wkPfgFB4DddDOSpPhm3gRRdeqIqnd+AQbX7NMrTvNiBiFCvs81HBg9T2guZa7nKYULs6kdx6i9hUU/i/Fmv9OPP7da6eIp0Y6qLG1HKPn1QdQRFAFYYwjNmvxpgZ5Rlx7MdoRwahlsHYHIl2k7poptcoZw/8EyMPMEpFH2REhXhs5pncqdDxcEWnvd9Ba554RSxK20jMJEDpJ5UBXMOPdLSZkMlGz0qQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eb+LV1G/ItPgg/u9N+dodg4YZ2O0S19xba5OQJ33g5Y=;
- b=rHCZ5LL1AHNUEsiVYZ/djV9klVbu9OTmaRW07euosGzbg94t2YL3hBE8zlnA9zhsX5KLbUUhXSpgcdCJnvYe1cvepQTw5POWrIeJaDfeotbAbFNKUZuITcgSz0+msCdbPwzIq0NktgqJYY5VBQ4cBd+/r8MaOiDo7hvQqZZMpqNSz+ksg5JVmFWdeUz8UV6ByBSVjBUxmChFQvriwPaKfZ5+uoxFZbCFNLEnk1HLeAyAC8EKSoI5Fa5k/ik1RKegla8EebRfObP4wLkl7O4XFhQRIwXM9pY35uPwSq0G4h5n1VCjpsnzV57+DQ5K5YnBORUJy/O7srOyIiFeuU2XLA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by PA1PR04MB11311.eurprd04.prod.outlook.com (2603:10a6:102:4f3::12) with
+ bh=C8JoH/6UWCVtlH8XNlaXR5/ViDdR6g5P4br5wVkIIbQ=;
+ b=dfqv0NAikcIoe3Rtt/mn6Jifo/EAfFJFVZPKn84jDhsRijszh6nwym1B4cX6T46vulqhCeHwMNMmGgZ0o0n++hCnnYa7avY5D6uVmwqwFTaqz9l0ImD+VivZcJo8T8CEF2JNPh988l4otM6YT9KdKgvROafGAwjC3073uQcm8Yk=
+Received: from TY4P286CA0014.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:26d::8)
+ by OSCPR01MB12657.jpnprd01.prod.outlook.com (2603:1096:604:340::8) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 10:36:19 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:36:19 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Carlos Song <carlos.song@nxp.com>,
-	Gao Pan <pandy.gao@nxp.com>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 01/10] i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
-Date: Fri,  4 Dec 2026 18:33:00 +0800
-Message-ID: <20261204103301.481134-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261203183214.1939736-2-lee@kernel.org>
-References:
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0053.apcprd02.prod.outlook.com
- (2603:1096:4:196::16) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+ 2026 14:11:33 +0000
+Received: from TYO1EPF00005020.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:26d:cafe::22) by TY4P286CA0014.outlook.office365.com
+ (2603:1096:405:26d::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 14:11:33 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
+Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
+ TYO1EPF00005020.mail.protection.outlook.com (10.167.240.5) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 4 Dec 2026 14:11:33 +0000
+Received: from ramesh-linux-pc.adwin.renesas.com (deu-5cg1076prj.diasemi.com [10.24.1.38])
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 8D5FD3000245;
+	Fri,  4 Dec 2026 23:11:30 +0900 (JST)
+From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+To: chris.brandt@renesas.com,
+	andi.shyti@kernel.org
+Cc: wsa+renesas@sang-engineering.com,
+	claudiu.beznea.uj@bp.renesas.com,
+	prabhakar.mahadev-lad.rj@bp.renesas.com,
+	andy@kernel.org,
+	geert+renesas@glider.be,
+	fabrizio.castro.jz@renesas.com,
+	linux-renesas-soc@vger.kernel.org,
+	linux-i2c@vger.kernel.org
+Subject: [PATCH 0/2] i2c: riic: Fix bus barrier timeout and post-recovery race
+Date: Fri,  4 Dec 2026 14:11:27 +0000
+Message-ID: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -109,75 +111,73 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA1PR04MB11311:EE_
-X-MS-Office365-Filtering-Correlation-Id: ad2ea78e-e4b6-4933-1a67-08df51f26eaa
+X-MS-TrafficTypeDiagnostic: TYO1EPF00005020:EE_|OSCPR01MB12657:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 02004f96-aab2-43d9-0803-08df5210803e
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|7416014|376014|23010399003|1800799024|366016|11063799006|261009223027099003|18002099003|22082099003|56012099006|10067099003|261022105027099003|261028144727099003|261026140227099003;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|18002099003|56012099006|260925022911599003|260925021911599003|260925021311599003|261028144727099003|261021121427099003|261026140227099003|261021123027099003|10067099003|261102123227099003|261022105027099003|261009223027099003|261009220027099003|261009221727099003|261009221227099003|261009223327099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	wSQGBZ2g+P14mvyJESr5v8cENR4UWX5JhE1cOQVf8mr3MHZC9gx3NPdBHFV7QAs1yw8gAjB0J+5+BQL2XS74i9wqkothwyQimL0Gpg8LAF2XPoh1oVpuP3l/rOHVZBJbtfLQcsD1+ls6z7vQ9VrMGgPbNBXZaFcBphufyrj1+XOoCJCJ6V2M2G8DZ4SMBFW2vnf+fLT4Mc+JxCaJii5PI3argof2o9lxrQIH13LPKY6E73c9vwDr7UlAHrx342SP7jnItRDZgzcrPMdVtCSlWNaeWxXui9ZRHwx9iLoa5waRcp82GLiEuou+7UDOpI1EdAHyXTm48fV+re+7wdA7BfrbPUdXI5XefC1vXr1dgMTnyf0iGRvrA60WQVj+FDeOpqK40pO4E5TJNR1mD48OWXc2TaIoy3hBwTpXW50FiIE3o0iBp4Y8EX6ef8Fp88yGAOEbEi4E6ZmgQH7jy8eyGM+5/H/INeIGoYXQWWxaYTHh9N5ce97VRJJXBmfbrBg0JW/H2VdvW5mv46WYAAsfKqY/y3P7qrzS4QwAf8h3Dh0CI+EvW5ebc3isT7xEDCH0xRckVCAVW0OmISacBOrkbAPx8cRG86AfOFRCrT6XlLs=
+	fObigoVltRB3Yscws631pPbfyjIkKrR3w4yuFFcDcgJx97DCJ3rHu8S/CiOeVWDULgDQb1I3z1qnly1XTFXWt4BA5/UJBDVX+i9kq9McGTSjOy+QwUnPLOcjwZBmtEBBjcSq+8PwuM38Dhz81sPtCNMqjbjxqabXIbR5UOAUywiwPXLoHDRJzd0bwPZ+GZzxCZcve+4tzh1rIcDmoGaF/GypBv5OgGjBmqIGTUSkwZdA0H8Z5HTDBGy0anw5+/xAYqAEyxeG/bC8oDqiBRP+4LpbdQ+gVrFEQKNS7KfBFh9ui2JRFN41Ou0GB+R2JRm0sjtoZJQLRlpWlIUJ71B7tdkCpY7KwKmIIUhEh9uBEta+tiEjfkt9ZFDs2MJYUocoJ3HBXFjvXCze8Loomu1xvE5I6ToWJ2Pvkc++3r/AekVPLGu87vgpKq3HSSa5B6JeLCkdugoEUhLg4TZXrBP2e+DKc/TZdske8LJ3/Os/ZdKamYV1R6iJfncA19HUKsInH3+9dgKQH+v26g0TG1TqexgWKowvSVBkP7ua+nRS892d8S9MxV07YEvoeLycoylcjUM3MPqsKpBYfXH8YCG8UQyHFnOf5C2hqpauWAGZWbRk9LAmM97Va0OyA3L+cC5jcNYN+LElK4/myLfvn1EO8DZs0An7JC6/8lzXzdIOfse/XEFWoQgRMUuFKVdOyu93D7yYSYrFpl+5WWxqR82DLQ==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM8PR04MB7874.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(23010399003)(1800799024)(366016)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(18002099003)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261028144727099003)(261021121427099003)(261026140227099003)(261021123027099003)(10067099003)(261102123227099003)(261022105027099003)(261009223027099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223327099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?euly39tbBnMEosI+0+Fe2UF+Nn49X3/4rOW6JAHa04eHg71NdWC7VTguHiU2?=
- =?us-ascii?Q?tVgLcJT7kXBQRcfiYVyUjGXYT/Cjt7SU1kbTeBM6sXvcp2UQQk9xCysNslOt?=
- =?us-ascii?Q?G4vNe1HEz9L1paaNZFk/TQnvURi/7sViZmqPtxoOQ1n2sLfvnRznYwJ5j+HN?=
- =?us-ascii?Q?Y1PC4MihN5+LYdAR1+ONsEGv4wkhORvfxERJPjvpxX5xkxrz8eiqnNgJF9EM?=
- =?us-ascii?Q?ywaLSYjRyaDNzu7H7q2MzCgliUcioZDJKDgZwgJvvsPGugpW0lxou1stoPdo?=
- =?us-ascii?Q?6YApUjh4flOH2noQ9wxiCsoVMIiGeXrKPM2DUXqwk8y/4DD4MEd8eLEspIBk?=
- =?us-ascii?Q?UOI64nN44nOCpwrTxjJsD3zSxLrtwb2BQBYU5PwMGAleViGS3B6wIjreI6bw?=
- =?us-ascii?Q?qQFSMO2WHugTPTq9+dDewZ82WO3C9hJVjX2Mk02k7DBQeKxQMyvZc5UJ3gXg?=
- =?us-ascii?Q?e19WAiU8OVb7yrfdwsylHVWzioR4itSnECfNkczz/COzja2EB9CbUAZOnVJI?=
- =?us-ascii?Q?ABTKTPTgwOgmWtI23A2Lct/u6n5mkyXw/7A4MvtYraWLQ74YwhqclxpBHBSo?=
- =?us-ascii?Q?VpBgOkAGHvCu95XyOXym0oqRukxP9hAApF6ngzbc+Yuren08MuIpoGyRay7Y?=
- =?us-ascii?Q?DwzHFQgAMjO54kBCxigy80dBHpXtT41dS2SEDeIxMwti08k5k8VxdHHWVDEe?=
- =?us-ascii?Q?Bz03H8daYGl9WC7AY3rBw0BS8x1ZgJirRJn44MxQe0+mOwM1DTaIAO/6VSEQ?=
- =?us-ascii?Q?CvvVICIZBhn4cTAZAovdJMkJozpEpqwHGehZ6hFXX6PELMgREabJC9F35W15?=
- =?us-ascii?Q?wxuRRkt+7rS/aUkqAqFgr6vQr+Xm4l2FNgOjEZHXTea5Mall81Pw+piq+ioA?=
- =?us-ascii?Q?B2/k3YtHlfXPm8g+wgVYbh8bgnIUlxUFNTexYggQ/FgpPgB0OnGldBCXoQkF?=
- =?us-ascii?Q?fQMK+LRUW3Dp6U30ftJCbs9VdopnnfvgY/1TyEoXUBi6sqrXWzJNl6JvH9S7?=
- =?us-ascii?Q?dgABE4EdYKOuBoDjczH3cDFhmxVc1mklG7d6bozgMsCxFNywFNVVX2iZH4nh?=
- =?us-ascii?Q?V3NPTrsw+rRWHyY9FVScImWr9SfCPT/+1JiUa5r+Bxof+WxQuPpV5ClfNwi5?=
- =?us-ascii?Q?qQPBUBGYp9vS52gglV+aJbNOi8iIwQFqQdTiBwltVpFfy+pFINGokCQS3CfJ?=
- =?us-ascii?Q?H+HSkg5KFaF2Mz+WmpikoeZ3XJiJwtYge2xU3hTy3X2BrL6LoX/eRZ/cTE8B?=
- =?us-ascii?Q?Rkl7SjHdQ0i2g0SC/BKhNBcLngyIPrRiyLQwGLzNA1t1hFMqP9rv9Sa79xQ3?=
- =?us-ascii?Q?ki3EKkv52A3N0Vo5kPFJPV3z5CHSPSUELU284OfPUmEv233OHtMC+ngRjvyU?=
- =?us-ascii?Q?s26iZam9jChDel/JX7XG60HVhGY7uej8/y6ue7U2JCYVU0GcWMU48IJpEYJ0?=
- =?us-ascii?Q?31TCGM08p8QpxDpJvrPYaKSkRL2DajYv7qWL3JQj7Q9ZIr8AX2lygftTQ8Fy?=
- =?us-ascii?Q?MThcu1zcGQD+xx0GOZxSk1qazF2qn+e7FZvAkrs3srOFwk1I5wHrSDGGa9Fw?=
- =?us-ascii?Q?lcoxLtETQNwVl9Xx7GZmPyqdDgdjkH+lxyzPbp7rPOq/mBRGd/dYFqgX4DXy?=
- =?us-ascii?Q?46b/UfTDAdrMkqic4bnN2RXTFelMQXtA6Sj4oHnBTxko6IlY/27Z5V89ooci?=
- =?us-ascii?Q?f+us4fRObpSWzm3v94r7/ig4qVfc18ki7elu/jfs+cEXQrZRLDw4LV6rKH2+?=
- =?us-ascii?Q?IdsbKFWCQLDttvVuxLVNvTe3X0evG2nPkfcRBELyoYKoLdwuDitX?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ad2ea78e-e4b6-4933-1a67-08df51f26eaa
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:36:19.2392
+	iQR1Q6y4qgu1UPyw2QxU454Fg2ecn6/DbaVD9tz1s2O45PAcAqK/0scwGI6xsYLub4ApaD7NuEuQcUjyzhbd6VmqOHBAjGjJta7YggH8uxEBFJsoMVgSxqAQusCV4kwFFM3TZ74SYgTXz4DviUVXU1JXK2Hw8sxZvcf5bT9rqocKuW5ebvd9pjn6MvW96EFA/JjZ7NK4GhxqhjhqomIEtvItPLvp78ViMtdc1GTslCaFQfPcgoBaBEeQcMomq0wDU26dO2lh9cVKAHS3X+p0qGmuLVSkMHIaG/CUNxDDnoyWrXictT1ewCiNYJHvo7YAusqKxTx8FgHN6nkRmEIBI7L5YMH7JngcZ8Op4AKYA2m4T+vVVyyt1ZG5EtzYXjfkxmhTQ/iaGX17GVvyzzyljAT7T2JqIEJo0mI99WfxCACIz/1j7elfWfVq/x8nKKr3
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:11:33.3894
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jvWbwJ2HvYwu6E1l1IiKL7Xt067uC56C9tJIIuQDRjxciAYd256I+35LzGjrrceswuivrn/rgkNeVXva6ztngWU3IT/kEx4zfl0qVkDh/YrWD7IEr2HN42MSxqa3gnjE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB11311
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02004f96-aab2-43d9-0803-08df5210803e
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TYO1EPF00005020.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB12657
 
-On Thu,  3 Dec 2026 18:31:05 +0000 Lee Jones <lee@kernel.org> wrote:
+Hi,
 
-> lpi2c_imx->dma persists across transfers.  On a DMA read, the
-> disable_dma path frees dma->rx_cmd_buf without clearing the pointer.
-> If a subsequent DMA read fails in lpi2c_dma_config() or
-> lpi2c_dma_submit() before lpi2c_imx_alloc_rx_cmd_buf() runs, the
-> cleanup path calls kfree(dma->rx_cmd_buf) a second time on the stale
-> pointer.
-> 
-> Reset dma->rx_cmd_buf to NULL immediately after freeing it.
-> 
-> Fixes: a09c8b3f9047 ("i2c: imx-lpi2c: add eDMA mode support for LPI2C")
-> Closes: https://sashiko.dev/#/bug/linux-17d925e1-8c99-4efb-a920-2c90ce2b53b5
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+This series fixes two problems in the RIIC bus barrier. Both are in
+common driver code, so other SoCs using this driver are likely affected
+too, but the recovery scenario was only tested on RZ/G3L. They were
+found while testing bus recovery with the GPIO fault injector on the
+RZ/G3L SMARC board (RIIC3, DA7212 codec as the slave).
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Patch 1 fixes the BBSY poll timeout, which passes the adapter timeout
+in jiffies to readb_poll_timeout() as microseconds. With HZ=250, the
+driver waits 250 us instead of one second before starting a bus
+recovery.
+
+Patch 2 fixes a race after a successful recovery. The recovery ends
+with a STOP, but BBSY is cleared only after the bus free time. The
+driver sets ICCR2.ST while BBSY is still 1, loses arbitration and
+BBSY stays set, so every following transfer times out.
+
+Patch 2 depends on patch 1, which adds the microsecond conversion it
+uses.
+
+Tested on RZ/G3L SMARC (r9a08g046l48): with the GPIO fault injector
+holding SDA low, every transfer after recovery timed out before this
+series and succeeded after it (10/10 runs each for a stuck write and a
+stuck address phase).
+
+Thanks,
+Ramesh
+
+Ramesh Shanmugasundaram (2):
+  i2c: riic: Fix the bus busy poll timeout units
+  i2c: riic: Wait for bus free after bus recovery
+
+ drivers/i2c/busses/i2c-riic.c | 38 ++++++++++++++++++++++++++++-------
+ 1 file changed, 31 insertions(+), 7 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.53.0
+
