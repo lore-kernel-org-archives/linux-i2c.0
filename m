@@ -1,64 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796446339;
-	b=3/urRYf3fgpQ/q9xbRlr/YgWBYUUc6SYvdqvihW3XFICfKU4OZMbw9ZAf1ut/SUgQVnV
-	 4kEd5+p5ZfkGLWe43TUoIXaHT/vXlj+X8DvY6iFQEvt6ZaLEFcaP+X7WIHvP0Vkbxd+yv
-	 C7iSemDvmHh9AVpZA2vRgin5bjL+f6qpyFaKFWdng69jWCmKmkbX1BmmG8DN9ucp6yMrw
-	 hZgqiIIHqbcpeW9s/Ck3auVOY+/XGrZI59VVkliu9bVzbXxhTDithvBRW5aaPFIsI6U7h
-	 InvVzpuRyw0XgUgN1cY51nrGi/aQ75QO1MV8vaNAdYv55KvRF/BVtvpHwfSzbYrfobg==
+	t=1796468431;
+	b=qtIco5vg5yg/8NpMs0sHK7XaJ+zodPFj1+Ws/BUHREgCLBBM/9J+chryk5B37KUEIzTS
+	 JofnA3edQOifez3vHKhIpcF5b7UaUutG9aXvDSSRtghQkjahr/i2D898t3ojKFYhvf6oc
+	 Z5jc5kq6wC39VXGyTOewK8WdbjhVwx+q5Eg/jtkUBvR0IfQREBOjEw9kx57xh9L+zcV7w
+	 fW8vjeD4eXpQKSOJjo4Y+pr/lw32igl16a9r+s2UmOjxRWvQip0NdCOkCX9ST/c+HmHnn
+	 QaP5bdiqUgHb1VQdEMkfFCSBBWo9FdaVZzOFj07LkXsAh1XNzVEgSfBcFHtxVrP2+nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796446339;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TbtPD6E+M4Vp2joPDh9lOvF05RQ1twVW8eN6wCXAebw=;
-	b=WlSiwsKZ9Uo2usSiIZgFpF/v5LW+cLBjWkHLhUxm42Qjsu42EIOjz6MvgrtYEZriQf5r
-	 wZe/JR5d7AH6rkNScF4vo6mT092Kz0Lu1eanx90w1G092exU1Hh4V4DenWZsEP+tMTr5+
-	 L8SUAYCucT7nk5/LR4qea1L/wlX9K4IZa1/lR968rbdbqkii1xVd9hh/e8JwQ2gA/tj5c
-	 eJ1Ecxk4AFYXQBJZpNe5F7GwCKa7tQRz9Drpgp9N5cmFMz4QgFJleWwAohIQ1BA7yKKfV
-	 NNQ0q5I9jqYVWqUpSswl8qHfnxfm8JLZB0FS3knOHKjH3DEPPZg7zBXelUKUcjKoAmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796468431;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=UOPXTdXYa9iJFM6pLm0w8ns7T0XKLOdBijaQhcxk+Xo=;
+	b=wNd3o8vffUEJFyEdI/KpJw/i3Zd9lGseTVXJrjQ+VxUlP2r2X2hrzKG7NSOuUN3aokTO
+	 vMm2Rp1NdwWpXjg99lEoFAL/4NzDIS9VJ52zZr8qFi3tZZoxqtt4igVgFUmDKrjzSmdG5
+	 ZBdBtVA5GK8VBO5jl4pNo/PjNaEFu43iKkhzBANGQeFJthOC0YXePm+3VOS7sEmPqcCVH
+	 UYrydtTmnMd96DSFT7iBnzqlngKxCa5RbEhlRw1y1g+2v4z7Ub9cPqruXtkJ8Xyo0dCqm
+	 Uzo18j7PFRGNvhQcqbHzQP3+VdsOIWKNhcP4ROwet7xE/mGkO6I4rRkaAWtx9Kz3irA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xFQQIcUr;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OmIoU2Cg;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6AA8606A32F;
-	Sat,  5 Dec 2026 04:52:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6AA8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B5E606A322;
+	Sat,  5 Dec 2026 11:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B5E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xFQQIcUr
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796446329; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=TbtPD6E+M4Vp2joPDh9lOvF05RQ1twVW8eN6wCXAebw=;
-	b=xFQQIcUrm/uDMfPQGskRfUMHFFIf3cxZGuRPaU7aM+SnRrhYjY8ij/8dW0ZRNYtamfCVDePPQ8YcvUs+MnFsm2wRN4Q16GFCJNQs9AFEbzDa6BRUVFASuvVufGmbpCEt3qrMNdkHVZMAdLgUE2xXTKdO1oSnKCHsVZZ4a0qo0v8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGImKzb_1796446318;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGImKzb_1796446318 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 12:52:08 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: andi.shyti@kernel.org,
-	ldewangan@nvidia.com
-Cc: digetx@gmail.com,
-	thierry.reding@kernel.org,
-	jonathanh@nvidia.com,
-	akhilrajeev@nvidia.com,
-	kkartik@nvidia.com,
-	linux-i2c@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	jiangtianfeng@linux.alibaba.com
-Subject: Re: [PATCH v2] i2c: tegra: Fix HS mode clock calculations
-Date: Sat,  5 Dec 2026 12:51:55 +0800
-Message-ID: <20261205045155.1615215-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127014842.412581-1-jiangtianfeng@linux.alibaba.com>
-References: <20261126051207.3099199-1-jiangtianfeng@linux.alibaba.com> <20261127014842.412581-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OmIoU2Cg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796468430; x=1828004430;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UOPXTdXYa9iJFM6pLm0w8ns7T0XKLOdBijaQhcxk+Xo=;
+  b=OmIoU2CgE+HEwV16kKiNxfLxqvtfhZ/iNn864TzX18MG3Nqt/gcpNCOv
+   vtuPHYn10+gip0c7QM/73IXmcmEnjhDx+Jm1VtjYtYCfWZh0YMDCgvWMO
+   /WNkHkv/UoSDxhxtIPnUGOgYBLS971Hk5CoEvT/9zEcNHGQ8xbJodl9tG
+   EXsfXZrwXWB8uaRS/PRr8iUhS40Y+lP9W7wI/92yOX5wQZOJn9jyfbQ5E
+   rHPmG/A8NDYFKOOnmTF8n0JA2nVPRNLXbyHWzkoshWn9MOkb3T4TkCt3s
+   LP0iHcZ6dhcYnRNyJHTJ0KQ9DRfRHKHMwNB3PfIh16aIPuhnkwn7HlamE
+   A==;
+X-CSE-ConnectionGUID: /Uh6KvvHQlmeeNsPsb/TZg==
+X-CSE-MsgGUID: qVjIWZepS/qSZAkT8dta8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5327569"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5327569"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:00:30 -0800
+X-CSE-ConnectionGUID: txw+icMdT7qVUXdZU2LqZA==
+X-CSE-MsgGUID: p37D9arTQOuMPipfyLg3yw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14271166"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.126])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 03:00:26 -0800
+Date: Sat, 5 Dec 2026 13:00:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Julio Cesar Martinez Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Lee Jones <lee@kernel.org>,
+	mfd@lists.linux.dev,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axPuyEfeVOznTgF6@ashevche-desk.local>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+ <axMYwoqm-MtmhL6_@ashevche-desk.local>
+ <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
+ <axMgrE_z6sGNbMg2@ashevche-desk.local>
+ <axMh5IiENa75aWem@google.com>
+ <CABvj1E2Qu-LY+kFKtDa1+fE04xgQn1cPJqNpyiAeNPN5P6GQgw@mail.gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -68,56 +89,46 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CABvj1E2Qu-LY+kFKtDa1+fE04xgQn1cPJqNpyiAeNPN5P6GQgw@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Andi, Laxman, all,
+On Fri, Dec 04, 2026 at 02:29:14PM -0800, Julio Cesar Martinez Cibrian wrote:
+> 
+> Thanks for the guidance. I applied Dmitry's series and tested the
+> plain removal reorder in mfd_remove_devices_fn() (without the v1
+> shared_fwnode workaround) on top of it on my Intel LPSS /
+> i2c-designware system: 10 intel-lpss + 3 i2c_designware unbind/bind
+> cycles, plus the platform-device-swnode, property-entry and
+> software-node-links KUnit tests. Everything passes cleanly, with no
+> sysfs duplicate-filename warnings and no -EBUSY on rebind.
 
-My v2 posting is missing the change and validation notes that I intended
-to place after the `---` separator and before the diffstat. I am adding
-them here so the thread records the exact scope and test boundaries. This
-follow-up does not change the patch.
+Good news, thanks for doing that!
 
-Changes in v2:
-- Drop the v1 non-HS divisor cap and keep non_hs_mode unchanged.
-- Calculate the non-HS multiplier before programming the HS timing.
-- Program the HS timing and use clk_divisor_hs_mode only for an actual
-  HS request.
-- Keep Standard, Fast and Fast+ on their calibrated non-HS timing and
-  divisor path.
-- Adopt Akhil's smaller approach and include his Tegra256/Tegra264 clock
-  configuration data. Those values are not measurements from this
-  submission.
+> 
+> Dmitry, feel free to add to your series:
+> 
+> Tested-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
 
-Clarification:
-The v2 text says "202.5MHz/3 = 50.625MHz". The clock-divisor field value
-3 corresponds to divide-by-4, so the arithmetic is 202.5MHz/4 =
-50.625MHz. This follow-up only corrects the wording; the patch is
-unchanged.
+Taking into account the process, can you reply to that thread, so the existing
+tools will pick up the tag automatically?
 
-Validation:
-- Signed commit: 2c503d7d0c6bc62193018545f8a93bc1bef7b77a
-- Tree: 4f8bda247961e91b9b3f2385be9c5419ee7fcebe
-- One file changed, 7 insertions and 3 deletions.
-- The final signed patch passes checkpatch with 0 errors and 0 warnings.
-- Reverse-apply and stable patch-id checks pass against the signed
-  commit.
-- A complete ARM64 Image build passes; Image SHA-256:
-  868b7a992e9d4a5a273c1d2aeaa6664a2eb8df0c0703cd34d6c29e667920fb26
-- An independent static review of the code found no remaining issue.
-- The 400kHz and approximately 383.5kHz master-code figures were checked
-  arithmetically against Akhil's 208MHz and 50.625MHz configuration
-  values.
+> Moving device_remove_software_node() after platform_device_unregister()
+> strictly depends on Dmitry's patch 1/3: without it, a shared ACPI
+> primary node is left with a dangling fn->secondary, leading to a
+> use-after-free on rebind. So the two must not be applied out of order.
+> 
+> How would you prefer to handle it? Dmitry, would you like to carry it
+> as 4/4 in your v2? Otherwise I can send it separately with the hard
+> dependency stated in the commit message. Lee, do you have a preference
+> from the MFD side?
 
-NOT_RUN:
-- No Tegra194/Tegra256/Tegra264/Tegra410 hardware measurement of
-  div-clk or SCL.
-- No oscilloscope timing, HS protocol, PIO/DMA, peripheral access, error
-  recovery or long-run testing.
-- The build, static review and arithmetic checks do not establish
-  hardware behavior.
+As Dmitry already answered, we are all depend on the respective maintainers.
 
-Qoder, an AI coding assistant, helped verify the archived v2 artifacts and
-draft this follow-up. I reviewed the final text.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Best regards,
-Jiangtian
+
