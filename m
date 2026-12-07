@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.111
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.89
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796661116;
-	b=iET7Ny3xMdthT5YObypMgdAgCBpoQNF6ZyshhEdklN9LdqT4wRyCyVUMnHwCnV4ejudI
-	 TPjTJnJkBeQuA40h/YbqxA/AFp5i4f8kumXFWN3Dmqw85+zdY1pElmHFs+JGFJNgHMdtm
-	 bOQYllv9ZA8VOwQc+mnZPQZAiv3AT8Ilu/uDvwncY+R3LAPslvYsCD4GzxW/1g8+gmFrJ
-	 NdjKvN6ro/xzAIRmoYM1qV/vYCV7Q7m3IT32rYAjHmRT67S0DMlE/GAjFaa1+/i0McWHA
-	 rIDjIxbbHvSJVQFc+reP/rLs9DPLY/68ZvV20r5uXmEcY57z8QdKyPAu7A4Oihdw6AQ==
+	t=1796661129;
+	b=BRqMFAWtVhtpNNtOy92eNbFIoTe8d57a1tj0GPzl2LZQJG2JgU6ZC3EZHYd5BemQdrFh
+	 sMu4n/EtW0hqsEiu5WJVZlwoy7jiC2XoNvgW7YvxbCxxYfq1io/60hOKeJiPdi1FYrS9n
+	 sPYK4dj0EKOBZnaLUY0eftcaFh+yARwvoB9MZ0pQ2sRQlSx94MdmO+Y/mREmiYMlDEhbe
+	 5Xpm1IWoymcKpH5mvN3PTDqdzIVJFcOFw8xXXFFtUx4hijOKdvfC22w9YmIetZonRtg/w
+	 2fQ76wOZsnvF5eRnibJ0A/H4u7WX4CEIdl5nO80wlHySb7WnBNhrBFEMUOKYxUJF38Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661129;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -26,58 +26,58 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tdQjOYVfhtKLm8nUfJjKPkPS8u/f70mE02GbpdsHkkU=;
-	b=t01Z3TLyMHxQTJQG0m1owv128QQQ/hfjiZJ0mZm6TjbndUZc2zr+GTYBFJP4yf+vVDVB
-	 g6Yo5cqb0VrjHiQ+8UpG2/j8gIhpuyMM1Wq6I35B3nTngiJWTgr9IZMIrzfC37w8o8heO
-	 44uZg/dcrYmGi3BBmDH8CIBfp4d4u+yt/xRduxFWBDD43Ev3Sdn7Mhoxmd5FLEgBR+p8n
-	 6b9BtG7aK4oTOwafQvX7OqiI+NEptb8pt1RvIK94zLqNfMP1ZEilqopCSxC05nxLhxG0S
-	 wSuvpyKI0EUkUB4xuQuMilDrThev7pOqiOZh5y0uhjL2zUsqEvJsZFoeIAZDtJ1cRfw==
+	bh=qh0iMQVQHfADSMp29g9W9gVknFJpoKhZDACBbiBkk3o=;
+	b=Kc8k3Ni9eNtbwDdx3QyER9m2nglW4R+DLdxyFWtd5tXZmQBBcQOwhi53ipnZK1+nbEz5
+	 GSnIgCMqISt0T92xxNAmMz2E6JwKeAQ8mBA4pwBzKVMCZvbx/nXn9qp4fydOwmpwsTjuU
+	 n2Wl2MFcNeJ8FqUfQ5lb+e0MSYmOau3d2hqb0g2fjFigfaaakd0j0OspQRxE9yIZKz9Vy
+	 b1H5PNsQ+olTA9Szq3z0PProIw0KgEf0QvNDsSpXS9YQRxVozWLPWeDFcoXliulpjb/7s
+	 2/awtU9lCkCNNJ+HFwpKfVR8V+COB8h8VpIx/uNH9z9+XIrIK2W0ytpTGO7SCKMpqig==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=advantech.com;
 	spf=pass smtp.mailfrom=advantech.de;
-	dkim=pass header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=XNkg2MaK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.111
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022111.outbound.protection.outlook.com [52.101.126.111])
+	dkim=pass header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=x2nso55X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.89
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022089.outbound.protection.outlook.com [52.101.126.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60402606A337;
-	Mon,  7 Dec 2026 16:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60402606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F93606A334;
+	Mon,  7 Dec 2026 16:32:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F93606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=advantech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=advantech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=XNkg2MaK
+	dkim=pass (2048-bit key, unprotected) header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=x2nso55X
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J7m8TTY4iBrgXU0XVCFLda1nCvL+asGqN4ClMROmNt8VrgX/iO+BP9lLOUzFLV5+mqnCzBwjDHQiy1v/RWGn/O/ofXL8Lo4n+a8DpEClEA/hlBtkJkH+sbujfIbm3zVmOFhDRIRfdDTAmfnxfe5nmVLaDYO0Y8LPLLYriKMOSdeJuRcs57yzUvVaZJDhPPwj8dMHWGkW4uf1HfTF6S78HP9LN7ZlANBOTPshr3q2p4DXtyMwgz9PL8rbHarHqFTTBRT6IhuJ51DVxgWRe3G270omH903hjZ/0OMzGSQFosSCfUN05ToGYZUqTVxgtMY7cBi48EzgC2+Q+I21QHF8Ug==
+ b=ZC1EXjEmRysXCdJOGx+elNt2jPXo2F1NUqDBatjFR8bWJZV2X3qcIvmLSxLg65U6dALXxlY1PXhEL2aOCAeCkImY34+Up4VAFyGY3mgwHk+NgvQZDkLhHFNr1AHdE9Fl48gAicZghm6zkYsa04llw2xav8Mcr9y6/c4q1m2Gu+BndWxJRCibT1ChreHS342o4WwTkike5utlFp0+/YOtWtVgmWD0RWtTxBIgTYQPW165ntBy81WKDfSwty6ooCeDNwR2YlFbQrSrF5Nszx29CHn1mx1VSrBumy/mCz4EdLGELa/1k440XuVCQ4vjkfuOzf2GciLDkldgJfzzQpLIWg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tdQjOYVfhtKLm8nUfJjKPkPS8u/f70mE02GbpdsHkkU=;
- b=aQ7Ya+VeEc3WKmChiINXdRhD/Zr78e74KaiCCX1ya8G0z8tMut3zViiUKSZRyZIrYT20FOn7u+kcDTE/7fojc2/Y/X8exbEaSUDwxtXEW41XZrKXqqIbBRlJ4V/jpg/f0ap/Dkw8yujF787lf2RDPrmRO589nzeky1wACOvISG1hXtRlQXhKGBuIS2NSUlqYEwkdzQxb4Bbtep4uOAM+yugUCGaN7pk7kKrRfcnyDN34LeJGiGTSm8CyzLde22YYwSRs0PqRxNIIE6JoltWbvTUeI8mE/oSF+Var0+jO+8HVUhVG92fyL4xlSxjfdA2vhQ0TvnDnIjRl9vuxslAz8A==
+ bh=qh0iMQVQHfADSMp29g9W9gVknFJpoKhZDACBbiBkk3o=;
+ b=j731vn1xML2FcpeKMtkz8Je28lrbZ/PnWnxpCMaS8b2llQXv+jouXJxyQYyu0g8t8svjBUclA6saU1juGQmryr+At+mDqcd9kEGRqnqpH68O5bO8iiysKXdEJytZSJSoGcZvnTnHBSYVYIja4BMzXvs8YvjyRtoHYqWPkXqKo2ruSnjBdF/I5MSJyVti6W5fdbusXKMDuP1wOo4Mx0TJms8VKwKxH6dhFOTPnMi3MXP0hoK9uWuecZRpaqejAdqanuokHs0qnjlP2ZQZE1IgggwW5RpRSLzCtzolvNR4mIDop4G+Uyi9rvzZDLeFAQ2ZsXaTdSxF945I++b4w3+q5Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=advantech.de; dmarc=pass action=none header.from=advantech.com;
  dkim=pass header.d=advantech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=advantech.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tdQjOYVfhtKLm8nUfJjKPkPS8u/f70mE02GbpdsHkkU=;
- b=XNkg2MaKx0D2U202nZch/1yIygjFrbyLbnYPL9jBJ+injtYK0vqhqFK6vLjx+RrNEbzSqINXGkQ2mzE2DE8dzpqVgRd63q4V1XLSRfc+e2kmayXSBZ/On0rQ+zesIMduc9Ob01YzQmpukpCz0XArGsE7FYmpM7B+DlZGmhoA3jmjdBXOZNikHrkXQKgQJjVmSOS3Wh9FeDvsXyauvOr0STjpovW8ViyXuCXrU/xNYzGqXU/z6RoF1FgQ1F2FUYkxKp3S3pbT8uNDvhTJUCEzw2yuRZ7CjqXd9BIXmLLMv1UCztu+/QEy/7wqiOJKoo7CWUmqYZNLa5kdJ0mVguhHNQ==
+ bh=qh0iMQVQHfADSMp29g9W9gVknFJpoKhZDACBbiBkk3o=;
+ b=x2nso55X5KrDaPK9boGoAdT7DoRG7jvBtJqiCMWjboSechw38yzl3B5hZ8CMWZLAWzHSUhdD4GgmQoROBhzpDIxQHHyUy8VvsnDCMS4L9cCyFCDRrg4vDKhq754seKMEN4qmGpDCKZBoZHZNUow8eo3JKLkEJ/ZZVkMMOy7JVaa/Nr0oVfkO8xRuobQtvqQpX7B0uoUkbX/CrF92cOKWuU9M/2QEsHs9z8iZ38P0VcunCpwYKn6u6MSXp3u1QUBZAAiBTt7/3ngDIsOcsQfFxtz8EALGn1eCIe8Ojy+bd3eUPRzovdxFH2NaOjTwZ64YKIt3oyk5G36HxBmONRvQZA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=advantech.com;
 Received: from TY0PR02MB7150.apcprd02.prod.outlook.com (2603:1096:405:8::9) by
- SEYPR02MB7313.apcprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 16:31:50 +0000
+ JH0PR02MB7480.apcprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 16:32:04 +0000
 Received: from TY0PR02MB7150.apcprd02.prod.outlook.com
  ([fe80::b4a4:8ef5:d8f0:169b]) by TY0PR02MB7150.apcprd02.prod.outlook.com
  ([fe80::b4a4:8ef5:d8f0:169b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:31:50 +0000
+ 16:32:04 +0000
 From: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-Date: Mon, 07 Dec 2026 17:31:05 +0100
-Subject: [PATCH v3 4/6] i2c: add Advantech EIO I2C driver
+Date: Mon, 07 Dec 2026 17:31:07 +0100
+Subject: [PATCH v3 6/6] watchdog: add Advantech EIO Watchdog driver
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-upstream-v3-v3-4-edf087ac8ae3@advantech.com>
+Message-Id: <20261207-upstream-v3-v3-6-edf087ac8ae3@advantech.com>
 References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
 In-Reply-To: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
 To: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
@@ -96,18 +96,18 @@ Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
  Thomas Kastner <thomas.kastner@advantech.com>, 
  Ramiro Oliveira <ramiro.oliveira@advantech.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=33913;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18392;
  i=ramiro.oliveira@advantech.com; h=from:subject:message-id;
- bh=Y8zA6wNnZteuIaMdBLPUnK5BmJooFV9D7zESn0g7gec=;
- b=owEB7QES/pANAwAKAc7t0Ke8vbAJAcsmYgBrFt9VnoiwZomgU2mmpcr40/sANMBQaGH/gy8ar
- N/bkmfsDVyJAbMEAAEKAB0WIQS1Nkng0ZvJmBKh6GLO7dCnvL2wCQUCaxbfVQAKCRDO7dCnvL2w
- CY9+DAC7d8H8oDptVN6XwLjEDE48orbzof2sxfY62qvGw0XiD4mXdoeNwUACJq/MB2VmwzNqBZ8
- iAUQqcvBhQh52KD1/pEVEugFSah0fuoe9rmwYoP7XSfpV+tlbpptkTpVPP7lusxD/uzSwHUJ6pL
- LLS0lDR8UvqlK/W7FxFaXXbNmoMhumwZhV7kPTlxUTxt81osNrIx7DK+v8b7j6xnGn5B/noL6Yv
- AfoUWim+mYsugij7rp70VxS+nLolXEffiFn9kbojP76Bez3KltXFtEk8gUxwR+cUx88NYVO4OND
- TmiHsjxthTmGDil9RDYaFdDfHbbRG1DEEOMzmlE1F/lv94DxflkbsG70at08XScc2iwmN92kElS
- 6n4LqdvWgr9hhiRpQQ419pQOfQ6xGX91baDPDPzLTBEeNIzxkdz5Z+C6sBSYVH1fCeQm8C52bHq
- BqXhCrQq/b3RdXRCJ3DEKAl+N42Nm7jF/fC8QBwz97puXFQYF3K0uj00c/cr+7uan83YY=
+ bh=Ejyj7Xs5vRXMZGXYBcMgIC6v3ARWiZaNwjtH+QUX2iY=;
+ b=owEB7QES/pANAwAKAc7t0Ke8vbAJAcsmYgBrFt9VbTcTBQ6m5WrMyKzT4k+RA6tJwkoxY2jl1
+ LkVVhcW7BKJAbMEAAEKAB0WIQS1Nkng0ZvJmBKh6GLO7dCnvL2wCQUCaxbfVQAKCRDO7dCnvL2w
+ CenrDACddgZeuytBdMRBNk7/KyH5XRkyPRhxpVGtCwiN2CPan3ssVvUbkg3trvwqe6WPkT3/Gt1
+ uuWo2aq1ionYMdzaFo8hEiNS2IbXgDO7eBqLdi13SZmQttPpKUGWdywrb3PUTLqBQmFCrnAU6us
+ LkPGqQSoKP85oDVDD2cSK/6iiZ0RozjQ/wqKGojDskLYGBUyuFF6TIk1B6hhcQoNIl1HI9BRxgv
+ XlKJ5VE8FwH1dkCdn0DAniPo1fx6cpa2ym8GVWLYlF5/o3ohJgo4Bih4qtvZoAQMChrz//k9SGA
+ oU844Dj/xDfJ2MVTB6Cre7MAbY7lK4EINhhZluG0bCVTczv/nWCdqetmjjYWOr/Kivjfhyj7hNX
+ iM0c8v0TXMsMb75YXqUCveUKd/ImOhDvmSTLvssdJu6fXhh8ZEsG4UW5CYjnkWc0C6tI/fQ90U1
+ 8kTdVb5tk835Sk/ppwR+PHQMqdGq/VC0uWY+4Fphdvny+obGSTinLbz4qP3JGwR0A9W08=
 X-Developer-Key: i=ramiro.oliveira@advantech.com; a=openpgp;
  fpr=B53649E0D19BC99812A1E862CEEDD0A7BCBDB009
 X-ClientProxiedBy: FR4P281CA0179.DEUP281.PROD.OUTLOOK.COM
@@ -122,1307 +122,826 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR02MB7150:EE_|SEYPR02MB7313:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR02MB7150:EE_|JH0PR02MB7480:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 157cedbd-7bc9-4d51-9566-8eccd81f7cca
-request-id: 7ca2a631-ec04-4ead-f1dc-08df547f9849
-X-MS-Office365-Filtering-Correlation-Id: 7ca2a631-ec04-4ead-f1dc-08df547f9849
+client-request-id: eed87f5f-6655-4e6a-80ca-ac45318ca7e3
+request-id: b972bd0a-f542-4dc1-e186-08df547fa05e
+X-MS-Office365-Filtering-Correlation-Id: b972bd0a-f542-4dc1-e186-08df547fa05e
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|52116014|1800799024|376014|11063799006|6133799003|261009223327099003|261009223027099003|261009221227099003|261009221727099003|261009220027099003|3023799007|18002099003|22082099003|55112099003|56012099006|10067099003|261102123227099003|261022075727099003|261022115727099003|261026130827099003|261026140227099003|261026135527099003|261021135927099003|261021130227099003|261021121427099003|261021133027099003|261021123027099003|261022113327099003|261026121527099003|261022105027099003|261028144727099003|38350700014;
+	BCL:0;ARA:13230040|1800799024|7416014|366016|52116014|23010399003|376014|22082099003|55112099003|18002099003|38350700014|261026121527099003|261026140227099003|56012099006|261028144727099003|261022115727099003|261022075727099003|261022105027099003|261021135927099003|261021121427099003|10067099003|261102123227099003|261009221227099003|261009223027099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	zrCsDFFkYG2IEgmyglc3cC0aHJoM/OvyBWgb2q0t6ueBe/cJ4oQfHlvVF1kMs5R2iM1ySWvsXE+0+v/0YPX1is+3mMz0LnJXZ98QvttqruFCmg5+FCowdnHGqWz+BiZ0z6/BGVBTLM511EknMmFbJgnvIbIglY2Um1GrdipioVKUT1fKI+1UiIbtriGKqD3tdFhX48Pr6UaG7hU5ud3+4IWvZBHvm+60B9DqecPZrnRPlIx6FMJ320iutM2au5mr49Fzn68JS9cgdAVmu7aHGGpiWn3aSftNdhZAh4FD3zXXs5S6RPZI8oZSuTkx0ax9JV2d6nzrq3pLVEvxjVztrESyERVS6SbB/NG7zzlbLjfxAUsPZ0N7aLGZD0wPDfllJJZoI+HyL4JMncWqo43x0fuVbbnVPXCSkeDqmGnlrAV4xNSxLFwODaeM7eRpE6pjYvU5rlF2PNF7JVRrVMQPAdriQ9HdsfpUXA/nIECOLR5no9VehPDf/21NfKV4cYiryHScFP2IA0cH4Ym1QImknRtgheOITviUP5aNfM0qYRf5uy8T+cAImj53pDl4znSfNVIX37TkaU/8Q9cBzh3smG8Qxf+nkFQbQioHFpbXGXHBJP6jL7K7d6ny8OfN8CLpRaaBTOu7ZIrmESyA3xnOFZDmk3d42EAp3KXHxMaIosVHz/pqE8IoEAgpj7A8UsdsqkBGzCbqFd+174S+otUlp6Vfjt9LBAteQBCfHo9SVMA=
+	1ryhrmFIVna3+0kNG5K0ayyusIW/ORX4wDnhUlhGs2iSguYDPqkzNnhiC+svzL+Wp/v6+/m2v2Hy1A88oDY+hqNWZW81xYMvZT89ryL3Swks6w2zWdLPGvuiM0cEgUWmtgluxOi9/VP/G0B3Mb26ggWjLrBnSeUTuk+jYioXU+O1A4qnYqVVPogGZghkU2Ne1T7C0TD6lNsX9vRRzIp9uT2bdWz9Qk7JbrEo/rJetcjrLGCfRNG8lWXsWGCInN2vOuvMO5UHpcE0DBglOVyUdsJQpbw7RF2tAPZ1Hi18LshzBeq6mF8UJ1x3bQ5r+2N0KqWvTcvFuC01XuilDv54e5El4/dl5ZiRQ0UoYO6hTl+LEOSYRdnWrvtOiG9Imcw0pDxVi/FLXjgfgs9JUmxhZybq4S/JQWMlNMG5CmMrk9zJ9MgyiPkaerQDnoTqDh1tMc/jk0UKFGID+rbhA9643yM+M+dh2E09iedeUVx4aRZ4zyV76dqvAD5OP7SFryoxADoxzlSv5VjlZp7oL42NrL7oykT2AxsbUAKHcEyjCistD1X15W4G1OjmoF55phEkfT0BQP9OsGNDDcQ4LQClg92ecogUeFsKPcgRgaFllyuZno4hKqjagGkkYbkbJI2xVy/GCsTGBViAHXkctLXtsDpvIKUx438YZgNyaTcj3hQ6K2sQFLyiIvuQqNuRndJCVnTM+pr65J9hHlAGEajPssGHoJveuLRbHK9ZTVTZl8Y=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(52116014)(1800799024)(376014)(11063799006)(6133799003)(261009223327099003)(261009223027099003)(261009221227099003)(261009221727099003)(261009220027099003)(3023799007)(18002099003)(22082099003)(55112099003)(56012099006)(10067099003)(261102123227099003)(261022075727099003)(261022115727099003)(261026130827099003)(261026140227099003)(261026135527099003)(261021135927099003)(261021130227099003)(261021121427099003)(261021133027099003)(261021123027099003)(261022113327099003)(261026121527099003)(261022105027099003)(261028144727099003)(38350700014);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(366016)(52116014)(23010399003)(376014)(22082099003)(55112099003)(18002099003)(38350700014)(261026121527099003)(261026140227099003)(56012099006)(261028144727099003)(261022115727099003)(261022075727099003)(261022105027099003)(261021135927099003)(261021121427099003)(10067099003)(261102123227099003)(261009221227099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?LzFKc1pqUStpYmZ5Ulh0d0VZNWgrU3JTK1VGY08xRWNiYldIcGxxeW1WOWdy?=
- =?utf-8?B?elRZY3VFS1RaTFduSjVkc2tML2VFQXNzMjFaZ21DbkpUdlNja1pNYzY2Z1d2?=
- =?utf-8?B?Z3ZFSUJjcXY4UmNiZFBvakhFc3kybGFNRHJ1SEI1c1RlbGtMbitSZkE0NFVn?=
- =?utf-8?B?Tk1VTVBJdlJvdk54b2l1bHB0Tm5oRzNGbFh3VCt1THhveUJRZDRacUgvUmdk?=
- =?utf-8?B?bGpnMWdDYnhoWWlDSlF5T0JDWm1KeU9MekdwY1hXNnVVd0xKSzRRdFRNaU55?=
- =?utf-8?B?K1F5K3BmSzA0Sll4TGJlVFRwSVIwSmFwQ1NNV1R4NmZxb1djdmFoVzNDVGhN?=
- =?utf-8?B?M0cwYWp1TXZkTUpxMjBvZWU0eVI5NXp1QVNDOVZxOXBiMWhWMDdDT2RNZk14?=
- =?utf-8?B?blhQWW5QM3JXUnZlbWtkZ3R6dEhFZmhwQ29pV2RRNTZxL0NqeDJodEZucHlO?=
- =?utf-8?B?c1RrN1I4R0M2c056OEQrOGp4OER6SGYzWWtuZDlRdTczSGUwejM0Y3FDNURP?=
- =?utf-8?B?WGRQeVBNTjUzT296bVE4NTZ3ZDl1R3h0YjdvQko1ang5OFQrcWF2d1YwR1Np?=
- =?utf-8?B?aHZFNDBSaDNxaCtUN3JuT3hQbXV0czROOUNRQmJVeUhzZW5nSkJJWTFKcmM4?=
- =?utf-8?B?ejlUTnhTUzljdnVRcDcrOTRnbFNhdjJOQmFoR1V0MC83SUkrQTZ1NStmamVE?=
- =?utf-8?B?SEtyajFmM0hyeWhRMXp0bHB0ZlZQSXdqaFNDOEJadUtSMmRNTnhYUWVyZTcx?=
- =?utf-8?B?N21XVmVLTzlzdWF5NGYwamd4NFdLcUlscTBSd1NWbmxPVS9mSlhxL3pBYzJZ?=
- =?utf-8?B?YVhla2c5K1prZWlIY3NwY3FlU3N3TmZyTmxKWmc5cEN5NFR0emxJNG05ajVW?=
- =?utf-8?B?V2ZRL2ppWWlCaDY3aU96SGNVZW9XR0E0OE5qL1N2UVgwb3pLWWRMU1N0a2Ny?=
- =?utf-8?B?MVZVWUZHcHFPbFpnQ2Q1OUU5TUZTRkVIVjlWanl0OE5vdWg3ZmlhK2RyVEJz?=
- =?utf-8?B?MUFvNzkxUnBCRS80dDZFblVtWnlzUlhML0lZNXpCVDdjakhIeTA0TVI1VE00?=
- =?utf-8?B?RE1wcCtsenVBVWVoU2tqN2Q5TEkxeS9PSVB5Y1VoRkw1MjN4N09HTktocDQr?=
- =?utf-8?B?TjVHLzM3c0RYcyt1Ty85dTlEdEw1aXB1K2ZYWXg4UXJabWZiZS9nVlViR2N1?=
- =?utf-8?B?akxRbElONGhBUGdnbHFjTnpSZWNDMDhIbHVmejZXcHJnVUxuZDRaWDgycnNN?=
- =?utf-8?B?TjVIcm9BMVlmejcveSs2YTl4c3hWSHYwekVZUzNEZDczU2Fib3psRFo2K0l0?=
- =?utf-8?B?cU0rTW95a1diVUozdzNCaThwZXYxNDkwNVlpdWxCdnhheHZGS3lCUzYxR0or?=
- =?utf-8?B?Vi96SEZ0ZkdiQTJFTDBmNGZXcHozSDluVmsxR3VkSjBkMWc2STVQeGl6Q0xC?=
- =?utf-8?B?YTBlOUJQQytiVllKSTBscTh0dldQVlFMT0oyeklaV21sZlhwWE85MHRYL0hV?=
- =?utf-8?B?VWJGYjdVZVNVa0N3UzhBMndXVmZ5SXdRQmRDOUlma1cxb2NTdm0vY0E2Tlgv?=
- =?utf-8?B?Y04raGZOU3dwT1JWclUxTUZHY3lHNDdJK2hZckFUeXpHeVVkdUVJOFBHaTR6?=
- =?utf-8?B?emJ1U2xiK3l2c1MzNSswa0xCQ05KM0FWcWtvTWtGOXdVQUxnb2tZNmxvdnhM?=
- =?utf-8?B?SVlDZmpPYVorNHhheFZ6eXdXdkFydFBZNFF6dXdNb2NGckZyRHRjeDRCUHg5?=
- =?utf-8?B?UWdiNk4vZjVFMEFMYlk3R3B2bFA5azRKOE8yNW50MmgzRDFiVi90ejY3WEp0?=
- =?utf-8?B?c2c1YktMcjJLNHRuMWxlK2NMN1gyM3Nyc1JGdThBSnoyV08zdmFJUDRUdVls?=
- =?utf-8?B?Z0FRWXA5U3RnSFkxMzc0Q3VDU0NpclZ0bHpqWmpLc0paL2dzdUdZcWZlWHdy?=
- =?utf-8?B?ZTlWZEI4bmpBYTNYcUdnQjc3TlNnVVk5dU40QUovWnBWT3QyYnA1NlNxUG5Z?=
- =?utf-8?B?bStqNXNoUUNoTzJrWWlWdVFCd2ROVS9IYm5xNEpscmpzZWlQRDQ2OXhNVlVl?=
- =?utf-8?B?YktxRGpjQ3ZVZEJHU2p1L293SFNFckNrOWlod0I4dktTSTF5ZDdYYUFKNnVa?=
- =?utf-8?B?MXVXTXZWRFE5cnErZ2dHRXh4WVh3Y0hpVDFPRTFad0VBSDk2WUk3dkdrUTRB?=
- =?utf-8?B?VG1HRWdueEs1WGZ1NDZNcEsxdk9OZDdEQTdrdjMyNjQxTi9KRG9OdWhHcFhW?=
- =?utf-8?B?eW9SUXJvMncvQjQ3aHlZdXZjdVRFVzZkV2tCMHhjb05Bd003WVlaeGxlcW9o?=
- =?utf-8?B?cUoreVQyT3FZb3N6bUF4eEt4UTNsSHNOT29WREpOcXA0dkRUem9QTmhncFI3?=
- =?utf-8?Q?rmOEK+tSpoqVAru4=3D?=
+	=?utf-8?B?TjFOaUsvVzBUOEFqSXhZcmxhYWR6WEc5QmJKTHc1eW9wdTVWNnIyeXVNOHJC?=
+ =?utf-8?B?WGpFeFNqZlBXbjNnWXZGVHlkdTJXdjlNS2wvclFEcm5HUHo0VnB4ZmswZW1Q?=
+ =?utf-8?B?bTFsckIyaHRrTjJqbVMybHZETDFjWlp2Q01QWW8xcE9YeVZqRU9uOHo5SUkw?=
+ =?utf-8?B?MFdZNmR3WXRTQllKWWhjMHgyTm9MMWpEbVdZVm9aMjEyWGg4cHk2blFRM1VH?=
+ =?utf-8?B?MUpYRVE5dXVpYXg0UHRFUXdyM1J0OEJYSzNra0lUSExyZDVyT2IrUjZXalZp?=
+ =?utf-8?B?d3pvUWhTYjJQMmdNT1ZROFB3VnBsTEViSWg0cHp4V2tYc2xZdVJ2OFdRL1hM?=
+ =?utf-8?B?T0JPOUxtTUtSUFdsTnFmMzBqOWp4UnJ6bGRjSmgvY1hLR1RQTWQvbHArR2Yw?=
+ =?utf-8?B?TklTZ0RFd0FyZzVvOXUxNXgzc0RxUVF0aDk0OUkySkJKMGJ0K3pMVDJ2aXRm?=
+ =?utf-8?B?c01KZW9LTytMbHl0WVNFblBPM2NHd0xGWkQ5UE9ZYzBsMnAyTi80YTBhVmR3?=
+ =?utf-8?B?Wmwvb1lURWRZTnd5N09tQ3U1ak44YnRHN3pHSDR4cW5ZbUdCUk90L2F1VUgz?=
+ =?utf-8?B?SUIxdThFeE9EWjNzaWNUZ1RTVXhmYzRRMzlQOE4xZmlPWkFkWENab25iVmw0?=
+ =?utf-8?B?ejlZRjlaYXdYYkJ1YmVncyt2YjdEM3VaWkJuRDMzYkNVNC9IVVE5ZUFjeWZw?=
+ =?utf-8?B?QWFIYlZuYWxOSkFmK2lDTmRkSkd6YWI3R0UrZ2hIc284N21PMUcwSnpXZ1pM?=
+ =?utf-8?B?R0RMT1ZaZi9zNWVJb0M1Q1FwK1RMSDZqV1hrRzI1TWhHVlFwVHBrNmNZci9W?=
+ =?utf-8?B?Mk1YWUtVOTFzUnpOaFBxR0tNK01xeGRieElobCtWdVY4UmlxK1pzeVo4QlZY?=
+ =?utf-8?B?TFNuSjZ3L01iOXpFUXhZSllpN0ZJdSs2THVMSFk1eTRLWXcxTmNNTEF3WWVs?=
+ =?utf-8?B?RndkNmVWdm8zMC9LK2hiM3lJUHFRbWphL2RQd1I5VmxSaGJQTVFqekJkR2or?=
+ =?utf-8?B?NkFTWWVqcU9OZjlRaVF1OE85azAzdFF4cXpQbnZ3TVlZN3lsYXN6QUhuUmlt?=
+ =?utf-8?B?UDFVZkpIQVYzeWVFM0VTbXJFV3dyU09BRm1QdHdXWHpDQWpoVlo5Q0dtNGhC?=
+ =?utf-8?B?NnE2RXA2TDRCcVBGTmJ0bjFFWkZIYVgvdk5QWXl1dyt6YU9QbXBZeUQxay96?=
+ =?utf-8?B?bk02L0pUNmNkbEgvZXBCcGduOURnSWdiZng3aHp3aFV3OHFWME1zMXN6SDI3?=
+ =?utf-8?B?ckJIU01TNjlvNzJ4em04RHJHV005WFdOMzV4RGczVWJvT0IrVC9idXVhS3Bm?=
+ =?utf-8?B?ZTRXZDZrais0TU1lTEEzTllCdXdoKzBwN2QzVk5CL1dibElGVWk3c2VTSUJC?=
+ =?utf-8?B?OTRicm5nN2F2a2tlR092Uks2SlJDRXo3OGdPaE1LV1NFaHM2MFZ5WThtVk0w?=
+ =?utf-8?B?Rk5ibGZILzU2aEtoWEk1bXZzQTcxdnhzZW5tK0c5c0ZCR01jMDBuTDdXSUR6?=
+ =?utf-8?B?V3l3citzT0lJdmM5OGNkdWg2QXViREZ6aVBpQzRteUFRQUhCdmVzWW5zalp2?=
+ =?utf-8?B?T2FYemF0WDJxQTZ6UG15ekZUZkV3a1hJNEhYeDcwM1hXb1UwMVdRU1Zsa1hL?=
+ =?utf-8?B?dlJycjZoSHRpekY2dHdoUlhmT3JDNlM2YlpkVFREWFBZL1ZrU00zbnovalQr?=
+ =?utf-8?B?bkpvUHFuV0Qya2M0K0ROTm5rSVNRYytneGRRL29BZXE0aFFYSmp6SW9KazZR?=
+ =?utf-8?B?T2s2QmRoUjNLTDV4OTRxWFNDc0dFTzBnbFAxaDdnZTJDUTZmendPMlc2bmZT?=
+ =?utf-8?B?VTdvSlp0emFLRkJ6TG9WemRXNXJRTU1uMVN2Y2VvTGk5S1o2TFZhVDFRcWJu?=
+ =?utf-8?B?UE54NVJlT3BZNTFxY0xKUzlqUngrb0Z2WTEvRmRVTytrYWtyRlE2WFZEWFFl?=
+ =?utf-8?B?U0R3ZHdNeVRERE90T2NKRUxNYW5XT2xNWkxnQlpMMG1uVEM2ZHhKeWJnOFl6?=
+ =?utf-8?B?VFFXZkNicjFDSW03MFFoRlgxaUtBTU5zaHlWdzZLeEJkYlJ5QlBLOGJiM2t5?=
+ =?utf-8?B?OVFZbGtUcGFOWkZQVklxa2F4SnJWOHZZejhCemt6N1pMUUsrb2NjZUJHdWd1?=
+ =?utf-8?B?aFhsREFqcE5YVFhCcndkcXBobDdobUFxdDd6elBQWFA0dkZtRmhzUGNaRTQy?=
+ =?utf-8?B?QW4zT2RLM21pZmVUT21DMWQrUml4b1FPZjlOUnNrblJ2L0dmVWFoWjJnTUJZ?=
+ =?utf-8?B?Rk1IYXFiYlNYOEVZNm83MGF2cUZKbStuNVVkaWN1UVRVZy8zMU5TQmhDNHNs?=
+ =?utf-8?B?eE81ajVic2FBSnFKV3ZrazZMUldFTXd3TmtaV21wUUlRRTBGMTFkMFZkOXVB?=
+ =?utf-8?Q?g3sRk+kDXAdJrBos=3D?=
 X-OriginatorOrg: advantech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7ca2a631-ec04-4ead-f1dc-08df547f9849
+X-MS-Exchange-CrossTenant-Network-Message-Id: b972bd0a-f542-4dc1-e186-08df547fa05e
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR02MB7150.apcprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:31:50.3936
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:32:03.9294
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: a77d40d9-dcba-4dda-b571-5f18e6da853f
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WP9yoNMIrS6YEXFbtf4nnl2oLpmlw8HV5Cx1syT9ah3xHT5HuFeNyISRsud1TAX2gfh38Z3MLMsGsrwzmqHj2yDTpppM5W0UA6PVGpxJOwQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR02MB7313
+X-MS-Exchange-CrossTenant-UserPrincipalName: hl6w7GLIrDc/l29+NoIzLWseVZ1skhU8nH8SNN9N8c5EixCGwKb8IAkvb2hlKBeWNT2iY6ntJcZGqsLQw4B5hc91iuBuUoItBZm8qFljiTA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR02MB7480
 
-Add an I2C and SMBus controller driver for Advantech EIO embedded
-controllers. It communicates with the embedded controller through both
-direct I/O port access and PMC operations via the eio_core framework.
-I2C channels are discovered dynamically through PNP configuration.
+Add a watchdog timer driver for Advantech EIO embedded controllers. It
+communicates with the embedded controller through PMC operations via the
+eio_core framework.
 
 Designed as a child driver of the eio_core MFD driver and is automatically
 probed when the core driver is loaded.
 
 Signed-off-by: Ramiro Oliveira <ramiro.oliveira@advantech.com>
 ---
- MAINTAINERS                  |    1 +
- drivers/i2c/busses/Kconfig   |    6 +
- drivers/i2c/busses/Makefile  |    1 +
- drivers/i2c/busses/i2c-eio.c | 1170 ++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 1178 insertions(+)
+ MAINTAINERS                |   1 +
+ drivers/watchdog/Kconfig   |   7 +
+ drivers/watchdog/Makefile  |   1 +
+ drivers/watchdog/eio_wdt.c | 689 +++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 698 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index b9df45672b81..53c849898f8b 100644
+index e5cb7a68e411..e070a00bdcfd 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -647,6 +647,7 @@ M:	Ramiro Oliveira <ramiro.oliveira@advantech.com>
- S:	Maintained
- F:	drivers/gpio/gpio-eio.c
- F:	drivers/hwmon/eio-hwmon.c
-+F:	drivers/i2c/busses/i2c-eio.c
+@@ -650,6 +650,7 @@ F:	drivers/hwmon/eio-hwmon.c
+ F:	drivers/i2c/busses/i2c-eio.c
  F:	drivers/mfd/eio_core.c
+ F:	drivers/video/backlight/eio_bl.c
++F:	drivers/watchdog/eio_wdt.c
  F:	include/linux/mfd/eio.h
  
-diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
-index b49fd8bc59be..ec326cc68276 100644
---- a/drivers/i2c/busses/Kconfig
-+++ b/drivers/i2c/busses/Kconfig
-@@ -660,6 +660,12 @@ config I2C_DIGICOLOR
- 	  This driver can also be built as a module.  If so, the module
- 	  will be called i2c-digicolor.
+ ADVANTECH SWBTN DRIVER
+diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
+index 9902867b38e0..e8694da3406c 100644
+--- a/drivers/watchdog/Kconfig
++++ b/drivers/watchdog/Kconfig
+@@ -265,6 +265,13 @@ config DA9062_WATCHDOG
  
-+config I2C_EIO
-+	tristate "Advantech EIO I2C bus"
+ 	  This driver can be built as a module. The module name is da9062_wdt.
+ 
++config EIO_WATCHDOG
++	tristate "Advantech EIO Watchdog"
 +	depends on MFD_EIO
 +	help
-+	  Say Y or M to build support for Advantech EIO I2C block.
++	  Watchdog timer driver for the Advantech EIO.
++	  If unsure, say N.
 +
- config I2C_EG20T
- 	tristate "Intel EG20T PCH/LAPIS Semicon IOH(ML7213/ML7223/ML7831) I2C"
- 	depends on PCI && (X86_32 || MIPS || COMPILE_TEST)
-diff --git a/drivers/i2c/busses/Makefile b/drivers/i2c/busses/Makefile
-index f19df25eb9e2..4e0f0a35b438 100644
---- a/drivers/i2c/busses/Makefile
-+++ b/drivers/i2c/busses/Makefile
-@@ -63,6 +63,7 @@ obj-$(CONFIG_I2C_DESIGNWARE_AMDISP) += i2c-designware-amdisp.o
- obj-$(CONFIG_I2C_DESIGNWARE_PCI)			+= i2c-designware-pci.o
- i2c-designware-pci-y					:= i2c-designware-pcidrv.o
- obj-$(CONFIG_I2C_DIGICOLOR)	+= i2c-digicolor.o
-+obj-$(CONFIG_I2C_EIO)		+= i2c-eio.o
- obj-$(CONFIG_I2C_EG20T)		+= i2c-eg20t.o
- obj-$(CONFIG_I2C_EMEV2)		+= i2c-emev2.o
- obj-$(CONFIG_I2C_EXYNOS5)	+= i2c-exynos5.o
-diff --git a/drivers/i2c/busses/i2c-eio.c b/drivers/i2c/busses/i2c-eio.c
+ config GPIO_WATCHDOG
+ 	tristate "Watchdog device controlled through GPIO-line"
+ 	depends on GPIOLIB
+diff --git a/drivers/watchdog/Makefile b/drivers/watchdog/Makefile
+index a0cad5a06fd8..d7c786be2461 100644
+--- a/drivers/watchdog/Makefile
++++ b/drivers/watchdog/Makefile
+@@ -230,6 +230,7 @@ obj-$(CONFIG_DA9052_WATCHDOG) += da9052_wdt.o
+ obj-$(CONFIG_DA9055_WATCHDOG) += da9055_wdt.o
+ obj-$(CONFIG_DA9062_WATCHDOG) += da9062_wdt.o
+ obj-$(CONFIG_DA9063_WATCHDOG) += da9063_wdt.o
++obj-$(CONFIG_EIO_WATCHDOG) += eio_wdt.o
+ obj-$(CONFIG_GPIO_WATCHDOG)	+= gpio_wdt.o
+ obj-$(CONFIG_WDAT_WDT) += wdat_wdt.o
+ obj-$(CONFIG_WM831X_WATCHDOG) += wm831x_wdt.o
+diff --git a/drivers/watchdog/eio_wdt.c b/drivers/watchdog/eio_wdt.c
 new file mode 100644
-index 000000000000..8e3f90789d2a
+index 000000000000..62610d84741c
 --- /dev/null
-+++ b/drivers/i2c/busses/i2c-eio.c
-@@ -0,0 +1,1170 @@
++++ b/drivers/watchdog/eio_wdt.c
+@@ -0,0 +1,689 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * I2C and SMBus driver of EIO embedded driver
++ * Advantech EIO Watchdog Driver
 + *
 + * Copyright (C) 2025 Advantech Co., Ltd.
 + */
 +
-+#include <linux/device.h>
-+#include <linux/delay.h>
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
++#include <linux/acpi.h>
++#include <linux/gpio/consumer.h>
++#include <linux/interrupt.h>
++#include <linux/irqdomain.h>
++#include <linux/jiffies.h>
 +#include <linux/mfd/core.h>
 +#include <linux/mfd/eio.h>
 +#include <linux/module.h>
-+#include <linux/regmap.h>
++#include <linux/reboot.h>
++#include <linux/uaccess.h>
++#include <linux/watchdog.h>
 +
-+#define SUPPORTED_COMMON (I2C_FUNC_I2C | \
-+			  I2C_FUNC_SMBUS_QUICK | \
-+			  I2C_FUNC_SMBUS_BYTE | \
-+			  I2C_FUNC_SMBUS_BYTE_DATA | \
-+			  I2C_FUNC_SMBUS_WORD_DATA | \
-+			  I2C_FUNC_SMBUS_I2C_BLOCK)
-+#define SUPPORTED_SMB	(SUPPORTED_COMMON | I2C_FUNC_SMBUS_BLOCK_DATA)
-+#define SUPPORTED_I2C	(SUPPORTED_COMMON)
++#define WATCHDOG_TIMEOUT	60
++#define WATCHDOG_PRETIMEOUT	10
 +
-+#define MAX_I2C_SMB		4
++/* Support Flags */
++#define SUPPORT_AVAILABLE	BIT(0)
++#define SUPPORT_PWRBTN		BIT(3)
++#define SUPPORT_IRQ		BIT(4)
++#define SUPPORT_SCI		BIT(5)
++#define SUPPORT_PIN		BIT(6)
++#define SUPPORT_RESET		BIT(7)
 +
-+#define REG_PNP_INDEX		0x299
-+#define REG_PNP_DATA		0x29A
-+#define REG_SUB_PNP_INDEX	0x499
-+#define REG_SUB_PNP_DATA	0x49A
-+#define REG_EXT_MODE_ENTER	0x87
-+#define REG_EXT_MODE_EXIT	0xAA
-+#define REG_LDN			0x07
++/* PMC registers */
++#define REG_STATUS		0x00
++#define REG_CONTROL		0x02
++#define REG_EVENT		0x10
++#define REG_PWR_EVENT_TIME	0x12
++#define REG_IRQ_EVENT_TIME	0x13
++#define REG_RESET_EVENT_TIME	0x14
++#define REG_PIN_EVENT_TIME	0x15
++#define REG_SCI_EVENT_TIME	0x16
++#define REG_IRQ_NUMBER		0x17
 +
-+#define LDN_I2C0		0x20
-+#define LDN_I2C1		0x21
-+#define LDN_SMBUS0		0x22
-+#define LDN_SMBUS1		0x23
++/* PMC command and control */
++#define CMD_WDT_WRITE		0x2A
++#define CMD_WDT_READ		0x2B
++#define CTRL_STOP		0x00
++#define CTRL_START		0x01
++#define CTRL_TRIGGER		0x02
 +
-+#define REG_BASE_HI		0x60
-+#define REG_BASE_LO		0x61
++/* I/O register and its flags */
++#define IOREG_UNLOCK		0x87
++#define IOREG_LOCK		0xAA
++#define IOREG_LDN		0x07
++#define IOREG_LDN_PMCIO		0x0F
++#define IOREG_IRQ		0x70
++#define IOREG_WDT_STATUS	0x30
 +
-+#define I2C_REG_CTRL		0x00
-+#define I2C_CTRL_STOP		BIT(1)
++/* Flags */
++#define FLAG_WDT_ENABLED	0x01
++#define FLAG_TRIGGER_IRQ	BIT(4)
 +
-+#define I2C_REG_STAT		0x01
-+#define I2C_STAT_RXREADY	BIT(6)
-+#define I2C_STAT_TXDONE		BIT(5)
-+#define I2C_STAT_NAK_ERR	BIT(4)
-+#define I2C_STAT_ARL_ERR	BIT(3)
-+#define I2C_STAT_SLV_STP	BIT(2)
-+#define I2C_STAT_BUSY		BIT(1)
-+#define I2C_STAT_MST_SLV	BIT(0)
++/* Mapping event type to supported bit */
++#define EVENT_BIT(type)	BIT(type + 2)
 +
-+#define I2C_REG_MYADDR		0x02
-+#define I2C_REG_ADDR		0x03
-+#define I2C_REG_DATA		0x04
-+#define I2C_REG_PRESCALE1	0x05
-+#define I2C_REG_PRESCALE2	0x06
-+
-+#define I2C_REG_ECTRL		0x07
-+#define I2C_ECTRL_RST		BIT(7)
-+
-+#define I2C_REG_SEM		0x08
-+#define I2C_SEM_INUSE		BIT(1)
-+
-+#define SMB_REG_HC2		0x0C
-+
-+#define SMB_REG_HS		0x00
-+#define SMB_HS_BUSY		BIT(0)
-+#define SMB_HS_FINISH		BIT(1)
-+#define SMB_HS_ARL_ERR		BIT(3)
-+#define SMB_HS_FAILED		BIT(4)
-+#define SMB_HS_RX_READY		BIT(5)
-+#define SMB_HS_INUSE		BIT(6)
-+#define SMB_HS_TX_DONE		BIT(7)
-+
-+#define SMB_REG_HS2		0x01
-+#define SMB_HS2_HNOTIFY		BIT(0)
-+#define SMB_HS2_PEC_ERR		BIT(1)
-+#define SMB_HS2_NACK_ERR	BIT(2)
-+#define SMB_HS2_ALERT_STS	BIT(3)
-+#define SMB_HS2_TO_ERR		BIT(4)
-+#define SMB_HS2_SSTOP_STS	BIT(5)
-+#define SMB_HS2_STX_REQ		BIT(6)
-+#define SMB_HS2_SMODE		BIT(7)
-+
-+#define SMB_REG_HC		0x02
-+#define SMB_HC_I2C_NACKEN	BIT(0)
-+#define SMB_HC_KILL		BIT(1)
-+#define SMB_HC_CMD_SHIFT	2
-+#define SMB_HC_LAST_BYTE	BIT(5)
-+#define SMB_HC_START		BIT(6)
-+#define SMB_HC_PEC_EN		BIT(7)
-+
-+#define SMB_REG_HCMD		0x03
-+#define SMB_REG_HADDR		0x04
-+#define SMB_REG_HD0		0x05
-+#define SMB_REG_HD1		0x06
-+#define SMB_REG_HBLOCK		0x07
-+#define SMB_REG_HPEC		0x08
-+#define SMB_REG_SADDR		0x09
-+#define SMB_REG_SD0		0x0A
-+#define SMB_REG_SD1		0x0B
-+
-+#define SMB_REG_HC2		0x0C
-+#define SMB_HC2_HNOTIFY_DIS	BIT(0)
-+#define SMB_HC2_I2C_EN		BIT(1)
-+#define SMB_HC2_AAPEC		BIT(2)
-+#define SMB_HC2_E32B		BIT(3)
-+#define SMB_HC2_SRESET		BIT(7)
-+
-+#define SMB_REG_HPIN		0x0D
-+#define SMB_REG_HC3		0x0E
-+#define SMB_REG_HC4		0x0F
-+#define SMB_REG_NOTIFY_D0	0x11
-+#define SMB_REG_NOTIFY_D1	0x12
-+#define SMB_REG_HPRESCALE1	0x13
-+#define SMB_REG_HPRESCALE2	0x14
-+#define SMB_REG_HEXTRA		0x15
-+
-+#define I2C_TIMEOUT		(10 * USEC_PER_MSEC)
-+#define USE_DEFAULT		-1
-+
-+#define CHIP_CLK		50000
-+#define I2C_SCLH_HIGH		2500
-+#define I2C_SCLH_LOW		1000
-+#define I2C_SCL_FAST_MODE	0x80
-+#define I2C_THRESHOLD_SPEED	100
-+#define I2C_THRESHOLD_SCLH	30
-+#define I2C_FREQ_MAX		400
-+#define I2C_FREQ_MIN		8
-+
-+enum eio_chan_id {
-+	EIO_I2C0 = 0,
-+	EIO_I2C1,
-+	EIO_SMB0,
-+	EIO_SMB1,
++enum event_type {
++	EVENT_NONE,
++	EVENT_PWRBTN,
++	EVENT_IRQ,
++	EVENT_SCI,
++	EVENT_PIN
 +};
 +
-+struct eio_i2c_dev {
-+	struct device *dev;
++struct eio_wdt_dev {
++	u32 event_type;
++	u32 support;
++	int irq;
++	unsigned long last_time;
++	struct regmap *iomap;
 +	struct device *mfd;
-+	struct regmap *regmap;
-+	struct eio_i2c_chan *chan[MAX_I2C_SMB];
-+	struct mutex *pnp_mutex;
++	struct device *dev;
++	struct watchdog_device wdd;
++	struct eio_dev *core;
 +};
 +
-+struct eio_i2c_chan {
-+	u16 base;
-+	enum eio_chan_id id;
-+	struct eio_i2c_dev *parent;
-+	struct i2c_adapter adap;
-+	struct mutex lock;
-+	int freq_override;
++static char * const type_strs[] = {
++	"NONE",
++	"PWRBTN",
++	"IRQ",
++	"SCI",
++	"PIN",
 +};
 +
-+static int i2c0_freq = USE_DEFAULT;
-+module_param(i2c0_freq, int, 0444);
-+MODULE_PARM_DESC(i2c0_freq, "Set EIO's I2C0 freq.\n");
++static u32 type_regs[] = {
++	REG_RESET_EVENT_TIME,
++	REG_PWR_EVENT_TIME,
++	REG_IRQ_EVENT_TIME,
++	REG_SCI_EVENT_TIME,
++	REG_PIN_EVENT_TIME,
++};
 +
-+static int i2c1_freq = USE_DEFAULT;
-+module_param(i2c1_freq, int, 0444);
-+MODULE_PARM_DESC(i2c1_freq, "Set EIO's I2C1 freq.\n");
++/* Specify the pin triggered on pretimeout or timeout */
++static char *event_type = "NONE";
++module_param(event_type, charp, 0);
++MODULE_PARM_DESC(event_type, "Watchdog timeout event type (NONE, PWRBTN, IRQ, SCI, PIN)");
 +
-+static int smb0_freq = USE_DEFAULT;
-+module_param(smb0_freq, int, 0444);
-+MODULE_PARM_DESC(smb0_freq, "Set EIO's SMB0 freq.\n");
-+
-+static int smb1_freq = USE_DEFAULT;
-+module_param(smb1_freq, int, 0444);
-+MODULE_PARM_DESC(smb1_freq, "Set EIO's SMB1 freq.\n");
-+
-+static inline u16 eio_enc_7bit_addr(u16 x)
++static int pmc_write(struct device *dev, u8 ctrl, void *data)
 +{
-+	return ((x & 0x07F) << 1);
++	struct pmc_op op = {
++		.cmd       = CMD_WDT_WRITE,
++		.control   = ctrl,
++		.payload   = data,
++		.size     = (ctrl <= REG_EVENT) ? 1 :
++			    (ctrl >= REG_IRQ_NUMBER) ? 1 : 4,
++	};
++	return eio_core_pmc_operation(dev, &op);
 +}
 +
-+static inline bool is_i2c(const struct eio_i2c_chan *i2c_chan)
++static int pmc_read(struct device *dev, u8 ctrl, void *data)
 +{
-+	return i2c_chan->id == EIO_I2C0 || i2c_chan->id == EIO_I2C1;
++	struct pmc_op op = {
++		.cmd       = CMD_WDT_READ,
++		.control   = ctrl,
++		.payload   = data,
++		.size     = (ctrl <= REG_EVENT) ? 1 :
++			    (ctrl >= REG_IRQ_NUMBER) ? 1 : 4,
++	};
++	return eio_core_pmc_operation(dev, &op);
 +}
 +
-+static inline struct device *eio_dev(const struct eio_i2c_chan *i2c_chan)
++static int wdt_get_type(struct eio_wdt_dev *eio_wdt)
 +{
-+	return i2c_chan->parent->dev;
++	int i;
++
++	for (i = 1; i < ARRAY_SIZE(type_strs); i++) {
++		if (strcasecmp(event_type, type_strs[i]) == 0) {
++			if ((eio_wdt->support & EVENT_BIT(i)) == 0) {
++				dev_err(eio_wdt->dev,
++					"This board doesn't support %s trigger type\n",
++					event_type);
++				return -EINVAL;
++			}
++			eio_wdt->event_type = i;
++			return 0;
++		}
++	}
++	return 0;
 +}
 +
-+static inline struct regmap *eio_map(const struct eio_i2c_chan *i2c_chan)
-+{
-+	return i2c_chan->parent->regmap;
-+}
-+
-+static inline int eio_reg_write(struct eio_i2c_chan *i2c_chan,
-+				unsigned int reg_off, unsigned int val)
-+{
-+	return regmap_write(eio_map(i2c_chan), i2c_chan->base + reg_off, val);
-+}
-+
-+static inline int eio_reg_read(const struct eio_i2c_chan *chan,
-+			       unsigned int reg, unsigned int *val)
++static int get_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 *val)
 +{
 +	int ret;
 +
-+	ret = regmap_read(chan->parent->regmap, chan->base + reg, val);
-+	return ret;
-+}
-+
-+static inline int eio_reg_set_bits(const struct eio_i2c_chan *chan,
-+				   unsigned int reg, unsigned int mask)
-+{
-+	return regmap_update_bits(chan->parent->regmap, chan->base + reg, mask, mask);
-+}
-+
-+static inline int eio_reg_clear_bits(const struct eio_i2c_chan *chan,
-+				     unsigned int reg, unsigned int mask)
-+{
-+	return regmap_update_bits(chan->parent->regmap, chan->base + reg, mask, 0);
-+}
-+
-+static inline int eio_reg_or(struct eio_i2c_chan *chan,
-+			     unsigned int reg, unsigned int mask)
-+{
-+	return eio_reg_set_bits(chan, reg, mask);
-+}
-+
-+static inline int eio_reg_and(struct eio_i2c_chan *chan,
-+			      unsigned int reg, unsigned int mask)
-+{
-+	return eio_reg_clear_bits(chan, reg, ~mask);
-+}
-+
-+static inline unsigned int eio_chan_reg(const struct eio_i2c_chan *i2c_chan,
-+					unsigned int i2c_reg,
-+					unsigned int smb_reg)
-+{
-+	return is_i2c(i2c_chan) ? i2c_reg : smb_reg;
-+}
-+
-+static inline int eio_trigger_read(struct eio_i2c_chan *i2c_chan, u32 *data)
-+{
-+	unsigned int reg = eio_chan_reg(i2c_chan, I2C_REG_DATA, SMB_REG_HD0);
-+
-+	return eio_reg_read(i2c_chan, reg, data);
-+}
-+
-+static int wait_busy(struct eio_i2c_chan *i2c_chan)
-+{
-+	ktime_t time_end = ktime_add_us(ktime_get(), I2C_TIMEOUT);
-+	unsigned int reg = eio_chan_reg(i2c_chan, I2C_REG_STAT, SMB_REG_HS);
-+	unsigned int target = eio_chan_reg(i2c_chan, I2C_STAT_BUSY, SMB_HS_BUSY);
-+	unsigned int val;
-+	int cnt = 0;
-+
-+	do {
-+		fsleep(cnt++);
-+
-+		if (ktime_after(ktime_get(), time_end)) {
-+			dev_err(eio_dev(i2c_chan), "Wait I2C bus busy timeout\n");
-+			return -ETIME;
-+		}
-+
-+		if (eio_reg_read(i2c_chan, reg, &val))
-+			return -EIO;
-+
-+	} while (val & target);
-+
-+	return 0;
-+}
-+
-+static void reset_bus(struct eio_i2c_chan *i2c_chan)
-+{
-+	ktime_t time_end = ktime_add_us(ktime_get(), I2C_TIMEOUT);
-+	unsigned int reg = eio_chan_reg(i2c_chan, I2C_REG_ECTRL, SMB_REG_HC2);
-+	unsigned int target = eio_chan_reg(i2c_chan, I2C_ECTRL_RST, SMB_HC2_SRESET);
-+	unsigned int val = 0;
-+	unsigned int cnt = 0;
-+
-+	dev_dbg(eio_dev(i2c_chan), "i2c[%d] bus reset\n", i2c_chan->id);
-+
-+	if (is_i2c(i2c_chan))
-+		eio_reg_write(i2c_chan, I2C_REG_ECTRL, I2C_ECTRL_RST);
-+	else
-+		eio_reg_or(i2c_chan, SMB_REG_HC2, SMB_HC2_SRESET);
-+
-+	do {
-+		fsleep(cnt++);
-+
-+		if (ktime_after(ktime_get(), time_end)) {
-+			dev_err(eio_dev(i2c_chan), "bus reset timeout\n");
-+			return;
-+		}
-+
-+		if (eio_reg_read(i2c_chan, reg, &val))
-+			return;
-+
-+	} while (val & target);
-+
-+	wait_busy(i2c_chan);
-+}
-+
-+static int wait_bus_free(struct eio_i2c_chan *i2c_chan)
-+{
-+	ktime_t time_end = ktime_add_us(ktime_get(), I2C_TIMEOUT);
-+	unsigned int val;
-+	int cnt = 1;
-+
-+	/* Wait if channel is resetting */
-+	do {
-+		fsleep(cnt);
-+
-+		if (ktime_after(ktime_get(), time_end)) {
-+			dev_err(eio_dev(i2c_chan), "Wait bus reset timeout\n");
-+			return -ETIME;
-+		}
-+
-+		if (eio_reg_read(i2c_chan,
-+				 eio_chan_reg(i2c_chan, I2C_REG_ECTRL, SMB_REG_HC2),
-+				 &val))
-+			return -EIO;
-+
-+	} while (val & eio_chan_reg(i2c_chan, I2C_ECTRL_RST, SMB_HC2_SRESET));
-+
-+	/* Wait INUSE */
-+	time_end = ktime_add_us(ktime_get(), I2C_TIMEOUT);
-+
-+	do {
-+		fsleep(cnt);
-+
-+		if (ktime_after(ktime_get(), time_end)) {
-+			dev_err(eio_dev(i2c_chan), "Timeout: I2C bus in use\n");
-+			return -ETIME;
-+		}
-+
-+		if (eio_reg_read(i2c_chan,
-+				 eio_chan_reg(i2c_chan, I2C_REG_SEM, SMB_REG_HS),
-+				 &val))
-+			return -EIO;
-+
-+	} while (val & eio_chan_reg(i2c_chan, I2C_SEM_INUSE, SMB_HS_INUSE));
-+
-+	return 0;
-+}
-+
-+static int let_stop(struct eio_i2c_chan *i2c_chan)
-+{
-+	unsigned int reg = eio_chan_reg(i2c_chan, I2C_REG_CTRL, SMB_REG_HC);
-+	unsigned int target = eio_chan_reg(i2c_chan, I2C_CTRL_STOP, SMB_HC_LAST_BYTE);
-+
-+	return eio_reg_or(i2c_chan, reg, target);
-+}
-+
-+static int clr_inuse(struct eio_i2c_chan *i2c_chan)
-+{
-+	if (is_i2c(i2c_chan))
-+		return eio_reg_write(i2c_chan, I2C_REG_SEM, I2C_SEM_INUSE);
-+
-+	return eio_reg_or(i2c_chan, SMB_REG_HS, SMB_HS_INUSE);
-+}
-+
-+static int bus_stop(struct eio_i2c_chan *i2c_chan)
-+{
-+	ktime_t time_end = ktime_add_us(ktime_get(), I2C_TIMEOUT);
-+	unsigned int reg = eio_chan_reg(i2c_chan, I2C_REG_CTRL, SMB_REG_HC);
-+	unsigned int target = eio_chan_reg(i2c_chan, I2C_CTRL_STOP, SMB_HC_LAST_BYTE);
-+	unsigned int val = 0;
-+	int cnt = 0;
-+
-+	/* Set STOP bit */
-+	eio_reg_or(i2c_chan, reg, target);
-+
-+	/* Wait until STOP bit clears */
-+	do {
-+		fsleep(cnt++);
-+
-+		if (ktime_after(ktime_get(), time_end))
-+			return -ETIME;
-+
-+		if (eio_reg_read(i2c_chan, reg, &val))
-+			return -EIO;
-+
-+	} while (val & target);
-+
-+	return 0;
-+}
-+
-+static void switch_i2c_mode(struct eio_i2c_chan *i2c_chan, bool on)
-+{
-+	u32 tmp;
-+
-+	if (is_i2c(i2c_chan))
-+		return;
-+
-+	if (eio_reg_read(i2c_chan, SMB_REG_HC2, &tmp))
-+		return;
-+
-+	eio_reg_write(i2c_chan, SMB_REG_HC2,
-+		      on ? (tmp | SMB_HC2_I2C_EN | SMB_HC2_SRESET)
-+		      : (tmp & ~SMB_HC2_I2C_EN));
-+}
-+
-+static void i2c_clear(struct eio_i2c_chan *i2c_chan)
-+{
-+	u32 hs1, hs2;
-+
-+	if (is_i2c(i2c_chan)) {
-+		eio_reg_write(i2c_chan, I2C_REG_STAT, 0xFF);
-+	} else {
-+		eio_reg_read(i2c_chan, SMB_REG_HS, &hs1);
-+		eio_reg_read(i2c_chan, SMB_REG_HS2, &hs2);
-+
-+		eio_reg_write(i2c_chan, SMB_REG_HS, hs1);
-+		eio_reg_write(i2c_chan, SMB_REG_HS2, hs2);
-+	}
-+}
-+
-+static int wait_write_done(struct eio_i2c_chan *i2c_chan, bool no_ack)
-+{
-+	ktime_t time_end = ktime_add_us(ktime_get(), I2C_TIMEOUT);
-+	unsigned int val = 0;
-+	int cnt = 0;
-+	unsigned int reg = eio_chan_reg(i2c_chan, I2C_REG_STAT, SMB_REG_HS);
-+	unsigned int target = eio_chan_reg(i2c_chan, I2C_STAT_TXDONE, SMB_HS_TX_DONE);
-+
-+	do {
-+		fsleep(cnt++);
-+		if (ktime_after(ktime_get(), time_end)) {
-+			i2c_clear(i2c_chan);
-+			dev_err(eio_dev(i2c_chan), "wait write complete timeout %X %X\n",
-+				val, target);
-+			return -ETIME;
-+		}
-+		if (eio_reg_read(i2c_chan, reg, &val))
-+			return -EIO;
-+
-+	} while ((val & target) == 0);
-+
-+	if (no_ack)
-+		return 0;
-+
-+	if (is_i2c(i2c_chan)) {
-+		eio_reg_or(i2c_chan, I2C_REG_STAT, 0);
-+		return (val & I2C_STAT_NAK_ERR) ? -EIO : 0;
-+	}
-+
-+	eio_reg_or(i2c_chan, SMB_REG_HS, 0);
-+	if (eio_reg_read(i2c_chan, SMB_REG_HS2, &val))
-+		return -EIO;
-+	eio_reg_write(i2c_chan, SMB_REG_HS2, val);
-+
-+	return (val & SMB_HS2_NACK_ERR) ? -EIO : 0;
-+}
-+
-+static int wait_ready(struct eio_i2c_chan *i2c_chan)
-+{
-+	int ret;
-+
-+	ret = wait_bus_free(i2c_chan);
++	ret = pmc_read(eio_wdt->mfd, ctrl, val);
 +	if (ret)
 +		return ret;
 +
-+	if (wait_busy(i2c_chan) == 0)
-+		return 0;
-+
-+	reset_bus(i2c_chan);
-+
-+	return wait_busy(i2c_chan);
-+}
-+
-+static int write_addr(struct eio_i2c_chan *i2c_chan, int addr, bool no_ack)
-+{
-+	eio_reg_write(i2c_chan, eio_chan_reg(i2c_chan, I2C_REG_ADDR, SMB_REG_HADDR),
-+		      addr);
-+
-+	return wait_write_done(i2c_chan, no_ack);
-+}
-+
-+static int write_data(struct eio_i2c_chan *i2c_chan, int data, bool no_ack)
-+{
-+	eio_reg_write(i2c_chan, eio_chan_reg(i2c_chan, I2C_REG_DATA, SMB_REG_HD0),
-+		      data);
-+
-+	return wait_write_done(i2c_chan, no_ack);
-+}
-+
-+static int read_data(struct eio_i2c_chan *i2c_chan, u8 *data)
-+{
-+	unsigned int val = 0, tmp;
-+	int cnt = 0;
-+	ktime_t time_end = ktime_add_us(ktime_get(), I2C_TIMEOUT);
-+	unsigned int stat = eio_chan_reg(i2c_chan, I2C_REG_STAT, SMB_REG_HS);
-+	unsigned int target = eio_chan_reg(i2c_chan, I2C_STAT_RXREADY, SMB_HS_RX_READY);
-+	unsigned int reg = eio_chan_reg(i2c_chan, I2C_REG_DATA, SMB_REG_HD0);
-+
-+	do {
-+		fsleep(cnt++);
-+
-+		if (ktime_after(ktime_get(), time_end)) {
-+			eio_reg_or(i2c_chan, stat, 0);
-+			dev_err(eio_dev(i2c_chan), "read data timeout\n");
-+			return -ETIME;
-+		}
-+
-+		if (eio_reg_read(i2c_chan, stat, &val))
-+			return -EIO;
-+
-+	} while ((val & target) != target);
-+
-+	/* clear status */
-+	eio_reg_write(i2c_chan, stat, val);
-+
-+	/* Must read data after clearing status */
-+	if (eio_reg_read(i2c_chan, reg, &tmp))
-+		return -EIO;
-+	*data = (u8)tmp;
++	/* ms to sec */
++	*val /= 1000;
 +
 +	return 0;
 +}
 +
-+static int set_freq(struct eio_i2c_chan *i2c_chan, int freq)
++static int set_time(struct eio_wdt_dev *eio_wdt, u8 ctrl, u32 time)
 +{
-+	u8 pre1, pre2;
-+	u16 speed;
-+	unsigned int reg1 = eio_chan_reg(i2c_chan, I2C_REG_PRESCALE1, SMB_REG_HPRESCALE1);
-+	unsigned int reg2 = eio_chan_reg(i2c_chan, I2C_REG_PRESCALE2, SMB_REG_HPRESCALE2);
++	/* sec to ms */
++	time *= 1000;
 +
-+	dev_dbg(eio_dev(i2c_chan), "set freq: %dkHz\n", freq);
-+	if (freq > I2C_FREQ_MAX || freq < I2C_FREQ_MIN) {
-+		dev_err(eio_dev(i2c_chan), "Invalid i2c freq: %d\n", freq);
++	return pmc_write(eio_wdt->mfd, ctrl, &time);
++}
++
++static int set_reset_time(struct eio_wdt_dev *eio_wdt, u32 *event_time, u32 *reset_time)
++{
++	/* Calculate event time and reset time */
++	if (eio_wdt->wdd.pretimeout && eio_wdt->wdd.timeout) {
++		if (eio_wdt->wdd.timeout < eio_wdt->wdd.pretimeout)
++			return -EINVAL;
++
++		*reset_time = eio_wdt->wdd.timeout;
++		*event_time = eio_wdt->wdd.timeout - eio_wdt->wdd.pretimeout;
++
++	} else if (eio_wdt->wdd.timeout) {
++		*reset_time = eio_wdt->wdd.timeout;
++		*event_time = eio_wdt->event_type ? eio_wdt->wdd.timeout : 0;
++	}
++
++	if (eio_wdt->event_type && !eio_wdt->wdd.pretimeout && !eio_wdt->wdd.timeout)
 +		return -EINVAL;
++
++	/* Set reset time */
++	return set_time(eio_wdt, REG_RESET_EVENT_TIME, *reset_time);
++}
++
++static int wdt_set_timeout(struct watchdog_device *wdd, unsigned int timeout)
++{
++	int event_time, reset_time;
++	struct eio_wdt_dev *eio_wdt = watchdog_get_drvdata(wdd);
++
++	wdd->timeout = timeout;
++
++	return set_reset_time(eio_wdt, &event_time, &reset_time);
++}
++
++static int wdt_set_pretimeout(struct watchdog_device *wdd, unsigned int pretimeout)
++{
++	int event_time, reset_time;
++	struct eio_wdt_dev *eio_wdt = watchdog_get_drvdata(wdd);
++
++	wdd->pretimeout = pretimeout;
++
++	return set_reset_time(eio_wdt, &event_time, &reset_time);
++}
++
++static int wdt_set_config(struct eio_wdt_dev *eio_wdt)
++{
++	int ret, type;
++	u32 event_time, reset_time;
++
++	if (eio_wdt->event_type > EVENT_PIN)
++		return -EFAULT;
++
++	ret = set_reset_time(eio_wdt, &event_time, &reset_time);
++	if (ret)
++		return ret;
++
++	/* Set every other times */
++	for (type = 1; type < ARRAY_SIZE(type_regs); type++) {
++		ret = set_time(eio_wdt, type_regs[type],
++			       (eio_wdt->event_type == type) ? event_time : 0);
++		if (ret)
++			return ret;
 +	}
 +
-+	speed = (freq <= I2C_THRESHOLD_SCLH) ? I2C_SCLH_LOW : I2C_SCLH_HIGH;
-+
-+	pre1 = (u8)(CHIP_CLK / speed);
-+	pre2 = (u8)((speed / freq) - 1);
-+
-+	if (freq > I2C_THRESHOLD_SCLH)
-+		pre2 |= I2C_SCL_FAST_MODE;
-+
-+	eio_reg_write(i2c_chan, reg1, pre1);
-+	eio_reg_write(i2c_chan, reg2, pre2);
++	dev_dbg(eio_wdt->dev, "Config wdt reset time %u\n", reset_time);
++	dev_dbg(eio_wdt->dev, "Config wdt event time %u\n", event_time);
++	dev_dbg(eio_wdt->dev, "Config wdt event type %s\n",
++		type_strs[eio_wdt->event_type]);
 +
 +	return 0;
 +}
 +
-+static int get_freq(struct eio_i2c_chan *i2c_chan, int *freq)
++static int wdt_get_config(struct eio_wdt_dev *eio_wdt)
 +{
-+	int clk;
-+	unsigned int pre1 = 0, pre2 = 0;
-+	unsigned int reg1 = eio_chan_reg(i2c_chan, I2C_REG_PRESCALE1, SMB_REG_HPRESCALE1);
-+	unsigned int reg2 = eio_chan_reg(i2c_chan, I2C_REG_PRESCALE2, SMB_REG_HPRESCALE2);
++	int ret, type;
++	u32 event_time = 0, reset_time = 0;
 +
-+	if (eio_reg_read(i2c_chan, reg1, &pre1))
-+		return -EIO;
-+	if (eio_reg_read(i2c_chan, reg2, &pre2))
-+		return -EIO;
++	/* Get Reset Time */
++	ret = get_time(eio_wdt, REG_RESET_EVENT_TIME, &reset_time);
++	if (ret)
++		return ret;
 +
-+	clk = (pre2 & I2C_SCL_FAST_MODE) ? I2C_SCLH_HIGH : I2C_SCLH_LOW;
-+	pre2 &= ~I2C_SCL_FAST_MODE;
++	dev_dbg(eio_wdt->dev, "Timeout H/W default timeout: %u secs\n", reset_time);
 +
-+	*freq = clk / ((int)pre2 + 1);
++	/* Get every other times */
++	for (type = 1; type < ARRAY_SIZE(type_regs); type++) {
++		if ((eio_wdt->support & EVENT_BIT(type)) == 0)
++			continue;
++
++		ret = get_time(eio_wdt, type_regs[type], &event_time);
++		if (ret)
++			return ret;
++
++		if (event_time == 0)
++			continue;
++
++		if (reset_time) {
++			if (reset_time < event_time)
++				continue;
++
++			eio_wdt->wdd.timeout    = reset_time;
++			eio_wdt->wdd.pretimeout = reset_time - event_time;
++
++			dev_dbg(eio_wdt->dev,
++				"Pretimeout H/W enabled with event %s of %u secs\n",
++				type_strs[type], eio_wdt->wdd.pretimeout);
++		} else {
++			eio_wdt->wdd.timeout    = event_time;
++			eio_wdt->wdd.pretimeout = 0;
++		}
++
++		eio_wdt->event_type = type;
++
++		dev_dbg(eio_wdt->dev, "Timeout H/W enabled of %u secs\n",
++			eio_wdt->wdd.timeout);
++		return 0;
++	}
++
++	eio_wdt->event_type = EVENT_NONE;
++	eio_wdt->wdd.pretimeout = reset_time ? 0 : WATCHDOG_PRETIMEOUT;
++	eio_wdt->wdd.timeout = reset_time ? reset_time : WATCHDOG_TIMEOUT;
 +
 +	return 0;
 +}
 +
-+static int smb_access(struct eio_i2c_chan *i2c_chan, u8 addr, bool is_read, u8 cmd,
-+		      int size, union i2c_smbus_data *data)
++static int set_ctrl(struct eio_wdt_dev *eio_wdt, u8 ctrl)
 +{
-+	int i, tmp, ret = 0;
-+	unsigned int st1, st2;
-+	unsigned int v0, v1;
-+	int len = 0;
++	return pmc_write(eio_wdt->mfd, REG_CONTROL, &ctrl);
++}
 +
-+	mutex_lock(&i2c_chan->lock);
++static int wdt_start(struct watchdog_device *wdd)
++{
++	struct eio_wdt_dev *eio_wdt = watchdog_get_drvdata(wdd);
++	int ret;
 +
-+	ret = wait_ready(i2c_chan);
++	ret = wdt_set_config(eio_wdt);
 +	if (ret)
-+		goto exit;
++		return ret;
 +
-+	/* Force SMBus mode */
-+	switch_i2c_mode(i2c_chan, false);
-+
-+	addr = eio_enc_7bit_addr(addr) | (is_read ? 1 : 0);
-+	eio_reg_write(i2c_chan, SMB_REG_HADDR, addr);
-+	eio_reg_write(i2c_chan, SMB_REG_HCMD,  cmd);
-+
-+	dev_dbg(eio_dev(i2c_chan), "SMB[%d], addr:0x%02X, cmd:0x%02X size=%d\n",
-+		i2c_chan->id, addr, cmd, size);
-+
-+	switch (size) {
-+	case I2C_SMBUS_QUICK:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_QUICK\n");
-+		break;
-+
-+	case I2C_SMBUS_BYTE:
-+		if (!is_read) {
-+			dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BYTE\n");
-+			eio_reg_write(i2c_chan, SMB_REG_HCMD, cmd);
-+		}
-+		break;
-+
-+	case I2C_SMBUS_BYTE_DATA:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BYTE_DATA\n");
-+		if (!is_read) {
-+			eio_reg_write(i2c_chan, SMB_REG_HD0, data->byte);
-+			dev_dbg(eio_dev(i2c_chan), "write %X\n", data->byte);
-+		}
-+		break;
-+
-+	case I2C_SMBUS_WORD_DATA:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_WORD_DATA\n");
-+		if (!is_read) {
-+			eio_reg_write(i2c_chan, SMB_REG_HD0, data->block[0]);
-+			eio_reg_write(i2c_chan, SMB_REG_HD1, data->block[1]);
-+		}
-+		break;
-+
-+	case I2C_SMBUS_PROC_CALL:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_PROC_CALL\n");
-+		eio_reg_write(i2c_chan, SMB_REG_HD0, data->block[0]);
-+		eio_reg_write(i2c_chan, SMB_REG_HD1, data->block[1]);
-+		break;
-+
-+	case I2C_SMBUS_BLOCK_DATA:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BLOCK_DATA\n");
-+		if (is_read)
-+			break;
-+
-+		if (data->block[0] > I2C_SMBUS_BLOCK_MAX)
-+			return -EPROTO;
-+
-+		/* Program command type */
-+		eio_reg_read(i2c_chan, SMB_REG_HC, (unsigned int *)&tmp);
-+		tmp &= ~(0x07 << SMB_HC_CMD_SHIFT);
-+		tmp |=  (size << SMB_HC_CMD_SHIFT);
-+		eio_reg_write(i2c_chan, SMB_REG_HC, tmp);
-+
-+		/* Force write for payload stage */
-+		eio_reg_write(i2c_chan, SMB_REG_HADDR, addr & ~0x01);
-+
-+		/* Reset internal buffer index pointer */
-+		eio_reg_and(i2c_chan, SMB_REG_HC2, (int)~SMB_HC2_E32B);
-+		eio_reg_or(i2c_chan, SMB_REG_HC2, SMB_HC2_E32B);
-+
-+		/* Write length + data */
-+		eio_reg_write(i2c_chan, SMB_REG_HD0, data->block[0]);
-+		for (i = 1; i <= data->block[0]; i++)
-+			eio_reg_write(i2c_chan, SMB_REG_HBLOCK, data->block[i]);
-+		break;
-+
-+	case I2C_SMBUS_BLOCK_PROC_CALL:
-+		if (data->block[0] > I2C_SMBUS_BLOCK_MAX)
-+			return -EPROTO;
-+
-+		/* Set command type field */
-+		eio_reg_read(i2c_chan, SMB_REG_HC, (unsigned int *)&tmp);
-+		tmp &= ~(0x07 << SMB_HC_CMD_SHIFT);
-+		tmp |=  (size << SMB_HC_CMD_SHIFT);
-+		eio_reg_write(i2c_chan, SMB_REG_HC, tmp);
-+
-+		eio_reg_write(i2c_chan, SMB_REG_HD0, data->block[0]);
-+
-+		/* Reset buffer index */
-+		eio_reg_and(i2c_chan, SMB_REG_HC2, (int)~SMB_HC2_E32B);
-+		eio_reg_or(i2c_chan, SMB_REG_HC2, SMB_HC2_E32B);
-+
-+		for (i = 1; i <= data->block[0]; i++)
-+			eio_reg_write(i2c_chan, SMB_REG_HBLOCK, data->block[i]);
-+		break;
-+
-+	default:
-+		ret = -EINVAL;
-+		goto exit;
++	ret = set_ctrl(eio_wdt, CTRL_START);
++	if (!ret) {
++		eio_wdt->last_time = jiffies;
++		dev_dbg(eio_wdt->dev, "Watchdog started\n");
 +	}
 +
-+	/* Launch transaction */
-+	eio_reg_read(i2c_chan, SMB_REG_HC, (unsigned int *)&tmp);
-+	tmp &= ~(0x07 << SMB_HC_CMD_SHIFT);
-+	tmp |=  (size << SMB_HC_CMD_SHIFT) | SMB_HC_START;
-+	tmp &= ~(SMB_HC_I2C_NACKEN | SMB_HC_KILL | SMB_HC_PEC_EN);
-+	eio_reg_write(i2c_chan, SMB_REG_HC, tmp);
-+
-+	ret = wait_busy(i2c_chan);
-+	if (ret)
-+		goto exit;
-+
-+	eio_reg_read(i2c_chan, SMB_REG_HS,  &st1);
-+	eio_reg_read(i2c_chan, SMB_REG_HS2, &st2);
-+
-+	if (st1 & SMB_HS_FAILED) {
-+		dev_err(eio_dev(i2c_chan), "HS FAILED\n");
-+		ret = -EIO;
-+	} else if (st1 & SMB_HS_ARL_ERR) {
-+		dev_err(eio_dev(i2c_chan), "ARL FAILED\n");
-+		ret = -EIO;
-+	} else if (st2 & SMB_HS2_TO_ERR) {
-+		dev_err(eio_dev(i2c_chan), "timeout\n");
-+		ret = -ETIME;
-+	} else if (st2 & SMB_HS2_NACK_ERR) {
-+		dev_err(eio_dev(i2c_chan), "NACK err\n");
-+		ret = -EIO;
-+	} else if (st2 & SMB_HS2_PEC_ERR) {
-+		dev_err(eio_dev(i2c_chan), "PEC err\n");
-+		ret = -EIO;
-+	}
-+	if (ret)
-+		goto exit;
-+
-+	switch (size) {
-+	case I2C_SMBUS_QUICK:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_QUICK\n");
-+		break;
-+
-+	case I2C_SMBUS_BYTE:
-+	case I2C_SMBUS_BYTE_DATA:
-+		if (is_read) {
-+			unsigned int v;
-+
-+			dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BYTE/I2C_SMBUS_BYTE_DATA\n");
-+			if (eio_reg_read(i2c_chan, SMB_REG_HD0, &v))
-+				return -EIO;
-+			data->block[0] = (u8)v;
-+			dev_dbg(eio_dev(i2c_chan), "read %X\n", data->block[0]);
-+		}
-+		break;
-+
-+	case I2C_SMBUS_WORD_DATA:
-+		if (is_read) {
-+			dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_WORD_DATA\n");
-+			if (eio_reg_read(i2c_chan, SMB_REG_HD0, &v0))
-+				return -EIO;
-+			if (eio_reg_read(i2c_chan, SMB_REG_HD1, &v1))
-+				return -EIO;
-+			data->block[0] = (u8)v0;
-+			data->block[1] = (u8)v1;
-+		}
-+		break;
-+
-+	case I2C_SMBUS_PROC_CALL:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_PROC_CALL\n");
-+		if (eio_reg_read(i2c_chan, SMB_REG_HD0, &v0))
-+			return -EIO;
-+		if (eio_reg_read(i2c_chan, SMB_REG_HD1, &v1))
-+			return -EIO;
-+		data->block[0] = (u8)v0;
-+		data->block[1] = (u8)v1;
-+		break;
-+
-+	case I2C_SMBUS_BLOCK_DATA:
-+		unsigned int tmp;
-+
-+		if (!is_read)
-+			break;
-+
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BLOCK_DATA\n");
-+
-+		if (data->block[0] > I2C_SMBUS_BLOCK_MAX)
-+			return -EPROTO;
-+
-+		eio_reg_read(i2c_chan, SMB_REG_HD0, (unsigned int *)&len);
-+		len = min(len, I2C_SMBUS_BLOCK_MAX);
-+		data->block[0] = len;
-+
-+		for (i = 1; i <= len; i++) {
-+			eio_reg_read(i2c_chan, SMB_REG_HBLOCK, &tmp);
-+			data->block[i] = (u8)tmp;
-+		}
-+		break;
-+	case I2C_SMBUS_BLOCK_PROC_CALL:
-+		break;
-+
-+	default:
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
-+exit:
-+	/* Clear latched status */
-+	eio_reg_write(i2c_chan, SMB_REG_HS,  0xFF);
-+	eio_reg_write(i2c_chan, SMB_REG_HS2, 0xFF);
-+
-+	mutex_unlock(&i2c_chan->lock);
 +	return ret;
 +}
 +
-+static int i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int nmsgs)
++static int wdt_stop(struct watchdog_device *wdd)
 +{
-+	int msg, data;
-+	int addr = 0;
-+	int dummy;
-+	int ret = 0;
-+	struct eio_i2c_chan *i2c_chan = i2c_get_adapdata(adap);
-+
-+	mutex_lock(&i2c_chan->lock);
-+
-+	ret = wait_ready(i2c_chan);
-+	if (ret)
-+		goto exit;
-+
-+	switch_i2c_mode(i2c_chan, true);
-+
-+	dev_dbg(eio_dev(i2c_chan), "Transmit %d I2C messages\n", nmsgs);
-+	for (msg = 0; msg < nmsgs; msg++) {
-+		int is_read = msgs[msg].flags & I2C_M_RD;
-+		bool no_ack = msgs[msg].flags & I2C_M_IGNORE_NAK;
-+
-+		dev_dbg(eio_dev(i2c_chan), "message %d len=%d\n", msg, msgs[msg].len);
-+
-+		if (!msgs[msg].len)
-+			let_stop(i2c_chan);
-+
-+		if (msgs[msg].flags & I2C_M_TEN) {
-+			dev_err(eio_dev(i2c_chan), "10 bits addr not supported!\n");
-+			ret = -EINVAL;
-+			goto exit;
-+
-+		} else {
-+			addr = eio_enc_7bit_addr(msgs[msg].addr);
-+			addr |= is_read;
-+			dev_dbg(eio_dev(i2c_chan), "7-bit addr: %X\n", addr);
-+
-+			ret = write_addr(i2c_chan, addr, no_ack);
-+		}
-+
-+		if (ret)
-+			goto exit;
-+
-+		//if (!msgs[msg].len)
-+		//	goto exit;
-+
-+		if (is_read)
-+			ret = eio_trigger_read(i2c_chan, (u32 *)&dummy);
-+
-+		/* Transmit all messages */
-+		for (data = 0; data < msgs[msg].len; data++) {
-+			if (msgs[msg].flags & I2C_M_RD) {
-+				bool last = (msgs[msg].len == data + 1);
-+
-+				if (last)
-+					let_stop(i2c_chan);
-+
-+				ret = read_data(i2c_chan, &msgs[msg].buf[data]);
-+				dev_dbg(eio_dev(i2c_chan), "I2C read[%d] = %x\n",
-+					data, msgs[msg].buf[data]);
-+
-+				/* Don't stop twice */
-+				if (last && ret == 0)
-+					break;
-+			} else {
-+				ret = write_data(i2c_chan, msgs[msg].buf[data], no_ack);
-+				dev_dbg(eio_dev(i2c_chan), "I2C write[%d] = %x\n",
-+					data, msgs[msg].buf[data]);
-+			}
-+			if (ret)
-+				goto exit;
-+		}
-+	}
-+
-+	if (!ret)
-+		ret = bus_stop(i2c_chan);
-+
-+	if (!ret)
-+		goto exit;
-+
-+exit:
-+	if (ret)
-+		reset_bus(i2c_chan);
-+
-+	i2c_clear(i2c_chan);
-+	clr_inuse(i2c_chan);
-+
-+	mutex_unlock(&i2c_chan->lock);
-+	return ret ? ret : nmsgs;
-+}
-+
-+static int smbus_xfer(struct i2c_adapter *adap, u16 addr,
-+		      u16 flags, char is_read, u8 cmd,
-+		      int size, union i2c_smbus_data *data)
-+{
++	struct eio_wdt_dev *eio_wdt = watchdog_get_drvdata(wdd);
 +	int ret;
-+	struct eio_i2c_chan *i2c_chan = i2c_get_adapdata(adap);
-+	int nmsgs = is_read ? 2 : 1;
-+	u8 buf[I2C_SMBUS_BLOCK_MAX + sizeof(u32)] = { cmd, };
-+	struct i2c_msg msgs[2] = {
-+		{ .addr = addr, .flags = flags & ~I2C_M_RD, .buf = buf + 0 },
-+		{ .addr = addr, .flags = flags |  I2C_M_RD, .buf = buf + 1 },
-+	};
 +
-+	/* Non-I2C channels use the SMB engine, except I2C block variants we emulate */
-+	if (!is_i2c(i2c_chan) && size != I2C_SMBUS_I2C_BLOCK_DATA)
-+		return smb_access(i2c_chan, addr, is_read, cmd, size, data);
++	dev_dbg(eio_wdt->dev, "Watchdog stopped\n");
++	eio_wdt->last_time = 0;
 +
-+	if (data) {
-+		buf[0] = cmd;
-+		/* FIX: preserve other flags; only toggle I2C_M_RD */
-+		msgs[0].flags = flags & ~I2C_M_RD;
-+		msgs[1].flags = flags |  I2C_M_RD;
-+
-+//		msgs[0].flags = is_read ? (flags & ~I2C_M_RD) : (flags & ~I2C_M_RD);
-+		msgs[1].buf   = data->block;
-+	}
-+
-+	switch (size) {
-+	case I2C_SMBUS_QUICK:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_QUICK on I2C\n");
-+		nmsgs = 1;
-+		break;
-+
-+	case I2C_SMBUS_BYTE:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BYTE on I2C\n");
-+		nmsgs = 1;
-+		msgs[0].len   = 1;
-+		msgs[0].buf   = is_read ? data->block : buf;
-+		msgs[0].flags = is_read ? (flags | I2C_M_RD) : (flags & ~I2C_M_RD);
-+		break;
-+
-+	case I2C_SMBUS_BYTE_DATA:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BYTE_DATA on I2C\n");
-+		if (!data)
-+			return -EINVAL;
-+		msgs[0].len = is_read ? 1 : 2;
-+		buf[1]      = data->block[0];
-+		msgs[1].len = 1;
-+		break;
-+
-+	case I2C_SMBUS_WORD_DATA:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_WORD_DATA on I2C\n");
-+		if (!data)
-+			return -EINVAL;
-+		msgs[0].len = is_read ? 1 : 3;
-+		msgs[1].len = 2;
-+		buf[1]      = data->block[0];
-+		buf[2]      = data->block[1];
-+		msgs[1].buf = data->block;
-+		break;
-+
-+	case I2C_SMBUS_I2C_BLOCK_DATA:
-+	case I2C_SMBUS_I2C_BLOCK_BROKEN:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_I2C_BLOCK_(DATA/BROKEN) on I2C len=%d\n",
-+			data->block[0]);
-+		if (!data)
-+			return -EINVAL;
-+		msgs[0].len = is_read ? 1 : data->block[0] + 1;
-+		msgs[1].len = data->block[0];
-+		msgs[1].buf = data->block + 1;
-+		if (msgs[0].len > I2C_SMBUS_BLOCK_MAX ||
-+		    msgs[1].len > I2C_SMBUS_BLOCK_MAX)
-+			return -EINVAL;
-+		if (!is_read)
-+			memcpy(buf + 1, data->block + 1, data->block[0]);
-+		break;
-+
-+	case I2C_SMBUS_PROC_CALL:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_PROC_CALL on I2C\n");
-+		if (!data)
-+			return -EINVAL;
-+		nmsgs = 2;
-+		msgs[0].flags = flags & ~I2C_M_RD;
-+		msgs[0].len   = 3;
-+		buf[1]        = data->block[0];
-+		buf[2]        = data->block[1];
-+		msgs[1].len   = 2;
-+		break;
-+
-+	case I2C_SMBUS_BLOCK_DATA:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BLOCK_DATA on I2C not supported\n");
-+		return -EINVAL;
-+
-+	case I2C_SMBUS_BLOCK_PROC_CALL:
-+		dev_dbg(eio_dev(i2c_chan), "I2C_SMBUS_BLOCK_PROC_CALL on I2C not supported\n");
-+		return -EINVAL;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	ret = i2c_xfer(adap, msgs, nmsgs);
-+	return ret < 0 ? ret : 0;
++	ret = set_ctrl(eio_wdt, CTRL_STOP);
++	return ret;
 +}
 +
-+static int load_i2c(struct device *dev, enum eio_chan_id id,
-+		    struct eio_i2c_chan *i2c_chan)
++static int wdt_ping(struct watchdog_device *wdd)
 +{
-+	u32 base_lo, base_hi, base;
-+	int ldn = LDN_I2C0 + id;
-+	struct eio_i2c_dev *eio_i2c = i2c_chan->parent;
-+	struct regmap *map;
++	struct eio_wdt_dev *eio_wdt = watchdog_get_drvdata(wdd);
++	int ret;
 +
-+	if (!eio_i2c || !eio_i2c->regmap)
-+		return dev_err_probe(dev, -ENODEV, "missing parent/regmap\n");
++	dev_dbg(eio_wdt->dev, "Watchdog ping\n");
 +
-+	map = eio_i2c->regmap;
++	ret = set_ctrl(eio_wdt, CTRL_TRIGGER);
++	if (!ret)
++		eio_wdt->last_time = jiffies;
 +
-+	/* Read channel I/O base via shared PNP window */
-+	mutex_lock(eio_i2c->pnp_mutex);
-+	if (regmap_write(map, REG_PNP_INDEX, REG_EXT_MODE_ENTER) ||
-+	    regmap_write(map, REG_PNP_INDEX, REG_EXT_MODE_ENTER) ||
-+	    regmap_write(map, REG_PNP_INDEX, REG_LDN) ||
-+	    regmap_write(map, REG_PNP_DATA,  ldn) ||
-+	    regmap_write(map, REG_PNP_INDEX, REG_BASE_HI) ||
-+	    regmap_read(map,  REG_PNP_DATA,  &base_hi) ||
-+	    regmap_write(map, REG_PNP_INDEX, REG_BASE_LO) ||
-+	    regmap_read(map,  REG_PNP_DATA,  &base_lo) ||
-+	    regmap_write(map, REG_PNP_INDEX, REG_EXT_MODE_EXIT))
-+		goto exit;
++	return ret;
++}
 +
-+	mutex_unlock(eio_i2c->pnp_mutex);
++static int wdt_support(struct eio_wdt_dev *eio_wdt)
++{
++	u8 support;
 +
-+	base = (base_hi << 8) | base_lo;
-+	if (base == 0xFFFF || base == 0) {
-+		dev_dbg(dev, "i2c[%d] base addr=%#x (not in-use)\n", id, base);
++	if (pmc_read(eio_wdt->mfd, REG_STATUS, &support))
++		return -EIO;
++
++	if (!(support & SUPPORT_AVAILABLE))
 +		return -ENODEV;
-+	}
 +
-+	dev_dbg(dev, "i2c[%d] base addr=%#x\n", id, base);
++	if ((support & SUPPORT_RESET) != SUPPORT_RESET)
++		return -ENODEV;
 +
-+	/* Bind channel (no per-chan dev) */
-+	i2c_chan->base = (u16)base;
-+	i2c_chan->id   = id;
-+
-+	/* Per-channel frequency policy */
-+	switch (id) {
-+	case EIO_I2C0:
-+		i2c_chan->freq_override = i2c0_freq;
-+		break;
-+	case EIO_I2C1:
-+		i2c_chan->freq_override = i2c1_freq;
-+		break;
-+	case EIO_SMB0:
-+		i2c_chan->freq_override = smb0_freq;
-+		break;
-+	case EIO_SMB1:
-+		i2c_chan->freq_override = smb1_freq;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	if (i2c_chan->freq_override != USE_DEFAULT)
-+		set_freq(i2c_chan, i2c_chan->freq_override);
-+
-+	get_freq(i2c_chan, &i2c_chan->freq_override);
++	eio_wdt->support = support;
 +
 +	return 0;
++}
 +
++static int wdt_get_irq_io(struct eio_wdt_dev *eio_wdt)
++{
++	int ret  = 0;
++	int idx  = EIO_PNP_INDEX;
++	int data = EIO_PNP_DATA;
++	struct regmap *map = eio_wdt->iomap;
++
++	mutex_lock(&eio_wdt->core->mutex);
++
++	/* Unlock EC IO port */
++	ret = regmap_write(map, idx, IOREG_UNLOCK);
++	if (ret)
++		goto exit;
++	ret = regmap_write(map, idx, IOREG_UNLOCK);
++	if (ret)
++		goto exit;
++
++	/* Select logical device to PMC */
++	ret = regmap_write(map, idx,  IOREG_LDN);
++	if (ret)
++		goto exit;
++	ret = regmap_write(map, data, IOREG_LDN_PMCIO);
++	if (ret)
++		goto exit;
++
++	/* Get IRQ number */
++	ret = regmap_write(map, idx,  IOREG_IRQ);
++	if (ret)
++		goto exit;
++	ret = regmap_read(map, data, &eio_wdt->irq);
++	if (ret)
++		goto exit;
 +exit:
-+	/* Make sure EXIT runs if access fails */
-+	dev_err(dev, "error read/write I2C[%d] IO port\n", id);
-+	mutex_unlock(eio_i2c->pnp_mutex);
-+	regmap_write(map, REG_PNP_INDEX, REG_EXT_MODE_EXIT);
++	regmap_write(map, idx, IOREG_LOCK);
++	mutex_unlock(&eio_wdt->core->mutex);
++	return ret;
++
++}
++
++static int wdt_get_irq_pmc(struct eio_wdt_dev *eio_wdt)
++{
++	int ret;
++	u32 hwirq;
++
++	ret = pmc_read(eio_wdt->mfd, REG_IRQ_NUMBER, &hwirq);
++	if (ret)
++		return ret;
++
++	eio_wdt->irq = irq_find_mapping(NULL, hwirq);
++	if (eio_wdt->irq > 0)
++		return 0;
++
++	eio_wdt->irq = hwirq;
++	dev_warn(eio_wdt->dev, "Using raw IRQ %u; consider adding IRQ domain support\n", hwirq);
++
++	return 0;
++}
++
++static int wdt_get_irq(struct eio_wdt_dev *eio_wdt)
++{
++	int ret;
++
++	if (!(eio_wdt->support & SUPPORT_IRQ))
++		return -ENODEV;
++
++	if (eio_wdt->irq > 0)
++		return 0;
++
++	ret = wdt_get_irq_pmc(eio_wdt);
++	if (ret) {
++		dev_err(eio_wdt->dev, "Error get irq by pmc\n");
++		return ret;
++	}
++
++	if (eio_wdt->irq > 0)
++		return 0;
++
++	/* Fallback: get IRQ number from EC IO space */
++	ret = wdt_get_irq_io(eio_wdt);
++	if (ret) {
++		dev_err(eio_wdt->dev, "Error get irq by io\n");
++		return ret;
++	}
++
++	if (eio_wdt->irq > 0)
++		return 0;
++
++	dev_err(eio_wdt->dev, "Error getting IRQ\n");
 +	return -EIO;
 +}
 +
-+static u32 functionality(struct i2c_adapter *adap)
++static int wdt_set_irq_io(struct eio_wdt_dev *eio_wdt)
 +{
-+	struct eio_i2c_chan *i2c_chan = i2c_get_adapdata(adap);
++	int ret  = 0;
++	int idx  = EIO_PNP_INDEX;
++	int data = EIO_PNP_DATA;
++	struct regmap *map = eio_wdt->iomap;
 +
-+	return is_i2c(i2c_chan) ? SUPPORTED_I2C : SUPPORTED_SMB;
++	mutex_lock(&eio_wdt->core->mutex);
++
++	/* Unlock EC IO port */
++	ret = regmap_write(map, idx, IOREG_UNLOCK);
++	if (ret)
++		goto unlock;
++	ret = regmap_write(map, idx, IOREG_UNLOCK);
++	if (ret)
++		goto unlock;
++
++	/* Select logical device to PMC */
++	ret = regmap_write(map, idx, IOREG_LDN);
++	if (ret)
++		goto unlock;
++	ret = regmap_write(map, data, IOREG_LDN_PMCIO);
++	if (ret)
++		goto unlock;
++
++	/* Enable WDT */
++	ret = regmap_write(map, idx, IOREG_WDT_STATUS);
++	if (ret)
++		goto unlock;
++	ret = regmap_write(map, data, FLAG_WDT_ENABLED);
++	if (ret)
++		goto unlock;
++
++	/* Set IRQ number */
++	ret = regmap_write(map, idx, IOREG_IRQ);
++	if (ret)
++		goto unlock;
++	ret = regmap_write(map, data, eio_wdt->irq);
++	if (ret)
++		goto unlock;
++unlock:
++	/* Lock back */
++	regmap_write(map, idx, IOREG_LOCK);
++	mutex_unlock(&eio_wdt->core->mutex);
++	return ret;
 +}
 +
-+static const struct i2c_algorithm algo = {
-+	.smbus_xfer	= smbus_xfer,
-+	.master_xfer	= i2c_xfer,
-+	.functionality	= functionality,
-+};
-+
-+static int eio_i2c_probe(struct platform_device *pdev)
++static int wdt_set_irq_pmc(struct eio_wdt_dev *eio_wdt)
 +{
-+	static const char * const names[] = { "i2c0", "i2c1", "smb0", "smb1" };
-+	struct device *dev = &pdev->dev;
-+	struct eio_i2c_dev *eio_i2c;
-+	struct eio_dev *eio_dev = dev_get_drvdata(dev->parent);
-+	int ret = 0;
-+	enum eio_chan_id ch;
++	return pmc_write(eio_wdt->mfd, REG_IRQ_NUMBER, &eio_wdt->irq);
++}
 +
-+	if (!eio_dev) {
-+		dev_err_probe(dev, -ENODEV, "Error contact eio_core\n");
++static int wdt_set_irq(struct eio_wdt_dev *eio_wdt)
++{
++	int ret;
++
++	if (!(eio_wdt->support & SUPPORT_IRQ))
 +		return -ENODEV;
-+	}
 +
-+	eio_i2c = devm_kzalloc(dev, sizeof(*eio_i2c), GFP_KERNEL);
-+	if (!eio_i2c)
-+		return -ENOMEM;
-+
-+	eio_i2c->dev = dev;
-+	eio_i2c->mfd = dev->parent;
-+	eio_i2c->regmap = dev_get_regmap(dev->parent, NULL);
-+	eio_i2c->pnp_mutex = &eio_dev->mutex;
-+	if (!eio_i2c->regmap)
-+		return dev_err_probe(dev, -ENODEV, "parent regmap not found\n");
-+
-+	platform_set_drvdata(pdev, eio_i2c);
-+
-+	for (ch = EIO_I2C0; ch < MAX_I2C_SMB; ch++) {
-+		struct eio_i2c_chan *i2c_chan;
-+
-+		i2c_chan = devm_kzalloc(dev, sizeof(*i2c_chan), GFP_KERNEL);
-+		if (!i2c_chan) {
-+			ret = -ENOMEM;
-+			break;
-+		}
-+
-+		i2c_chan->parent = eio_i2c;
-+		mutex_init(&i2c_chan->lock);
-+
-+		if (load_i2c(dev, ch, i2c_chan)) {
-+			dev_dbg(dev, "No %s%d!\n", (ch < EIO_SMB0) ? "I2C" : "SMBus", ch & 1);
-+			continue;
-+		}
-+
-+		i2c_chan->adap.owner      = THIS_MODULE;
-+		i2c_chan->adap.class      = I2C_CLASS_HWMON;
-+		i2c_chan->adap.algo       = &algo;
-+		i2c_chan->adap.dev.parent = dev;
-+		snprintf(i2c_chan->adap.name, sizeof(i2c_chan->adap.name), "eio-%s",
-+			 names[ch]);
-+
-+		i2c_set_adapdata(&i2c_chan->adap, i2c_chan);
-+
-+		ret = i2c_add_adapter(&i2c_chan->adap);
-+		dev_dbg(dev, "Add %s%d %s. %d\n", (ch < 2) ? "I2C" : "SMBus",
-+			 ch, ret ? "Error" : "Success", ret);
-+		if (ret)
-+			break;
-+
-+		eio_i2c->chan[ch] = i2c_chan;
-+	}
-+
++	ret = wdt_set_irq_io(eio_wdt);
 +	if (ret) {
-+		for (ch = EIO_I2C0; ch < MAX_I2C_SMB; ch++) {
-+			if (eio_i2c->chan[ch]) {
-+				i2c_del_adapter(&eio_i2c->chan[ch]->adap);
-+				eio_i2c->chan[ch] = NULL;
-+			}
-+		}
++		dev_err(eio_wdt->dev, "Error set irq by io\n");
++		return ret;
 +	}
++
++	ret = wdt_set_irq_pmc(eio_wdt);
++	if (ret) {
++		dev_err(eio_wdt->dev, "Error set irq by pmc\n");
++		return ret;
++	}
++
++	return 0;
++}
++
++static int wdt_get_irq_event(struct eio_wdt_dev *eio_wdt)
++{
++	u8 status;
++
++	if (pmc_read(eio_wdt->mfd, REG_EVENT, &status))
++		return 0;
++
++	return status;
++}
++
++static irqreturn_t wdt_isr(int irq, void *arg)
++{
++	struct eio_wdt_dev *eio_wdt = arg;
++	u8 status = wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
++
++	if (!status)
++		return IRQ_NONE;
++
++	return IRQ_WAKE_THREAD;
++}
++
++static irqreturn_t wdt_threaded_isr(int irq, void *arg)
++{
++	struct eio_wdt_dev *eio_wdt = arg;
++	u8 status = wdt_get_irq_event(eio_wdt) & FLAG_TRIGGER_IRQ;
++
++	if (!status)
++		return IRQ_NONE;
++
++	if (eio_wdt->wdd.pretimeout) {
++		watchdog_notify_pretimeout(&eio_wdt->wdd);
++	} else {
++		dev_crit(eio_wdt->dev, "Watchdog expired, rebooting\n");
++		emergency_restart();
++	}
++
++	return IRQ_HANDLED;
++}
++
++static int query_irq(struct eio_wdt_dev *eio_wdt)
++{
++	int ret = 0;
++
++	ret = wdt_get_irq(eio_wdt);
++	if (ret)
++		return ret;
++
++	dev_dbg(eio_wdt->dev, "IRQ = %d\n", eio_wdt->irq);
++
++	return wdt_set_irq(eio_wdt);
++}
++
++static int wdt_init(struct eio_wdt_dev *eio_wdt)
++{
++	int ret;
++
++	ret = wdt_support(eio_wdt);
++	if (ret)
++		return ret;
++
++	ret = wdt_get_config(eio_wdt);
++	if (ret)
++		return ret;
++
++	ret = wdt_get_type(eio_wdt);
++	if (ret)
++		return ret;
++
++	if (eio_wdt->event_type == EVENT_IRQ)
++		ret = query_irq(eio_wdt);
 +
 +	return ret;
 +}
 +
-+static void eio_i2c_remove(struct platform_device *pdev)
-+{
-+	struct eio_i2c_dev *eio_i2c = platform_get_drvdata(pdev);
-+	enum eio_chan_id ch;
-+
-+	for (ch = EIO_I2C0; ch < MAX_I2C_SMB; ch++) {
-+		if (eio_i2c->chan[ch]) {
-+			i2c_del_adapter(&eio_i2c->chan[ch]->adap);
-+			eio_i2c->chan[ch] = NULL;
-+		}
-+	}
-+}
-+
-+static struct platform_driver eio_i2c_driver = {
-+	.probe  = eio_i2c_probe,
-+	.remove = eio_i2c_remove,
-+	.driver = {
-+		.name = "i2c_eio",
-+	},
++static const struct watchdog_ops wdt_ops = {
++	.owner		= THIS_MODULE,
++	.start		= wdt_start,
++	.stop		= wdt_stop,
++	.ping		= wdt_ping,
++	.set_timeout	= wdt_set_timeout,
++	.set_pretimeout = wdt_set_pretimeout,
 +};
 +
-+module_platform_driver(eio_i2c_driver);
++static struct watchdog_info wdinfo = {
++	.identity = KBUILD_MODNAME,
++	.options  = WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING |
++		    WDIOF_PRETIMEOUT | WDIOF_MAGICCLOSE,
++};
++
++static int eio_wdt_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct eio_wdt_dev *eio_wdt;
++	struct watchdog_device *wdd;
++	int ret = 0;
++
++	eio_wdt = devm_kzalloc(dev, sizeof(*eio_wdt), GFP_KERNEL);
++	if (!eio_wdt)
++		return -ENOMEM;
++
++	eio_wdt->dev = dev;
++	eio_wdt->mfd = dev->parent;
++	eio_wdt->iomap = dev_get_regmap(dev->parent, NULL);
++	if (!eio_wdt->iomap)
++		return dev_err_probe(dev, -ENODEV, "parent regmap missing\n");
++
++	eio_wdt->core = dev_get_drvdata(dev->parent);
++	if (!eio_wdt->core)
++		return dev_err_probe(dev, -ENODEV, "eio_core not present\n");
++
++	ret = wdt_init(eio_wdt);
++	if (ret) {
++		dev_err(dev, "wdt_init fail\n");
++		return -EIO;
++	}
++
++	if (eio_wdt->event_type == EVENT_IRQ) {
++		ret = devm_request_threaded_irq(dev, eio_wdt->irq,
++						wdt_isr, wdt_threaded_isr,
++						IRQF_SHARED | IRQF_ONESHOT, pdev->name,
++						eio_wdt);
++		if (ret) {
++			dev_err_probe(dev, ret, "IRQ %u request fail: Disabled.\n",
++				eio_wdt->irq);
++			return ret;
++		}
++	}
++
++	wdd = &eio_wdt->wdd;
++	wdd->info = &wdinfo;
++	wdd->ops = &wdt_ops;
++	wdd->parent = dev;
++	wdd->min_timeout = 1;
++	wdd->max_timeout = 0x7FFF;
++
++	if (ret) {
++		dev_err(dev, "Init timeout fail\n");
++		return ret;
++	}
++
++	watchdog_stop_on_reboot(&eio_wdt->wdd);
++	watchdog_stop_on_unregister(&eio_wdt->wdd);
++
++	watchdog_set_drvdata(&eio_wdt->wdd, eio_wdt);
++	platform_set_drvdata(pdev, eio_wdt);
++
++	ret = devm_watchdog_register_device(dev, &eio_wdt->wdd);
++	if (ret)
++		dev_err(dev, "Cannot register watchdog device (err: %d)\n", ret);
++
++	return ret;
++}
++
++static struct platform_driver eio_wdt_driver = {
++	.probe  = eio_wdt_probe,
++	.driver = {
++		.name = "eio_wdt",
++	},
++};
++module_platform_driver(eio_wdt_driver);
 +
 +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
 +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
-+MODULE_DESCRIPTION("I2C driver for Advantech EIO embedded controller");
++MODULE_DESCRIPTION("Watchdog interface for Advantech EIO embedded controller");
 +MODULE_LICENSE("GPL");
-+MODULE_SOFTDEP("pre: eio_core");
 
 -- 
 2.43.0
