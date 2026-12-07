@@ -1,103 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635520;
-	b=ppRvHdKR/X3jpzmjl1wYPi8K9zI3Dch6gfA+aC1rHuE5NDfjRMstaF6lidxwAArkw/zT
-	 AZk0Gveq2n8wkfoEzHf9kIgoWzPdyfhvslxq6gcGffI3YQc7OBgIBS0xC5tHR5dUBt/UB
-	 WrEG9fFa/pnTU6nxgoia6k6lb3whBxZrYmsc0p48GNz4l0wDoqWP6AkZwoiNmw6DYESfe
-	 AjHAHk7DirtoLth4N1kYDDkfDWLZM0tDeq+M000rrN2XV4Wkk8412enVSd8SSO4SFMryu
-	 G49RDtVtVZOADvB2Cs/SNUIVIAoWOoPBtHvxC66xyWIzMWVaEesWKtFOWDcdBcmor0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635520;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
-	 X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7gj1vwuimHuOYoSBpwe5N0Uqpwq73Elm9KyuSXgYttE=;
-	b=2lOlEJl6zFoVTiA2GTMPGY2+6QhlfQ4wYSjuWQrktFjvw23UkVypT+5bDl/vTNC6HzcK
-	 0UkW/rlcJBVLicFhXV5A/O3yZEafJy15PeVnda+HBDlHf/2e49Nvwg4xNHnarh9Cbzd5L
-	 Df/Rxv+n5VYuH43jrh6mG5A6WVL37WFC0UBr2OOX4V20zLXdxXumtdU7mhnEBE+3kMNRp
-	 cckK6+fveDKcZJ1ddCUrThKjgHLIhAV5Y/m5OUzWCbw1u4pP6KAo8Ezl34lAbj7mbIaSK
-	 DnzpGegnvBijgRiRXdRlWdCoDHbEQqTvhsTP1YRIxeO1uIcNIoCy0a5ES0gRkJhAXFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=E8GC54bn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.56
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013056.outbound.protection.outlook.com [40.93.201.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635956;
+	b=Bop5LiRCC0SveCAFTYuZdgXL5cZmqqVusUpF0iEi8kaZOz/gojVgSedZe3KbelRc914x
+	 zGrxzi/j0x4Ject8QeCWv6jkBAf2EzibRJblAhwnF/rWM9grnLyz6SzuZxnI2SxK1bH0m
+	 SRZD1aoHEJRiShc24y87Eq5wuaRBf6sM980qI4TjqsiZbSNiPcwgPLUspz9leZ2kSNVnP
+	 /uBON0Pfpt1yCA2hzleoEQxQ37o55TMQ0VzSK75t4e3eSMXeTp7uUMUPkAKBMcKw2lFFa
+	 Ltj9q55QwiKqV0Ebgqwd3EoIUzsQB8sHeSH0X382Q/K5qfocLplSgO9D0w3hwCdNGjw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635956;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=mH25J0iSLwjMrbfSHl3dgmc2+Hymu2+20VMSRF38tyg=;
+	b=gqfgxCSDMqV5U9IRibzjCnd3p/616zoCJ+z6CUr629YzPxvsVhQtWi+nD4PgnCeo16v4
+	 aYiyvYS9USyiYV8vzTc6BCdJktX33naAcgw6cYGbtcHpyXgLyElBhxSzcPuFLBZ+ENll6
+	 JN5f2oqJNhrl3nF5PWs/xrSWs2Znk9TwSHL2r6fxoURBAndnXpKxZm9Uy5dXy/xKCXiwd
+	 xqMGoSaLAXRShz+s2xOIX7aRtkB39QOV/6yG8N+kKL8dzzkrk7WB7MScSM4qdmSdUsD/H
+	 lttpbSh+6WEbvnHNdPaZ0ITbDfopuqI9k32HxzV1oSoNsLibDxwXu/ll0VdoHPe5MUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LUMEHfhE;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51292606A31D;
-	Mon,  7 Dec 2026 09:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51292606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E756606A33E;
+	Mon,  7 Dec 2026 09:32:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E756606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=E8GC54bn
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xY+Auv7VagxeMLafZABdj2VVyrWHra7XNfiyMLrMbx2PEdjuMeolQu1qv6v35aYXWlvcZpdO92I2HPzmSnOx/Z7k1x7DAni2ENhSsj2QQpxQTQ4watveP68VnvK3c6L0OqGmnsHX5bU013fq6zqkXUYVaz6RLB+bw9/9I3K2uiEP4nrpMwBzmvLep/ijSvNIry6ipxBkzN078FDv+ZKyATQEFLMnAva5qiZZp0jRRmUzcZglgLhsy0nS+6W/diI3iSm3nISffk6hNt/PiM/RIasIuc94tEewJCQGiueDfqZVvH/aU5YEqCRFgAWZgkBzSbbtKSlcCtWDGzFAWLAt2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7gj1vwuimHuOYoSBpwe5N0Uqpwq73Elm9KyuSXgYttE=;
- b=HOTAnqSDE1jOUTzCE/MdgjlQKfJ70bLGbIIFOPmozx7oy0S6YUWAPQmzhNT0k4KyLX0z62EFtg0jlEFQrSXHZcwPIN/zuAcqb6K1bNK426BJHW8PV9d4eA+GPVaHA3t31tDGBO43iUZTeQPJmcYByiDhDEgG9H4eL6nc2LSGPdkXTMjnVG0+4f8ctXoh9za0m5/goh7JnPlRv4ugliZPg+fCixArLUeaZeeLs64polEOnO8EXH/+IZypjjjIYm1iYB4yCAsIc5+ZHaYgYG5CdxkXI9itwmmoJbEAzy0y9qavkVcYs70PiOV8xNd98R8CKFXjzyZkoLeCssN3haBDAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7gj1vwuimHuOYoSBpwe5N0Uqpwq73Elm9KyuSXgYttE=;
- b=E8GC54bnmXbhVht3BPukoFolgD0gGhhOJ3FD/20LgMLlbSqIfG3V+/h7E+bK7Z0atOp6GLl5E6IW7Mizn/kGIlcbbM/J4lVavXg5Z4VeYkTJ8XgYUy8D5eSjNt8KHkitr5UGH5FXkFE+V71KcqegdnNxR8AJYnAtpfFFV9dIl5U=
-Received: from PH8P222CA0013.NAMP222.PROD.OUTLOOK.COM (2603:10b6:510:2d7::15)
- by SN7PR12MB6862.namprd12.prod.outlook.com (2603:10b6:806:265::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 09:25:15 +0000
-Received: from PH4PEPF0000B60F.namprd21.prod.outlook.com
- (2603:10b6:510:2d7:cafe::e) by PH8P222CA0013.outlook.office365.com
- (2603:10b6:510:2d7::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 09:25:14 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- PH4PEPF0000B60F.mail.protection.outlook.com (10.167.243.90) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.0 via Frontend Transport; Mon, 7 Dec 2026 09:25:14 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 03:25:04 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 03:25:02 -0600
-Received: from xhdvtandra50x.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 03:24:59 -0600
-From: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-Date: Mon, 7 Dec 2026 14:54:51 +0530
-Subject: [PATCH RESEND v2] i2c: xiic: Rework dynamic-mode RX FIFO drain in
- xiic_read_rx
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LUMEHfhE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796635956; x=1828171956;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mH25J0iSLwjMrbfSHl3dgmc2+Hymu2+20VMSRF38tyg=;
+  b=LUMEHfhExczRn2vQMKlNFoHMCrlcFMNGV0pvv+aQ6LV0VFvRWJdNsJ2q
+   b44N/Uv2P0S8p4q/om+0mxHuzgZFbdPySktdVvPJOt2U6/RqNzFEPY8+v
+   LzlYRTd+F86/dTjuiIPkaPFcKgfga+bMYD6SyO9ndpas+euqaDlR/1TmG
+   wfB7oPTUD3zsrodARFhjXIKlehn7HjmtgsjH6cOhB0kU3T286jPpN9kjo
+   0FW4H7JJ5y0V6suFTg0xDwE1Eg3WKhRK3fH9eEGRrdtYHSfgkLX331D2K
+   +oO6P527d4GO9ONnB4e6CZ0aQn5NL6CF3AX7oHsR1VZrx8JK+xwIMAPvW
+   w==;
+X-CSE-ConnectionGUID: 1GlIGfGHSgSMmwEokrg8ew==
+X-CSE-MsgGUID: L9gCPILRT0WxSfVHqRcHPw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5546910"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5546910"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:32:35 -0800
+X-CSE-ConnectionGUID: tSVSo6TmQ163Z4oAMR48zw==
+X-CSE-MsgGUID: gTo01eWYQ4W0OkLgnwdBWQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15235702"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:32:33 -0800
+Date: Mon, 7 Dec 2026 11:32:31 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Javier MV <javiermv@gmail.com>
+Cc: correctmost <cmlists@sent.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
+	vkoul@kernel.org, linux-i2c@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
+ when idma64 is present in initramfs
+Message-ID: <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+References: <20260204123107.GN2275908@black.igk.intel.com>
+ <5ed53c66-69e9-45e1-9b89-e3d555ff412c@app.fastmail.com>
+ <aYNHeqYYa9ixrksM@smile.fi.intel.com>
+ <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
+ <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
+ <20260204153402.GR2275908@black.igk.intel.com>
+ <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
+ <20260205103129.GT2275908@black.igk.intel.com>
+ <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
+ <179648820320.14288.1822100622136732138@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -107,178 +91,154 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-ID: <20261207-xiic-resend-v2-v2-1-322c854dba49@amd.com>
-X-B4-Tracking: v=1; b=H4sIAGJ7FmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNz3YrMzGTdotTi1LwU3TIjXQNDYwPLtFSTpCSTRCWgpoKi1LTMCrC
- B0UpBrsGufi5KsRDx4tKkrNTkEpBpSrW1AFoD0Kp6AAAA
-X-Change-ID: 20261207-xiic-resend-v2-01309fe4bb4a
-To: <shubhrajyoti.datta@amd.com>
-CC: <git@amd.com>, Vasantha Likitha T <vasanthalikitha.tandra@amd.com>, Michal
- Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
-	=?utf-8?q?Richard_R=C3=B6jfors?= <richard.rojfors@pelagicore.com>, Ben Dooks
-	<ben-linux@fluff.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-i2c@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: b4 0.16.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60F:EE_|SN7PR12MB6862:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02645755-b7e5-4af6-6c3d-08df5444003b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261026121527099003|261026140227099003|261021121427099003|261009223327099003|261009221727099003|261009223027099003|261009220027099003|261009221227099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	MwkLTEw+p4QPrQRTZakB3YfVjTKTWB79i8ZtONgt+nQUHGUxyjQytUsw3v7odrlQITGV2cDwlgKTePEZMyv7y2Vays7HpIQGQBuzl56qGpRvui6A5Z4D/sqQ3KQsuSK4qqWjQk9XgG+TjVGjaug2PIlwrII+p98VMEsuUqEQN2ayL2jz4CbUDfasv8T5RyZHBnmeqNxVO/r871G3YzMvZqjJOTUfNFEs8zbX/L2AQyuQ3qtsVpnfoFCyVSLkjs9km5/hjapWPkkaLl/M4koxW5hT1OwadGSMufw+6y/1/s/ROS49/wQbVXyFdtRgfOUs7yhqgeUodCMk1uzzUKHWE0uf3QkMaVPQRHvkr3RtwhJ9wU6c/JntauNVap7MoV0j3grl12n1HTtBaTsh/iuzF+yJzMk2tuoJQpXmoAEJmMfxn1ZQ0EMR0f0M7XfRcByaesRUP/YyqFHAtLS++gO2E+qZ4BkNXcTs7k78FEqFZFPfXjwUbxFDfE0+qxsOhkft80i+aFSyEkJW2/tg5MB9DkD6gIyQZeKhSjL+FVt8MVi20MFIxcRtu/Kyn4dyU49+mZd30XK2q0jW5Y9IqCmi6tOjAbmLCy2lNeTCCg1GmWbOSTjoVGKjJI6k3AWp7mwQ5fqx4yLQNjcPNklaL4ouZpF04JsUTPGxP0v9fr/huLLxwoGlwHv/T9kzeCyy6lQCcNjBK4LdMVQ6zzCigG10gA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223327099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009221227099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	5iftx2R1Jnj0YitN78B1qqBE/HLsxjLjKHGEqgZ74JmrPjhNKrEUgkSN37di60L5EPu5meV6cRwaH6J3fz1qm8ngmz9YPeOO/HNm3/yCs2fTW/Pi+FsJ62qbuSNkJ97v9ckANkq9TGFS+HZWObJKhCxND66H8TPQabh3Vws7XeBq0Zp042UOjYud4dgtWvtQmzeod6VxnhSyy5R7O+68YTMQMKe94LfB+86EAoHsCl8M3T85Fo/JuRQxi/+FaT6fmfoDUXogIjQ7CPVh7a5U5ev9qno/y6PC40YnS6vS4UsPu/dBLYtXohM5IYe5WXDD7Z5N93B7/rCzEjZpFI8ntk/hTVokAmiX9HZyzxFI4zwqQsxiIQkW8zt4j+iG9e58gqo+DqHaVtOhHsgv3tX2OZ5vXDx+TbovtOLHSzBwUV/ITbU2vX0WpsUg2Drk+MJI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:25:14.7492
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02645755-b7e5-4af6-6c3d-08df5444003b
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH4PEPF0000B60F.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6862
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179648820320.14288.1822100622136732138@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
+> Hi,
+> 
+> I hit the same problem on another machine: a Lenovo ThinkBook 14 G4 IAP
+> (type 21DH, Alder Lake-P, FocalTech FTCS0038 touchpad), with the latest
+> BIOS (JFCN51WW), kernel 7.3.7 and mkinitcpio 42. I think I found what
+> drives IRQ 27: the firmware leaves the touchpad's interrupt pad routed
+> straight to IO-APIC line 27, the LPSS I2C controller's line, and that
+> line reads as asserted while the touchpad sits idle. Details below.
 
-Programming the RFD (RX FIFO depth) threshold at runtime causes a
-spurious SCL clock pulse which results in the STOP condition being
-missed.
+Thank you very much! This indeed sounds like a very plausible explanation.
 
-Fix this by programming RFD once, when the receive transfer starts, and
-handling the final-byte sequencing in software: select how many bytes to
-drain from the RX FIFO on each RX_FULL interrupt instead of
-reprogramming RFD after every read.
+> 1. Pad 82 as found at boot
+> 
+> The touchpad's interrupt is GPIO 135 of INTC1055:00, pad 82 (I2C3_SCL).
+> The firmware locks only its TX side ("LOCKED tx"), so the kernel can
+> still reconfigure it. I booted with modprobe.blacklist=i2c_hid_acpi
+> and read /sys/kernel/debug/pinctrl/INTC1055:00/pins before and after
+> "modprobe i2c_hid_acpi":
+> 
+>                            at boot       after i2c_hid_acpi binds
+>   PADCFG0                  0x80100102    0x80800102
+>   GPIROUTIOXAPIC (bit 20)  1             0
+>   RXINV (bit 23)           0             1
+>   PADCFG1                  0x0000301b    0x0000281b
+>   INTSEL                   27            27
+> 
+> So pad 82 is routed directly to IO-APIC line 27 when Linux takes over;
+> I assume the firmware leaves it that way. That is the line of the LPSS
+> I2C controller (00:15.0, shared by idma64.0 and
+> i2c_designware.0). No other PCI device is on that line. The routing is
+> only cleared when i2c_hid_acpi binds: i2c_acpi_get_irq() ->
+> irq_set_irq_type() -> intel_gpio_irq_type(), which clears bit 20 and
+> sets RXINV. The firmware routes two unused pads the same way (84 -> 29,
+> 116 -> 61).
+> 
+> 2. The idle line is what drives the storm
+> 
+> To read the pad while the storm was still going, I booted with
+> "modprobe.blacklist=i2c_hid_acpi noirqdebug", so IRQ 27 was never
+> disabled. It kept firing at ~18,000 interrupts/s. During the storm, pad
+> 82 read PADCFG0 = 0x80100102: still routed to the IO-APIC, RXINV = 0,
+> and GPIORXSTATE (bit 1) = 1. The line was high, i.e. idle for an
+> active-low interrupt: the touchpad was not holding it low. Loading
+> i2c_hid_acpi then stopped the storm at once (the IRQ 27 count froze),
+> and the touchpad got its first interrupt on its own GPIO IRQ.
+> 
+> So an idle touchpad on this pad is enough to keep IRQ 27 asserted. My
+> reading of why: _PRT routes INTA of 00:15.0 straight to GSI 27, so the
+> line is level-triggered, active-low. Going by coreboot's Intel GPIO
+> code, a pad routed to the IO-APIC must send an active-high signal into
+> the ITSS, which inverts it for an active-low line. With RXINV = 0, the
+> idle-high line arrives as asserted. I couldn't read the ITSS polarity
+> registers to confirm that last step (they read as all ones from
+> /dev/mem).
+> 
+> 3. Why it depends on load order
+> 
+> The storm starts when idma64 requests IRQ 27 and unmasks it, and it ends
+> when i2c_hid_acpi binds and clears the routing. Whether the kernel
+> disables the line depends on how long that window is. Before
+> 9140ce47872b, idma64 claimed every interrupt, so the line was never
+> disabled whatever the window.
+> 
+>   - Failing boot (mkinitcpio 42): intel_lpss/idma64 load from the
+>     initramfs at ~1.31 s, pinctrl_tigerlake and i2c_hid_acpi from disk
+>     at ~2.92 s and ~3.00 s. IRQ 27 is disabled at 2.98 s, after ~100,000
+>     interrupts: the routing is cleared ~20 ms too late.
+>   - intel_lpss kept out of the initramfs: everything loads from disk,
+>     ~40 ms apart: ~2,400 interrupts, far below the ~100,000 that make
+>     the kernel disable the line. The touchpad works.
+>   - pinctrl_tigerlake and i2c_hid_acpi added to the initramfs as well:
+>     idma64 probes at 1.321 s and i2c_hid_acpi binds at ~1.326 s. IRQ 27
+>     is never disabled, and the touchpad works and is ready at ~1.5 s.
+>     That's what I run now.
+> 
+> This may also explain correctmost's "Test 2" (i2c-hid modules in the
+> initramfs, touchpad still failing): if the Intel pinctrl driver for that
+> platform wasn't in the initramfs too, I believe i2c_hid_acpi defers its
+> probe until the GPIO controller shows up, and the routing is cleared
+> late anyway.
+> 
+> 4. Possible directions, and questions
+> 
+> I can see a few ways to deal with this, but I don't know this code well
+> enough to judge which one is right:
+> 
+>   - In the Intel pinctrl driver: clear the direct IO-APIC routing of
+>     pads that ACPI declares as GpioInt earlier, e.g. when the GPIO
+>     controller probes, instead of waiting for the consumer driver to
+>     bind. I don't know whether some platforms rely on that routing on
+>     purpose (this firmware also routes two unused pads that way).
 
-RX_FULL is then always raised at the same threshold. When fewer bytes
-remain to be received after the current FIFO contents are accounted for,
-drain only that remaining count and retain the other bytes in the FIFO.
-The retained bytes together with the bytes still arriving restore the
-FIFO occupancy to the fixed threshold. Otherwise, drain the FIFO
-completely.
+But we parse the GpioInt() at the platform device instantiation, I don't
+remember when for this case, but it might be that pin control simply has no
+such information at the probe time.
 
-Fixes: e1d5b6598cdc ("i2c: Add support for Xilinx XPS IIC Bus Interface")
-Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Co-developed-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
-Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
----
-Programming the RFD (RX FIFO depth) threshold at runtime causes a
-spurious SCL clock pulse which results in the STOP condition being
-missed.
+>   - The same, limited by DMI to affected models, if a general change is
+>     too risky.
 
-Fix this by programming RFD once, when the receive transfer starts, and
-handling the final-byte sequencing in software: select how many bytes to
-drain from the RX FIFO on each RX_FULL interrupt instead of
-reprogramming RFD after every read.
+Maybe. But it's already quite a long list of the machines and in some cases
+the IOxAPIC RTE is not #27.
 
-RX_FULL is then always raised at the same threshold. When fewer bytes
-remain to be received after the current FIFO contents are accounted for,
-drain only that remaining count and retain the other bytes in the FIFO.
-The retained bytes together with the bytes still arriving restore the
-FIFO occupancy to the fixed threshold. Otherwise, drain the FIFO
-completely.
----
-Changes in v2:
-- Updated commit message and Fixes tag
-- Removed dead code
-- Reused cached rx_space
-- Improved comment wording
----
-To: Michal Simek <michal.simek@amd.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-To: Richard Röjfors <richard.rojfors@pelagicore.com>
-To: Ben Dooks <ben-linux@fluff.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: git@amd.com
-Signed-off-by: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
----
- drivers/i2c/busses/i2c-xiic.c | 39 +++++++++++++++++++++++++--------------
- 1 file changed, 25 insertions(+), 14 deletions(-)
+>   - Leave the kernel alone and have distributions load the pinctrl
+>     driver and i2c_hid_acpi together with intel_lpss. It works here, but
+>     it depends on timing and on every distro getting it right.
 
-diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic.c
-index ab7916745ad3..28e8dd258f11 100644
---- a/drivers/i2c/busses/i2c-xiic.c
-+++ b/drivers/i2c/busses/i2c-xiic.c
-@@ -602,7 +602,8 @@ static void xiic_smbus_trim_len(struct xiic_i2c *i2c)
- static void xiic_read_rx(struct xiic_i2c *i2c)
- {
- 	u8 bytes_in_fifo, cr = 0, bytes_to_read = 0;
--	u32 bytes_rem = 0;
-+	u32 bytes_rem;
-+	u32 rx_space;
- 	int i;
- 
- 	bytes_in_fifo = xiic_getreg8(i2c, XIIC_RFO_REG_OFFSET) + 1;
-@@ -614,13 +615,32 @@ static void xiic_read_rx(struct xiic_i2c *i2c)
- 			xiic_getreg8(i2c, XIIC_SR_REG_OFFSET),
- 			xiic_getreg8(i2c, XIIC_CR_REG_OFFSET));
- 
--	if (bytes_in_fifo > xiic_rx_space(i2c))
--		bytes_in_fifo = xiic_rx_space(i2c);
-+	rx_space = xiic_rx_space(i2c);
-+
-+	/* Do not read more bytes than are still expected for this message */
-+	if (bytes_in_fifo > rx_space)
-+		bytes_in_fifo = rx_space;
- 
- 	bytes_to_read = bytes_in_fifo;
- 
--	if (!i2c->dynamic) {
--		bytes_rem = xiic_rx_space(i2c) - bytes_in_fifo;
-+	if (i2c->dynamic) {
-+		/*
-+		 * RFD is set by xiic_start_recv() and must not be changed during
-+		 * a transfer, because reprogramming it may generate a spurious
-+		 * SCL pulse and cause the STOP condition to be missed.
-+		 */
-+		bytes_rem = rx_space - bytes_in_fifo;
-+
-+		/*
-+		 * If fewer bytes remain to arrive than are currently in the FIFO,
-+		 * drain only that remaining count. The retained FIFO bytes together
-+		 * with the bytes still arriving restore the FIFO occupancy to the
-+		 * fixed threshold. Otherwise, drain the FIFO completely.
-+		 */
-+		if (bytes_rem && bytes_rem < bytes_in_fifo)
-+			bytes_to_read = bytes_rem;
-+	} else {
-+		bytes_rem = rx_space - bytes_in_fifo;
- 
- 		/* Set msg length if smbus_block_read */
- 		if (i2c->rx_msg->flags & I2C_M_RECV_LEN) {
-@@ -660,15 +680,6 @@ static void xiic_read_rx(struct xiic_i2c *i2c)
- 		i2c->rx_msg->buf[i2c->rx_pos++] =
- 			xiic_getreg8(i2c, XIIC_DRR_REG_OFFSET);
- 	}
--
--	if (i2c->dynamic) {
--		u8 bytes;
--
--		/* Receive remaining bytes if less than fifo depth */
--		bytes = min_t(u8, xiic_rx_space(i2c), IIC_RX_FIFO_DEPTH);
--		bytes--;
--		xiic_setreg8(i2c, XIIC_RFD_REG_OFFSET, bytes);
--	}
- }
- 
- static bool xiic_error_check(struct xiic_i2c *i2c)
+Sounds like a workaround and not a solution.
 
----
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-change-id: 20261207-xiic-resend-v2-01309fe4bb4a
+A missed one:
 
-Best regards,
---  
-Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+ - Push OEM to fix the BIOS (unrealistic, I think)
+
+> If you'd like me to work on any of these, please point me in a
+> direction: I'm happy to write and test a patch, or to try anything you
+> send on this machine.
+> 
+> correctmost: could you check whether your touchpad's pad is routed the
+> same way? With i2c_hid_acpi blacklisted, bit 20 of its PADCFG0 in
+> /sys/kernel/debug/pinctrl/<your GPIO controller>/pins would be set.
+> 
+> Two things I couldn't verify, in case someone knows or can find out:
+> whether the ITSS inverts IRQ 27, which would make the idle line read
+> as asserted, and whether the firmware routes pad 82 to the IO-APIC on
+> purpose.
+
+You can add apic=debug to the kernel command line and check the flags.
+
+> Attached (xz):
+>   - dmesg-fail.txt: failing boot, initcall_debug ignore_loglevel
+>   - pins-during-storm.txt: INTC1055 pins during the storm, as found
+>     at boot
+>   - pins-after-i2c-hid.txt: the same after i2c_hid_acpi binds
+> 
+> I also have initcall_debug logs of a working boot with intel_lpss loaded
+> late, and of the current setup (pinctrl and i2c_hid_acpi in the
+> initramfs), if useful.
+> 
+> Thanks for all the work you already put into this thread.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
