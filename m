@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796649513;
-	b=JSMZ69AWSO9rBDR8aG4EoFPixD2wwSmaYnVMAhRZ8N5/ba8SUHbXMg27gyXamU2/Pqdl
-	 +G5z8ugS4qTEgLkrcfX5fCQ53K/lNsWbuxZK0vUUsGHAmojM0LGDkGGTqaaxCwnRRYDX1
-	 G7ATvwVD67GxTef17vmJkD9wYM0LSE/r151WcWojj4+4z47VwTCY/UTC0PbsVCI4gQEdl
-	 Ug5MSP6zzYO8BgBxHR17R96gNlnp+VpYXKl9Qs0/32auUiyjvl47ALvewxRlD1UYBgLKO
-	 vgXiGNjtaLi7wgt73NekEMAx7kbgUnGZXxqoVSsmw3e4rAnrfg1eyghijZcPg25BL9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649513;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eHtScAw09JTBx7nyWBfKz84wcpU+K7b4U1I6XWghQ/g=;
-	b=uZsGtcqaJtf0BP66kK6fkAfdBTQeU8dQXh7J/5fK3O1ufZnBbUeHoSZzQu/Q5NLiiwAQ
-	 6AC7xTYqkxfASPGyTfBSUbbQoHiBOj7FbKBdVnnwoNtiUN9X5AYrTr834ovaRSZdAykXd
-	 jV6tFGMlbsIXcDHS/75TFwy/mtHZtR41k5W458+fKCaiFVwYNY8ABI57qlbE2zI4CuRPS
-	 WPxrHRgNzOdV53qhztvWHuK4SmOpakCb6LReNWUUaNVY0lXupzo02ublJp+QQ1CorK/Ml
-	 1qkoamVEvwdjF9mqydEwCcTbzaMgIAQU0k0mVCaGfL+sg/8rX4Jyd10rC0S6NgTkF/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FL4pC8Y3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796650404;
+	b=Mw8B+FdPSnA6HQHd/wqcDl8iN/h5XA4FnRI2Xmo58ynyjjff0qvk9sdYl6vHSqH71ZKy
+	 oYH4s7D+7VWaNZYOZV4sk3Ei31KmYf43kdBh848ugKzwwoiBcfs/IHaPR3oaojj71iP0b
+	 M29YGtnvk3IxMmQN4a2wa6bU3RncRIKjakszUdbZ1evBHeDQGHAFUZkFTGNJCigjfDrK3
+	 E7W704r3q2QzqW57wOwh11hDAEfCMmxpV06Wo0f7swUBGiPccZC2swzHCxmETm9vwT5NK
+	 Cg9+ortCL8mNPi4ETgWPVKV3i3aZ6XKP5re2/MLJb9hc0bROIR7ITj5KfYtB6KT9oXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650404;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vqyJjyZu3WnlF9EMeQoUBAzQNIxhWGIRAwDjM7ltIfU=;
+	b=yOJM0MSiGh9XOVkrOEyZiV8gKb5TENDZap4WyQdYUtJfCjhPa+sTxZ1vjLr1NbIMsUiB
+	 oeRvmMD3mmfRebj2ldfqqaxZKZ+/IFUtd+O9z9CEil5urMQCW5SsXRpH24AS9i3d1RfiF
+	 SOqTo8wnYdU3qubB+DYPu+5wIdMhmrcvWZO6X+jveGgTaosaKVAwZNYah02CLMkcm0ORk
+	 JiCOYco+03+UveVJE/G8Y8WlQp2hOpLyoP9HXBAt1SziH3zpHnyizGVBcf/oltzeciMRj
+	 iH/pdFvwQ2tzx3jcF98NqPk8PeQ4/s2I0Q21+PSuViI+ge74CSbQKgvzezz/VGzvyLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj9+7gRa;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A540606A337;
-	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 181C5606A31D;
+	Mon,  7 Dec 2026 13:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FL4pC8Y3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796649512;
-	b=3ihGIYRQNF1/uA4lMrHeY6yte56dVmfT662ts9VJ09xd878mnGMh2lHKYiEqROl0dkZi
-	 KF51r0PEjCcgAkM8pp3+zcdLpLMLLBnq1hKQCUzNUyUbaJLxBM/Q1oCn6u/3zYcjKCgRD
-	 3c7oNi5qQsSajmxsz3tCG5uYJyyFm6rROpswKTSSHX2/Bs8/xRKVN0UcIvVLYlVP2ahho
-	 Q6tX6D1CLBfsQldCWh9lFVDoLHCy/p5DXzpFoseds7IKsX9T1JGeQfbrD7+YgOEE4hJO4
-	 6icNOy1k6UgRgH2XuAcfJEjcH5cqrAzQO34KCoHkVOUB1HcNbla+NqFHPAki86y0BCQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796649512;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eHtScAw09JTBx7nyWBfKz84wcpU+K7b4U1I6XWghQ/g=;
-	b=q5xku/OWthtsqP71Dv8JEFyJVn9QGckl4qcDrlEwKIcFByT8auLe8uPe1As+R3nKlswu
-	 ZQe1LKnwzExWgMMvFV0LkkdaGa0LGtlduwtW1btgyVv6xHAouBZ3BwXn0lYH+biIwftfE
-	 qqgfy3hyonb8ZCE8kZpi2WaczdRnG9W0DYnxSv56fzWQQotKRjzX2Sxeq7Ifm7cbLUhfy
-	 EARoMaSZm95fhfqmgfVefH8r89l0xoKQ8uDDGa15QAXx/Lub5rq7kVjFpbG+hxuv4j81y
-	 OKnK50HL7ofiFqT9aw9x86JQ+XZCTbQ4zdhfUHr6fjYZR9zTUrVcHt5LSi/89X4DhWQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 378FF1F00A07;
-	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj9+7gRa
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EC1DE1F0093B;
+	Mon,  7 Dec 2026 13:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649512;
-	bh=eHtScAw09JTBx7nyWBfKz84wcpU+K7b4U1I6XWghQ/g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FL4pC8Y3p5uAxOs7bNYd/lwc+wPuM7PZGsaWPCA02CTDIt7SSRvC7LiA4fsg4DSwg
-	 qaHVwuD1kOLIrWQGilosyOz2LBF1DXpkzIJnbs0/Zz+dYPeOvQx9LBUoDEd5W8+kiN
-	 Y8Rs+/C7PdlVB4zATAQ1Qk9vFjR8GBPM80zvuGNjq66z4GRwacxIdn81QWOVEgzs0k
-	 mqnDN1Xxh33gf9Db7sndNWMe8mAL37iPwpTS6GdmOPSUWiYNNxV9GTxuBe3aGGeqMm
-	 sKU89bwFdG8uG4UpK7fHkyA3VgwM9H6/l95SpSaCkvHpO3Ng4bi/6wl5rwEM0Qf0Qk
-	 Q4ARWF2Xe54Rg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BBAEF50D31;
-	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
-From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 14:18:31 +0100
-Subject: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
+	s=k20260515; t=1796650403;
+	bh=vqyJjyZu3WnlF9EMeQoUBAzQNIxhWGIRAwDjM7ltIfU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uj9+7gRalM0kDwjjSMlHJySPLFZMtUGD9+LQj3RuEmdIhydy6JYFwhNMbCkOAnjTf
+	 xmF71PuzGUaiV1uyNBM0oFTetZK5peQam+DF2EIkEHrsa2smR65xyBnaqGpdhH8tR+
+	 dPnnaIwSU67zY3RVxzJOroloH4FGXWEVj1Aa7fyqr8kpnEJYoCoQ4Ro1n7Dy1ZvNSS
+	 ovD2unszXNQLOdZCptBDh1ggQvkGf7psZkiKB/OuyuI75lN3srHnDr5kefgxUJlQlX
+	 ZFVQ4Mfe+/Xmljd3wkgFvgXRdk3JFwY9nnZYHegEdKq0Y+5CkVOINOzgtzQaDipzZU
+	 qSedfvSJRA7uQ==
+Date: Mon, 7 Dec 2026 14:33:19 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev, 
+	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <wzllc5swiopdcwgim2p6t3mjewtdtbwrwrcwxv6cgafvdf5aep@ugoo7xrshhu7>
+References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -82,211 +62,46 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com>
-References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
-In-Reply-To: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Robert Ijtsma <robertijtsma@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649510; l=4622;
- i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=4oH3gk84SOBUpzeaeDRVyrMkEe5rQpl20+QQ3MFKxAw=;
- b=LxaGMHpoIvGEBirfHyxAx40dRaudQpw9Fz0fJyQbHRBns/znAcI1tV3fU12lcw3eSJowaa67u
- uCoxUMz+Rc5AE8v1k2lAfjPMb5H81yWRqnD0Xw0P33eFJHWBl6PFqm5
-X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
- pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
-X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
- auth_id=1604
-X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
-Reply-To: robertijtsma@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 
-From: Robert Ijtsma <robertijtsma@gmail.com>
+On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
+> 
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
+> 
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> 
+> Move device_remove_software_node() after platform_device_unregister()
+> so the secondary software node link stays intact until the child
+> driver and any sub-devices have been torn down, while still detaching
+> cell->swnode synchronously before mfd_remove_devices() returns rather
+> than deferring to platform_device_release().
+> 
+> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+> acpi_unbind_one() moves the secondary node attached by this device
+> onto dev->fwnode and clears the shared fn->secondary, so the
+> subsequent device_remove_software_node() drops the reference taken in
+> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+> so device_remove_software_node() clears the secondary node directly.
+> 
+> This change strictly depends on "driver core: swnode: only release
+> owned secondary software nodes"; without it, reordering leaves a
+> shared ACPI primary node with a dangling fn->secondary
+> (use-after-free on rebind).
+> 
+> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+> ---
 
-Add the first two Camera Control Interface (CCI0 and CCI1) I2C
-controllers and their TLMM pin states to sc8180x.dtsi, left disabled by
-default for boards to enable. CCI2 and CCI3 are omitted until their
-register and interrupt assignments can be verified on hardware.
-
-Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
-and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
-OV5693 camera sensors.
-
-Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
----
- arch/arm64/boot/dts/qcom/sc8180x.dtsi | 140 ++++++++++++++++++++++++++++++++++
- 1 file changed, 140 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-index a85e3211958d..56011c3429d6 100644
---- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
-@@ -2417,6 +2417,70 @@ tlmm: pinctrl@3100000 {
- 			#interrupt-cells = <2>;
- 			gpio-ranges = <&tlmm 0 0 191>;
- 			wakeup-parent = <&pdc>;
-+
-+			cci0_0_default: cci0-0-default-state {
-+				/* SDA, SCL */
-+				pins = "gpio17", "gpio18";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-disable;
-+			};
-+
-+			cci0_0_sleep: cci0-0-sleep-state {
-+				/* SDA, SCL */
-+				pins = "gpio17", "gpio18";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-pull-down;
-+			};
-+
-+			cci0_1_default: cci0-1-default-state {
-+				/* SDA, SCL */
-+				pins = "gpio19", "gpio20";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-disable;
-+			};
-+
-+			cci0_1_sleep: cci0-1-sleep-state {
-+				/* SDA, SCL */
-+				pins = "gpio19", "gpio20";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-pull-down;
-+			};
-+
-+			cci1_0_default: cci1-0-default-state {
-+				/* SDA, SCL */
-+				pins = "gpio31", "gpio32";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-disable;
-+			};
-+
-+			cci1_0_sleep: cci1-0-sleep-state {
-+				/* SDA, SCL */
-+				pins = "gpio31", "gpio32";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-pull-down;
-+			};
-+
-+			cci1_1_default: cci1-1-default-state {
-+				/* SDA, SCL */
-+				pins = "gpio33", "gpio34";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-disable;
-+			};
-+
-+			cci1_1_sleep: cci1-1-sleep-state {
-+				/* SDA, SCL */
-+				pins = "gpio33", "gpio34";
-+				function = "cci_i2c";
-+				drive-strength = <2>;
-+				bias-pull-down;
-+			};
- 		};
- 
- 		remoteproc_mpss: remoteproc@4080000 {
-@@ -2957,6 +3021,82 @@ videocc: clock-controller@ab00000 {
- 			#power-domain-cells = <1>;
- 		};
- 
-+		cci0: cci@ac4a000 {
-+			compatible = "qcom,sc8180x-cci", "qcom,msm8996-cci";
-+			reg = <0 0x0ac4a000 0 0x1000>;
-+
-+			interrupts = <GIC_SPI 460 IRQ_TYPE_EDGE_RISING>;
-+			power-domains = <&camcc TITAN_TOP_GDSC>;
-+
-+			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
-+				 <&camcc CAM_CC_CPAS_AHB_CLK>,
-+				 <&camcc CAM_CC_CCI_0_CLK>;
-+			clock-names = "camnoc_axi",
-+				      "cpas_ahb",
-+				      "cci";
-+
-+			pinctrl-0 = <&cci0_0_default &cci0_1_default>;
-+			pinctrl-1 = <&cci0_0_sleep &cci0_1_sleep>;
-+			pinctrl-names = "default", "sleep";
-+
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			status = "disabled";
-+
-+			cci0_i2c0: i2c-bus@0 {
-+				reg = <0>;
-+				clock-frequency = <1000000>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+
-+			cci0_i2c1: i2c-bus@1 {
-+				reg = <1>;
-+				clock-frequency = <1000000>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+		};
-+
-+		cci1: cci@ac4b000 {
-+			compatible = "qcom,sc8180x-cci", "qcom,msm8996-cci";
-+			reg = <0 0x0ac4b000 0 0x1000>;
-+
-+			interrupts = <GIC_SPI 271 IRQ_TYPE_EDGE_RISING>;
-+			power-domains = <&camcc TITAN_TOP_GDSC>;
-+
-+			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
-+				 <&camcc CAM_CC_CPAS_AHB_CLK>,
-+				 <&camcc CAM_CC_CCI_1_CLK>;
-+			clock-names = "camnoc_axi",
-+				      "cpas_ahb",
-+				      "cci";
-+
-+			pinctrl-0 = <&cci1_0_default &cci1_1_default>;
-+			pinctrl-1 = <&cci1_0_sleep &cci1_1_sleep>;
-+			pinctrl-names = "default", "sleep";
-+
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			status = "disabled";
-+
-+			cci1_i2c0: i2c-bus@0 {
-+				reg = <0>;
-+				clock-frequency = <1000000>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+
-+			cci1_i2c1: i2c-bus@1 {
-+				reg = <1>;
-+				clock-frequency = <1000000>;
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+		};
-+
- 		camcc: clock-controller@ad00000 {
- 			compatible = "qcom,sc8180x-camcc";
- 			reg = <0 0x0ad00000 0 0x20000>;
-
--- 
-2.56.1
-
-
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
