@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660205;
-	b=hkMLvJqZo9/FaYowXMkqU8wgWJ3ztjLaMDAWQsWQFyNdMgNF/cP8BfOtknS08BQsRBMh
-	 pKbpsiv8RRcJOaWETgejgJeegjdUBNzAZCCNxOv2KqI1KE3p6PvjkVBIbJ2nK83eeO40C
-	 tzhF7g73Kz1fa9rgkQejPlE30zwISpfCveiv008ZmRo+Ihn3/MGCH3FiCGJK+Nr434W70
-	 ZaK8jXWGNj12VHNGEyn41B7pdzB+opvzNGGMW0HSncSLzX9iyuUs/Aa2YzLwvP4X46i5i
-	 tg1NKRiRZpxe1on846K9TbQsUIuvnwRApxXyCLlq0og/+RgFHKE27xPtxOFr0hOkzdw==
+	t=1796660428;
+	b=1lhoYV5tRDz/vbrjOPQ3hf2Dzv5aW3R2PP3OhaXgHXqKlRZRrRJfLHQT7xE4v+hlcman
+	 v7XsBqo3NjVAbvpgHTl0jptjhuvwcgu1C//k6BLQkwhfIBjY4XV07q3yT4Ddw90j+aGmk
+	 6+EaF+25J034OHi4i8JrSwVPU//ETfvgPEE9uzSfnRV10DuvLBVb+gD+7zeh+i/iWDMFj
+	 D1jfFkxnrjyakd+bmBNSRV8uMSLkFxV55Vo04wK9sb/76CAN9cFZurdlKUOx05eP4v4wf
+	 XaBdi8wgDCDSgM9aOBYqdIzFGL/gpTvzafPJ4fgoGAK5Z5MKmIJTmiU2dwD1YsgmnPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660428;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
-	b=aAb5XhAH24l+Ykwav72icHxG/Wphn7W3Yi8U5h6X8Kr+Fd/eRT/NKIG8nQ/XR0+F9dBb
-	 eduv4qWo/jlrD+TizhPS9LZgAfsKQjWrSRdmAxm7Ub4xCnVRTm0W/shfubsfs9K4hUbrA
-	 3yrhsQNUBAaV2BY8s6ZC359J12//aRUzrQxpGX1qZnJekYgzTmGplftKVcj7m7ED5/Wzx
-	 kHkZiNUulDk2vly8NZo5HXAqWp9j8H7i/ITGisIZB1HaSajHtubS227PjlCAwj3QcI2KL
-	 BTLquyKfCdxgMHHNRBXYPihi6F/MWF/ZSMv3Ev7Zj+L1sgZjBojROtGtLV2PExLtAow==
+	bh=IPGAsqsT0s96t9qobbHARlb9JY+SY2p2sS6v4VjZKXg=;
+	b=S64hIpXg1GpjRh4sv70CAyffDkcuGtkAKIEUz0LlUFbwIB/y7LO2M0Kf5UxHSuWix+dM
+	 lsK6OuCqxEQndJfEAkRv/zGTUt4jVX8la94BgB9NwgXQdnToEBUuFppAOA6YFgxPpHDd6
+	 K24B0rerhAALbFmz6u89x0JJGdTM94Hp4KOXlYxcTamCb9SG3QxvNLHViL1mWCswy6uVz
+	 +F97h0NSdT3eDO5zPaoDYCyBUUJlzJxAbl6/4yBtBTDgajhIVQCBB8rCM4wNO6iRtjv4U
+	 F23iiI9XBVQbRoULEpKLR74iTyp/iuO6+p3r4OcmPEdvsiI0VCkgpMw4RRsQXgWi4Zg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtha7gQD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syoUP+w9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BE9606A339
-	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 16:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BE9606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DA8606A326
+	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 16:20:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DA8606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtha7gQD
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so7344981fa.0
-        for <linux-i2c@vger.kernel.org>; Mon, 07 Dec 2026 08:16:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796660203; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syoUP+w9
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3ae25dcbd81so28945011fa.3
+        for <linux-i2c@vger.kernel.org>; Mon, 07 Dec 2026 08:20:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796660427; cv=none;
         d=google.com; s=arc-20260327;
-        b=rWmYx9Ow92mTX0PDHvV4XN4mXwAzcW9GwPsGnN+NKCX7DyfPASitTzdYJpvQ7wkIIt
-         +XP1808XCeJNOd3fnDEUGARXpp9oZsDGkwRR4Izxx8kCVH/bSG3tirsgUGFYhSNhjMvA
-         L3wfMGabXZ9sJyFR453BDZVJOW+di4Bgdmx82ygxGPM69Qx4TKfcykf2G8nz0Ame2Uk4
-         SF+Io8vhKYbF1MhqmBdnkMFmAjR6miUfKt2VPmOzw5sBoEU/nrpRHHdIDgJyBgRwo4fu
-         piDOlKbfguRLAVgogcHYIq96+Jk8nBfZUAnwM02b3HuWj79W1EjyNkOr+59STHHVjBvr
-         akRQ==
+        b=ps4eNX7wqFAPNNa517ciBEbERYMh6MA4PRbQ6V6VVFsFlEPJtatLs34Y98y64GalFv
+         JK4v29Zuof5gzna9gWBgFfNFy8z6fk2BYjSj40ypMZ7mOZ/mCdEt65Zpqa6Rd7QGaQ6P
+         oSq8HYmGCNmAN9NHpnwNMoSbEWiY/IebRwp9Jvuzn7KCCJgWGarMZ2zEb7RIf3mduwXx
+         1EfC4m0zClFD1tzE63JUKlAp3afAsUyw8qjy1FcltbTR9ZlhdeiaiQ7EoyR9urddmc8y
+         WnF87sujlmyZ2F2y60vN23EBxug8ZeYapdMAhSv/BX45rDEfj52f3axDafkE4cKU52Zk
+         +vIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
-        fh=5OrT+VyiKMeBMeOeejjUcKwxKcJQEj0B2DfdCYN3StU=;
-        b=qMm+380ysD01FGf/yhJh4GKSbhzXKfaS2r2JN1Dgy7msb6AyZE0EENokg9XCxEGBs9
-         2uOzOXwPunbMo5bHPVlv7wPRr8V299hIJaH+AnAal9grWP+bFunPq50Vo05WXvEE1P7a
-         55nxzYgVFQEdrAGlcp1XERwNRFypSBuRNicwgNJNQyER9UP+KGtsxG3/wyWwvqK/UpI4
-         60+COvNX4AtARVzeye9oY6Qs429svKHCyv13hdVvNoXA8IqIiwhTZsp/ttxnX6HNVjH5
-         AjtMYiDmo1SyHy7JSMoCVx+fvNShi+9/mxgqfyBbnJhdh2ggtWwTwxbEL6kM5lHQ39gp
-         NGDQ==;
+        bh=IPGAsqsT0s96t9qobbHARlb9JY+SY2p2sS6v4VjZKXg=;
+        fh=62ixAzYk+KYFsplhxNiDCXJNxVdybmv1XTIiGNOx8uc=;
+        b=DdxGfDOW9KuY5Fu8FTAUwi6vGPH3tzvMSNPCZUx930pWXHIVuWEqmk+mto+XqvPaW5
+         UiDqlIMqplVGUGTQrtjYAz2vO+rKnPK7pqyZWGFZaDNiBqoUHo2EQ0buUj6dLggDjPgb
+         P9U1ykXchTJzc+pt/KmS4y0vjnWIo08W4Tru1kR9o2hlM4ymSClHiC6TXelbd5rq3zPn
+         7XSsg/nltJ36JSDoT5UzFH8inQZ0Lgdg0o/CnGO981kc7XP1vsMYKB3oMmrmbQwWvDC7
+         3bHyxWz6lamaMI8sWDbEGdT73+2Gged3Iev++xIcmCoeKGzDHHXnQV7eKuqu66agX7a+
+         OIFQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796660203; x=1797265003; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796660427; x=1797265227; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
-        b=rtha7gQDajOzjML7750GFHPiDTAKAn31rkVZW7LLEWE+lX1DRQ9lAqbaDaDWKyWj8O
-         tc9ZpKxze7hTPQI/+OjqaGnxQJ6L2xZdK5RhHS7LDPDLf5P2Ul+6bbg3C3OSXoOzb4gY
-         vVKHR9fHOe4c5lRtGfR6WiZ4NVQRhYo1VWoxZgUfod96Cz8MEDvEOEdYtmgpmRkWr4IU
-         m69a5Fp9TfIZS4zx2EahLzul3qEi/jXeEDykaLV7dzm+Z6aT0dBZuc8Y3itLE3m4eRzo
-         4ocG1Enp0D6wNF9Gcp4EGQ6aqzNYuxixVutr8ATkIZihgEYg9AWQUfz7eWekPNmaZIGS
-         qJYg==
+        bh=IPGAsqsT0s96t9qobbHARlb9JY+SY2p2sS6v4VjZKXg=;
+        b=syoUP+w9LxcmNGJwxstv3/vCtQ5mM5UB8XlCURGvvz8Nefq48NiBh5KiKi1Nb0anpI
+         1BuqP4wfHOlPWR90mpxgz8hQ51LY2RaQurvsYkvcYAa9aFUrwJPXmm5VPI2s6ZqtDucg
+         OBCqUXqLpmqlG6XMPEEGSjlqz2WlxAcmy5NB5RAiymciKvT+63Ab+Eux/eHrPqlX4BOo
+         ZPwMkD8o2PZkouzWFfe2GRwMYG7nbzeOef+cQmUuTNeHg5K67+Yg8lf4IZ/W6Oi8S0pg
+         Me6Deimgzk+jfD/i+smNomZvhU56QD2f57rI5yuBWKWPr6whZ6FfWr0U6e/z6NvmyxzE
+         DGbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660203; x=1797265003;
+        d=1e100.net; s=20260707; t=1796660427; x=1797265227;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
-        b=wHzMkXRY5gzVsPeQj3lAi1YpcVoQY1QPlaNRY0UZinLpgjHkaotWG+w35GthBXeh7C
-         z+6nBv1q0NruQWcxqVhj2EagHLzWvPGnlAHA0FlEovAEFSrwep7E7nJmIFsIl8AWpjFc
-         rhGm6q6C3LTWyE1MoChOIGBEbGseC7ysNHp8ufYRnAivYku+KFUlbkMKHMHezUbdNiNg
-         zOwW0UYYvRIInetQwTKG/nCjj86y9Vg2Pu/ABFwK9it5oIH42svSS81F+Hro4Oyd2jjX
-         3IGVQzklWr16TUDOWhp9HI1QIz020+GBll3O6MwTj7JaVa4VQEb6HZhtpO8w04MDQ8CY
-         yAZw==
-X-Forwarded-Encrypted: i=1; AL+hErE6psbeZJHaUxrhc9vvlC3B9NpytBewdfe5Ub3DXUZBJujG9s960TbUXI7N6vc0LTecjd7TcGm3/j4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+vtGwUGuYS5nOqV5qqCltg//3tcWubJbpOFzt2HD1APtmZltC
-	DrAgmMfXG2waQA+9BZbsHGWlfIqUQgERe1mumBTKbsaAL8CqqYfU9M2TxjvJN5SKPF9uVfK2Mn6
-	tFih6pZuF7UAoVv2xcafJKRRdBBoBH+w=
-X-Gm-Gg: AZFdTZcQ3SYgL/pFROykeLgVf5W2TuplfWx19x+kOoY+TaKmyAYDAG4GCs5r0KPL2rZ
-	+aBczrbgraYf8qLDdwRpSq0KXUrJp2HbzWay2E0AkFLDX5WLmwwkDur9UyrjGAaXRFqN2WTUd7a
-	LcN7T+B8ng4oNmdgMS6ftVV+GRaTb995PBnZTbvg8ZrCKKZFSnOZKEQFGQz6p6Fhza18OnSNVdv
-	edpOUT9zh1P7eSngIh2RhXWY5XjsRh6ztSJoASCTrlLJxWja9Io+i00KBRjOJbEigGTlyllhmSs
-	6b7vO/WeqSGTXVTk8hPEnu8KgnRdNYK2gkdVM40E81GgmLyXlkDbOzDzr/OJSLYrTU24FAJQbL5
-	MUOe26KOvyAiuB32TWHkzeAYVYMmz6PgpB5I=
-X-Received: by 2002:a05:6512:3a8d:b0:5c1:4bbc:45cf with SMTP id
- 2adb3069b0e04-5c3861bb0bfmr3301803e87.48.1796660202657; Mon, 07 Dec 2026
- 08:16:42 -0800 (PST)
+        bh=IPGAsqsT0s96t9qobbHARlb9JY+SY2p2sS6v4VjZKXg=;
+        b=a7o6ifJyLuqQXqFYnqjEN5V/m9cfqHskiMthwspK0YrC8hCT0PF1diF7cLHcbava5z
+         WUMHm4bvOvghTvUQCiJIO86v0NxljGZZktrzN5/r+766AalJbadcTb6QP2+TMEnXd9QQ
+         eByxQepOZijRwzCv0c8YLAxghH57TtLiThmv5WOrZzCed6fZuWNZqdNOUdq189XmM43d
+         zmSwqknYdh7KaihHhe8A4BxKpnQC1tArh9jlbO9t18PgNm0Fcij6o7G2ZvBcX5v8EhmF
+         pNU6cm0UlE8Ht4Tz1hP+flqKEKwmXUnXn/EBcf9JiLKGs4tHbPJLNcXoagdAuLM4PcKM
+         sCkw==
+X-Forwarded-Encrypted: i=1; AL+hErFy1Z9aKrhgxs5m348L1fv32TjI+fVorXGUEx3FDmeaK7Qt4G0RK7l9B5HiUR6Eaxl4m2jo3PZVip8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFq3r98HUKJKHWlWcAnZDcSQtRJRbCOVehy0cbpsMNhQzAqzGVj
+	VOj8ua2m9Ermv+mLfbll6LOicTLBjmgKVEy+1ILrWSAkgF1Km07u6AbjsiLG2SZIxef6KkGNvCK
+	NdquNeitdO8Hz3QM7axoUdF53jdH+mpo=
+X-Gm-Gg: AZFdTZcoTHNYzqnld71kbpulMHKgvNF7RB6TnYqHyXS5JtuPSvGncxVK5BSWjMYAxI2
+	3uE8pJWAg3ZRZozzk10nbhmEK14W0rpg8igghpDa1znt1LDuRP/BdEHGo5UtAoPYlCoFxkl9svC
+	AauXATCdk1XDqh7PlExIp/VIpRabPhEY1Bc4mNqoFFqhlPPKa/7Ntpl8+AcqcA7+bkIWrz99JY0
+	Nw21aL0NMdbKU4HfIrRPNzNbPXECUBBYWIhLAtWS6EtkESwgIIGKLlnFlqskW/w7wfzoofhsq4+
+	XvuVzEKyrQ2kJgF+IVgyFr46CJ/4KeOE6MxAAruB2ezkuAdgse/ikv+XEOJjxzIMMxwjgFf4wKB
+	JgPQFlNulBB0NoeabyC8KwZP6v8zxMU2es0s=
+X-Received: by 2002:a05:651c:1994:b0:3ae:6302:e232 with SMTP id
+ 38308e7fff4ca-3b004046949mr23904111fa.1.1796660426626; Mon, 07 Dec 2026
+ 08:20:26 -0800 (PST)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -104,13 +104,13 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
- <20261201165508.39336-5-muchamadcoirulanwar@gmail.com> <axFMTvsIz1CbQJuF@ashevche-desk.local>
-In-Reply-To: <axFMTvsIz1CbQJuF@ashevche-desk.local>
+ <20261201165508.39336-4-muchamadcoirulanwar@gmail.com> <axFKLYzOloxb9FOO@ashevche-desk.local>
+In-Reply-To: <axFKLYzOloxb9FOO@ashevche-desk.local>
 From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Date: Mon, 7 Dec 2026 23:16:30 +0700
-X-Gm-Features: Aa3M54r-G3qvALLhVH8hVYVpV8fCcimwwR3Jyfv97iKtlSFRB9RFhw6ok8Ezv34
-Message-ID: <CAO26r3S2PP1kHS53no18A3vOfBbQ4oVgMUwTqzgDzvi1fUA9uA@mail.gmail.com>
-Subject: Re: [RFC PATCH v8 4/4] iio: position: add Rust driver for ams AS5600
+Date: Mon, 7 Dec 2026 23:20:14 +0700
+X-Gm-Features: Aa3M54p8GlABBGYsQCcylFNNlt_iEkZ7YFapNg3lBzYboS218gUzpiVh_c4hlCI
+Message-ID: <CAO26r3T4n2gEB0o3du4rpD8f=PXQOhU=SQmXEGgMeTRPA_C6uw@mail.gmail.com>
+Subject: Re: [RFC PATCH v8 3/4] rust: add minimal IIO subsystem abstractions
 To: Andy Shevchenko <andriy.shevchenko@intel.com>
 Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
 	Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
@@ -123,75 +123,41 @@ Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
 	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Andy, thanks for the review.
-
-On Thu, 3 Dec 2026 at 18:02, Andy Shevchenko
+On Thu, 3 Dec 2026 at 17:53, Andy Shevchenko
 <andriy.shevchenko@intel.com> wrote:
-> > Suggested-by: Shuai Liu <847807867@qq.com>
-> > Link: https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B70907@qq.com/
-> > Link: https://lore.kernel.org/all/179286358623.55649.5397316745104390556@linux.dev/
+> > --- a/rust/bindings/bindings_helper.h
+> > +++ b/rust/bindings/bindings_helper.h
+> > @@ -64,6 +64,8 @@
+> >  #include <linux/fwctl.h>
+> >  #include <linux/fs.h>
+> >  #include <linux/i2c.h>
 >
-> Again, do not put unreferred Link tags.
-
-Sure, I'll fix how I write Link tags in v9.
-
-
-> > +     tristate "ams AS5600 magnetic rotary position sensor"
+> > +#include <linux/iio/iio.h>
 >
-> Make this line to be the same or very similar to the top comment in the file.
-> (or other way around)
+> > +#include <linux/iio/types.h>
 >
-> > +//! Driver for ams AS5600 12-bit magnetic rotary position sensor.
+> No need, this is separated header, but it's rarely needed standalone. iio.h
+> guarantees that it will provide necessary types.
+
+
+Ack, I'll drop <linux/iio/types.h> from bindings_helper.h in v9.
+
+> >  #include <linux/interrupt.h>
+> >  #include <linux/io-pgtable.h>
+> >  #include <linux/ioport.h>
 >
-> > +    description: "I2C Driver for ams OSRAM AS5600 Magnetic Rotary Position Sensor",
+> I would like somebody to revisit this rather cumbersome list of headers here
+> and try to balance them for not including implied ones (yes, this is more
+> a guesswork, but feel free to Cc Joshua Crofts and me on the discussion mail
+> you can start with this matter).
+
+Noted. Revisiting this carefully would take separate time, as telling
+guaranteed contracts apart from accidental includes looks tricky.
+
+
+> With Best Regards,
+> Andy Shevchenko
 >
-> Same for these.
-
-I'll clean up and align the Kconfig and driver descriptions in
-v9.
-
-
-> > +     depends on IIO=y && I2C=y && RUST
->
-> Huh?!
-
-I followed the `i2c.rs` pattern of gating on `=y`, even though `iio.rs`
-currently has no non-generic methods that trigger `vmlinux` linkage and
-could still work with `=m`.
-
-In v9, I won't force `IIO=y` and will allow modular `IIO` again like in
-v6 (while keeping `I2C=y`, since `i2c.rs` still requires it).
-
-
-> > +     help
-> > +       Support for the ams OSRAM AS5600 12-bit magnetic rotary
-> > +       position sensor. Provides in_angl_raw (0-4095) and
-> > +       in_angl_scale (radians per LSB) via sysfs.
->
-> Unneeded details, what we need is something like top level parameters (12-bit,
-> for example, that's already mentioned). Sysfs and related Linux kernel pieces
-> are usually not being interested to the users here.
-
-Ack, I'll drop the sysfs details and keep the help text focused on the
-top-level sensor parameters in v9.
-
-
-> > +       To compile this driver as a module, choose M here: the
-> > +       module will be called as5600.
->
-> ...
->
-> > +            // Scale factor: radians per LSB = 2*pi / 4096 ~= 0.001533981
-> > +            IioChanInfo::Scale => Ok(IioVal::IntPlusNano(0, 1533981)),
->
-> Please try to provide calculations based on the proper constants,
-> use PI constant (for now open coded) with desired precision and
-> shift it right by log2(2048). I believe you want 9-sign (yes,
-> 9 in the fraction part) PI == 3141592654 (or ...53 if mentioned
-> in the datasheet).
-
-Ack, I'll try using that 9-fractional-digit PI constant (`u32` should be
-sufficient for nano precision) in v9.
 
 Thanks,
 Coirul
