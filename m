@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647159;
-	b=xCzXutlfqwHvedeDpZHLpK2/LCg5uCQt1sO3mfj1OUTpSR6vp5RGP6KQeqct4nhNUCZg
-	 SSjajPu+t6nLBx7u4hyLH8fZgHHN7oU2RIkYzkgqpbpfcRF7GgNw2OmwC6IcR7sGaqimA
-	 7bSdbM9bkqebvAbCDbu4+MlDWFf9yRMafa0LOKqxq3JwMrXLPIPsz8Wmn9XLsQ4nLT2NR
-	 a/QDZFG85eqxu8BD7Imtg9e1ffMVFhVGJoPku7/on/mt3EdbSQV9hbI4wa/mqw868/LAr
-	 N0sFvC2iXN/IgeUBZUAdAECEwF1tKCpKZria0pf8+NbGY1BbCpaz5Hw0Xq1xFzHfNVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647159;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=9DCmqca0bf6Y9VqTHwmJXNW+VQO57jnTJ7FPIbi8O28=;
-	b=pKsXhLBSZz40Wwzwt2m4BQlxUWWOl6FHv+Jp+iGbD83E6xc93mbNhiMBhtSA0bD5Phma
-	 An//jTH/3qAaznPN9FTdiJa6CkPpmOUUpyjfOGd1LJ5hkRARFDpHy0FkxtuqyYxcNDBmF
-	 2Fiv+YZBFlXa8QPSPLaaD8lAKxFa12W6UHh0t2HyQziG9JmGagOZvUOt/QJLCAMepbJfK
-	 hnDFWKCXCO5WiJpOAHANiv3GXhTfvvK04GhCW89yC85g09ZW+hAsZr3RUIXwCoWzJWPvM
-	 oz5whQTEKYH84HFIsK3g4cyv3SpVI6/GLOG0UXh3sDcvQYSyjlZsT4H36Aauz10zqeA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KzJjC2eS;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796649512;
+	b=I6VWMwCgYTicVPbxfO49dW4d6T/4GMBvfxI5NLlarYrOwDtfnxGwSv6lcnlCaJ2sD3Dm
+	 CizKTONhuVKXQr16Ssa927m62G3bvd0wnaGKQ8s78hcFVz65pUppxktTeclyBaM6e/Hc5
+	 4cbLZkxxlEHgLr5/DdNqtkJCOe78jTxBjXmy9wa02YCoQf/2LiMbGMfn/JGH/X0Nz7bTV
+	 eYVxhH//KO92EiVcSu0hujWqqEoxMt91+vLBiy0hTAnYXrp0P/s6Kb/cq06HtS6+MgoDH
+	 ZDD4utI+n0zOpJUoP0WUTZb24gEaYhxDA+tY+Wt1Z0cOX/mXARMj0r9bMeSocY1Ahow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649512;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
+	b=KRMlUEo3Szi1fv5WNdOjxFldDVVz0xq4GhdiYR9Jdxb7YtLx3xD0A5S/vwk4NT3z7a1t
+	 g/4dUfer/tK1eYjLoxyw/yqZR9o2FtaqXTqnKGoxx9yV9EjSLBCW5/+ILsXlSeCsBczhD
+	 xb3TGjgww6Yebff4aeoGi28wUHq6h2EEn8Xa+ooF+I5QL5gkTPuH/SpGi207hGZYfY2hX
+	 PNiyQuyLeZRYooWP5sD/UZxHur8SQYneWarmg6eeGXK1fwEx1Ajn1wjRS7VzzmKiB8cag
+	 VFkcZQK8LYIjOBTiB5o8DkMB6ce/dQvwNaGJz55UyCmLnu2P1XP9psIIF79ndmHN1Vw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyvD21GW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A431606A31D;
-	Mon,  7 Dec 2026 12:39:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A431606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDD3606A31F;
+	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KzJjC2eS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796647158; x=1828183158;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/ENG5EMS7ScU37u+JgjuxahGyYy0bIT78pfVgfgeBvw=;
-  b=KzJjC2eS1ygLtfPmFwql++i/pZ6zi5OrDZ2auYO6TqePwQ2vZT6fthdW
-   OI8pceR1jSY3iws4utQGMRASjr6V8Ba7pijpg3RCNRYckuwS3BX8GjLLu
-   LmK5VVqhR2QpmiL6i2/i7mjKtz4D++5bcuTKXERiGd5DJsLU0ScFBW04E
-   jwPxs0Fab4a7TDJafJYPRuR4vwiY+ajNJlNbsQFlOq+9BUJSxUDD2kb6x
-   d7LTaS7G6SNdjNfrKeok8b6jABKtSOsXK3Yhk46i4sz4VfF1OLQCjb1MO
-   BOwNx7DjoohttG1qOv94ztGCfkP/LffPEW4rwQN9srEkHVy1Upd6wfyZg
-   A==;
-X-CSE-ConnectionGUID: LkXXpbMTQEq6Y837fE6/pg==
-X-CSE-MsgGUID: Zs3K20T/SHafnuJ5aQEJ1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="179323"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="179323"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:39:17 -0800
-X-CSE-ConnectionGUID: 2hFcY1GnQ3aj9n7W3rZUvw==
-X-CSE-MsgGUID: nsIYHkmHQMy06rCa1LZg8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="15217712"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:39:15 -0800
-Date: Mon, 7 Dec 2026 14:39:12 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: chris.brandt@renesas.com, andi.shyti@kernel.org,
-	wsa+renesas@sang-engineering.com, claudiu.beznea.uj@bp.renesas.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org,
-	geert+renesas@glider.be, fabrizio.castro.jz@renesas.com,
-	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] i2c: riic: Wait for bus free after bus recovery
-Message-ID: <axao8LGgawn81VcM@ashevche-desk.local>
-References: <20261207122016.153186-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SyvD21GW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796649512;
+	b=EbW3nh7YZMN539eOV1HFC5tXSB0xxIOOFivAoag+4NDKcb8ZAijObvH4TrZEHA7neOHN
+	 6xMAprT4IALixj3XmhagAsOTY/eyBJPFtzygLFSv1Ir7RT4HiCFghKXN6s6sifLQEORr9
+	 kS2K7cZGOJ9Q+kLdaG75AJRm4QDbnkNXQsvnZF0+KaZYbZzTmb+VbWSsi+vrTSJmbaG3g
+	 PNebAhaPLV8Hn2AtQg8ARYtuHagyE7Rq6ODCDRepA1eeoYc2OtVkYJ2qtkJe5SwIkjKr5
+	 iiPR1rqqDaAaq/1C2zVPAfjwLF8FSZRk8DxAqEqerQr1JRJcp7BcI9tFE3N3zr1TOZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796649512;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
+	b=kvbCwY3IB6LpezyMJzKjSlcMOzPtcdjyj4Tqyn062AJuT1m1KETRP0UWFrJxMBr+fHLy
+	 6vv79nxz0etE35AoIJdybJ/khdJuuRlA9zoV362pPdOUZtsAvxQIG880yH3RBLEW+7PmI
+	 futHr+O4v10JfdGxnYiKRbfXIRTuKL/QiJ7HxdK27bGWHAHfSOQMW0SHpz0M/veGMT3u3
+	 XGiSyLDUWgv5dV4sBd1DXtlEL12NUdF9yawyiBK+4sCQPz4Lh5T5lp4nn6BgRSn1wsjWv
+	 S5HBQ49SzzSYUDcvPp9AAHxJTwfu+2dIS6N4QpL7mDl0ZoiaZjUd/6eGjyrF7e2n4TQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0B7251F0093B;
+	Mon,  7 Dec 2026 13:18:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796649512;
+	bh=mi+M5MuDsSj3mpOTSUJlHRYjr7De0tTih+ee22obJqE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SyvD21GWGWiY8yDCzxC5ORymfLctzXmlWFSL3faMl3kKNovkvhB3Zfak38qQOKFgE
+	 ULeIpybEz07Ca/cwueNyMVLf/tKVV8ksCN7pwip/2Sh1L9BW2wAKOmPp9s9AAMPq4F
+	 j7KYRWNvnwsWReGb5spKpe3hwxdKU7/97Hn2KlWLXW1EzXVfqgsk0jnqQzAvAFK0sT
+	 mEc94Eyq9qC5+IrS6k/h65HwbfMp0ONn38NUBk8jklLXi0324e04NWoE1AODkOtb0x
+	 1UIl4ZyiMNJfh3+PypRJ84rgxY2Hg1uatXlb5G87SEIGI6VKX6poCjMFvGQsHFh3qV
+	 U3O2XDkbo6aQQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E10A50D30;
+	Mon,  7 Dec 2026 13:18:31 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 14:18:30 +0100
+Subject: [PATCH v2 1/2] dt-bindings: i2c: qcom-cci: document
+ qcom,sc8180x-cci
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -82,48 +83,72 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-sc8180x-cci-v2-1-8f9cb9e33cba@gmail.com>
+References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+In-Reply-To: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796649510; l=1386;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=l3Hlfzzreha7d0Mcvg9ajShI4aSX6Nj80Qkq48iAAuk=;
+ b=5x/utVVneuMf2s9JQqtFI+IcUNcOf7H6HlFwzwHqRNprrMB8/g6FB5p91VI3K9/pQRIP0BR+W
+ qec6RA1JJyGAmSV8kJF25yj9zjHeQffptyU9lQt2MltnwcCnSQ/TqII
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 12:20:16PM +0000, Ramesh Shanmugasundaram wrote:
-> riic_bus_barrier() returns as soon as i2c_recover_bus() succeeds, and
-> riic_xfer() then sets ICCR2.ST right away. The recovery ends with a
-> STOP condition, but the controller clears ICCR2.BBSY only after the bus
-> free time has passed since that STOP. The hardware manual says ST must
-> be set only when BBSY is 0, otherwise arbitration may be lost.
-> 
-> This is what happens after a recovery from a slave holding SDA low. ST
-> is set while BBSY is still 1, the controller loses arbitration
-> (ICSR2.AL set), drops the start request and BBSY stays set even though
-> the bus is idle. As the arbitration lost interrupt is not enabled, the
-> transfer just times out with -ETIMEDOUT. Every following transfer sees
-> BBSY set, runs the recovery again and hits the same problem, so the bus
-> stays unusable until the controller is reset.
-> 
-> Move the BBSY poll into a helper, riic_wait_bus_free(), and use it both
-> before the transfer and after a successful recovery. Return -EBUSY if
-> the bus does not become free, as described in
-> Documentation/i2c/fault-codes.rst.
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-...
+Document the Qualcomm SC8180X Camera Control Interface (CCI) v2
+compatible with qcom,msm8996-cci as fallback.
 
-> +		/*
-> +		 * BBSY is still set, so the bus is in use. Report -EBUSY
-> +		 * rather than -ETIMEDOUT, see i2c/fault-codes.rst.
+Like SM6150 and SM8550, camcc-sc8180x wires the internal RCG parents of
+the CPAS AHB and CCI branch clocks in the clock controller driver, so
+the node consumes the three leaf clocks (camnoc_axi, cpas_ahb, and cci).
 
-Thanks, but please refer from / of the source tree
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+ Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-		 * rather than -ETIMEDOUT, see Documentation/i2c/fault-codes.rst.
-
-> +		 */
-
-No need to resend just for this, Andi/Wolfram might tweak this whilst applying.
+diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+index 1e8def25ec0e..f43623895dfa 100644
+--- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
++++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
+@@ -33,6 +33,7 @@ properties:
+               - qcom,qcs8300-cci
+               - qcom,sa8775p-cci
+               - qcom,sc7280-cci
++              - qcom,sc8180x-cci
+               - qcom,sc8280xp-cci
+               - qcom,sdm670-cci
+               - qcom,sdm845-cci
+@@ -257,6 +258,7 @@ allOf:
+           contains:
+             enum:
+               - qcom,sa8775p-cci
++              - qcom,sc8180x-cci
+               - qcom,sm6150-cci
+               - qcom,sm8550-cci
+               - qcom,sm8650-cci
 
 -- 
-With Best Regards,
-Andy Shevchenko
+2.56.1
 
 
