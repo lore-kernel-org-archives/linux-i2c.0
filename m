@@ -1,59 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662354;
-	b=29vwjHXXcPBHSGNcMJf9lOiB+GY8rkSfbNXpl/+NwULJECiHJH6/B/IAp0YxY1y9x8JX
-	 wuNxGS2aGAKCESj1mXBJlKuBUdSOm4y00vZT0QS9VQOBbhdxa3mZ1V0yL568w80yOSaVT
-	 3kiJHoQOd+ZLz2wdsGZz3Rf0t6rRzOofG7myQOoXzSQgpIJilPSJXKeqh5V8dCl0k1AV8
-	 ot6DVb/kaJlwzmcEXj0GM9rQhUMF3d6bbMey/VnPKemjkhoQTLaXzpOd123cY7d9dC4+5
-	 w/u5nPbpg26lu4l3ECX3SBPxl1251R1SvkZvSCMMpUf0VTedd6Udk/mxE+09UNpnWPA==
+	t=1796663600;
+	b=sFPHG0wAu1P7erjxQW7Qvxrrz2tUb6DthIyoBwWI/MrG5TIxWlAnX/wFEZdlocGQ5Wxk
+	 miL6PcMghRNuGJISwcto48GX4dXe1uXKJGXuPlo2aE8kLV9ai9FKPKwj/S1TvffbCBgjA
+	 K6hQ8IMw1EkaFDzbk/6CGYPKardbOTI5JV/XCq6QNZGlyX0APXzy7NF7YrV5dW0kx2KD9
+	 wPvyNl8bNH5dzk74Es1QCmxji2H8uHdSLAPXIN+z3vvVxHvRaIlPAlJ80fAIN2x9tNIgd
+	 AqgGennnP4tF5Gfp9NHRYXuhgExBgUpc96PH24Ofqn7PMi8lb3O2/4qnI5yBz4BsvVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662354;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=OEgtnTM67v2FG/sg3dH8rt4/s9EumA7O1bafGS+C00w=;
-	b=SQR77nOdXaXv8YNRw/TKaMA94mBwrs3KNxzc5EYb33d4/NmE9H08PBxSqqxFjLm5x2E3
-	 BAvM0Mtm3KYC8I1KPuoMbU4jiWEO1Qd9wwF7FEVBrGQ9yq8cGEB7niFVVxkrejQcpwNZH
-	 3CM4LnR7XLE9iV/JlXyRs6o9OLBQuDgUw5PE8DCbEQNYFrugADhsdXP+zFapcD4DOe3Rq
-	 Ufo5945cfHgA5Lk+T4dA8N16sp8jjGKhNuHHjvrtXGMDKEtdKckPFrbZUL7rH8TqVuNPV
-	 3P8msbZ9PfFF4xSVG+L6VjYI1W4FYq1R3AFbYUITP4qhg3XCGnnOpaJtSlRGfZlVwAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
+	b=lB9kVILaDrJYkv0W0pP3xHbNwUGcULh+UFY/JkHKTVQHBtvq4TTBUl6W4OGX5deMjWjl
+	 m5up3LnkS7oXWHbOkGdcfka8iRVXsS8jn+8zQdRLJju9iarYCuP875c4zEcTdJLWaxwlN
+	 Q9/6REHr/kaN4GgKXAaU7UQcGUMxqko9jFlxTFHEImJOJGb9ehyaeF1BPSgLZFABwrecg
+	 tI58NWq78wX1X7DN3ZUgtUnoxMy9+Izzb2EP59jFKL9AI45zdCRC9/K0ZWLgAo+dv/Ek/
+	 ujIMVAnNjiiamy1p2OJHFsm9M1ndkkjxv0fqLVBcJHwlOZ7KUoGjARpxJA6FgF8LJEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sP7ZYiCC;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WYNPH2x/";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF5C60A2626;
-	Mon,  7 Dec 2026 16:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF5C60A2626
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C84606A322
+	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 17:13:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C84606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sP7ZYiCC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 12DB3C08C87;
-	Mon,  7 Dec 2026 16:52:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CC54F60435;
-	Mon,  7 Dec 2026 16:52:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 229B911EA15F1;
-	Mon, 07 Dec 2026 17:52:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796662352; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=OEgtnTM67v2FG/sg3dH8rt4/s9EumA7O1bafGS+C00w=;
-	b=sP7ZYiCCRQj1AFyMBP8Bb7aT06Oif0zNoI7J/fRh+5CZCL7vUNMjIFsCloHdyIpyc+bJnW
-	nN3MvSHrhvgS26Q3KmSOd6zvSaOkljgRhKyevBf53g+fU4XAIpMju/6i6tLjWu4CVenKdd
-	0Uq8Dyrq7jWyYyEsSSyLPvdTeI5xUZPl8WR0stNkhznTnn2HJltI0WdK8RSbfz3dV3RvFC
-	egQNoXwprVNdXkZ3Z6zCfDzzHZfLaWgHf/EnX7vnHsJl0jUkLlSYZH4ASm3s+bViS6Uj+C
-	FEujkMGddgsQLV/HtgwHuCTBuxIfsNWTcuj5uljpnFcqykKGWJQ2OhG0gRNPlg==
-From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 07 Dec 2026 17:52:05 +0100
-Subject: [PATCH v9 08/11] mfd: cgbc: Add virtual I2C bus support
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WYNPH2x/
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso30420005e9.1
+        for <linux-i2c@vger.kernel.org>; Mon, 07 Dec 2026 09:13:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796663598; x=1797268398; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
+        b=WYNPH2x/m8mCgqGvkDOgoiC2HDcvdt8eMJ9yw3zhwQK3hGldsJVRZztZ6FhncAKBrM
+         OjR7N0vb0iwU645L0j+z7BrLgCqgEOBRZRwvIGZIPdarnHrU7Sx5GXzxgsAg0p2bAp3X
+         PL6gYe0JTobLOcjfx3KKsi3H2mqivzFdugw+fdBNYiySq4k6tFRtLgMtvHJLcvXNT66u
+         41qAR0y+dX99Bw9NM4c7hOlfPdCkr0WGorXHmY7BR873BP758Vp434UCZgI01uJgfym+
+         1YXzILDv8iMmJwQuyQMj4BrCeUAw1sRuv1iTAfsTYPPUEXixC8f6Z5dn1nE1RD78d1IP
+         JYtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663598; x=1797268398;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EslYmH7sA91++LLrvZlhq1nCt3p1L1f+riIa7k1Uzgw=;
+        b=0z1mw294xWJ0agqCjz70ZyNUazUCTGoAxdrqzhfD9Z8/aleqKs7yvZ679ItrBk05db
+         G1Qho1l2S/47bw9oltAzVVqd+OfBhj/UjAbwB7n1WeiCRWZRMebvWOHorXejo7Hl3ugd
+         uKvhRt8wFmCfjCKcc0Zyz3lxlZWzmFKV3VeH1UipZaJvwnd1IgEevj2dh6goAqEO7ahA
+         7kvxTfkxcs5+eS4FeTH0MFGVbJ0uvNoJJRjylP4LbuFbnToXYNEZDpQaS49ZT70KF3kG
+         p8Nsq7/xL/mtGNZVvWqNNaFUUjkB4H6a8/mgM5XlP8kkqX4kZVuoQgyHa89WlrLEjRBJ
+         T0Mw==
+X-Forwarded-Encrypted: i=1; AL+hErEd2/xVB2eqEM5OVz5YWgjGTwTZTj0adgLR24wyVhy3H90OPq5W9M9gixbifas3/pgAG4iXhy/61nI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PmJKgIjpBGjd2MxvY36eSTU5ojUDkCz8DeIVIWcRxKQLej6xA
+	uzil50iopdFlZBesQDBhNtYXlU9j+u5qgprYettDI2G58kZZiIBQ6bvFN3gdyONL
+X-Gm-Gg: AZFdTZd96k0IeWc61qAB5bbBPm2Qi8U6b5FWsrPRN0LdLSEN3+xgZMWtkyZFm1UM9jZ
+	/1RWMEpB5lYwqg7dF4xeCjITov11K7jTaMO42DiQOpLxbeLbOYYfTEk5b5edvUo84gdvwZrAPRr
+	sEucl6VscPruCWCvXrKkjCv9fA71uZnhfRiNhcKseVTIKtExBmuVnrBwfAY2fuIC/QK2F0hB1Im
+	xIEmiQuJVsh10QOpd52sy/mD3crUDSA1gdD0Hm2AbbRSHTS7VIdvd9Ib1LVsoIqWT24dOK8APdH
+	daRyB57+sOphNk+zRSdput59SIaaD0W8BkpF5tMHvnpaf3OEj9ZFGvHWE6yOMtEnK9PewY1EPCd
+	tkS3tu3BplQnBMXUi+9wNMgSjKfOGnf3Y+0C5dmmCSG1YW+KvxlUVenONYfG357OXYu33lrzArm
+	270EIq7P81yuZoe7LIwIcmQjt/BmleOuE2hfHWfXe2TBvNPWT6kTB8yjJTBYISEwC83TOe1mfes
+	mcH8VEQcNxtycDO9qVW71vxk5ML5E2CDihNxlb3VnWdkXQsTlYuhWWgKrKUTSDfrbPTkSYoxGIe
+	ppa3eYJ1JmDEDpsOq4Y11bx1xpnpCGHDbcM=
+X-Received: by 2002:a05:600c:8b13:b0:4bb:68b9:f615 with SMTP id 5b1f17b1804b1-4bbeb8c9438mr235120675e9.17.1796663598117;
+        Mon, 07 Dec 2026 09:13:18 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174c08b17sm25048756f8f.54.2026.12.07.09.13.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:13:17 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Frank Li <Frank.Li@oss.nxp.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Yao Yuan <yao.yuan@freescale.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH v2 2/3] i2c: imx: unmap the DMA buffer when a transfer is terminated
+Date: Mon,  7 Dec 2026 18:13:16 +0100
+Message-ID: <20261207171316.3607343-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <axbfBYgaTqIhRzrX@SMW015318>
+References: 
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -63,58 +110,17 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-8-4fa27a0815d3@bootlin.com>
-References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
-In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
-To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
- "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Internally the Board Controller has a virtual I2C bus with some virtual
-storage devices (EEPROM and RAM). So add a new I2C cell for this I2C
-virtual bus.
+Frank Li <Frank.Li@oss.nxp.com> writes:
 
-Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
----
- drivers/mfd/cgbc-core.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> Actaully, your patch have two part, first part add helper i2c_imx_dma_wait()
+> to avoid duplicate code.
+>
+> the second part to move dma_unmap_single() to these helper funcition.
+>
+> Please use two patch to do that
 
-diff --git a/drivers/mfd/cgbc-core.c b/drivers/mfd/cgbc-core.c
-index 1b45a1e41b03..ad2207aef697 100644
---- a/drivers/mfd/cgbc-core.c
-+++ b/drivers/mfd/cgbc-core.c
-@@ -65,6 +65,12 @@ static const struct cgbc_i2c_platform_data cgbc_i2c_ddc0_pdata = {
- 	.cgbc_bus_id = 4,
- };
- 
-+static const struct cgbc_i2c_platform_data cgbc_i2c_i2cv_pdata = {
-+	.name  = "cgbc-i2cv",
-+	.cgbc_bus_id = 3,
-+	.fixed_freq = true,
-+};
-+
- static const struct mfd_cell cgbc_devs[] = {
- 	MFD_CELL_NAME("cgbc-backlight"),
- 	MFD_CELL_NAME("cgbc-gpio"),
-@@ -79,6 +85,11 @@ static const struct mfd_cell cgbc_devs[] = {
- 		.platform_data = &cgbc_i2c_ddc0_pdata,
- 		.pdata_size = sizeof(cgbc_i2c_ddc0_pdata),
- 	},
-+	{
-+		.name = "cgbc-i2c",
-+		.platform_data = &cgbc_i2c_i2cv_pdata,
-+		.pdata_size = sizeof(cgbc_i2c_i2cv_pdata),
-+	},
- 	MFD_CELL_NAME("cgbc-wdt"),
- };
- 
+Will do in v3.
 
--- 
-2.53.0
-
+Mehmet
