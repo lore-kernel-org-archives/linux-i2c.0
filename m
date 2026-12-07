@@ -1,87 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646664;
-	b=KVsCWMyHbeAwJcfXz+ljh0kYEYhrXX0QU6glRpk4/sg/oWor6GnsjwaetEqp/S2dHYe7
-	 6bdfcGBuPqRuDKCQNOVIRboNWTalKGArojj/u4249FTp/1hxUV7SEg/Z85eQ/WbT8myhF
-	 vrq6axM/23O4x5bdX7U4qe0wUWPg/cj1Ixf+HMeA8boHO5ExuJqqA5V6jKLYr825LUEZm
-	 5DcPtnX7TmMvhNg1BrRDf4WgBFfHkGyD+yg0y7blYUngSybysQiZ/9Sm0DNwpmWvIcvZG
-	 VFoNFwmGG5ed7/gYqYc7jXjgK+br/UFcWrGb8ZjvF50kFgNnNGJrxi43n5pLzZEEKAw==
+	t=1796647159;
+	b=xCzXutlfqwHvedeDpZHLpK2/LCg5uCQt1sO3mfj1OUTpSR6vp5RGP6KQeqct4nhNUCZg
+	 SSjajPu+t6nLBx7u4hyLH8fZgHHN7oU2RIkYzkgqpbpfcRF7GgNw2OmwC6IcR7sGaqimA
+	 7bSdbM9bkqebvAbCDbu4+MlDWFf9yRMafa0LOKqxq3JwMrXLPIPsz8Wmn9XLsQ4nLT2NR
+	 a/QDZFG85eqxu8BD7Imtg9e1ffMVFhVGJoPku7/on/mt3EdbSQV9hbI4wa/mqw868/LAr
+	 N0sFvC2iXN/IgeUBZUAdAECEwF1tKCpKZria0pf8+NbGY1BbCpaz5Hw0Xq1xFzHfNVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cZgWzkKfzYTS/VE6TSNrQcO+Ai5N/w9w7gbZfOmEFlM=;
-	b=oFVHowZpZD7h8CabkXPX+kcznXOPRmC0XY1WRpCMO9bIG+H+epfhoWjQvpiwAuJrKIys
-	 fY/NWrxqcjzeep32UAyfaCMNSlIgm1iOZsvROlrYk2XKpg6st5dFRiH8t3f3hH0FQexbV
-	 phuQ+i1mrX+HdPnF8efbbteXA9gEztDqIk90ZHH7XXvGpSo76rN3ujWbItfP6CPlfvKXJ
-	 y5CS85QNE2kuYSczotjAGYvxUTuTeJnfFcB+BTMi2hhtuQ+pPBDW+voHZrlbaJ/JVzbNA
-	 Y6rjxxdU8rqYOWJWkfG724PHH7tis7u0bvKLeuyk7ePTKuynqQPJ6+2cY0WtDNyj0sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647159;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=9DCmqca0bf6Y9VqTHwmJXNW+VQO57jnTJ7FPIbi8O28=;
+	b=pKsXhLBSZz40Wwzwt2m4BQlxUWWOl6FHv+Jp+iGbD83E6xc93mbNhiMBhtSA0bD5Phma
+	 An//jTH/3qAaznPN9FTdiJa6CkPpmOUUpyjfOGd1LJ5hkRARFDpHy0FkxtuqyYxcNDBmF
+	 2Fiv+YZBFlXa8QPSPLaaD8lAKxFa12W6UHh0t2HyQziG9JmGagOZvUOt/QJLCAMepbJfK
+	 hnDFWKCXCO5WiJpOAHANiv3GXhTfvvK04GhCW89yC85g09ZW+hAsZr3RUIXwCoWzJWPvM
+	 oz5whQTEKYH84HFIsK3g4cyv3SpVI6/GLOG0UXh3sDcvQYSyjlZsT4H36Aauz10zqeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fKdCpEKz;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KzJjC2eS;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A59606A686
-	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 12:31:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A59606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A431606A31D;
+	Mon,  7 Dec 2026 12:39:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A431606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fKdCpEKz
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c39f4c0791so68370e87.1
-        for <linux-i2c@vger.kernel.org>; Mon, 07 Dec 2026 04:31:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796646662; x=1797251462; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cZgWzkKfzYTS/VE6TSNrQcO+Ai5N/w9w7gbZfOmEFlM=;
-        b=fKdCpEKz5cgzWATDX5trlZeAAly7opdN83XXHwOEoMpZ5W00F5jwWnzx1nBv6elblI
-         qpnyTqW+H/SBl3jRo7meAz9hnzFyJe8sCtUJNTinAHC2+3TuAxcrwPhszmxRD9MHZffP
-         wloMEDu6zS7Qi5AoqGWeQG8pBhXfK31KM+WHbPJqQ30Y1JeiAQaF6LkD2d7hHCX6O2YS
-         RIbr8Afy3Kg67gHI56VobIw1SOsUoxQNG/iQfUk5NXY/sRU2AlwV83znI/by8Qm98BCV
-         le/Aw5LSXknScbUR8I+p1GqKhL3TjUe93ulYYI//i6MKuZoDpwyw3QJTO33xfbQHvL6+
-         XJ/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796646662; x=1797251462;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cZgWzkKfzYTS/VE6TSNrQcO+Ai5N/w9w7gbZfOmEFlM=;
-        b=NKyAr9BQBrq0bbLrMbyqhAqX6RupjWLj1hp/JtdzFtGeaMM0AOV4+G/8uPxKK/Fbpv
-         iQ5UKRGk/ysnEuE6Uvjg/gCJjSsHtohl0Ar9CvHrQRXiWnZK3xnRDSi2IefRBTUQmflp
-         naJv2autqe3F08oFYiOJmBZ4KrJoJ3ixSWiwGKZOSP9QcP71iv/GnNBzKOpE8/durUWa
-         0c8Vi+28JyW7NJPAUF7P+dO3UDowq3Sthe6DFKoXyUSJR60KrweXhdGGFjHFLMwwMR98
-         MQE9DenZBJPiddimiEr+9/dJ6Ps3CTdNmQHBvqrK0oaPK8WSNKC5uG/JaOzwXT3WTEII
-         G5aw==
-X-Forwarded-Encrypted: i=1; AL+hErHpDZO0o031wWfvocI2cVsTBS3c2qNKHdMl8FtgQmpcMyRhLDefklw68K0Q5wbMqovjMMUE03Gn0bQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjOqigJWTt+y196QkjBifSQN6EVVDobIeGkssgyWLQoDAyIl2c
-	ewt+ffuJ6mhrkULvyNKCiASiRH4g5mO+W6w2b+nQvonDmoJO6nI9He4Or9bF2lJTpXk=
-X-Gm-Gg: AZFdTZe7YOhaGqX7x/+5eNoNGVOzvZnt3fOuSc6YovZCwJEQN/YlJaX9E79Q5IPaDvO
-	XJmnEAVIeZtvULhdrOrdpY/sTe4WmfSn4SQ4jisslptMCw6/HMiluUf1xWRSCqaKT3hzbixZjmY
-	UdMwneAZxwILqwdQHT9Dx3O2ueTizIAtjU8oAmUHNXaB8v6ATow+E+eg4xipo2iBUtNHSVzwA+4
-	oGnnxlmQRINB8cUIDu5Dl7hdnQArv4no5Y2+y04uXFnCV1eaxoTOaCSP36g+w6xqsNpaeHYTWF7
-	aTL61mYnCNq8Fe7qeAAs8naS0NrOIr49iIBssHXmJFzPb0nAiEYpJgBCKHd6tZhumKaBbqnKJvw
-	RHSz4/xOYagChe3PVIViJyqkeUIu41iwAoF6VCJhhdYF5JgOcU7MEJyHRVpZV7auMuxO+WD6ZQa
-	aVsjkbIMj5c5GOnpd9zizfzxoMZrMKjGf5X1XLpG+GREM/hvxCu7KfAida2y8nmfep81L9YyN/q
-	KifaJ43+2oCuLPSJDRIAJb18WbvujRFDB7nvCGAEvmSY/QqEKIpPZMU6FjiRKyNaiZtn7tT7YUh
-	EjWBOiAOORG5XgMF2TLu/j5vIKEijeVpk7l8LkzYNBDEbLECS9+m9CahRMWN6oB/mZLhxnNs5PU
-	p5XFwAw==
-X-Received: by 2002:a05:6512:440b:b0:5c3:99ad:64cf with SMTP id 2adb3069b0e04-5c399ad678amr1032905e87.6.1796646662023;
-        Mon, 07 Dec 2026 04:31:02 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3a58fa29fsm214792e87.29.2026.12.07.04.31.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 04:31:00 -0800 (PST)
-Message-ID: <76185278-a5f4-4914-9717-1f0a2f6fc61a@linaro.org>
-Date: Mon, 7 Dec 2026 14:31:00 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KzJjC2eS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796647158; x=1828183158;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/ENG5EMS7ScU37u+JgjuxahGyYy0bIT78pfVgfgeBvw=;
+  b=KzJjC2eS1ygLtfPmFwql++i/pZ6zi5OrDZ2auYO6TqePwQ2vZT6fthdW
+   OI8pceR1jSY3iws4utQGMRASjr6V8Ba7pijpg3RCNRYckuwS3BX8GjLLu
+   LmK5VVqhR2QpmiL6i2/i7mjKtz4D++5bcuTKXERiGd5DJsLU0ScFBW04E
+   jwPxs0Fab4a7TDJafJYPRuR4vwiY+ajNJlNbsQFlOq+9BUJSxUDD2kb6x
+   d7LTaS7G6SNdjNfrKeok8b6jABKtSOsXK3Yhk46i4sz4VfF1OLQCjb1MO
+   BOwNx7DjoohttG1qOv94ztGCfkP/LffPEW4rwQN9srEkHVy1Upd6wfyZg
+   A==;
+X-CSE-ConnectionGUID: LkXXpbMTQEq6Y837fE6/pg==
+X-CSE-MsgGUID: Zs3K20T/SHafnuJ5aQEJ1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="179323"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="179323"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:39:17 -0800
+X-CSE-ConnectionGUID: 2hFcY1GnQ3aj9n7W3rZUvw==
+X-CSE-MsgGUID: nsIYHkmHQMy06rCa1LZg8Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15217712"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:39:15 -0800
+Date: Mon, 7 Dec 2026 14:39:12 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+Cc: chris.brandt@renesas.com, andi.shyti@kernel.org,
+	wsa+renesas@sang-engineering.com, claudiu.beznea.uj@bp.renesas.com,
+	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org,
+	geert+renesas@glider.be, fabrizio.castro.jz@renesas.com,
+	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] i2c: riic: Wait for bus free after bus recovery
+Message-ID: <axao8LGgawn81VcM@ashevche-desk.local>
+References: <20261207122016.153186-1-ramesh.shanmugasundaram.vt@renesas.com>
+ <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -91,39 +82,48 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] dt-bindings: i2c: qcom-cci: document qcom,sc8180x-cci
-To: robertijtsma@gmail.com, Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261207-sc8180x-cci-v1-0-ecab520a9597@gmail.com>
- <20261207-sc8180x-cci-v1-1-ecab520a9597@gmail.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261207-sc8180x-cci-v1-1-ecab520a9597@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/7/26 09:50, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
+On Mon, Dec 07, 2026 at 12:20:16PM +0000, Ramesh Shanmugasundaram wrote:
+> riic_bus_barrier() returns as soon as i2c_recover_bus() succeeds, and
+> riic_xfer() then sets ICCR2.ST right away. The recovery ends with a
+> STOP condition, but the controller clears ICCR2.BBSY only after the bus
+> free time has passed since that STOP. The hardware manual says ST must
+> be set only when BBSY is 0, otherwise arbitration may be lost.
 > 
-> Document the Qualcomm SC8180X Camera Control Interface (CCI) v2
-> compatible with qcom,msm8996-cci as fallback.
+> This is what happens after a recovery from a slave holding SDA low. ST
+> is set while BBSY is still 1, the controller loses arbitration
+> (ICSR2.AL set), drops the start request and BBSY stays set even though
+> the bus is idle. As the arbitration lost interrupt is not enabled, the
+> transfer just times out with -ETIMEDOUT. Every following transfer sees
+> BBSY set, runs the recovery again and hits the same problem, so the bus
+> stays unusable until the controller is reset.
 > 
-> Like SM6150 and SM8550, camcc-sc8180x wires the internal RCG parents of
-> the CPAS AHB and CCI branch clocks in the clock controller driver, so
-> the node consumes the three leaf clocks (camnoc_axi, cpas_ahb, and cci).
-> 
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+> Move the BBSY poll into a helper, riic_wait_bus_free(), and use it both
+> before the transfer and after a successful recovery. Return -EBUSY if
+> the bus does not become free, as described in
+> Documentation/i2c/fault-codes.rst.
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+...
+
+> +		/*
+> +		 * BBSY is still set, so the bus is in use. Report -EBUSY
+> +		 * rather than -ETIMEDOUT, see i2c/fault-codes.rst.
+
+Thanks, but please refer from / of the source tree
+
+		 * rather than -ETIMEDOUT, see Documentation/i2c/fault-codes.rst.
+
+> +		 */
+
+No need to resend just for this, Andi/Wolfram might tweak this whilst applying.
 
 -- 
-Best wishes,
-Vladimir
+With Best Regards,
+Andy Shevchenko
+
+
