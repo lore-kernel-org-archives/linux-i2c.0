@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.80
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.137
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796661109;
-	b=IqkA18PcVwYE7uhbzCo2dgVmeZKpmOD4m/avLAk0upCyZ/ERw+lAwUsj5tb4vux/iL9O
-	 EWJWAg7cirkLhF1nchzsIpqY6bZb02Tf6leGPZR4OZgsj3FJUn4SjoPwkISvXHcSdd7MH
-	 SKBupy+tOKF4cAy/SszEN8dIBiJaD//Bdqb0rpfS+DmN4byy/LIpzsBHQHfDErFePxpRd
-	 BS2SOuoobH4Ij0DZaESAfLIFBRJpyu8Q8ml/fh3afRxQNAOUcLZnEGLOdgP15pwzkguAM
-	 9QyIpgeY7Yx/Jmhuaxve5jtfCRuiDGjMKxzyDII52MVA9il+QlIlBU4BtkALVjkXwaw==
+	t=1796661124;
+	b=Gcfxjh/pKxYM3igWymvoh+OchpxatWWgUou8ikJJ4788ATwYvVIsWIY3Oc6KHjFR3apl
+	 LClrA/T5KKYFvc4rc+4qkKiI1fSTRDjOUcx2GKizlVRBc9W4SsUQaZErgtpZgScpKNvP9
+	 f8DnODuDzIixxzIwlHXnEf8wZuZ6viMdkDljbBK4zUVm7KVmUasO1A54bYH/I33tYObvs
+	 FbjxtPP5MHBWb4gHZIxPVgrY6keewyzMwv3vmPHGOHhLYvj3S7rZvmTFkB8xJZZIokkCh
+	 V5UMftzmaaF0kGDp/AkKNhxtPb24TkpBVq7HkyImY5o6Kx1pCWvWXa0VjtlnV91a8zw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661124;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
@@ -26,58 +26,58 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SB8glSM82y0ohSF4vPgiLA4fNQNI+8nC9temUA0APAE=;
-	b=JDZRrdNGTpUWAOVUIXLZTxRpFQ8O8lLiy4ge57u4iX157B3c7rtO+ysslkCECFX+9fgN
-	 Wm8vc4QJodRSiRhxrFVqFNJWiSevVns/CIUg3dcHax59cbc0a1SxrnJ9TjUxqFFfA18BD
-	 Lso8dfkgDif0y0rA0OQ48Zk8h1eOWT9/TICGbMFSWMcAqBL0K1C0wuduuWCUFQNvnM7r6
-	 O8soOh912JIgXJaKCPiWOmcPmcb7Ad6KCtjxRr/Iz/PLathSKhqd19mZDpcMPglJX/RbD
-	 jHNJVU0R/GToa5WZ2e538a6RcTgJpzKeZxzDJ5vQI6rHt4RCTW/Er2BhYzkM293xi4w==
+	bh=XasZpsTvSHB9M06UXEgVikny7PDAHptJbLwD8loGf3E=;
+	b=Lld4zArILMKcYZcVTcxsU1WITEX16SwAp3g5pRsp/WMVMHI9tud0XzSAwmMEk8CZBiKl
+	 4pC7GbOQ3RFesZnrXwXAkrZV9GaXNQdmhNf0kkyzMb64A+LcnOsnM9jfReIivTtYj85Tv
+	 WuNPGLqqtWvEbcwhYGPRC1LH/Pk8eKtd15WyBjYOfQLDqwLnL7vzvKANM4luLc5J/8LLQ
+	 RSQdVfbkzZMReKp2JQAGgvo7cOsrIYkgjqXhFJyNK8WcJPBard9NhQ51/ffF29F2B1j1R
+	 asJa4EmKF52UzIYqaJvX/2Lcr5geragdn3So2+w86A/yxIHWmNRa8a2xMCJIfug/aIA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=advantech.com;
 	spf=pass smtp.mailfrom=advantech.de;
-	dkim=pass header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=xUbtJ5ZY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.80
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023080.outbound.protection.outlook.com [52.101.127.80])
+	dkim=pass header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=OP9wV2cG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.137
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022137.outbound.protection.outlook.com [40.107.75.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070B5606A31D;
-	Mon,  7 Dec 2026 16:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 070B5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE48606A680;
+	Mon,  7 Dec 2026 16:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE48606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=advantech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=advantech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=xUbtJ5ZY
+	dkim=pass (2048-bit key, unprotected) header.d=advantech.com header.i=@advantech.com header.a=rsa-sha256 header.s=selector2 header.b=OP9wV2cG
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wiZDFRGXwwu0iiZhSiRnEKwxFDp8txYtslYV81Eh+EHGBUU24dOvX8Q2WVZSANetIa+SyQGkc9dWhpRgcqmKBlPM3H0nPJR5WZyYKkn+oTqF1Xreoz2n41liO9aGyfttxPOrLaVgUb9+N6KEcgPZ/wo2HVQ76G7DE4f0EfXg+81lOwfgpGGBeJt0SXg0e/oo+3HqCOkH4Txou4XVTTeYI4em1HPjNk5wzjQ9gJwOW53ULb/CZOTgOiGkuwmfgAa7r48v0SULRlXpZ6fVvCEQzdL2wRHROkqOmbD8RPGSk8Hl0tuwfN+yjII+0UzICdVVOvMCJ40yUz8PPxoLJe0Chg==
+ b=CF/eKalRowx6JojMJoakbsWEGpCXSnLQYBpKbQ0k+jjQ3DcsE35Z6t3Jvzo+SP+XEuXmvsZXP4kgdLbRiOXC+JSqkQzz8GhENYyrus3FG31xemX9FRQtV0tzvo8ZQ9ljMFkRAGBEU9RnBRNO1Eh0IXFEMJK4K0aitkGi4X2o/tm0VRtmh5jaY0iwymcx59qk6yQnXdcqAoWzHRDFO0tvjYUB07VLPMp1y1g1fYfJOeGJ9c7ibGGMLNC6WLjVVJ9y0hWLcXX5diwdIfazDsdqG/dHgJz5CoVZoVa2G99yUQEarOwDX2e32p2ekBepVYAfkqqlah86jU4gaJdUsGJVOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SB8glSM82y0ohSF4vPgiLA4fNQNI+8nC9temUA0APAE=;
- b=uv8g9oAGSBQE1KQNLiqIwaiub+JslMcwQ0hODLBID7Ri5LS8CdaQCX5iok9ZwfDTi8xV8/EORulQ/8I3CTxm3EzJQe8lDLQMoJ9/S6A9Xes4ow1oEbnEn44Ffp5u+EwcxftWNlhznkBTEVbadXpbiW+uWj50gAsF+SAvP+1cuhhGv5ZKW4F259I9KZX1S46rCuKpFvn6bPDJii0/42vyCEE2l9qdBsnYqJ6mkh4QAlKwkyUfUtkLsQtJzHvYkBlUlpYkJ1TbwB6NHL3NCTV1QzQV7uuaQTzZySrv9rzPp1ukkcsoxH4sPhS8Ly3o1pdapH9hqNwi+uGK0ggA+nPjew==
+ bh=XasZpsTvSHB9M06UXEgVikny7PDAHptJbLwD8loGf3E=;
+ b=M1SXES5FhyidBPj9CL0jmuIuoffqtSFx1uq20AfB+hlBQ2D+ZSXt7PC0awwb3GVfPEm9E8y3m9Gp5Yw/FGQDwFN0kUEdeBGymXWZEfRFoYOjWvn8qhHORNuI3e6XBEjOSMKLy89AgkhjbUbK06sNTFb8/Ss50noVxzOjCG5i/d2dad3RsxlOxo5QWleFAjxH+rN4FCTItwBzf8s+FH1Xk46nrZdT/G2i8etfQVnil1fvyAXfKjstTN2n0B/i36h8HC9N4t0dYhb1ZQjuUvqKIhZHlkjDZNA2v2nf7Bctaw3iBfSMTQhEhSam0mpz7T2KHw7/1eBwj4T0eaNb7U4bIg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=advantech.de; dmarc=pass action=none header.from=advantech.com;
  dkim=pass header.d=advantech.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=advantech.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SB8glSM82y0ohSF4vPgiLA4fNQNI+8nC9temUA0APAE=;
- b=xUbtJ5ZYshNE8EUuyzmpRI+2rKdJgWqjvoHqOSFnT5nISA+hrIkPI6Ey3Q289l9OW3y4fpFKLnjR+KycCGaxYPiU3nrwa83b890tB1sc8dcvWxIOo0BVHa8QluaM5p0jkL/pw1YR0Rg0UUM2rrFjMwAT+y2pJ9Pv0j+5gWUUyIdC4pO3eOx6Bh0eroUbDOWbKV9DQYuPv+WbU43jgtaadHTybFlsu3xNH2K3mcZGkwUVTv/fw67PowCGJ5HzZGmbvp3OmYKQm8aFKrN7sNdv376FYNBrTSoBjwGXlxBA4wjZ6Usnbk5FbpxSgjAv5pNb+7qitxEDitaYRqwIFKD+0A==
+ bh=XasZpsTvSHB9M06UXEgVikny7PDAHptJbLwD8loGf3E=;
+ b=OP9wV2cGBXsFn0Kl0KS+hN6ExLjlVzhaAgagZonNFwRE9QZxixQUWabHV4n3dD1f12FIildDtuMACj3/A1YCRZHk9zfuBCky1K7bJ7fHnETuWoiZztopmbvuvCCtjKhQls9V8gOA/IoETF7caEpK9dwOkmwL9uMgXrbzhxjxQZZdtJFMX/L/GoYg17h1hpoTcWwhJD9/AjI7UR4wpbHz6z4+4N9YIL8WFRdUhy5mVzjQozzSZc66fi5X5nIChlkKhZr8wEOxThy2glSmZIFFmi6zcaRVPAmMRlqYLPsLw0+sky6evHeZvhmDol5WZUlZeqVMmYlVFT8U4RRsqD2VwQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=advantech.com;
 Received: from TY0PR02MB7150.apcprd02.prod.outlook.com (2603:1096:405:8::9) by
- TYZPR02MB6749.apcprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 16:31:44 +0000
+ JH0PR02MB7596.apcprd02.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
+ 16:31:57 +0000
 Received: from TY0PR02MB7150.apcprd02.prod.outlook.com
  ([fe80::b4a4:8ef5:d8f0:169b]) by TY0PR02MB7150.apcprd02.prod.outlook.com
  ([fe80::b4a4:8ef5:d8f0:169b%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:31:43 +0000
+ 16:31:57 +0000
 From: Ramiro Oliveira <ramiro.oliveira@advantech.com>
-Date: Mon, 07 Dec 2026 17:31:04 +0100
-Subject: [PATCH v3 3/6] hwmon: add Advantech EIO Hardware Monitor driver
+Date: Mon, 07 Dec 2026 17:31:06 +0100
+Subject: [PATCH v3 5/6] backlight: add Advantech EIO Backlight driver
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-upstream-v3-v3-3-edf087ac8ae3@advantech.com>
+Message-Id: <20261207-upstream-v3-v3-5-edf087ac8ae3@advantech.com>
 References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
 In-Reply-To: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
 To: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, 
@@ -96,18 +96,18 @@ Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
  Thomas Kastner <thomas.kastner@advantech.com>, 
  Ramiro Oliveira <ramiro.oliveira@advantech.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=30924;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7647;
  i=ramiro.oliveira@advantech.com; h=from:subject:message-id;
- bh=sEcJ055M+B0Y4DgOWr2gii64gZW7QBH+j7DIs8aMM+Y=;
- b=owEB7QES/pANAwAKAc7t0Ke8vbAJAcsmYgBrFt9V7kokdDRirB0y/JR4/s4+p8w1KLxB9E350
- jPKJkkE3OGJAbMEAAEKAB0WIQS1Nkng0ZvJmBKh6GLO7dCnvL2wCQUCaxbfVQAKCRDO7dCnvL2w
- CZ5rDACDM80d/H3M6QG5zUR1DOOJL+wAuD9blnSz5AFwEZb2BpYKnY04PT9nj6nLjIIKAvOj0HR
- SM5/wZbbEsslkfetXKFeRahHOKrHAhJ9um5JbApSeSDyCC1Ih/L42X8s6PXY1cuHbTVnaYaJuNh
- BLjr7PyJdPBgwJd4j8G4YRiiJPDwpEVlxX2zAR3rNijTqLycvKmlS9J+Td9RO7WI1M7YYqKsrST
- DPTN6bbTL7X3Q8cxoSb0M7+GNZmrsbyxY+RtunL766+eStAKsIjRaCJq7WXhvFKNi97CsLaMLzA
- POkXe3cobnuwFQiKnssf6jhZcdS5f7CA1v95xMCQCSsusk421sruHUEljNQBz733OR3UoFb9T79
- REGWSEuDTvrQmzL5NgFHuZ+zQwS/WIY37QZn1mm4lK5Ow5qlnbKFourZ6w0ABC9C3wYxAev7Xw/
- z9BsjEJwbqoPMjorQHiyTrA0PJnQQTZXJ1WjUb/vr+0/FkPmDf81SR+/Bm3F1FDH2eLa8=
+ bh=ZwFlAURZ0jzAAU9NpCktY6pQfByy5k59sFMEXJ4zL3Q=;
+ b=owEB7QES/pANAwAKAc7t0Ke8vbAJAcsmYgBrFt9V1GLgfubQbJBekJChxH9R30JcwayTbP0C/
+ Qg0vthu2IuJAbMEAAEKAB0WIQS1Nkng0ZvJmBKh6GLO7dCnvL2wCQUCaxbfVQAKCRDO7dCnvL2w
+ CUAPC/4k9CwKx6sZnPbDgKYad+Uj/oVzHe9axfM7cvGgsSGoRtk+WsNaecemOVEtarrfI+oS1yZ
+ tce8vZIZ4EVFz/FyF08e5iInj9YxoSn3XEo3zvSeeg1d/dg8NiT0iXbZ456jImjROm0Wm9ypQY5
+ OLxUFQhytcErr/quUjfQ5S8xw7N1NnpYzs+sJ/qN7RParHE0AWfujgMI3F1caYZZGcYC28cuFGU
+ MfBM+9HaRWkJAOgIGgGKIDwNxOMKNCqpAUUYmQTzupcPipa+8UQoEZYRsa6RB/GwsHkMmhn7JZ9
+ eRJPT1NMlqksKYnV2nGwGBeiFLB1If0BujIO6/PEXqvo7yQ1HmCEnlAvlhzXHjul7E3u89cRgMl
+ LVRBsGQb56Tv+l7GLoeKxHjP5w9fqJjsj3a21wSO1jebewZAjX6DSrYZEOuBjpSktNkas5SyVwz
+ NPlmB9D81YY12FWJ1ATSvEAonZ7SFpoUApZukgObeaIYkiknPCAfSuRym/EdsN+mjGilk=
 X-Developer-Key: i=ramiro.oliveira@advantech.com; a=openpgp;
  fpr=B53649E0D19BC99812A1E862CEEDD0A7BCBDB009
 X-ClientProxiedBy: FR4P281CA0179.DEUP281.PROD.OUTLOOK.COM
@@ -122,1196 +122,349 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TY0PR02MB7150:EE_|TYZPR02MB6749:EE_
+X-MS-TrafficTypeDiagnostic: TY0PR02MB7150:EE_|JH0PR02MB7596:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 2f33a178-61db-486c-a94e-eee6265a4320
-request-id: 931f9793-d922-4418-1a5f-08df547f942d
-X-MS-Office365-Filtering-Correlation-Id: 931f9793-d922-4418-1a5f-08df547f942d
+client-request-id: 4edb70db-c3c7-4c2b-b0a3-c6a4e2be7f74
+request-id: 6558a57e-9e4d-4b17-808a-08df547f9c65
+X-MS-Office365-Filtering-Correlation-Id: 6558a57e-9e4d-4b17-808a-08df547f9c65
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|52116014|376014|7416014|22082099003|18002099003|55112099003|261022105027099003|38350700014|10067099003|56012099006|261026140227099003|261028144727099003|261021123027099003|261022113327099003|261021121427099003|261021135927099003|261022075727099003|261102123227099003|261026121527099003|261009223027099003|11063799006|6133799003|3023799007;
+	BCL:0;ARA:13230040|52116014|1800799024|7416014|376014|366016|23010399003|55112099003|38350700014|10067099003|56012099006|261021121427099003|261021135927099003|261026140227099003|261022075727099003|261022113327099003|261022105027099003|261026121527099003|261009223027099003|261009221227099003|261028144727099003|261102123227099003|18002099003|22082099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	QM7UhHKoKSohnkR2s2xX1udV1JkrPSnteeDNn9BlnTML+pG7Vrz4TX2bX0B6u6tmr9cBogpS0G2BH6bMPlc/4GGVNewfjG6MI1o8N1I39T8gK6htDyIChsIZk84W0Zo51fR7dvsZLMESI96kcb/sOnFS1/4ai1vjyqZ201zuzFzB64ivjA+p6SgQ4s6B6iqbvY3aGMh4xn1vJy9Mj0y2t5W6Q1HdFNe98c2C1K4ibT+GE9cpNaiQSgmyGnFpeWNZD2xXXaIiiW1wjwQ8As/G7y4HDhGdShF58TIP7csEWjPlyrBBAhPhNNe9ziKE0D14sZBsu/aw6uit8ssnNrsqwY/OEEZ/0JgptwlYEls2HsVHZVUAJgDqfcCFPXiUoGxdRVf52liGfbJ5ikylXvR28J7LcyGzIh6TormcKz9qTsOUeflhPGYGS1lzD6UkzZU/cuBya6m1hyKcM+ytksp4f2Xtw4lSGKnl9uZMu49LfbuiIpS4DMJLd/LPbvD/g03Bi1M8LiKogTbwEwDKUU5nm0XpHsCA+cEuBLa7DEpEbVYb3rkrO1cpMd7+ow/ec8mBsANJvEHoT0P4AC5h+nZLC9X76gGIIcbyYYgXsqWPJjUCyoud6kKZvYuNnBV1K+MxwD8XUsN5SafEM7JYZIP4Y20pzmqSDZRwfFbnbkb8C/z3tdQmc/CjOIlEiPGpDp3y8GYYMB6YAa6c9j2+3/NcPFoXb/1jDKb25SlQWicF1Hw=
+	fAX4YwnB100d+x2a/0oz476nbt43r0f5sIwz2JR4/i1UiD8rODdJwgcmqORsYYg2406C7OG3UrNrD0lc4nY+ejNscEqQd9YOZjwwEgxCm4WUwPOJX82+cDXMzIpI2dQsdx71pLwGw8cr5uWlNcowYWcoRHkxCzOy02b10QJQYWlC8dIBdUmxnCj4+klzjPSiLdH+gJIp0N44ewCwmWAzFID/rQX2jBAz5EmdhEaeVQJHrE1wrziiauYRpxDEGYe8zP17WRNmqrbt6OhwoMV2YiVdp5Qw5ctEpH93v+p20wTtfylAzWAq7cOYFGdlAdT3cWpiyjPThy4cEllm2CNtm5/1pdp64BNPm4xhphAZLHBAcR3eLk9Rzr0REOZLB4RIyho0A8MIz4489Bh5GJXb03oXKP+R8McF8OLm59wB47kDILu2I6Q+BubWR5V+0kk71eKz/jkhp70lPsDy+AOBGHz4eal3QAlVVH2gRI0mpFbmilrhSS+6lN4dI3pmbejYhHHYhnT664UKFT8I0xD0QJR6R+2Bu25ZVFhx6cFBkw816eaEwnI/awQmpcqis7Thrav/ayTc+/gzpdzO16PcRSqNJdNphwSWe7c38muBM9TwI7JWAMfnEYr7DdlpvlPxP12kGMRpOdbG7HQXVXLzgWaEvLJNQpWVRzM9CPpspHafqIIbYruV5qvVv/UdBLI2gZU/woGJYeoCkfFw7OJxXPwDTPs5G99cQdNrKlpD/gw=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(52116014)(376014)(7416014)(22082099003)(18002099003)(55112099003)(261022105027099003)(38350700014)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261021123027099003)(261022113327099003)(261021121427099003)(261021135927099003)(261022075727099003)(261102123227099003)(261026121527099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(52116014)(1800799024)(7416014)(376014)(366016)(23010399003)(55112099003)(38350700014)(10067099003)(56012099006)(261021121427099003)(261021135927099003)(261026140227099003)(261022075727099003)(261022113327099003)(261022105027099003)(261026121527099003)(261009223027099003)(261009221227099003)(261028144727099003)(261102123227099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?enhvS2lwMEw2dnhveXNVTWNZckhLa05lWk9WbVEySk9aeDkxMHh3VzRGbXpU?=
- =?utf-8?B?SGVjSFA5S09nSGl3eXlNRXB6cmg1bXRyTEIzeE1TVTFGQ1BlUG92NjJCUmFZ?=
- =?utf-8?B?akNzZjVDYVBTWW1XLzNGRWxTV0pWV0NqZWZWNlRBd1N0enE1cmZFSmNhV3lG?=
- =?utf-8?B?Y29tZGdYamdraEF1MCtKWUlaeWM2UnR5OUluK1R1YzRTWndFOEtrRUR5Q0lx?=
- =?utf-8?B?L0VIdExKRlVQbFNXUStqS1Q0RGIzQVlBZ2U5S0NSa1hzc3dBMk9PYmE2akxN?=
- =?utf-8?B?dUpjc0UvS3ZJa0xsYi9WQ0V2NlEybmd2QVMxNHZlZnNrMVNSWlFKcnpaRjYw?=
- =?utf-8?B?cGRVUThkZzVwbGVGRHJNZTI4WHNnVTRKQy9yUXFnaUd1SnRocFA5KzV5LzRy?=
- =?utf-8?B?ZlVmZjlnQm1BYW5aUm9EMWpROXFhcXZKa2xHRGZDbHh4bWdPMjlFYkZid1pT?=
- =?utf-8?B?aXRBekNsTmpmZGpZbGlnNkZ0bTZWOHB2YTBxSGxoT3lCRzRvNitTQzFIVVJy?=
- =?utf-8?B?YkYwWXcwanp1aFlIT2NUaTE5T3ZJUEN5WUluMEVXZXF2S2hTUzVPUDh6MTcv?=
- =?utf-8?B?S2I5eXJIZnlLcy9NeXpKeGJ6KzJsOUR6SC9yaHdlNmxwUkhONGVpQVdVMHlN?=
- =?utf-8?B?K1FDaHlSWTVXVVBOZml0VE1wcWYzT3M3U0wzK0JiajJ5S1M4QWExdEN5MTcx?=
- =?utf-8?B?TUhVY3RCSFY3V2hzaWlNbzlReUMrNjlhSXZ5ZVFTZG9ZaVVjcTFqSEZMZGQ2?=
- =?utf-8?B?dWMyM1Z1Q21ERUNJYUVudXpZUW9MOTdkUzVHT0NseUpqZkxpR0dENFJCOEg5?=
- =?utf-8?B?V0tNR2FPN0xqK09rakhjMGE1U0YyYWpVajR3bnlQVVpiUEtTWTRUZ0RZRUov?=
- =?utf-8?B?UXd6U1JpWERXSzMwNjNKaFgvSmVvNGl3SG0rdkVoZ0pSY2g2ODAxMGt3dW1J?=
- =?utf-8?B?UWVrYlltaHM3MVVyVVVsbERGV3JoWk5qZkQ5QVRGVTByMVdjZHNwbzBydU1q?=
- =?utf-8?B?MDFQNE13OWZNMUV2QnJuZEFVazJtN1MwQWFIYUZ3MjJYU3NwMlFjU1RZODVv?=
- =?utf-8?B?bXE4TVRkbGJ6bVJuZ241ck5mTktjSnJlWnB2YTltajE4cjlEUVo2NWpFTjgr?=
- =?utf-8?B?K2JrQ3pBeEJRZzZlVEJHNVlYaFBVa1B0MWx1NFN6WmY1ckdnUG9PakpaU0Ey?=
- =?utf-8?B?enJ2ZUZ5anBFZkRWT0NOWWdMczY4cFUwWEMyWTRaMWVZUTQ0eDNpQTRKTTlr?=
- =?utf-8?B?T3d2bU1wdlI4aE1KdHBQT0JOUWNZdUxFZlp6bTJBMmpXeG1zQU85ejFQZDFD?=
- =?utf-8?B?SHJTaGM0dmtEYi9zOStpWGNNUmJGc2JwSG1Md2hBTDhZWDJjSWlVc3laNno0?=
- =?utf-8?B?dS9GMzNQbnpncEdNOW4rNWUyNjl5c0owTDg5dmNZTVNoRlZLVDVqanJXdlZm?=
- =?utf-8?B?SEUwSEg0YzNwN293Q2lJS2tvMlM0TnpabUlLaFVRTUVVNkhkMEpIRXZtaXpE?=
- =?utf-8?B?RlJZMDY0Qko3VHhxVXY0TU95dVJQVmVPVjI1cjdoanJmOFF5c3Q5WjVGUjEw?=
- =?utf-8?B?d09DRVZMM21Ndm52VEFFOFUzNTM4SkNsYSs4ZXVUcEVEQ3p3MVBza1UvRjNB?=
- =?utf-8?B?T3lHRmZkdkhQTHNpVHVXSTBNV0tiK0JkSTRwK1g5MjNXRnlMTDZqU1ZsRkRD?=
- =?utf-8?B?d3h2UjR5bVZRUzJwTmF3bnBRc0M4ZzRVTzdWK05PbUV5U2ljdk4xRUwrKzVr?=
- =?utf-8?B?K0t2NFdmcTlaVzFhWUViV3p2MDQraE1ZS2hSQlJpbXMralM5NEkzR0FtS2dw?=
- =?utf-8?B?NWx3R0Y2VFpwOGRzNERiV2JTMVFDZFVOMTUyR2ErME56RGpVQ1dnb0dhelF3?=
- =?utf-8?B?NHk4Wm04QXJCQllyazdUQktJOUdxck8xOTRvdVlzMnhmWDdVODlmRTVBVkVR?=
- =?utf-8?B?amxwdWFQUmREN3pDOHVKeHNzYkEvY1duOXl4QUZWU0xvS0VxMHdIeEVEWjcx?=
- =?utf-8?B?SkZvQjRJbVV4bXhtVUhnSXdveXVUSUpJZlVmRS9ZNkVDMDRDMlhpNWtyT0tN?=
- =?utf-8?B?eDkvSnpJai92MWEwWWlOMHdpU2hRQ3d0M0lMdDRITUhVd2J4QlFrUXF6YWlu?=
- =?utf-8?B?aHMrQm55T0p6aS9yZDNGL1RvTmVoMGRSTEw2eGwzbm9IanBkWitlVE1LaHdq?=
- =?utf-8?B?bnhVUkNZM2FEUk5jdm0rbnpyODJhL2ttRkRkd2IxV2NMR2c5MXg0UUdqM1hu?=
- =?utf-8?B?Y2drTlF2RzNHWXV2dEZSdmN5NEpETjd4WVlUQmpTMXRUbTR4a3pxOFNYanFZ?=
- =?utf-8?B?Y2ZJeXo4dWN0UksrcjB1d20zNG5aL2VXSzhXbmIyYXlZSjZ6SERHdWQ5WkdO?=
- =?utf-8?Q?ue0JO/vZibOeIqo8=3D?=
+	=?utf-8?B?MHBlcHdDVmRSUDI2b01rdGdCb05uNExTK0loWDlyR0ZMWkdnaUZ2eTdJb01t?=
+ =?utf-8?B?bjc2VWxqZWZEOHJnUExIZko4WjJ4VmxTZXlNOHcrdERGbXlzSHdxUG5SblFn?=
+ =?utf-8?B?TG8yTVo4T3hoWFpCeE5DeGVkMS9LVXZrdVUwd2hwLzNuRHh3a0d0Q0k5RWVH?=
+ =?utf-8?B?THFrNnZCeGN3UmpkTEE0Y1pkcmJhcXRrNkozMmdYNmZjN1ZuS2NPb244eUow?=
+ =?utf-8?B?alhCdFFiL2NUNEUwN05rSHZiaFlNS3BIMmxMSitmL3BreStnQkVRVXZwUEJ1?=
+ =?utf-8?B?NG5PSWxWQ29kaFVjS2hzVDJrZDZibDF5eEpPSU8wQmJqTm9OanhPSVd1NXdO?=
+ =?utf-8?B?TC9CbGcxSFlXV3F3VGlZc09oR1M2M0EyME9lOGQrL2FMbnB4Q0FZQ2dZeWNJ?=
+ =?utf-8?B?d3ZQakRhd2VFblRaSVJyYk1tNHVwUW42cEhobC9pYjdUSFVDRHMrbmNKc3pC?=
+ =?utf-8?B?V0pnQlY2LzJaTjl1N0NqdEhaRThuOFU1cDE0R20wdHFwWWw1MDBjOTJTWU9Z?=
+ =?utf-8?B?eG9WdnoveGxqNUMrdndneHQ4NjVwK0tpNldsMjBtTEc4TVovY1VNT0NDdncz?=
+ =?utf-8?B?OEREdDBRbVdBVjVjejdjZ2Z4TzlFSFRMZGZuaFNMM3JDbGp6N0pqMmNTckRk?=
+ =?utf-8?B?WWhLdFFSN2JYRFM2S0xSSmdhbXM4UU9yUGxaTVlBdHg5TkNac3NkSXNPa2ZP?=
+ =?utf-8?B?SGc2eGN5TytvUmJJN0ZUSjdIblhZVjBSVjBhUG5XUGNqRmxKcGZWSi9hWUVH?=
+ =?utf-8?B?WjdKQnNyVHd4a2lBcjhCdm1LL05Ib3NuSi8yZ3IvS1pjZC9LcDVCd0hJZXRi?=
+ =?utf-8?B?OTRLdkVEYkJGUk45b1ZreTAvSzFoaWNWb3pTd2RzdTBwdjFJRkRpamJxUWlG?=
+ =?utf-8?B?UUFNVjVUQlZJeW40dEEwTGU2OVhoY2RPL01FeGc3VFNoNUYrbEtaN0t3N0tz?=
+ =?utf-8?B?UTQ0NFk2aHJNQ1lCQnJoK0J3T05SWVJNOHo1RzZ0aWlmZXhqTmU5eENpTWZS?=
+ =?utf-8?B?L2pqS29qWE05RnF3R1dMYU1HMzZHTnhIYlRFK2hOSXo0NzdlejNQRlhteWdT?=
+ =?utf-8?B?NVBnUUxNK1VKRjJTK2NZNmxtMUxzeUlmOUgyZXVhRGw0Q1IrQkFadjNUNEND?=
+ =?utf-8?B?TDZaKzJWbHZXL05Ua1lURUo4RUFWNHNmL0x0MkRmbnFlVFk4Slp4Z20wTWNq?=
+ =?utf-8?B?RS8vNGd1RUxBSXp6VjYvNnJybWs5ZXA4SXNES1JkUkJ0RTc2eVBBTnAyYndL?=
+ =?utf-8?B?ZG5maWxDT1MxeVVCMzVUL25Wb2RlUDNxdDVYSXpETzErQ3ZEUThWZElIT3Fp?=
+ =?utf-8?B?Q0tOTzdxb1l6MGhEdnVjTUp0MDJrYTlvNmZiZUZxdXdkblZBSHBwc3Fua3lo?=
+ =?utf-8?B?R1p0UzdzVHc3NjROOGFrM3F4RFJ1bk1iM2VIT0RlK3lUaUozMWxEaUhCTWt5?=
+ =?utf-8?B?cGMrT1RaNVM2cEdodHM0U1Z6dURWaCt2YWhPYTFkUGRyMGErckcxVFJpcWRT?=
+ =?utf-8?B?Q0xmTjlyU0s1eS95dTRZYUdIaVlPQ0FOb0ExQzVwMzNucVF1ZnAzOGdxb0Ir?=
+ =?utf-8?B?ZDVscks3UFZGZWVEbG5SRERoK1VXZll0ODA0cUJkb2srZFRuSzlIZHBUTERF?=
+ =?utf-8?B?OHJNd1FEQnJ6ZmFlRkxKd3I2a1pOUVg4SGhvU0pxaEZaTEczenFRZldFS245?=
+ =?utf-8?B?R01CZnYycHdaNHNFSlVaMFdzcVNDTnZsY1M5U20wNXRldlhRNVNZOTJXOEp4?=
+ =?utf-8?B?SkNIbEV3YS9QakU3WkpqS1Q4bVhzemxoNDU4SEZFS2dSYSswaFR6RGtsL0kz?=
+ =?utf-8?B?U1g1c3ViTE10U3E2clczR0ZPT2hxdnp2a3V2WHNkYjVqcjVKSVc1SmpZeFJh?=
+ =?utf-8?B?VGVVNkpIb2FyYjIycktQR3RMZzRzdHBIcjRnMHRQeXBoUmtXZzhYRHFMS1hE?=
+ =?utf-8?B?eTNtVDExMzg5VTdmVEJvSm8xSEFuUUN2ejBaY29lQ05UczN1T0RNd0tCV016?=
+ =?utf-8?B?QTlXK2NBM3dqd0lmcElmMTE1TzZYajIzeElmNUNRd2NEZjVHTkpQRDdnOXdN?=
+ =?utf-8?B?d1FhM2wxdmF2YlV3OFpoMmY4bEt2eWlxWGM1eGxubjBlVmUyMnhGTFNFVCtU?=
+ =?utf-8?B?WWZPeTBWMWQrdHpmaWtxV29YMHRqSm94L1owN0tvK0huanRHanc3WEtnSHdy?=
+ =?utf-8?B?enNtdzdyUThYa3JvN0RsTCtRZFZIS2Z6ZmdKNGt4T1dldDdYSWpyREozeFFU?=
+ =?utf-8?B?WjBhN1RKc1VvdUV2cFkzM1ptajVmZldNcUYxQzZVL3JPL3RpN2ZKdUE1SEpq?=
+ =?utf-8?B?b1oyN3BkT2Npckw5Vklzd1JvOFRGcG9nQmxhbThGOXRZb0JVeDFZQkUySUpu?=
+ =?utf-8?Q?SYIO3n5njrzjrzQg=3D?=
 X-OriginatorOrg: advantech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 931f9793-d922-4418-1a5f-08df547f942d
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6558a57e-9e4d-4b17-808a-08df547f9c65
 X-MS-Exchange-CrossTenant-AuthSource: TY0PR02MB7150.apcprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:31:43.7206
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:31:57.2857
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: a77d40d9-dcba-4dda-b571-5f18e6da853f
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pA3xXSanZTW5eUdRBTI4mDgUtCNbGOye1I747mISVLtj8GYrKwM9KfkZYxPD4H2kVQBiy37GXCbFtFncQZ8yJ0doFkHG7b1IArCuv8vfWoo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR02MB6749
+X-MS-Exchange-CrossTenant-UserPrincipalName: KTYyVUZgEKYFQj2x+MoVCQWe3qIGgIdPR7XEL3fPA4IUcCPsCQX5Dw74hYIi0l5BUXE5NSJ1nxCudvawaVJ64IGokaiQG8tEyDlUm6xEpC8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR02MB7596
 
-Add a hardware monitoring driver for Advantech EIO embedded controllers.
-It communicates with the embedded controller through PMC using the eio_core
-framework. Sensor values are accessed through dedicated PMC commands.
+Add a backlight controller driver for Advantech EIO embedded controllers.
+The driver communicates with the embedded controller through PMC operations
+via the eio_core framework.
 
 Designed as a child driver of the eio_core MFD driver and is automatically
 probed when the core driver is loaded.
 
 Signed-off-by: Ramiro Oliveira <ramiro.oliveira@advantech.com>
 ---
- MAINTAINERS               |    1 +
- drivers/hwmon/Kconfig     |   11 +
- drivers/hwmon/Makefile    |    1 +
- drivers/hwmon/eio-hwmon.c | 1056 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 1069 insertions(+)
+ MAINTAINERS                      |   1 +
+ drivers/video/backlight/Kconfig  |   6 ++
+ drivers/video/backlight/Makefile |   1 +
+ drivers/video/backlight/eio_bl.c | 214 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 222 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 636bf2bff5b9..b9df45672b81 100644
+index 53c849898f8b..e5cb7a68e411 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -646,6 +646,7 @@ ADVANTECH EIO DRIVER
- M:	Ramiro Oliveira <ramiro.oliveira@advantech.com>
- S:	Maintained
- F:	drivers/gpio/gpio-eio.c
-+F:	drivers/hwmon/eio-hwmon.c
+@@ -649,6 +649,7 @@ F:	drivers/gpio/gpio-eio.c
+ F:	drivers/hwmon/eio-hwmon.c
+ F:	drivers/i2c/busses/i2c-eio.c
  F:	drivers/mfd/eio_core.c
++F:	drivers/video/backlight/eio_bl.c
  F:	include/linux/mfd/eio.h
  
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 47ac786d4b11..36892e16d389 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2206,6 +2206,17 @@ config SENSORS_EIC7700_PVT
- 	  This driver can also be built as a module. If so, the module will be
- 	  called eic7700-pvt.
+ ADVANTECH SWBTN DRIVER
+diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
+index dbf4ca23a9b6..ff635bc15a58 100644
+--- a/drivers/video/backlight/Kconfig
++++ b/drivers/video/backlight/Kconfig
+@@ -522,6 +522,12 @@ config BACKLIGHT_RAVE_SP
+ 	help
+ 	  Support for backlight control on RAVE SP device.
  
-+config SENSORS_EIO
-+	tristate "Advantech EIO HWMON"
-+	depends on MFD_EIO
-+	depends on THERMAL || THERMAL=n
++config BACKLIGHT_EIO
++	tristate "Advantech EIO Backlight"
++	depends on MFD_EIO && BACKLIGHT_CLASS_DEVICE
 +	help
-+	  If you say yes here you get support for the Advantech EIO
-+	  temperature, voltage and fan speed monitoring block.
++	  Backlight driver for Advantech EIO.
 +
-+	  This driver can also be built as a module. If so, the module
-+	  will be called eio-hwmon
-+
- config SENSORS_EMC1403
- 	tristate "SMSC EMC1403/23 thermal sensor"
- 	depends on I2C
-diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
-index d1f1d5d24227..5cfb2fd7617b 100644
---- a/drivers/hwmon/Makefile
-+++ b/drivers/hwmon/Makefile
-@@ -77,6 +77,7 @@ obj-$(CONFIG_SENSORS_DME1737)	+= dme1737.o
- obj-$(CONFIG_SENSORS_DRIVETEMP)	+= drivetemp.o
- obj-$(CONFIG_SENSORS_DS1621)	+= ds1621.o
- obj-$(CONFIG_SENSORS_EIC7700_PVT) += eic7700-pvt.o
-+obj-$(CONFIG_SENSORS_EIO)	+= eio-hwmon.o
- obj-$(CONFIG_SENSORS_EMC1403)	+= emc1403.o
- obj-$(CONFIG_SENSORS_EMC1812)	+= emc1812.o
- obj-$(CONFIG_SENSORS_EMC2103)	+= emc2103.o
-diff --git a/drivers/hwmon/eio-hwmon.c b/drivers/hwmon/eio-hwmon.c
+ config BACKLIGHT_LED
+ 	tristate "Generic LED based Backlight Driver"
+ 	depends on LEDS_CLASS && OF
+diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
+index 34469711c6cd..724246242526 100644
+--- a/drivers/video/backlight/Makefile
++++ b/drivers/video/backlight/Makefile
+@@ -31,6 +31,7 @@ obj-$(CONFIG_BACKLIGHT_CGBC)		+= cgbc_bl.o
+ obj-$(CONFIG_BACKLIGHT_CLASS_DEVICE)	+= backlight.o
+ obj-$(CONFIG_BACKLIGHT_DA903X)		+= da903x_bl.o
+ obj-$(CONFIG_BACKLIGHT_DA9052)		+= da9052_bl.o
++obj-$(CONFIG_BACKLIGHT_EIO)		+= eio_bl.o
+ obj-$(CONFIG_BACKLIGHT_EP93XX)		+= ep93xx_bl.o
+ obj-$(CONFIG_BACKLIGHT_GPIO)		+= gpio_backlight.o
+ obj-$(CONFIG_BACKLIGHT_HP680)		+= hp680_bl.o
+diff --git a/drivers/video/backlight/eio_bl.c b/drivers/video/backlight/eio_bl.c
 new file mode 100644
-index 000000000000..ca7518045a7e
+index 000000000000..95bd963d7a21
 --- /dev/null
-+++ b/drivers/hwmon/eio-hwmon.c
-@@ -0,0 +1,1056 @@
++++ b/drivers/video/backlight/eio_bl.c
+@@ -0,0 +1,214 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Hardware Monitoring driver for Advantech EIO embedded controller.
++ * Backlight driver for Advantech EIO Embedded controller.
 + *
 + * Copyright (C) 2025 Advantech Corporation. All rights reserved.
 + */
 +
++#include <linux/backlight.h>
 +#include <linux/errno.h>
-+#include <linux/hwmon.h>
 +#include <linux/mfd/core.h>
 +#include <linux/mfd/eio.h>
 +#include <linux/module.h>
-+#include <linux/thermal.h>
++#include <linux/uaccess.h>
 +
-+#define MAX_CMD_SIZE 4
-+#define MAX_NAME 32
++#define PMC_BL_WRITE		0x20
++#define PMC_BL_READ		0x21
 +
-+#define DECI_KELVIN_TO_MILLI_CELSIUS(t) (((t) - 2731) * 100)
-+#define MILLI_CELSIUS_TO_DECI_KELVIN(t) (((t) / 100) + 2731)
-+#define MIN_TEMP	1000
-+#define MAX_TEMP	125000
++#define BL_CTRL_STATUS		0x00
++#define BL_CTRL_ENABLE		0x12
++#define BL_CTRL_ENABLE_INVERT	0x13
++#define BL_CTRL_DUTY		0x14
++#define BL_CTRL_INVERT		0x15
++#define BL_CTRL_FREQ		0x16
 +
-+#define THERM_STS_AVAIL           BIT(0)
-+#define THERM_STS_THROTTLE_AVAIL  BIT(1)
-+#define THERM_STS_POWEROFF_AVAIL  BIT(2)
-+#define THERM_STS_SHUTDOWN_AVAIL  BIT(3)
-+#define CTRL_STATE                0x00
-+#define CTRL_TYPE                 0x01
-+#define CTRL_CTRL		0x02
-+#define CTRL_ERROR		0x04
-+#define CTRL_VALUE		0x10
-+#define CTRL_INVERT		0x11
-+#define CTRL_FREQ		0x12
-+#define CTRL_THERM_HIGH		0x13
-+#define CTRL_THERM_LOW		0x14
-+#define CTRL_THERM_STOP		0x15
-+#define CTRL_PWM_HIGH		0x16
-+#define CTRL_PWM_LOW		0x17
-+#define CTRL_THERM_SRC		0x20
-+#define CTRL_SHUTDOWN_HI	  0x41
-+#define CTRL_POWEROFF_HI	  0x31
-+#define CTRL_THROTTLE_HI	  0x21
++#define BL_MAX			2
 +
-+#define CTRLMODE_STOP   0x00
-+#define CTRLMODE_FULL   0x01
-+#define CTRLMODE_MANUAL 0x02
-+#define CTRLMODE_AUTO   0x03
++#define BL_STATUS_AVAIL		0x01
++#define BL_ENABLE_OFF		0x00
++#define BL_ENABLE_ON		0x01
++#define BL_ENABLE_AUTO		BIT(1)
 +
-+#define FAN_MODE_MASK   GENMASK(1, 0)
-+#define FAN_SCM_BIT     BIT(2)
-+#define FAN_FRAME_BIT   BIT(3)
-+#define FAN_SRC_MASK    GENMASK(7, 4)
-+#define FAN_SRC(val)    (((int)(val)) >> 4)
++#define THERMAL_MAX		100
 +
-+#define THERMAL_POLLING_DELAY	  2000 /* millisecond */
-+#define THERMAL_PASSIVE_DELAY	  1000
-+
-+#define TRIP_NUM		 3
-+#define TRIP_SHUTDOWN		 0
-+#define TRIP_POWEROFF		 1
-+#define TRIP_THROTTLE		 2
-+#define CTRL_STS_THROTTLE	 0x20
-+#define CTRL_STS_POWEROFF	 0x30
-+#define CTRL_STS_SHUTDOWN	 0x40
-+
-+#define EIO_ITEM_INPUT		1
-+#define EIO_ITEM_MAX		2
-+#define EIO_ITEM_MIN		3
-+#define EIO_ITEM_CRIT		4
-+#define EIO_ITEM_EMERGENCY	5
-+
-+#define EIO_MAX_IN   8
-+#define EIO_MAX_CURR 2
-+#define EIO_MAX_TEMP 4
-+#define EIO_MAX_FAN  4
-+#define EIO_MAX_INTRUSION  1
-+
-+enum _sen_type {
-+	NONE,
-+	VOLTAGE,
-+	CURRENT,
-+	TEMP,
-+	FAN,
-+	CASEOPEN,
-+};
-+
-+struct eio_chan {
-+	bool available;
-+	u8   label_idx;
-+};
-+
-+struct eio_hwmon_dev {
++struct eio_bl_dev {
 +	struct device *mfd;
-+	struct device *hwmon;
-+	struct eio_chan in[EIO_MAX_IN];
-+	struct eio_chan curr[EIO_MAX_CURR];
-+	struct eio_chan temp[EIO_MAX_TEMP];
-+	struct eio_chan fan[EIO_MAX_FAN];
-+	struct eio_chan intrusion;
-+
-+	struct thermal_zone_device *tzd[EIO_MAX_TEMP];
-+
-+	struct thermal_zone_device *fan_tzd[EIO_MAX_FAN];
-+	struct thermal_cooling_device *fan_cdev[EIO_MAX_FAN];
++	u32 bri_freq;
++	u8 bri_invert;
++	u8 bl_power_invert;
++	u8 status;
++	u8 enabled;
++	u8 id;
 +};
 +
-+
-+static const u8 ctrl_sts_map[] = {
-+	CTRL_STS_SHUTDOWN, CTRL_STS_POWEROFF, CTRL_STS_THROTTLE
-+};
-+
-+static const struct {
-+	u8 cmd;
-+	u8 max;
-+	signed int shift;
-+	char name[MAX_NAME];
-+	u8 ctrl[16];
-+	u16 multi[16];
-+	char item[16][MAX_NAME];
-+	char labels[32][MAX_NAME];
-+} sen_info[] = {
-+	{ 0x00, 0, 0, "none" },
-+	{ 0x12, 8, 0, "in",
-+		{ 0xFF, 0x10, 0x11, 0x12 },
-+		{ 1,    10,   10,   10 },
-+		{ "label", "input", "max", "min" },
-+		{ "5V", "5Vs5", "12V", "12Vs5",
-+		  "3V3", "3V3", "5Vsb", "3Vsb",
-+		  "Vcmos", "Vbat", "Vdc", "Vstb",
-+		  "Vcore_a", "Vcore_b", "", "",
-+		  "Voem0", "Voem1", "Voem2", "Voem3"
-+		},
-+	},
-+	{ 0x1a, 2, 0, "curr",
-+		{ 0xFF, 0x10, 0x11, 0x12 },
-+		{ 1,    10,   10,   10 },
-+		{ "label", "input", "max", "min" },
-+		{ "dc", "oem0" },
-+	},
-+	{ 0x10, 4, -2731, "temp",
-+		{ 0xFF, 0x10, 0x11, 0x12, 0x21, 0x41 },
-+		{ 1,    100,  100,  100,  100,  100 },
-+		{ "label", "input", "max", "min", "crit", "emergency" },
-+		{ "cpu0", "cpu1", "cpu2", "cpu3",
-+		  "sys0", "sys1", "sys2", "sys3",
-+		  "aux0", "aux1", "aux2", "aux3",
-+		  "dimm0", "dimm1", "dimm2", "dimm3",
-+		  "pch", "gpu", "", "",
-+		  "", "", "", "",
-+		  "", "", "", "",
-+		  "oem0", "oem1", "oem", "oem3" },
-+	},
-+	{ 0x24, 4, 0, "fan",
-+		{ 0xFF, 0x1A },
-+		{ 1, 1 },
-+		{ "label", "input"},
-+		{ "cpu0", "cpu1", "cpu2", "cpu3",
-+		  "sys0", "sys1", "sys2", "sys3",
-+		  "", "", "", "", "", "", "", "",
-+		  "", "", "", "", "", "", "", "",
-+		  "", "", "", "",
-+		  "oem0", "oem1", "oem2", "oem3",
-+		},
-+	},
-+	{ 0x28, 1, 0, "intrusion",
-+		{ 0xFF, 0x02 },
-+		{ 1, 1 },
-+		{ "label", "input" },
-+		{ "case_open" }
-+	}
-+};
-+
-+static const struct {
-+	enum _sen_type type;
-+	u8   ctrl;
-+	int  size;
-+	bool write;
-+} eio_hwmon_ctrl_param[] = {
-+	{ NONE,     0x00, 0, false },
-+
-+	{ VOLTAGE,  0x00, 1, false }, { VOLTAGE,  0x01, 1, false },
-+	{ VOLTAGE,  0x10, 2, false }, { VOLTAGE,  0x11, 2, false },
-+	{ VOLTAGE,  0x12, 2, false },
-+
-+	{ CURRENT,  0x00, 1, false }, { CURRENT,  0x01, 1, false },
-+	{ CURRENT,  0x10, 2, false }, { CURRENT,  0x11, 2, false },
-+	{ CURRENT,  0x12, 2, false },
-+
-+	{ TEMP,	    0x00, 2, false }, { TEMP,	  0x01, 1, false },
-+	{ TEMP,     0x04, 1, false }, { TEMP,	  0x10, 2, false },
-+	{ TEMP,     0x11, 2, false }, { TEMP,	  0x12, 2, false },
-+	{ TEMP,     0x20, 2, false }, { TEMP,	  0x21, 2, false },
-+	{ TEMP,     0x30, 2, false }, { TEMP,	  0x31, 2, false },
-+	{ TEMP,     0x40, 2, false }, { TEMP,	  0x41, 2, false },
-+
-+	{ FAN,      0x00, 1, false }, { FAN,      0x01, 1, false },
-+	{ FAN,      0x02, 1, true  }, { FAN,      0x03, 1, true  },
-+	{ FAN,      0x10, 1, false }, { FAN,      0x11, 1, true  },
-+	{ FAN,      0x12, 4, false }, { FAN,      0x13, 2, true  },
-+	{ FAN,      0x14, 2, true  }, { FAN,      0x15, 2, true  },
-+	{ FAN,      0x16, 1, true  }, { FAN,      0x17, 1, true  },
-+	{ FAN,      0x1A, 2, false }, { FAN,      0x20, 1, false },
-+
-+	{ CASEOPEN, 0x00, 1, false }, { CASEOPEN, 0x02, 1, true  },
-+};
-+
-+static int para_idx(enum _sen_type type, u8 ctrl)
++static int pmc_write(struct device *mfd, u8 ctrl, u8 dev_id, void *data)
 +{
-+	int i;
-+
-+	for (i = 1 ; i < ARRAY_SIZE(eio_hwmon_ctrl_param) ; i++)
-+		if (type == eio_hwmon_ctrl_param[i].type &&
-+		    ctrl == eio_hwmon_ctrl_param[i].ctrl)
-+			return i;
-+
-+	return 0;
-+}
-+
-+static int pmc_read(struct device *mfd, enum _sen_type type, u8 dev_id, u8 ctrl, void *data)
-+{
-+	int idx = para_idx(type, ctrl);
-+	int ret = 0;
-+
-+	if (idx == 0)
-+		return -EINVAL;
-+
-+	if (WARN_ON(!data))
-+		return -EINVAL;
-+
 +	struct pmc_op op = {
-+		 .cmd       = sen_info[type].cmd | EIO_FLAG_PMC_READ,
-+		 .control   = ctrl,
-+		 .device_id = dev_id,
-+		 .size	    = eio_hwmon_ctrl_param[idx].size,
-+		 .payload   = (u8 *)data,
-+	};
-+
-+	ret = eio_core_pmc_operation(mfd, &op);
-+	return ret;
-+}
-+
-+static int pmc_write(struct device *mfd, enum _sen_type type, u8 dev_id, u8 ctrl, void *data)
-+{
-+	int idx = para_idx(type, ctrl);
-+
-+	if (idx == 0)
-+		return -EINVAL;
-+	struct pmc_op op = {
-+		.cmd       = sen_info[type].cmd,
++		.cmd       = PMC_BL_WRITE,
 +		.control   = ctrl,
 +		.device_id = dev_id,
-+		.size      = eio_hwmon_ctrl_param[idx].size,
 +		.payload   = (u8 *)data,
++		.size      = (ctrl == BL_CTRL_FREQ) ? 4 : 1,
 +	};
++
 +	return eio_core_pmc_operation(mfd, &op);
 +}
 +
-+/* Thermal zone operations */
-+static int eio_tz_get_temp(struct thermal_zone_device *tzd, int *temp)
++static int pmc_read(struct device *mfd, u8 ctrl, u8 dev_id, void *data)
 +{
-+	struct eio_hwmon_dev *eio = thermal_zone_device_priv(tzd);
-+	u16 val = 0;
-+	int ret, i;
++	struct pmc_op op = {
++		.cmd       = PMC_BL_READ,
++		.control   = ctrl,
++		.device_id = dev_id,
++		.payload   = (u8 *)data,
++		.size      = (ctrl == BL_CTRL_FREQ) ? 4 : 1,
++	};
 +
-+	/* Find which channel this thermal zone belongs to */
-+	for (i = 0; i < EIO_MAX_TEMP; i++) {
-+		if (eio->tzd[i] == tzd)
-+			break;
-+	}
-+
-+	if (i >= EIO_MAX_TEMP)
-+		return -ENODEV;
-+
-+	ret = pmc_read(eio->mfd, TEMP, i, sen_info[TEMP].ctrl[EIO_ITEM_INPUT], &val);
-+	if (ret)
-+		return ret;
-+
-+	*temp = DECI_KELVIN_TO_MILLI_CELSIUS(val);
-+	return 0;
++	return eio_core_pmc_operation(mfd, &op);
 +}
 +
-+static int eio_tz_set_trip_temp(struct thermal_zone_device *tzd,
-+		const struct thermal_trip *trip, int temp)
++static int bl_update_status(struct backlight_device *bl)
 +{
-+	struct eio_hwmon_dev *eio = thermal_zone_device_priv(tzd);
-+	u16 val = MILLI_CELSIUS_TO_DECI_KELVIN(temp);
-+	u8 ctrl;
-+	int i;
-+
-+	for (i = 0; i < EIO_MAX_TEMP; i++) {
-+		if (eio->tzd[i] == tzd)
-+			break;
-+	}
-+	if (i >= EIO_MAX_TEMP)
-+		return -ENODEV;
-+
-+	if ((temp < MIN_TEMP) || (temp > MAX_TEMP))
-+		return -EINVAL;
-+
-+	switch (trip->type) {
-+	case THERMAL_TRIP_CRITICAL:
-+		ctrl = CTRL_SHUTDOWN_HI;
-+		break;
-+	case THERMAL_TRIP_HOT:
-+		ctrl = CTRL_POWEROFF_HI;
-+		break;
-+	case THERMAL_TRIP_PASSIVE:
-+		ctrl = CTRL_THROTTLE_HI;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+	return pmc_write(eio->mfd, TEMP, i, ctrl, &val);
-+}
-+
-+static int eio_tz_change_mode(struct thermal_zone_device *tzd,
-+			      enum thermal_device_mode mode)
-+{
-+	struct eio_hwmon_dev *eio = thermal_zone_device_priv(tzd);
-+	int trip, ret, i;
-+
-+	for (i = 0; i < EIO_MAX_TEMP; i++) {
-+		if (eio->tzd[i] == tzd)
-+			break;
-+	}
-+	if (i >= EIO_MAX_TEMP)
-+		return -ENODEV;
-+
-+	for (trip = 0; trip < TRIP_NUM; trip++) {
-+		ret = pmc_write(eio->mfd, TEMP, i, ctrl_sts_map[trip], &mode);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return ret;
-+}
-+
-+static const struct thermal_zone_params eio_thermal_params = {
-+	.no_hwmon = true,
-+};
-+
-+static const struct thermal_zone_device_ops eio_thermal_ops = {
-+	.get_temp = eio_tz_get_temp,
-+	.set_trip_temp = eio_tz_set_trip_temp,
-+	.change_mode   = eio_tz_change_mode,
-+};
-+
-+static int eio_fan_tz_get_temp(struct thermal_zone_device *tzd, int *temp)
-+{
-+	struct eio_hwmon_dev *eio = thermal_zone_device_priv(tzd);
-+	int i;
-+	u8 sensor = 0;
-+	u16 val = 0;
++	struct eio_bl_dev *eio_bl = bl_get_data(bl);
++	u8 duty = clamp_val(backlight_get_brightness(bl), 0, THERMAL_MAX);
++	u8 sw = !(backlight_is_blank(bl));
 +	int ret;
 +
-+	for (i = 0; i < EIO_MAX_FAN; i++) {
-+		if (eio->fan_tzd[i] == tzd)
-+			break;
-+	}
-+	if (i >= EIO_MAX_FAN)
-+		return -ENODEV;
-+
-+	ret = pmc_read(eio->mfd, FAN, i, CTRL_CTRL, &sensor);
++	/* Setup PWM duty */
++	ret = pmc_write(eio_bl->mfd, BL_CTRL_DUTY, eio_bl->id, &duty);
 +	if (ret)
 +		return ret;
 +
-+	ret = pmc_read(eio->mfd, TEMP, FAN_SRC(sensor), sen_info[TEMP].ctrl[EIO_ITEM_INPUT], &val);
-+	if (ret)
-+		return ret;
-+
-+	*temp = DECI_KELVIN_TO_MILLI_CELSIUS(val);
-+	return 0;
++	/* Setup backlight enable pin */
++	return pmc_write(eio_bl->mfd, BL_CTRL_ENABLE, eio_bl->id, &sw);
 +}
 +
-+static int eio_fan_tz_set_trip_temp(struct thermal_zone_device *tzd, const struct thermal_trip *trip, int temp)
++static int bl_get_brightness(struct backlight_device *bl)
 +{
-+	struct eio_hwmon_dev *eio = thermal_zone_device_priv(tzd);
-+	u16 val = MILLI_CELSIUS_TO_DECI_KELVIN(temp);
-+	u8 ctrl;
-+	int i;
-+
-+	for (i = 0; i < EIO_MAX_FAN; i++) {
-+		if (eio->fan_tzd[i] == tzd)
-+			break;
-+	}
-+	if (i >= EIO_MAX_FAN)
-+		return -ENODEV;
-+
-+	if ((temp < MIN_TEMP) || (temp > MAX_TEMP))
-+		return -EINVAL;
-+
-+	switch (trip->type) {
-+	case THERMAL_TRIP_HOT:
-+		ctrl = CTRL_THERM_HIGH;
-+		break;
-+	case THERMAL_TRIP_ACTIVE:
-+		ctrl = CTRL_THERM_LOW;
-+		break;
-+	case THERMAL_TRIP_PASSIVE:
-+		ctrl = CTRL_THERM_STOP;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return pmc_write(eio->mfd, FAN, i, ctrl, &val);
-+}
-+
-+static bool eio_fan_should_bind(struct thermal_zone_device *tzd,
-+				const struct thermal_trip *trip,
-+				struct thermal_cooling_device *cdev,
-+				struct cooling_spec *spec)
-+{
-+	struct eio_hwmon_dev *eio = thermal_zone_device_priv(tzd);
-+
-+	if (!eio)
-+		return false;
-+
-+	for (int i = 0; i < EIO_MAX_FAN; i++) {
-+		if (eio->fan_cdev[i] == cdev)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+static const struct thermal_zone_device_ops eio_fan_tz_ops = {
-+	.get_temp = eio_fan_tz_get_temp,
-+	.set_trip_temp = eio_fan_tz_set_trip_temp,
-+	.should_bind   = eio_fan_should_bind,
-+};
-+
-+static int eio_fan_cdev_get_max_state(struct thermal_cooling_device *cdev, unsigned long *state)
-+{
-+	*state = 100;
-+	return 0;
-+}
-+
-+static int eio_fan_cdev_get_cur_state(struct thermal_cooling_device *cdev, unsigned long *state)
-+{
-+	struct eio_hwmon_dev *eio = cdev->devdata;
-+	int i;
-+	u8 fan_mode = 0;
++	struct eio_bl_dev *eio_bl = bl_get_data(bl);
 +	u8 duty = 0;
 +	int ret;
 +
-+	for (i = 0; i < EIO_MAX_FAN; i++) {
-+		if (eio->fan_cdev[i] == cdev)
-+			break;
-+	}
-+	if (i >= EIO_MAX_FAN)
-+		return -ENODEV;
++	ret = pmc_read(eio_bl->mfd, BL_CTRL_DUTY, eio_bl->id, &duty);
 +
-+	ret = pmc_read(eio->mfd, FAN, i, CTRL_CTRL, &fan_mode);
 +	if (ret)
 +		return ret;
 +
-+	switch (fan_mode & FAN_MODE_MASK) {
-+	case CTRLMODE_STOP:
-+		*state = 0;
-+		break;
-+	case CTRLMODE_FULL:
-+		*state = 100;
-+		break;
-+	case CTRLMODE_AUTO:
-+		*state = 0;
-+		break;
-+	case CTRLMODE_MANUAL:
-+		ret = pmc_read(eio->mfd, FAN, i, CTRL_VALUE, &duty);
-+		if (ret)
-+			return ret;
-+		*state = clamp_val(duty, 0, 100);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
++	return duty;
 +}
 +
-+static int eio_fan_cdev_set_cur_state(struct thermal_cooling_device *cdev, unsigned long state)
++static const struct backlight_ops bl_ops = {
++	.get_brightness = bl_get_brightness,
++	.update_status	= bl_update_status,
++	.options	= BL_CORE_SUSPENDRESUME,
++};
++
++static int bl_init(struct eio_bl_dev *eio_bl, int id,
++		   struct backlight_properties *props)
 +{
-+	struct eio_hwmon_dev *eio = cdev->devdata;
-+	int i;
-+	u8 ctrl = 0;
-+	u8 duty;
 +	int ret;
++	struct device *dev = eio_bl->mfd;
 +
-+	for (i = 0; i < EIO_MAX_FAN; i++) {
-+		if (eio->fan_cdev[i] == cdev)
-+			break;
-+	}
-+	if (i >= EIO_MAX_FAN)
-+		return -ENODEV;
-+
-+	ret = pmc_read(eio->mfd, FAN, i, CTRL_CTRL, &ctrl);
++	/* Check EC-supported backlight */
++	ret = pmc_read(dev, BL_CTRL_STATUS, id, &eio_bl->status);
 +	if (ret)
 +		return ret;
 +
-+	if ((ctrl & FAN_MODE_MASK) != CTRLMODE_MANUAL)
-+		return -EOPNOTSUPP;
-+
-+	duty = clamp_val((u8)state, 0, 100);
-+	return pmc_write(eio->mfd, FAN, i, CTRL_VALUE, &duty);
-+}
-+
-+static const struct thermal_cooling_device_ops eio_fan_cdev_ops = {
-+	.get_max_state = eio_fan_cdev_get_max_state,
-+	.get_cur_state = eio_fan_cdev_get_cur_state,
-+	.set_cur_state = eio_fan_cdev_set_cur_state,
-+};
-+
-+static ssize_t fan_mode_show(struct device *dev, struct device_attribute *attr,
-+			     char *buf)
-+{
-+	static const char * const names[] = { "Stop", "Full", "Manual", "Auto" };
-+	struct thermal_cooling_device *cdev = dev_get_drvdata(dev);
-+	struct eio_hwmon_dev *eio = cdev->devdata;
-+	u8 mode = 0;
-+	int ret, i;
-+
-+	for (i = 0; i < EIO_MAX_FAN; i++) {
-+		if (eio->fan_cdev[i] == cdev)
-+			break;
-+	}
-+	if (i >= EIO_MAX_FAN)
++	if (!(eio_bl->status & BL_STATUS_AVAIL)) {
++		dev_dbg(dev, "eio_bl%d hardware report disabled.\n", id);
 +		return -ENODEV;
++	}
 +
-+	ret = pmc_read(eio->mfd, FAN, i, CTRL_CTRL, &mode);
++	ret = pmc_read(dev, BL_CTRL_DUTY, id, &props->brightness);
 +	if (ret)
 +		return ret;
 +
-+	return sysfs_emit(buf, "%s\n", names[mode & FAN_MODE_MASK]);
-+}
-+
-+static ssize_t fan_mode_store(struct device *dev, struct device_attribute *attr,
-+			      const char *buf, size_t count)
-+{
-+	static const char * const names[] = { "Stop", "Full", "Manual", "Auto" };
-+	struct thermal_cooling_device *cdev = dev_get_drvdata(dev);
-+	struct eio_hwmon_dev *eio = cdev->devdata;
-+	u8 ctrl, newc;
-+	int mode_idx, ret, i;
-+
-+	for (i = 0; i < EIO_MAX_FAN; i++) {
-+		if (eio->fan_cdev[i] == cdev)
-+			break;
-+	}
-+	if (i >= EIO_MAX_FAN)
-+		return -ENODEV;
-+
-+	for (mode_idx = 0; mode_idx < ARRAY_SIZE(names); mode_idx++) {
-+		if (strncasecmp(buf, names[mode_idx], strlen(names[mode_idx])))
-+			continue;
-+
-+		ret = pmc_read(eio->mfd, FAN, i, CTRL_CTRL, &ctrl);
-+		if (ret)
-+			return -EIO;
-+
-+		newc  = ctrl & FAN_SRC_MASK;
-+
-+		switch (mode_idx) {
-+		case CTRLMODE_AUTO:
-+			newc |= FAN_FRAME_BIT;
-+			newc &= ~FAN_SCM_BIT;
-+			newc |= CTRLMODE_AUTO;
-+			break;
-+		case CTRLMODE_MANUAL:
-+			newc &= ~FAN_FRAME_BIT;
-+			newc &= ~FAN_SCM_BIT;
-+			newc |= CTRLMODE_MANUAL;
-+			break;
-+		case CTRLMODE_FULL:
-+			newc &= ~FAN_FRAME_BIT;
-+			newc &= ~FAN_SCM_BIT;
-+			newc |= CTRLMODE_FULL;
-+			break;
-+		case CTRLMODE_STOP:
-+		default:
-+			newc &= ~FAN_FRAME_BIT;
-+			newc &= ~FAN_SCM_BIT;
-+			newc |= CTRLMODE_STOP;
-+			break;
-+		}
-+
-+		ret = pmc_write(eio->mfd, FAN, i, CTRL_CTRL, &newc);
-+		return ret ? ret : count;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static DEVICE_ATTR_RW(fan_mode);
-+
-+static umode_t eio_is_visible(const void *drvdata, enum hwmon_sensor_types type,
-+			      u32 attr, int channel)
-+{
-+	const struct eio_hwmon_dev *eio = drvdata;
-+
-+	switch (type) {
-+	case hwmon_in:
-+		return (channel < EIO_MAX_IN && eio->in[channel].available) ? 0444 : 0;
-+	case hwmon_curr:
-+		return (channel < EIO_MAX_CURR && eio->curr[channel].available) ? 0444 : 0;
-+	case hwmon_temp:
-+		return (channel < EIO_MAX_TEMP && eio->temp[channel].available) ? 0444 : 0;
-+	case hwmon_fan:
-+		return (channel < EIO_MAX_FAN && eio->fan[channel].available) ? 0444 : 0;
-+	case hwmon_intrusion:
-+		return (channel < EIO_MAX_INTRUSION && eio->intrusion.available) ? 0444 : 0;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static int eio_read(struct device *dev, enum hwmon_sensor_types type,
-+		    u32 attr, int channel, long *val)
-+{
-+	struct eio_hwmon_dev *eio = dev_get_drvdata(dev);
-+	u8 data[MAX_CMD_SIZE] = {};
-+	enum _sen_type ec_type;
-+	u8 item;
-+	u32 raw;
-+	int ret;
-+
-+	switch (type) {
-+	case hwmon_in:
-+		switch (attr) {
-+		case hwmon_in_input:
-+			item = EIO_ITEM_INPUT;
-+			break;
-+		case hwmon_in_max:
-+			item = EIO_ITEM_MAX;
-+			break;
-+		case hwmon_in_min:
-+			item = EIO_ITEM_MIN;
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+		ec_type = VOLTAGE;
-+		break;
-+	case hwmon_curr:
-+		switch (attr) {
-+		case hwmon_curr_input:
-+			item = EIO_ITEM_INPUT;
-+			break;
-+		case hwmon_curr_max:
-+			item = EIO_ITEM_MAX;
-+			break;
-+		case hwmon_curr_min:
-+			item = EIO_ITEM_MIN;
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+		ec_type = CURRENT;
-+		break;
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+			item = EIO_ITEM_INPUT;
-+			break;
-+		case hwmon_temp_max:
-+			item = EIO_ITEM_MAX;
-+			break;
-+		case hwmon_temp_min:
-+			item = EIO_ITEM_MIN;
-+			break;
-+		case hwmon_temp_crit:
-+			item = EIO_ITEM_CRIT;
-+			break;
-+		case hwmon_temp_emergency:
-+			item = EIO_ITEM_EMERGENCY;
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+		ec_type = TEMP;
-+		break;
-+	case hwmon_fan:
-+		if (attr != hwmon_fan_input)
-+			return -EOPNOTSUPP;
-+		item = EIO_ITEM_INPUT;
-+		ec_type = FAN;
-+		break;
-+	case hwmon_intrusion:
-+		if (attr != hwmon_intrusion_alarm)
-+			return -EOPNOTSUPP;
-+		item = EIO_ITEM_INPUT;
-+		ec_type = CASEOPEN;
-+		channel = 0;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	ret = pmc_read(eio->mfd, ec_type, channel, sen_info[ec_type].ctrl[item], data);
++	ret = pmc_read(dev, BL_CTRL_INVERT, id, &eio_bl->bri_invert);
 +	if (ret)
 +		return ret;
 +
-+	raw = (u32)data[0] | (u32)data[1] << 8 | (u32)data[2] << 16 | (u32)data[3] << 24;
-+	*val = ((long)(signed int)raw + sen_info[ec_type].shift) *
-+	       (long)sen_info[ec_type].multi[item];
-+	return 0;
-+}
-+
-+static int eio_read_string(struct device *dev, enum hwmon_sensor_types type,
-+			   u32 attr, int channel, const char **str)
-+{
-+	struct eio_hwmon_dev *eio = dev_get_drvdata(dev);
-+	enum _sen_type ec_type;
-+	u8 label_idx;
-+
-+	switch (type) {
-+	case hwmon_in:
-+		if (attr != hwmon_in_label)
-+			return -EOPNOTSUPP;
-+		ec_type = VOLTAGE;
-+		label_idx = eio->in[channel].label_idx;
-+		break;
-+	case hwmon_curr:
-+		if (attr != hwmon_curr_label)
-+			return -EOPNOTSUPP;
-+		ec_type = CURRENT;
-+		label_idx = eio->curr[channel].label_idx;
-+		break;
-+	case hwmon_temp:
-+		if (attr != hwmon_temp_label)
-+			return -EOPNOTSUPP;
-+		ec_type = TEMP;
-+		label_idx = eio->temp[channel].label_idx;
-+		break;
-+	case hwmon_fan:
-+		if (attr != hwmon_fan_label)
-+			return -EOPNOTSUPP;
-+		ec_type = FAN;
-+		label_idx = eio->fan[channel].label_idx;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (label_idx >= ARRAY_SIZE(sen_info[ec_type].labels))
-+		return -EOPNOTSUPP;
-+
-+	*str = sen_info[ec_type].labels[label_idx];
-+	return 0;
-+}
-+
-+static const struct hwmon_ops eio_hwmon_ops = {
-+	.is_visible  = eio_is_visible,
-+	.read        = eio_read,
-+	.read_string = eio_read_string,
-+};
-+
-+static const struct hwmon_channel_info * const eio_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(in,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN,
-+			   HWMON_I_LABEL | HWMON_I_INPUT | HWMON_I_MAX | HWMON_I_MIN),
-+	HWMON_CHANNEL_INFO(curr,
-+			   HWMON_C_LABEL | HWMON_C_INPUT | HWMON_C_MAX | HWMON_C_MIN,
-+			   HWMON_C_LABEL | HWMON_C_INPUT | HWMON_C_MAX | HWMON_C_MIN),
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_LABEL | HWMON_T_INPUT | HWMON_T_MAX | HWMON_T_MIN | HWMON_T_CRIT | HWMON_T_EMERGENCY,
-+			   HWMON_T_LABEL | HWMON_T_INPUT | HWMON_T_MAX | HWMON_T_MIN | HWMON_T_CRIT | HWMON_T_EMERGENCY,
-+			   HWMON_T_LABEL | HWMON_T_INPUT | HWMON_T_MAX | HWMON_T_MIN | HWMON_T_CRIT | HWMON_T_EMERGENCY,
-+			   HWMON_T_LABEL | HWMON_T_INPUT | HWMON_T_MAX | HWMON_T_MIN | HWMON_T_CRIT | HWMON_T_EMERGENCY),
-+	HWMON_CHANNEL_INFO(fan,
-+			   HWMON_F_LABEL | HWMON_F_INPUT,
-+			   HWMON_F_LABEL | HWMON_F_INPUT,
-+			   HWMON_F_LABEL | HWMON_F_INPUT,
-+			   HWMON_F_LABEL | HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(intrusion, HWMON_INTRUSION_ALARM),
-+	NULL,
-+};
-+
-+static const struct hwmon_chip_info eio_chip_info = {
-+	.ops  = &eio_hwmon_ops,
-+	.info = eio_hwmon_info,
-+};
-+
-+
-+static int thermal_zone_init(struct device *mfd, struct eio_hwmon_dev *eio, u8 ch)
-+{
-+	u16 state = 0, name_idx = 0;
-+	u16 hi_shutdown = 0, hi_poweroff = 0, hi_throttle = 0;
-+	struct thermal_trip trips[3];
-+	int ntrips = 0, throttle_temp, ret;
-+
-+	if (pmc_read(mfd, TEMP, ch, CTRL_STATE, &state) ||
-+	    pmc_read(mfd, TEMP, ch, CTRL_TYPE, &name_idx)) {
-+		return -EIO;
-+	}
-+
-+	if (!(state & THERM_STS_AVAIL) ||
-+	    !((state & THERM_STS_THROTTLE_AVAIL) ||
-+	      (state & THERM_STS_POWEROFF_AVAIL) ||
-+	      (state & THERM_STS_SHUTDOWN_AVAIL))) {
-+		return -ENODEV;
-+	}
-+
-+	if (name_idx >= ARRAY_SIZE(sen_info[TEMP].labels) || !sen_info[TEMP].labels[name_idx][0])
-+		return -EINVAL;
-+
-+	throttle_temp = MILLI_CELSIUS_TO_DECI_KELVIN(60000);
-+	pmc_write(mfd, TEMP, ch, CTRL_THROTTLE_HI, &throttle_temp);
-+
-+	pmc_read(mfd, TEMP, ch, CTRL_SHUTDOWN_HI, &hi_shutdown);
-+	pmc_read(mfd, TEMP, ch, CTRL_POWEROFF_HI, &hi_poweroff);
-+	pmc_read(mfd, TEMP, ch, CTRL_THROTTLE_HI, &hi_throttle);
-+
-+	if (hi_shutdown) {
-+		trips[ntrips++] = (struct thermal_trip){
-+			.type = THERMAL_TRIP_CRITICAL,
-+			.temperature = DECI_KELVIN_TO_MILLI_CELSIUS(hi_shutdown),
-+			.flags = THERMAL_TRIP_FLAG_RW_TEMP,
-+			.priv = THERMAL_INT_TO_TRIP_PRIV(TRIP_SHUTDOWN),
-+		};
-+	}
-+	if (hi_poweroff) {
-+		trips[ntrips++] = (struct thermal_trip){
-+			.type = THERMAL_TRIP_HOT,
-+			.temperature = DECI_KELVIN_TO_MILLI_CELSIUS(hi_poweroff),
-+			.flags = THERMAL_TRIP_FLAG_RW_TEMP,
-+			.priv = THERMAL_INT_TO_TRIP_PRIV(TRIP_POWEROFF),
-+		};
-+	}
-+	if (hi_throttle) {
-+		trips[ntrips++] = (struct thermal_trip){
-+			.type = THERMAL_TRIP_PASSIVE,
-+			.temperature = DECI_KELVIN_TO_MILLI_CELSIUS(hi_throttle),
-+			.flags = THERMAL_TRIP_FLAG_RW_TEMP,
-+			.priv = THERMAL_INT_TO_TRIP_PRIV(TRIP_THROTTLE),
-+		};
-+	}
-+	if (!ntrips)
-+		return -ENODEV;
-+
-+	 eio->tzd[ch] = thermal_zone_device_register_with_trips(
-+		sen_info[TEMP].labels[name_idx],
-+		trips, ntrips, eio, &eio_thermal_ops, &eio_thermal_params,
-+		THERMAL_PASSIVE_DELAY, THERMAL_POLLING_DELAY);
-+
-+	if (IS_ERR(eio->tzd[ch]))
-+		return PTR_ERR(eio->tzd[ch]);
-+
-+	ret = thermal_zone_device_disable(eio->tzd[ch]);
++	ret = pmc_read(dev, BL_CTRL_FREQ, id, &eio_bl->bri_freq);
 +	if (ret)
-+		goto err_zone;
++		return ret;
++
++	ret = pmc_read(dev, BL_CTRL_ENABLE_INVERT, id, &eio_bl->bl_power_invert);
++	if (ret)
++		return ret;
++
++	/* Read power state */
++	ret = pmc_read(dev, BL_CTRL_ENABLE, id, &eio_bl->enabled);
++	if (ret)
++		return ret;
++
++	props->power = eio_bl->enabled ? BACKLIGHT_POWER_ON : BACKLIGHT_POWER_OFF;
 +
 +	return 0;
-+
-+err_zone:
-+	thermal_zone_device_unregister(eio->tzd[ch]);
-+	return ret;
 +}
 +
-+static int fan_thermal_init(struct device *mfd, struct eio_hwmon_dev *eio, u8 fan_id)
++static int bl_probe(struct platform_device *pdev)
 +{
-+	u8 state, name_idx, pwm_hi, pwm_lo;
-+	u16 trip_hi, trip_lo, trip_stop;
-+	struct thermal_trip trips[3];
-+	int ntrips = 0;
-+	int ret;
-+
-+	if (pmc_read(mfd, FAN, fan_id, CTRL_STATE, &state) ||
-+		pmc_read(mfd, FAN, fan_id, CTRL_TYPE, &name_idx) ||
-+		pmc_read(mfd, FAN, fan_id, CTRL_THERM_HIGH, &trip_hi) ||
-+		pmc_read(mfd, FAN, fan_id, CTRL_THERM_LOW, &trip_lo) ||
-+		pmc_read(mfd, FAN, fan_id, CTRL_THERM_STOP, &trip_stop) ||
-+		pmc_read(mfd, FAN, fan_id, CTRL_PWM_HIGH, &pwm_hi) ||
-+		pmc_read(mfd, FAN, fan_id, CTRL_PWM_LOW, &pwm_lo))
-+		return -EIO;
-+
-+	if (!(state & 0x01))
-+		return -ENODEV;
-+
-+	if (name_idx >= ARRAY_SIZE(sen_info[FAN].labels) ||
-+		!sen_info[FAN].labels[name_idx][0])
-+		return -EINVAL;
-+
-+	if (trip_hi) {
-+		trips[ntrips++] = (struct thermal_trip) {
-+			.type = THERMAL_TRIP_HOT,
-+			.temperature = DECI_KELVIN_TO_MILLI_CELSIUS(trip_hi),
-+			.flags = THERMAL_TRIP_FLAG_RW_TEMP,
-+		};
-+	}
-+	if (trip_lo) {
-+		trips[ntrips++] = (struct thermal_trip) {
-+			.type = THERMAL_TRIP_ACTIVE,
-+			.temperature = DECI_KELVIN_TO_MILLI_CELSIUS(trip_lo),
-+			.flags = THERMAL_TRIP_FLAG_RW_TEMP,
-+		};
-+	}
-+	if (trip_stop) {
-+		trips[ntrips++] = (struct thermal_trip) {
-+			.type = THERMAL_TRIP_PASSIVE,
-+			.temperature = DECI_KELVIN_TO_MILLI_CELSIUS(trip_stop),
-+			.flags = THERMAL_TRIP_FLAG_RW_TEMP,
-+		};
-+	}
-+
-+	if (!ntrips)
-+		return -ENODEV;
-+
-+	eio->fan_cdev[fan_id] = devm_thermal_cooling_device_register(eio->hwmon,
-+			sen_info[FAN].labels[name_idx], eio, &eio_fan_cdev_ops);
-+	if (IS_ERR(eio->fan_cdev[fan_id]))
-+		return PTR_ERR(eio->fan_cdev[fan_id]);
-+
-+	dev_set_drvdata(&eio->fan_cdev[fan_id]->device, eio->fan_cdev[fan_id]);
-+	ret = device_create_file(&eio->fan_cdev[fan_id]->device, &dev_attr_fan_mode);
-+	if (ret)
-+		goto cdev_err;
-+
-+	eio->fan_tzd[fan_id] = thermal_zone_device_register_with_trips(
-+			sen_info[FAN].labels[name_idx],
-+			trips, ntrips, eio, &eio_fan_tz_ops, &eio_thermal_params,
-+			THERMAL_PASSIVE_DELAY, THERMAL_POLLING_DELAY);
-+	if (IS_ERR(eio->fan_tzd[fan_id])) {
-+		ret = PTR_ERR(eio->fan_tzd[fan_id]);
-+		goto cdev_err;
-+	}
-+
-+	ret = thermal_zone_device_enable(eio->fan_tzd[fan_id]);
-+	if (ret)
-+		goto thermal_err;
-+
-+	return 0;
-+
-+thermal_err:
-+	thermal_zone_device_unregister(eio->fan_tzd[fan_id]);
-+cdev_err:
-+	thermal_cooling_device_unregister(eio->fan_cdev[fan_id]);
-+	return ret;
-+}
-+
-+
-+static int hwmon_init(struct device *mfd, struct eio_hwmon_dev *eio)
-+{
-+	enum _sen_type type;
-+	u8 i, data[MAX_CMD_SIZE];
-+	int n = 0;
-+	int ret;
-+
-+	for (type = VOLTAGE ; type <= TEMP ; type++) {
-+		struct eio_chan *chans = (type == VOLTAGE) ? eio->in :
-+					(type == CURRENT) ? eio->curr : eio->temp;
-+
-+		for (i = 0 ; i < sen_info[type].max ; i++) {
-+			memset(data, 0, sizeof(data));
-+			if (pmc_read(mfd, type, i, 0x00, data) ||
-+			    (data[0] & 0x01) == 0)
-+				continue;
-+
-+			memset(data, 0, sizeof(data));
-+			ret = pmc_read(mfd, type, i, 0x01, data);
-+			if (ret != 0 && ret != -EINVAL)
-+				continue;
-+
-+			chans[i].available = true;
-+			chans[i].label_idx = data[0];
-+			n++;
-+		}
-+	}
-+
-+	for (i = 0 ; i < sen_info[FAN].max ; i++) {
-+		memset(data, 0, sizeof(data));
-+		if (pmc_read(mfd, FAN, i, 0x00, data) ||
-+		    (data[0] & 0x01) == 0)
-+			continue;
-+
-+		memset(data, 0, sizeof(data));
-+		ret = pmc_read(mfd, FAN, i, 0x01, data);
-+		if (ret != 0 && ret != -EINVAL)
-+			continue;
-+
-+		eio->fan[i].available = true;
-+		eio->fan[i].label_idx = data[0];
-+		n++;
-+	}
-+
-+	memset(data, 0, sizeof(data));
-+	if (!pmc_read(mfd, CASEOPEN, 0, 0x00, data) && (data[0] & 0x01)) {
-+		eio->intrusion.available = true;
-+		n++;
-+	}
-+
-+	return n;
-+}
-+
-+static int hwmon_probe(struct platform_device *pdev)
-+{
++	u8 id;
 +	struct device *dev = &pdev->dev;
-+	struct eio_hwmon_dev *eio;
 +	struct eio_dev *eio_dev = dev_get_drvdata(dev->parent);
-+	int ret;
 +
 +	if (!eio_dev) {
-+		dev_err(dev, "Error contact eio_core\n");
++		dev_err(dev, "eio_core not present\n");
 +		return -ENODEV;
 +	}
 +
-+	eio = devm_kzalloc(dev, sizeof(*eio), GFP_KERNEL);
-+	if (!eio)
-+		return -ENOMEM;
++	for (id = 0; id < BL_MAX; id++) {
++		int ret;
++		char name[32];
++		struct backlight_properties props;
++		struct eio_bl_dev *eio_bl;
++		struct backlight_device *bl;
 +
-+	eio->mfd = dev->parent;
++		memset(&props, 0, sizeof(props));
++		props.type           = BACKLIGHT_RAW;
++		props.max_brightness = THERMAL_MAX;
++		props.power          = BACKLIGHT_POWER_OFF;
++		props.brightness     = props.max_brightness;
++		props.scale	     = BACKLIGHT_SCALE_NON_LINEAR;
 +
-+	if (hwmon_init(dev->parent, eio) <= 0)
-+		return -ENODEV;
++		eio_bl = devm_kzalloc(dev, sizeof(*eio_bl), GFP_KERNEL);
++		if (!eio_bl)
++			return -ENOMEM;
 +
-+	eio->hwmon = devm_hwmon_device_register_with_info(dev, KBUILD_MODNAME,
-+						     eio, &eio_chip_info, NULL);
-+	if (IS_ERR(eio->hwmon))
-+		return PTR_ERR_OR_ZERO(eio->hwmon);
++		eio_bl->mfd = dev->parent;
++		eio_bl->id  = id;
 +
-+	for (int i = 0 ; i < sen_info[TEMP].max ; i++) {
-+		if (eio->temp[i].available) {
-+			ret = thermal_zone_init(eio->mfd, eio, i);
-+			if (ret)
-+				dev_warn(eio->hwmon, "Failed to init thermal zone for channel %d: %d\n", i, ret);
++		ret = bl_init(eio_bl, id, &props);
++		if (ret) {
++			dev_dbg(dev, "%d No Backlight %u enabled!\n", ret, id);
++			continue;
++		}
++
++		snprintf(name, sizeof(name), "%s%u", pdev->name, id);
++
++		bl = devm_backlight_device_register(dev, name, dev, eio_bl, &bl_ops, &props);
++		if (IS_ERR(bl)) {
++			ret = PTR_ERR(bl);
++			if (ret == -EPROBE_DEFER)
++				return ret;
++
++			dev_err(dev, "register %s failed: %d\n", name, ret);
++			continue;
 +		}
 +	}
-+	for (int i = 0; i < sen_info[FAN].max; i++) {
-+		if (eio->fan[i].available) {
-+			ret = fan_thermal_init(eio->mfd, eio, i);
-+			if (ret)
-+				dev_warn(eio->hwmon, "Failed to init fan thermal %d: %d\n", i, ret);
-+	}
-+}
++
 +	return 0;
-+
 +}
 +
-+static struct platform_driver eio_hwmon_driver = {
-+	.probe  = hwmon_probe,
++static struct platform_driver bl_driver = {
++	.probe  = bl_probe,
 +	.driver = {
-+		.name = "eio_hwmon",
++		.name = "eio_bl",
 +	},
 +};
 +
-+module_platform_driver(eio_hwmon_driver);
++module_platform_driver(bl_driver);
 +
 +MODULE_AUTHOR("Wenkai Chung <wenkai.chung@advantech.com.tw>");
 +MODULE_AUTHOR("Ramiro Oliveira <ramiro.oliveira@advantech.com>");
-+MODULE_DESCRIPTION("Hardware monitor driver for Advantech EIO embedded controller");
++MODULE_DESCRIPTION("Backlight driver for Advantech EIO embedded controller");
 +MODULE_LICENSE("GPL");
 
 -- 
