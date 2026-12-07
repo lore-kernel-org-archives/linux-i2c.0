@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662353;
-	b=PSdma6vV/cdOWtCDoXcEqFTymcfJia+VSppOIu0RDp+T+nSWU9cIICXZt6mzjI9lDwZ9
-	 x+vhDt1HO9rXDQUQpGNbzN+bWtuhifUNB5u2MaVvwxhMU5ELmcWkNIetr17q7fuHSGocm
-	 zsLoKxC5xeZfkqR61AuCPb2Ksy8vn2X9irD9AKgySUMNyz6Ty8f53zUPitIbGZz75S1Ce
-	 x5v1ifLWbvp9xeyvlx5oE05kakwaedFzlfyK/ge5B+/BZP0s8FSHdw5eTS2O3Tr+1Qk7k
-	 KOitg+fwqvMkhIznQTdJLBsl1uwZHwsTfuwWoKQxKCs8MHSuyKOZWZxCdbzaTObM1hw==
+	t=1796662348;
+	b=RwFPpJgMfeHe/eVVm81d1XswhPRrMa8U6QyK73qyNHiGI8rO2oFsrIdFMhxZoy+MpQ1p
+	 R3UiYzI1zFm1d4y84TWEGn+kyJSSDE9cjdun/1sZc63lSrWbY5H1jXMDG/YMrjeLugzJs
+	 ZPYT1lJeNRYsWSX9dV6iSR0gVELqlpKqXdhoscDmZyoo1+p0KOrp8XLA1IAS6z0iyYa5G
+	 OrTG/6o/RexM3VZ02kmLaq9UKLIf9kPer489PBL6Z06yueDm6t5Ywl/4jHd3xDoXc8sck
+	 GJRY03qXsOWkWPX3uJrf90L8c87s5jm+AvYcrT+Kw40+q6Cj9HpQDWBWbre1pKcKlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662353;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=CEJ17cd1D8DNywq/IlgrQQrkETZbvxb+1ucK6CsE93U=;
-	b=agUPy0sAbyF/JIv9HZG6tMni6/wHY4myg9kQF2L/PObTAwAMOG86PXJxuTBgSY6D+tDj
-	 bvHHywO+czQAYymxibzGnSJnl7nzHS080nZKUisYe2xFdsHSK2+I2w7i/I+j7ggnTXpVi
-	 pA0I237FX50OwSWSrr4/KW5HjwgI4cN5EWSomXXIkGEm0mi5EPkLbsdZ725ul30zw2JoS
-	 ZKgLGnBPl/DAbRviabsO0l+zuvMRVL6rmZ+oXokq/DSulHZ/n3vCJ9y+UNu1SZB/P62Aw
-	 7I5+3Qcgvr33c4lTWeX3q6ToVpzE+jYliEBoySt/1NQ1Pv+AeMc0e0VuouqVf1cQkmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662348;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=947nkW7h9Gj7fW9DicHniC3rMrTDAyZwCE0oZk2Ot7Y=;
+	b=HABEtt+31ICps7PFKJGiw4En9NmUzpjyVh+aBZMXDtsl1KDKjhhXZD5FYwoCtASsV8OJ
+	 txVgydr0E0pZGUXvoiEjVST+Eo/b1s9w2WP37ODBSsFimNc9uOHhrim1Vaj4I8HiMeUoe
+	 KOekfsiq2Ih0ex7uMCyiw57VxB7JjdKFZNIxg9TSQMF+iLh8hn+FlKhhJ6xJ+GKX9nFmc
+	 w61gzqEY/tgvBaBkPfxeECi1+sdjT/55GeXg3k7wEsBzXskYaq8atP1mNAK+Fw8Zb2B/R
+	 pI83esIXMbKSp1LezjOVmHLJj77rCABvuni1xm4JlUpJhNRsLm1OkWB/OvyDr+nSrtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="y/VdrxWa";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=w2cQon7R;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E2560A2610
-	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 16:52:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6E2560A2610
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9098A606A31F;
+	Mon,  7 Dec 2026 16:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9098A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y/VdrxWa
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=w2cQon7R
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id A9486C08C89;
-	Mon,  7 Dec 2026 16:52:44 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 879ED1A19C0;
+	Mon,  7 Dec 2026 16:52:24 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6DD5960435;
-	Mon,  7 Dec 2026 16:52:31 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3413F11EA0C4F;
-	Mon, 07 Dec 2026 17:52:30 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4C0FF60435;
+	Mon,  7 Dec 2026 16:52:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8AB9511EA0C4F;
+	Mon, 07 Dec 2026 17:52:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796662350; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=CEJ17cd1D8DNywq/IlgrQQrkETZbvxb+1ucK6CsE93U=;
-	b=y/VdrxWaikhdrnJg+zaueTt6nqgCetHNA81LyDgajzUmzgwmLCOSbrupnfaJg80+hZEbYF
-	3i7OXIm7C5eGRUJUKpzG0vw6k5Aiw2A6vvfDBxAsscMAJYRl5aQYIWi+zjkwrLvoOh/6PE
-	oeCKMbVNNhsaZ/ReQj0vG8E7SGitvjFZY7Fbt9Qon/7wxu28OmkG3GwrIN26KsaHw0ZZsz
-	iEXuAc84P9f7D3Gzdycceh6jiKbhag632h07Mpk00FCVO6G0YoRxzuEJ6MPP2GKT/KU/oY
-	t2pXDA6WuBJ2gyemdAE1qOOCNlmS8aQJOR3CMB/7qPfFO0oJxuaxai+jpNz/1A==
+	t=1796662343; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=947nkW7h9Gj7fW9DicHniC3rMrTDAyZwCE0oZk2Ot7Y=;
+	b=w2cQon7R2e8iohRNNzvBk/gK6vyApEXwFdC5NLvQ/smsUzML/2ePulaP9tKT8XV3FbIVaH
+	kMQEBScuDKWkF/dUAcTM+JoWq+pixM/3siG1PoDPSQa28lJmPXO0aFI0cy27VPORRUd6o9
+	Hg9Spv9QoBfNbE/lgyfOgqxbxLyL3cG5NasHrQkBjCNHCVqx043tSHXSgUP15Q4GCWtOeP
+	5+TVU11yipirJFdammtbRc3wXBppEkdDpljJDcR11NszBR3BJfaKjUofm3oVGIBJJuurcx
+	iAmyvHkmZO/F6h/KMoUuhWUwAVqDIycpuQu8DWOrAOxJN48xtIP64Yj4ZZlftw==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 07 Dec 2026 17:52:04 +0100
-Subject: [PATCH v9 07/11] i2c: cgbc: Add support for fixed frequency buses
+Subject: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
+ support
+Date: Mon, 07 Dec 2026 17:51:57 +0100
+Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -65,121 +65,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-cgbc-i2c-storage-devices-support-v9-7-4fa27a0815d3@bootlin.com>
-References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
-In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43SQW7DIBAF0KtUrEs1wxgDXfUeVReAhwSpjVPbs
+ VpFuXtJIjWuHKks/yDeZySOYuQh8yieH45i4DmPud+V4B4fRNz63YZl7koWClQLBo2MmxBlVlG
+ OUz/4ct6VW5FHOR72+36YZCBmE9kTKRCF2Q+c8tel4vXtmgf+PJSm6Tbc5jP3fXnGjOfptdFC8
+ 3/jjBJk4o6sRmgNxpfQ99N73j3F/kOc+VktSMQKUhWSOHnnLAMnvSbpRroqkgqpXRM0pRA1+zX
+ Z/JIIoCrIppAcGsWQsEvarUl9IxGogtSF9BExKUqeNa7JdkHWfIi5LWQIYMB3xM7fWdwsSFVDm
+ kJ2wAZS1MaaO4vbBUlQQdpCWjLU+La13tm/5Ol0+gGBbWL6LAMAAA==
+X-Change-ID: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
 Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
- "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+ "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>, 
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+ Markus Haberlander <markus.haberlander@rosenberger.com>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Some I2C buses run at a fixed frequency. Add a fixed_freq flag to struct
-cgbc_i2c_platform_data to identify them. But the frequency is still needed
-to compute read_maxtime_us, so split cgbc_i2c_set_frequency() into two
-functions:
-- cgbc_i2c_set_frequency(): sets the bus frequency (skipped for
-  fixed-frequency buses).
-- cgbc_i2c_get_frequency(): reads the bus frequency and computes
-  read_maxtime_us.
+9th iteration, nothing fancy, I just added Andi's tags and fixed the
+nitpick reported by Peter.
 
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+Best Regards,
+Thomas
+
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/i2c/busses/i2c-cgbc.c | 37 ++++++++++++++++++++++++++-----------
- include/linux/mfd/cgbc.h      |  2 ++
- 2 files changed, 28 insertions(+), 11 deletions(-)
+Changes in v9:
+- PATCH 5: Add Andi's RB tag and fix nitpick in commit title.
+- PATCH 7/10/11: Add Andi's RB tag.
+- Link to v8: https://patch.msgid.link/20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com
 
-diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
-index 50483bdc6730..5b39778cc11d 100644
---- a/drivers/i2c/busses/i2c-cgbc.c
-+++ b/drivers/i2c/busses/i2c-cgbc.c
-@@ -128,7 +128,6 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
- 	struct cgbc_device_data *cgbc = i2c->cgbc;
- 	u8 cmd[2], data;
--	int ret;
- 
- 	if (bus_frequency > CGBC_I2C_FREQ_MAX_HZ ||
- 	    bus_frequency < CGBC_I2C_FREQ_MIN_HZ) {
-@@ -139,21 +138,31 @@ static int cgbc_i2c_set_frequency(struct i2c_adapter *adap,
- 	cmd[0] = CGBC_I2C_CMD_SPEED | i2c->bus_id;
- 	cmd[1] = cgbc_i2c_freq_to_reg(bus_frequency);
- 
--	ret = cgbc_command(cgbc, &cmd, sizeof(cmd), &data, 1, NULL);
--	if (ret)
--		return dev_err_probe(i2c->dev, ret,
--				     "Failed to initialize I2C bus %s",
--				     adap->name);
-+	return cgbc_command(cgbc, &cmd, sizeof(cmd), &data, 1, NULL);
-+}
- 
--	cmd[1] = 0x00;
-+static int cgbc_i2c_get_frequency(struct i2c_adapter *adap)
-+{
-+	struct cgbc_i2c_data *i2c = i2c_get_adapdata(adap);
-+	struct cgbc_device_data *cgbc = i2c->cgbc;
-+	u8 cmd[2] = { CGBC_I2C_CMD_SPEED | i2c->bus_id };
-+	unsigned int bus_frequency;
-+	u8 data = 0;
-+	int ret;
- 
- 	ret = cgbc_command(cgbc, &cmd, sizeof(cmd), &data, 1, NULL);
- 	if (ret)
--		return dev_err_probe(i2c->dev, ret,
--				     "Failed to get I2C bus frequency");
-+		return ret;
- 
- 	bus_frequency = cgbc_i2c_reg_to_freq(data);
- 
-+	/*
-+	 * A zero frequency is invalid and will cause a division by zero when
-+	 * computing read_maxtime_us. Return an error instead.
-+	 */
-+	if (!bus_frequency)
-+		return -EIO;
-+
- 	dev_dbg(i2c->dev, "%s is running at %d Hz\n", adap->name, bus_frequency);
- 
- 	/*
-@@ -373,9 +382,15 @@ static int cgbc_i2c_probe(struct platform_device *pdev)
- 	i2c_set_adapdata(&i2c->adap, i2c);
- 	platform_set_drvdata(pdev, i2c);
- 
--	ret = cgbc_i2c_set_frequency(&i2c->adap, I2C_MAX_STANDARD_MODE_FREQ);
-+	if (!pdata->fixed_freq) {
-+		ret = cgbc_i2c_set_frequency(&i2c->adap, I2C_MAX_STANDARD_MODE_FREQ);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to set I2C bus frequency");
-+	}
-+
-+	ret = cgbc_i2c_get_frequency(&i2c->adap);
- 	if (ret)
--		return ret;
-+		return dev_err_probe(i2c->dev, ret, "Failed to get I2C bus frequency");
- 
- 	return i2c_add_numbered_adapter(&i2c->adap);
- }
-diff --git a/include/linux/mfd/cgbc.h b/include/linux/mfd/cgbc.h
-index 4b6e41b9ca4a..63fdf16fec95 100644
---- a/include/linux/mfd/cgbc.h
-+++ b/include/linux/mfd/cgbc.h
-@@ -45,10 +45,12 @@ int cgbc_command(struct cgbc_device_data *cgbc, void *cmd, unsigned int cmd_size
-  * struct cgbc_i2c_platform_data - Platform data of the CGBC I2C driver
-  * @name:		I2C adapter name
-  * @cgbc_bus_id:	I2C bus ID (from Board Controller point of view)
-+ * @fixed_freq:		I2C bus has a fixed frequency
-  */
- struct cgbc_i2c_platform_data {
- 	const char *name;
- 	int cgbc_bus_id;
-+	bool fixed_freq;
- };
- 
- #endif /*_LINUX_MFD_CGBC_H_*/
+Changes in v8:
+- PATCH 7: check if bus_frequency (instead of data) is zero. 
+- Link to v7: https://patch.msgid.link/20261127-cgbc-i2c-storage-devices-support-v7-0-d0e70fc57879@bootlin.com
 
--- 
-2.53.0
+Changes in v7:
+- Rebased on top of for-mfd-next.
+- PATCH 2: add Andi's RB tag.
+- PATCH 3: add Andi's AB tag, also remove Cc and Fixes tags.
+- PATCH 7: initialize data to '0' and prevent potential division by '0'.
+- PATCH 10: make the I2C bus probe fail if device instantiation fails.
+- PATCH 11: add Markus' patch.
+- Link to v6: https://patch.msgid.link/20261117-cgbc-i2c-storage-devices-support-v6-0-bb070ad3e9aa@bootlin.com
+
+Changes in v6:
+- rebased on top of next-20261116.
+- add Lee's I2C patch (PATCH 2).
+- Link to v5: https://patch.msgid.link/20261103-cgbc-i2c-storage-devices-support-v5-0-ac11f23fae51@bootlin.com
+
+Changes in v5:
+- mfd: fix error message in case we fail to get session handle.
+- fix I2C bus names earlier in the series.
+- Link to v4: https://patch.msgid.link/20261002-cgbc-i2c-storage-devices-support-v4-0-eb42e0f1df59@bootlin.com
+
+Changes in v4:
+- Fix struct cgbc_i2c_platform_data comment (kernel-doc warning)
+- Move struct cgbc_i2c_platform_data from linux/platform_data/i2c-cgbc.h to
+  linux/mfd/cgbc.h
+- Use MFD_CELL_NAME macros.
+- Link to v3: https://patch.msgid.link/20260911-cgbc-i2c-storage-devices-support-v3-0-594b53fbc5ea@bootlin.com
+
+Changes in v3:
+- rebased on v7.3-rc2
+- use PLATFORM_DEVID_AUTO for child devices
+- move I2C bus and I2C device definition in the MFD driver
+- Link to v2: https://patch.msgid.link/20260811-cgbc-i2c-storage-devices-support-v2-0-3efa998e0ef5@bootlin.com
+
+Changes in v2:
+- i2c: fix typo in CGBC BIOS EEPROM label.
+- mfd: make cgbc_devs const
+- Link to v1: https://patch.msgid.link/20260804-cgbc-i2c-storage-devices-support-v1-0-fed38510671c@bootlin.com
+
+To: Thomas Richard <thomas.richard@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Cc: Werner Gartner <Werner.Gartner@congatec.com>
+Cc: mfd@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+
+---
+Lee Jones (1):
+      i2c: cgbc: Propagate hardware errors when polling read status
+
+Markus Haberlander (1):
+      i2c: cgbc: Fetch the status of a write transfer
+
+Thomas Richard (congatec GmbH) (9):
+      mfd: cgbc: Fix use of negative error code as valid session handle
+      i2c: cgbc: Use real I2C bus names
+      mfd: cgbc: Add I2C platform data
+      i2c: cgbc: Use platform data to get bus ID and adapter name
+      mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+      i2c: cgbc: Add support for fixed frequency buses
+      mfd: cgbc: Add virtual I2C bus support
+      mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+      i2c: cgbc: Register known I2C devices on the bus
+
+ drivers/i2c/busses/i2c-cgbc.c | 164 ++++++++++++++++++++++--------------
+ drivers/mfd/cgbc-core.c       | 187 +++++++++++++++++++++++++++++++++++++++---
+ include/linux/mfd/cgbc.h      |  16 ++++
+ 3 files changed, 294 insertions(+), 73 deletions(-)
+---
+base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
+change-id: 20260717-cgbc-i2c-storage-devices-support-b3ee7cea3320
+
+Best regards,
+--  
+Best Regards,
+Thomas Richard
 
