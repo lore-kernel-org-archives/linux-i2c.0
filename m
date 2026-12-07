@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613727;
-	b=jVOwTq1YxIXaWV4LrFHo+iz/wLOhRy6ipNCl+bK1ehWMla21DBebUen9BiVjtYsdzk6c
-	 PhYPD4Ld4oluT3sSMpeeVIwy4ROj662b+LFretIMkG+u1ehEzRXZSsOKd0DnG8UNaCtLv
-	 HNmLKeQi6vGdPDJPCuQUozKFA3bS9+fq93/4CMAaDTQgvV21L3F5dOCB3hrw0wJzZC+X+
-	 UMiIzVOcKv9oNPTNsg1CA0XxWcJEZn5B1rxqwrLuMG6ZeY03iVPTfSQM1OSPmfP3lr7s0
-	 mvuoU290fv2+W/Z6NCzdn/Ev7XYFGeiADMZl8tyJoAxxFE36FmPYJ8EYVOdpaWsRQQQ==
+	t=1796614890;
+	b=e+qXYBf30HrmQj1xR8/bW7M1yuu1f6T+lgY1IYzFwWSiTfnUKfWsbl5VMMbrXousfjU/
+	 5UPDsqjNJn/OT4H8kH3JNwJ73YFibwvHBRsEotZerOrBc+bbf3fDFAs1t9+rZQfKBr+Mw
+	 qJvWAsNVsZA5uf8L963yh82GaO/6V8BAJXaDVIvv+XdV32Q+/h8CC1Bz7B6JhW3tmXPoa
+	 z1v17JvUS3zTmOx3kbNva/88qwkRkos/IURcW1DRd470FagtUl6k7A2XLh+HzL7jOEmmZ
+	 RNncBRoCTikOiFwMAsjXLf39Z5tC7VDK6xm1nX9I/8t8SGfSu/H/l4fGMDI/cmQ/HBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=UlKIVRfKaCw8GBmWk1yJ8vM1b3ZMMNDWff8OTfZc6X8=;
-	b=eS1XUBm6FgV5/RZCrLt9AktO7rxQ5G9XWMyXyLfdKXqDhlgel1c7c4sdoUKfr6DhVjCr
-	 R+xchOgVChJ+BDTkGzGM1b0KMLL5D8doaz4Tk4AmBP5KZ7u/yjM7ZxrZ9IWED7CsTXKhN
-	 9TPsv7mCUUrvhY08g1AzW6yGq7CYeUDy2fJfjne6SsPg55sxx4akAuN6bTvfxGTNpOfKP
-	 G2BAAeZ12fRKKy03O+RTevt++C/tbrxCxj1ZNKdFgMrJ27dsDaJ29Hy0ELWVbi9mMeuCW
-	 74PvpxSKWF/Sc0MPrRKfemr0JY8GODYCdN3e6XzdQSMRSRH1+2q1mCzo0MayPgnj3OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614890;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=Aeo19kfX0QLeJzAbHLTXFcrSaNL6HmwpSgguHv2xmkc=;
+	b=s8OSgY4ZE+w9OQ+oSa2WVyvUcmR+VVPc/2ZmbTBM1JA4tqap1AVNEKzkPI9onda3ZX0A
+	 WjuanvKQqh//ZiQeLP7IRuhCiMxVNCuhvcFSE1rjxzBAip8hzUbC3hj8wuKKDGVg0uQdn
+	 E2kdWEdR8EC3ucn+ICRJ2l9PXowFPP0CJBx2vGwrSLK2AIGgIa6GIwIt5eAliUqznccb3
+	 4UZJNhe9Py/RffEL0Zq9p8cIrzQgiIxROoGYdBH2w2WMTpWMXos70R97RhUG3nWtMp5dR
+	 AcA9+XDc1jy+Ol/6m6mN5vvLS646J2EAqRDU6OZ3g10NU6lOoImZElfflfOytYIOC8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAS5W2wv;
-	arc=none smtp.remote-ip=74.125.229.4
-Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kOMKZao3;
+	arc=none smtp.remote-ip=113.46.200.226
+Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8797606A321
-	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 03:22:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8797606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD788606A321;
+	Mon,  7 Dec 2026 03:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD788606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAS5W2wv
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-387362aa672so1179174eec.0
-        for <linux-i2c@vger.kernel.org>; Sun, 06 Dec 2026 19:22:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796613726; x=1797218526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UlKIVRfKaCw8GBmWk1yJ8vM1b3ZMMNDWff8OTfZc6X8=;
-        b=GAS5W2wvOh8fBobmxkzexkcb4pxwznHq9gz/ZCHEz9LJh8HCUQuAs8EZ5XodGLBK/s
-         CdvZaDC39Mr5zTXbpTxxGdiG5wxg6Xo2tR729tgpi7f8stCgcRYGH5MoUWE4eBcIK2vl
-         bLv+WtylUKuOZssIWQT6I08DbsVpY4dSl5yBVMuWSwXOZFNn2rJv3ngbQqw5M7rP4hAt
-         o/5FIe5sLIf4kyDR6Zs8bVqxtgj0+Vo3Mqpl8qxQXuT2/JAvvOi/LlPJNxaM1R8W4fDn
-         Log2Gxc2oI1er2Ai36ol8zldvQ+hJiz5hsRZPq8qSGAiNsJ0/DULu/kwvAevWJSpXwJn
-         dlmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796613726; x=1797218526;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UlKIVRfKaCw8GBmWk1yJ8vM1b3ZMMNDWff8OTfZc6X8=;
-        b=NfUpArcSXjYQM+JBsp9Fxw5O9dWH2OVN17dd+1uwDpz7lGrSRWLhWi9tcoAB7lQIcL
-         9GGy1w5VTPkT4OwoKB2pClLL2yU7Sy5CqU8Hll3io63oA1OGP+PyW9vG0LcrN16CiLq7
-         9+Zf/iAnI7PL0Rzs0FuQ/EnE2VtziXFcPBEkGOPP4zhImUgeAbmMwsNphaJnE21Gt5T8
-         fhG53nfKhyUGln4Uo738J1mToP2wLENRfT4ZuF55CLLjJ5iYspY5ApqieS3mQYSgnPax
-         6peFigSvFURlCb31WYlvKcrtlDBVBQxPz2hxGomN56pooFs8dSaD0krPdofe6tPBAiuk
-         dy5g==
-X-Gm-Message-State: AB4q+uE8VbBjGt/3+RlvsS+7a40WyabVvOS4l3silyOPqZ4JgCvCH6mc
-	khu3QUDfqSa4DxwGM7LWrkiNjhMieIhVx0xBoeZe+Zo84TEP2JBJUncF85xff6WQ
-X-Gm-Gg: AZFdTZdN3cLVv45e1KY77AfruppiWWjvyKjkPogU5V8HdlTkQJ9mZrdBK0nmO4sGiNv
-	9Y2Qn3A26LMlAC4MqbexinhIerM5xnF7q6SOIjn0MWH8lkD8bJzsZiIuSCXDwGpG6Agm/W/HtfF
-	QbKVenvSAMrjEyXMJmskcUddBuE9S4eml/wq5gQj0J2hibfAh8zbLgcH0tmHdp4FtV3Xt0+q2J6
-	jjL9JqCmn7PvX52gjibRWqtfLo2DGwkj6bAWYN+hK1qaQG0dIBToIB1ZaqCK8avOpxvxrdAFObm
-	XWN4rEfIHK2oRUeUEEqQKYkkGNRkdVenTCS+gTPKNMTQIaabKkIbCdBPTFGmneA2lxXVm87xDvc
-	yMRal1IfhkTk6M2OdC1PG5HtftNe9npu3uN1aORYggEWtEhfKQXC1LLn58xcqdvbtljG8Xa43Im
-	7ChF5AUrvHpIx3Aw2BplGez6XnGti7Fhy19Irk3t+vmUz4+kN7GSgT4nx4POpO8601BIBPu/qH7
-	yzjlx0AmCwDMfDb1jlso4leQ+tH+7ial/8VTA+6sRQr7LYRjpdvH0JhvximI+8eZV3WpSXmGXyp
-	anEJwgreO6Z2vkUr+djqJGezviYgTMlZXJ1Lbi6MbHgKi+YSGFn+vzXZPVPBEKglGZBppTsASRA
-	8eDeVI2NVAR9tr1wJoZ3op718/iTrmY3EI7OMUotogUesrbZg+otmrD9R2YDt76JqXAglTqMi7w
-	ml+IoWxUqoQNuG1JnMGKg=
-X-Received: by 2002:a05:7301:705:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38751fbfe04mr9782520eec.3.1796613725838;
-        Sun, 06 Dec 2026 19:22:05 -0800 (PST)
-Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm36690959eec.27.2026.12.06.19.22.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:22:05 -0800 (PST)
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: linux-i2c@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Robert Richter <rric@kernel.org>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	George Cherian <gcherian@marvell.com>,
-	Peter Rosin <peda@lysator.liu.se>
-Subject: [PATCH] i2c: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 19:21:54 -0800
-Message-ID: <20261207032157.15535-1-enelsonmoore@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kOMKZao3
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=Aeo19kfX0QLeJzAbHLTXFcrSaNL6HmwpSgguHv2xmkc=;
+	b=kOMKZao3pjSY8kgV2Io/F0ar3If449G7/dh3fY1qgrZxXQNSF3YWYKjk4MhVhKBqaZUCox6H7
+	j7VZQE9wkDfc+NnvXLovNiIROJXhe1rH4q5NIVf6GQZM0/V+4GsFB+pXKlfiLuDOToYtPCDrnK9
+	ERiFAk0xA3iZYMlMUHKoMqA=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjSXY1mZGzKm9V;
+	Mon,  7 Dec 2026 11:39:57 +0800 (CST)
+Received: from kwepemo100017.china.huawei.com (unknown [7.202.195.215])
+	by mail.maildlp.com (Postfix) with ESMTPS id 3004740563;
+	Mon,  7 Dec 2026 11:41:25 +0800 (CST)
+Received: from localhost.localdomain (10.50.163.32) by
+ kwepemo100017.china.huawei.com (7.202.195.215) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 11:41:24 +0800
+From: Bowen Yu <yubowen8@huawei.com>
+To: <linuxarm@huawei.com>, <linux-i2c@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <andi.shyti@kernel.org>,
+	<liudingyuan@h-partners.com>
+CC: <zhanjie9@hisilicon.com>, <prime.zeng@hisilicon.com>,
+	<wanghuiqiang@huawei.com>, <xuwei5@huawei.com>, <yubowen8@huawei.com>,
+	<ouyiyong1@huawei.com>, <dengtao44@huawei.com>, <tangbin55@huawei.com>,
+	<mojunjun4@huawei.com>, <wuzhanlong@h-partners.com>
+Subject: [PATCH v7] i2c: hisi: Add I2C bus recovery support
+Date: Mon, 7 Dec 2026 11:41:23 +0800
+Message-ID: <20261207034123.494155-1-yubowen8@huawei.com>
+X-Mailer: git-send-email 2.33.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -106,211 +73,233 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemo100017.china.huawei.com (7.202.195.215)
 
-Many files in drivers/i2c contain GPLv2 boilerplate text in their
-header comments. Replace this text with SPDX-License-Identifier
-comments. Also take the opportunity to fix a few formatting issues
-noticed while reviewing these changes.
+When the I2C bus is stuck due to a slave device holding SDA low
+(e.g. during an incomplete transfer), the master has no way to recover
+the bus through normal operation. Add bus recovery support using the
+subctrl register to manually toggle SCL and generate clock pulses to
+release the bus.
 
-These changes were largely scripted.
+The recovery is performed via a second register resource (sctrl_base)
+that provides direct control over SCL/SDA lines through mux and
+output-enable bits. After recovery, the I2C controller is reset through
+the ACPI _RST method and reconfigured.
 
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Recovery is only registered when the subctrl resource is provided in
+the firmware description, keeping backward compatibility with existing
+platforms.
+
+Signed-off-by: Bowen Yu <yubowen8@huawei.com>
+Reviewed-by: Jie Zhan <zhanjie9@hisilicon.com>
 ---
- drivers/i2c/busses/i2c-mv64xxx.c         | 7 +++----
- drivers/i2c/busses/i2c-octeon-core.c     | 5 +----
- drivers/i2c/busses/i2c-octeon-platdrv.c  | 5 +----
- drivers/i2c/busses/i2c-pnx.c             | 6 ++----
- drivers/i2c/busses/i2c-sun6i-p2wi.c      | 7 ++-----
- drivers/i2c/busses/i2c-thunderx-pcidrv.c | 5 +----
- drivers/i2c/busses/i2c-xlp9xx.c          | 5 +----
- drivers/i2c/i2c-mux.c                    | 5 +----
- drivers/i2c/muxes/i2c-mux-pca9541.c      | 5 +----
- 9 files changed, 13 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-mv64xxx.c b/drivers/i2c/busses/i2c-mv64xxx.c
-index 06780dc1f1a4..1e1c575db0fe 100644
---- a/drivers/i2c/busses/i2c-mv64xxx.c
-+++ b/drivers/i2c/busses/i2c-mv64xxx.c
-@@ -1,14 +1,13 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Driver for the i2c controller on the Marvell line of host bridges
-  * (e.g, gt642[46]0, mv643[46]0, mv644[46]0, and Orion SoC family).
-  *
-  * Author: Mark A. Greer <mgreer@mvista.com>
-  *
-- * 2005 (c) MontaVista, Software, Inc.  This file is licensed under
-- * the terms of the GNU General Public License version 2.  This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2005 (c) MontaVista, Software, Inc.
-  */
-+
- #include <linux/kernel.h>
- #include <linux/slab.h>
- #include <linux/module.h>
-diff --git a/drivers/i2c/busses/i2c-octeon-core.c b/drivers/i2c/busses/i2c-octeon-core.c
-index 93a49e4637ec..d18af59d6706 100644
---- a/drivers/i2c/busses/i2c-octeon-core.c
-+++ b/drivers/i2c/busses/i2c-octeon-core.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * (C) Copyright 2009-2010
-  * Nokia Siemens Networks, michael.lawnick.ext@nsn.com
-@@ -6,10 +7,6 @@
-  *
-  * This file contains the shared part of the driver for the i2c adapter in
-  * Cavium Networks' OCTEON processors and ThunderX SOCs.
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
+Changes in v7:
+- In hisi_i2c_unprepare_recovery():
+  add a dev_info() on success and reword the failure message.
+
+ drivers/i2c/busses/i2c-hisi.c | 146 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 146 insertions(+)
+
+diff --git a/drivers/i2c/busses/i2c-hisi.c b/drivers/i2c/busses/i2c-hisi.c
+index fca1ca011312..9e0fe0469d57 100644
+--- a/drivers/i2c/busses/i2c-hisi.c
++++ b/drivers/i2c/busses/i2c-hisi.c
+@@ -5,6 +5,7 @@
+  * Copyright (c) 2021 HiSilicon Technologies Co., Ltd.
   */
  
- #include <linux/delay.h>
-diff --git a/drivers/i2c/busses/i2c-octeon-platdrv.c b/drivers/i2c/busses/i2c-octeon-platdrv.c
-index 6c9e108cefc3..dae40462fe5c 100644
---- a/drivers/i2c/busses/i2c-octeon-platdrv.c
-+++ b/drivers/i2c/busses/i2c-octeon-platdrv.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * (C) Copyright 2009-2010
-  * Nokia Siemens Networks, michael.lawnick.ext@nsn.com
-@@ -5,10 +6,6 @@
-  * Portions Copyright (C) 2010 - 2016 Cavium, Inc.
-  *
-  * This is a driver for the i2c adapter in Cavium Networks' OCTEON processors.
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
- 
- #include <linux/atomic.h>
-diff --git a/drivers/i2c/busses/i2c-pnx.c b/drivers/i2c/busses/i2c-pnx.c
-index 9df76f4b15b7..06473b09d3a8 100644
---- a/drivers/i2c/busses/i2c-pnx.c
-+++ b/drivers/i2c/busses/i2c-pnx.c
-@@ -1,13 +1,11 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Provides I2C support for Philips PNX010x/PNX4008 boards.
-  *
-  * Authors: Dennis Kovalev <dkovalev@ru.mvista.com>
-  *	    Vitaly Wool <vwool@ru.mvista.com>
-  *
-- * 2004-2006 (c) MontaVista Software, Inc. This file is licensed under
-- * the terms of the GNU General Public License version 2. This program
-- * is licensed "as is" without any warranty of any kind, whether express
-- * or implied.
-+ * 2004-2006 (c) MontaVista Software, Inc.
-  */
- 
- #include <linux/module.h>
-diff --git a/drivers/i2c/busses/i2c-sun6i-p2wi.c b/drivers/i2c/busses/i2c-sun6i-p2wi.c
-index cf150dc77267..41cf1f1fba95 100644
---- a/drivers/i2c/busses/i2c-sun6i-p2wi.c
-+++ b/drivers/i2c/busses/i2c-sun6i-p2wi.c
-@@ -1,12 +1,9 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * P2WI (Push-Pull Two Wire Interface) bus driver.
-  *
-  * Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
-  *
-- * This file is licensed under the terms of the GNU General Public License
-- * version 2.  This program is licensed "as is" without any warranty of any
-- * kind, whether express or implied.
-- *
-  * The P2WI controller looks like an SMBus controller which only supports byte
-  * data transfers. But, it differs from standard SMBus protocol on several
-  * aspects:
-@@ -19,8 +16,8 @@
-  * This means this bus cannot be used to interface with standard SMBus
-  * devices (the only known device to support this interface is the AXP221
-  * PMIC).
-- *
-  */
-+
++#include <linux/acpi.h>
+ #include <linux/bits.h>
+ #include <linux/bitfield.h>
  #include <linux/clk.h>
- #include <linux/i2c.h>
- #include <linux/io.h>
-diff --git a/drivers/i2c/busses/i2c-thunderx-pcidrv.c b/drivers/i2c/busses/i2c-thunderx-pcidrv.c
-index d58c97caf6b6..a48da58cdbec 100644
---- a/drivers/i2c/busses/i2c-thunderx-pcidrv.c
-+++ b/drivers/i2c/busses/i2c-thunderx-pcidrv.c
-@@ -1,13 +1,10 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Cavium ThunderX i2c driver.
-  *
-  * Copyright (C) 2015,2016 Cavium Inc.
-  * Authors: Fred Martin <fmartin@caviumnetworks.com>
-  *	    Jan Glauber <jglauber@cavium.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+@@ -62,6 +63,8 @@
+ #define HISI_I2C_INT_CLR		0x0048
+ #define HISI_I2C_INT_MASK		0x004C
+ #define HISI_I2C_TRANS_STATE		0x0050
++#define   HISI_I2C_TRANS_STATE_SDA_LEVEL	BIT(5)
++#define   HISI_I2C_TRANS_STATE_SCL_LEVEL	BIT(6)
+ #define HISI_I2C_TRANS_ERR		0x0054
+ #define HISI_I2C_VERSION		0x0058
  
- #include <linux/acpi.h>
-diff --git a/drivers/i2c/busses/i2c-xlp9xx.c b/drivers/i2c/busses/i2c-xlp9xx.c
-index ce253a41752d..a586ca09aa3a 100644
---- a/drivers/i2c/busses/i2c-xlp9xx.c
-+++ b/drivers/i2c/busses/i2c-xlp9xx.c
-@@ -1,9 +1,6 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Copyright (c) 2003-2015 Broadcom Corporation
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+@@ -86,9 +89,26 @@
+ #define NSEC_TO_CYCLES(ns, clk_rate_khz) \
+ 	DIV_ROUND_UP_ULL((clk_rate_khz) * (ns), NSEC_PER_MSEC)
  
- #include <linux/acpi.h>
-diff --git a/drivers/i2c/i2c-mux.c b/drivers/i2c/i2c-mux.c
-index 53428098ddc7..68d996e28174 100644
---- a/drivers/i2c/i2c-mux.c
-+++ b/drivers/i2c/i2c-mux.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Multiplexed I2C bus driver.
-  *
-@@ -13,10 +14,6 @@
-  *	i2c-virt.c from Kumar Gala <galak@kernel.crashing.org>
-  *	i2c-virtual.c from Ken Harrenstien, Copyright (c) 2004 Google, Inc.
-  *	i2c-virtual.c from Brian Kuschak <bkuschak@yahoo.com>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
++/*
++ * SUBCTRL SC_I2C_CTRL register
++ * Set HISI_I2C_CTRL_DAT_CFG_EN and HISI_I2C_CTRL_SCL_CFG_EN to control
++ * I2C pin behavior by subctrl controller; use HISI_I2C_CTRL_DAT_OE and
++ * HISI_I2C_CTRL_CLK_OE to control input or output; use HISI_I2C_CTRL_SDA_OUT
++ * and HISI_I2C_CTRL_SCL_OUT to control output value.
++ */
++#define HISI_I2C_CTRL_DAT_CFG_EN BIT(5)
++#define HISI_I2C_CTRL_SCL_CFG_EN BIT(4)
++#define HISI_I2C_CTRL_DAT_OE BIT(3)
++#define HISI_I2C_CTRL_CLK_OE BIT(2)
++#define HISI_I2C_CTRL_SDA_OUT BIT(1)
++#define HISI_I2C_CTRL_SCL_OUT BIT(0)
++
++#define HISI_I2C_RECOVERY_REG_SIZE 4
++
+ struct hisi_i2c_controller {
+ 	struct i2c_adapter adapter;
+ 	void __iomem *iobase;
++	void __iomem *sctrl_addr;
+ 	struct device *dev;
+ 	struct clk *clk;
+ 	int irq;
+@@ -108,8 +128,14 @@ struct hisi_i2c_controller {
+ 	struct i2c_timings t;
+ 	u32 clk_rate_khz;
+ 	u32 spk_len;
++
++	/* Bus recovery */
++	struct i2c_bus_recovery_info rinfo;
++	acpi_handle acpi_handle;
+ };
  
- #include <linux/acpi.h>
-diff --git a/drivers/i2c/muxes/i2c-mux-pca9541.c b/drivers/i2c/muxes/i2c-mux-pca9541.c
-index 9a59129bc50f..e4246dc80853 100644
---- a/drivers/i2c/muxes/i2c-mux-pca9541.c
-+++ b/drivers/i2c/muxes/i2c-mux-pca9541.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * I2C multiplexer driver for PCA9541 bus master selector
-  *
-@@ -10,10 +11,6 @@
-  *
-  *  Copyright (c) 2008-2009 Rodolfo Giometti <giometti@linux.it>
-  *  Copyright (c) 2008-2009 Eurotech S.p.A. <info@eurotech.it>
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
++static void hisi_i2c_configure_bus(struct hisi_i2c_controller *ctlr);
++
+ static void hisi_i2c_enable_int(struct hisi_i2c_controller *ctlr, u32 mask)
+ {
+ 	writel_relaxed(mask, ctlr->iobase + HISI_I2C_INT_MASK);
+@@ -151,6 +177,122 @@ static void hisi_i2c_handle_errors(struct hisi_i2c_controller *ctlr)
+ 	}
+ }
  
- #include <linux/bitops.h>
++static int hisi_i2c_recovery_get_scl(struct i2c_adapter *adap)
++{
++	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
++	u32 reg = readl(ctlr->iobase + HISI_I2C_TRANS_STATE);
++
++	return !!(reg & HISI_I2C_TRANS_STATE_SCL_LEVEL);
++}
++
++static int hisi_i2c_recovery_get_sda(struct i2c_adapter *adap)
++{
++	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
++	u32 reg = readl(ctlr->iobase + HISI_I2C_TRANS_STATE);
++
++	return !!(reg & HISI_I2C_TRANS_STATE_SDA_LEVEL);
++}
++
++static void hisi_i2c_recovery_set_scl(struct i2c_adapter *adap, int val)
++{
++	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
++	u32 reg;
++
++	reg = readl(ctlr->sctrl_addr);
++	if (val)
++		reg |= HISI_I2C_CTRL_SCL_OUT;
++	else
++		reg &= ~HISI_I2C_CTRL_SCL_OUT;
++	writel(reg, ctlr->sctrl_addr);
++}
++
++static void hisi_i2c_prepare_recovery(struct i2c_adapter *adap)
++{
++	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
++	u32 reg;
++
++	reg = readl(ctlr->sctrl_addr);
++	reg |= HISI_I2C_CTRL_SCL_CFG_EN | HISI_I2C_CTRL_DAT_CFG_EN |
++		   HISI_I2C_CTRL_CLK_OE | HISI_I2C_CTRL_SCL_OUT;
++	reg &= ~HISI_I2C_CTRL_DAT_OE;
++	writel(reg, ctlr->sctrl_addr);
++}
++
++static void hisi_i2c_unprepare_recovery(struct i2c_adapter *adap)
++{
++	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
++	u32 reg;
++
++	reg = readl(ctlr->sctrl_addr);
++	reg &= ~(HISI_I2C_CTRL_SCL_CFG_EN | HISI_I2C_CTRL_DAT_CFG_EN);
++	writel(reg, ctlr->sctrl_addr);
++
++	/*
++	 * Invokes the specific ACPI method "_RST" to trigger a soft reset
++	 * of the I2C controller to help the I2C controller recover from
++	 * the abnormal state after the bus recovery process.
++	 */
++	if (ctlr->acpi_handle && acpi_has_method(ctlr->acpi_handle, "_RST")) {
++		acpi_status status;
++
++		status = acpi_evaluate_object(ctlr->acpi_handle, "_RST", NULL, NULL);
++		if (ACPI_FAILURE(status))
++			dev_err(ctlr->dev, "I2C controller reset failed: %s\n",
++				acpi_format_exception(status));
++		else
++			dev_info(ctlr->dev, "I2C controller reset succeeded\n");
++	}
++	hisi_i2c_configure_bus(ctlr);
++}
++
++static int hisi_i2c_get_bus_recovery_res(struct hisi_i2c_controller *ctlr,
++					 struct platform_device *pdev)
++{
++	struct resource *res;
++	int ret;
++
++	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
++
++	if (!res || resource_size(res) != HISI_I2C_RECOVERY_REG_SIZE)
++		return -ENODEV;
++
++	ctlr->sctrl_addr = devm_ioremap_resource(&pdev->dev, res);
++	if (IS_ERR(ctlr->sctrl_addr)) {
++		ret = PTR_ERR(ctlr->sctrl_addr);
++		ctlr->sctrl_addr = NULL;
++		return ret;
++	}
++
++	return 0;
++}
++
++static int hisi_i2c_recovery_init(struct hisi_i2c_controller *ctlr)
++{
++	struct platform_device *pdev = to_platform_device(ctlr->dev);
++	struct i2c_adapter *adapter = &ctlr->adapter;
++	int ret;
++
++	if (acpi_disabled)
++		return -ENODEV;
++
++	ret = hisi_i2c_get_bus_recovery_res(ctlr, pdev);
++	if (ret)
++		return ret;
++
++	ctlr->rinfo = (struct i2c_bus_recovery_info) {
++		.get_scl = hisi_i2c_recovery_get_scl,
++		.get_sda = hisi_i2c_recovery_get_sda,
++		.set_scl = hisi_i2c_recovery_set_scl,
++		.prepare_recovery = hisi_i2c_prepare_recovery,
++		.unprepare_recovery = hisi_i2c_unprepare_recovery,
++		.recover_bus = i2c_generic_scl_recovery,
++	};
++	adapter->bus_recovery_info = &ctlr->rinfo;
++	ctlr->acpi_handle = ACPI_HANDLE(ctlr->dev);
++
++	return 0;
++}
++
+ static int hisi_i2c_start_xfer(struct hisi_i2c_controller *ctlr)
+ {
+ 	struct i2c_msg *msg = ctlr->msgs;
+@@ -496,6 +638,10 @@ static int hisi_i2c_probe(struct platform_device *pdev)
+ 
+ 	hisi_i2c_configure_bus(ctlr);
+ 
++	ret = hisi_i2c_recovery_init(ctlr);
++	if (ret)
++		dev_dbg(ctlr->dev, "I2C bus recovery not available\n");
++
+ 	adapter = &ctlr->adapter;
+ 	snprintf(adapter->name, sizeof(adapter->name),
+ 		 "HiSilicon I2C Controller %s", dev_name(dev));
 -- 
-2.43.0
+2.33.0
 
