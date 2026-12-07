@@ -1,84 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644609;
-	b=uV2j038DOu5OmgugfLCrr62U3yCtf0a3COYgu2NfhIGN/AN/Mo7/95RrP02JR/oI/ZEt
-	 7OMCtmpYcZa6cKBt3ZiW9Mq8bj/RRCm0V43128fo9k8Y9ErDZ9NzqK0qbHZIWP0560JTy
-	 YJFkI+19Dy9nlvayhTLUgXw084My/9zWdErW/rRDf5GQw0VMAXkVipMi1ST/ZQwIKu9wN
-	 ifENSP43yN/3mJOKvQQut/yzqWAmCnNSSPqVua69kXfERCREpBpUV5Cy6G5Z9kwoSr7VT
-	 WoI/AhZL66xoyJHQJAPIvxOJIk1ZFju2lnmsdihgDmzv15bDJEHkF71fuThOcSh3FjA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644609;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
-	b=I6kcKn8SZcPXK/+dK0QJS1a9U9kEdAhCK2LrjChuhGNWobNrNO8uDNG7fvx/cY4QRs/3
-	 3lMGqXDv2A+Gi8SQXoiJZfZ62mJXlM0AXDc2u93flLMP6/h16d/8JMOvNfRUmdEFsiugq
-	 2zumYlBJwr1SSnVPNCiRdu/7eZowBkdpIv/oJTQkIv+zcAJ9+4wtFLregmKDeUXAl2Odg
-	 xPVq4pM/DSFIATHnogHoKEr2oXl5EGZNfmlDNgC+tV1CCdLUz9vRjQQF04g3uXhwyx0cx
-	 hoQpNUTthjeY810pjH/iBauC7ZfgM/ZMpoJOzLn6xhtpdd31wCs96pEGsXvGdgU4NJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="i//o3M1N";
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796646027;
+	b=RqRBTyfA8sLMvIZ84kC26OcBRMyYbwnacsugnEsmXP7/gNOOb1WqBRMkCdM9gg7B815L
+	 bpIyqjg7c6BchI3qoogvQpqJ/x2EhENv+nBzjNYwfOzXTLRsAbrtWkLALLPHa8TreqbCM
+	 z1GS6FXPmmHIhuzVEJNGkHYhh+B4iRPZd73/uIt+pICvY8/ZGa2AmSBMt7sPS05YgxwM7
+	 QdzNuwAtyD7fnRDklKttVvxozEKowpk4/mHFDwW4BCd59G6Rp7gyd7lVSCiysBMqGrTcj
+	 xwDqNuqmzlJLNwWC76zUExEIYjBdFduV+w9x5Y+tLbHZFeUoMBjTuQC9UJ2hsTXU8Tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646027;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=C/Rju7tHMEuxpUMDHonzhSn5sicQ8fsvpm8Jlal8FEU=;
+	b=NbtdzmXNQqDKH4cdm4wjYda5ExiZ3o/DUSprDB1O2KIMZN+aNYRCHUlX43jMPbdGUxku
+	 Fjf/rgPtE5lqj4zFfmCrCKpcUBD3xQS9OHI9kaa11/jlUKG5cHdnwKzBTTusoNB+5isMJ
+	 IFPb8Qn5p7oZ0n4M4mMcDG0LSrWNUX2j4pxNI0MfRtWvOMIPpfUrcCBcxHxFJwfPqqq8g
+	 20cHSZeskqsV+KexHZ+Cz4Bjq/xp6uwFuIB1Jt4BpYUIam9nxZ5qcunyurfzkFmCQxAes
+	 G1RiNwY9msB0HiJYZ9jK3LLRw0ZhDQ0IYP9vP09Egw1P9IM/6EhGopEJmx2UhQqsOtQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=PulkzB9u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.8
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010008.outbound.protection.outlook.com [52.101.228.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F4B606A31D;
-	Mon,  7 Dec 2026 11:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F4B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D76606A32D;
+	Mon,  7 Dec 2026 12:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D76606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i//o3M1N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796644608; x=1828180608;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
-  b=i//o3M1NuTzz2jTRoidtaL5TuQjrxkJ3sQiL4/rI8Jy7m9jvXivzfVas
-   hTGmu+oVRYDKNfh89lg7andMWgKJ6b2Y2jRLOQYaIcD7Nvlb9gV4VQR0f
-   mfa1Peb3WQthbdZRYEmddgsL5FPGGY66NzGtXfv8gWeT5hy+/K/yESr84
-   TJtWyyta4wuuwGEHNf/fHQy902RQhzZrzXjCCkFb6QPaJ2reShGAi0hwj
-   W66ApMVZDpy7ToGHU0uz2o16Evb4UCvpnsR90f3lzgw8zZnTvPecp6Oev
-   EImhTIyF0IDjUV7Dx9v2T1dvQxVHABE12k4SwIAgBNwLCLv4s3lYVCI9y
-   w==;
-X-CSE-ConnectionGUID: nIEJDsY2SIKenXQGQkkSqQ==
-X-CSE-MsgGUID: HpSV0mtfR3+0vgADFpajMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5561214"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5561214"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:56 -0800
-X-CSE-ConnectionGUID: mcop1nrzTH+dSpErEKllhA==
-X-CSE-MsgGUID: xqwg731qT2CMskQ60HYdcg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14944472"
-Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:53 -0800
-Date: Mon, 7 Dec 2026 13:39:50 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
-	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <axabBlp2kJ_nSuip@ashevche-desk.local>
-References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=PulkzB9u
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XsuVpq1rf27DYbRxV8oynu7i9Dm1CX4pUELhQC+TSdtoRw/Nu95WSzxwnQQLcxXI+OU+pfDIyDTIAoM19tQRlvRA7I0cCO7kvvw+/AXHFZgk9xtdvi5pR4r9YIAcQRT6PhjyMh2l2xQwSYl/nrhqJBId647qM0iZ6kZmHK839dXeAoRxCMxvoL5uJlFfY7uTHHwiMmJd1w1qQ0jhttezN2FIy9Ok3Tbuh5zC+rvdI6p3iHlF0sjfMPGORiCEGOEQMUUKiOz8wVDEdNHA5oixr+vwQCWuN3I2Y97cCeJu8SMYRyjElGDL/zWg/8tE2gfv+EalmrHf0eRpZi6Mi8DTEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=C/Rju7tHMEuxpUMDHonzhSn5sicQ8fsvpm8Jlal8FEU=;
+ b=IHHSCl4eMAtAji2Z3bpLPMYm05a+NN04mH7lErtTyEcZeIN3R9MFKSTSZVQvPPJtQ6aW/O83KwXTu+E2YQWv3lzdWVOIymZRVUIzdrNzfptVcQAED7fyyhjSEQCBVgfEQ97rLQ2qqwuad3G4OdGkHSp38p4XEaux+kVQLR49YrOcN/8QsNp7rPeuXh3ldPyTSojbfI92DMT/3h2pht3CRyFCgsoyXdLxAlOEplvM4ZwT61YeTi6K7znCkaQMHVz+EJJN4oWPnDhK1CqAqk0o1k1adRb+WfQ9G1BTMQxm5yAy6JJJ3hcLUEKpiv3Fo8mHJuzSykJUGLoyEWcEERvLcw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=C/Rju7tHMEuxpUMDHonzhSn5sicQ8fsvpm8Jlal8FEU=;
+ b=PulkzB9uwOy/wFwGQ9MtC3cLYcsSnf208ryEe/02P699T7PYlrYf2ddr3+5uTBXB9K31NHfpzW7QKa7jYGOfYiSiH9gHc7CvPj8lF9UIpOPiTwoupSqnKUXExYxMH0+z9Up81KAt/y7CqhBeTIJ5aVXP2VqP1TmzOU50NSTwVpY=
+Received: from TY4P286CA0076.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:36d::10)
+ by TYWPR01MB11963.jpnprd01.prod.outlook.com (2603:1096:400:402::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 12:20:23 +0000
+Received: from TYO1EPF00005022.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:36d:cafe::80) by TY4P286CA0076.outlook.office365.com
+ (2603:1096:405:36d::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 12:20:21 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
+Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
+ TYO1EPF00005022.mail.protection.outlook.com (10.167.240.7) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Mon, 7 Dec 2026 12:20:21 +0000
+Received: from ramesh-linux-pc.adwin.renesas.com (gbr-5cg2238q9s.diasemi.com [10.24.0.14])
+	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id 307203000246;
+	Mon,  7 Dec 2026 21:20:17 +0900 (JST)
+From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+To: chris.brandt@renesas.com,
+	andi.shyti@kernel.org
+Cc: wsa+renesas@sang-engineering.com,
+	claudiu.beznea.uj@bp.renesas.com,
+	prabhakar.mahadev-lad.rj@bp.renesas.com,
+	andy@kernel.org,
+	andriy.shevchenko@intel.com,
+	geert+renesas@glider.be,
+	fabrizio.castro.jz@renesas.com,
+	linux-renesas-soc@vger.kernel.org,
+	linux-i2c@vger.kernel.org
+Subject: [PATCH v2 0/2] i2c: riic: Fix bus barrier timeout and post-recovery race
+Date: Mon,  7 Dec 2026 12:20:14 +0000
+Message-ID: <20261207122016.153186-1-ramesh.shanmugasundaram.vt@renesas.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -88,58 +112,89 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TYO1EPF00005022:EE_|TYWPR01MB11963:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: d1940fbe-8595-4b64-7af2-08df545c76a4
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|23010399003|1800799024|36860700016|11063799006|261009223327099003|261009220027099003|261009223027099003|261009221227099003|261009221727099003|261021121427099003|261021123027099003|18002099003|13003099007|56012099006|260925021311599003|260925022911599003|260925021911599003|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	pbVJnqQ7R1CI6uv46cy3gQJd/sXA/2I8lvXR2/xoXObVjaqMIpga/knFh8Vtv8DEPZf1DxbkNJqxtdCd9N9+iBakxUnmrJweSC38jSHj5dFWEGksawkq5TWrFWkAHXFB37ydRlJX9m1qmSJO3Hm783YB3Lln/VSFg+0g6e8RgR7v1GVn4waq7a76ERo8MNmhUPPxArZ8PIoWlMIgt2H9pXN0gavjw1iXUx30h7N6jnz1ORdEfU1nZV8J+1QU4svVHphN5Cdf2zDWEq+sp6ExFalZcJNzUExJWCqKrzmMLeKXT8wMW+KDvzZfUkLz4mnGZV+iIittLckvQ4S/AornqgQYTPn70dsExnyK/MKwbxXmMt5P6kQQbuTNFIsjDKoyEkcZUYmycjHZwzOzUE1DO2kYnuqj9KtXFm/b2ENk2sSBtDuP+gXnikDWkT5i5Qsf00EnOae+cagGOvGsY3kFvKMUNzGvm33T+7VXtZzwAPe5abHRJ7cEwmN8J2Bl8TaOIR44omxsr8Zs/sKXnoMWqaeqid4cj6awwcYMDYpZSQd3/7jl+hjSZ66veC0fSucnuykP9r2YW3+sZz4ZBLCTQi1Dh/eE2WRRTr0flEPH7TeHCSRu3roJ1ejFMQBPmle6ZqO9uhGwkrFPEiRoo0FQdOWZHI4+skq/+p29LKLMYkc=
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(11063799006)(261009223327099003)(261009220027099003)(261009223027099003)(261009221227099003)(261009221727099003)(261021121427099003)(261021123027099003)(18002099003)(13003099007)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	McN61fODNCc69/BuC3rG6uTBlFy+k9PPO2r001DbBVCdkgOWvwqIeu4vFKNWKpOuloPXjZ6FQ65wW4WHKxbzInx3hUQ1Cj0e25P6kDh9JGnF4SrusYDc+bTlagQLLCwqXr+yKPBzey1TK0UyRelSkc+j8RuvmFbbyKURUosO6DBe5H3LbPl5rxWum/iwgsFnyt9zpBNE0FE06pYn9uWZSQi1UIweTCYD+u4qmm3V8RqKn47Wy2De0+Wxef0YKcwJvzKI0zRH/KBb6QsE/DjE79k6G33jC8q0QSJKmvgczqqIYdmUmWaK538vfiBj9/36WknWeOPlawp3VmaIziJa9JcitrmQmaFuIhzKraOeaB1mf5N6B19k7g8HGmL7lotEHbCYUZvTJMurQvlfSor2T+ndSAcJkB2PZtvxUUb3TQ2HUfkc2fEy4Zon/TbXB7hr
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 12:20:21.3604
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d1940fbe-8595-4b64-7af2-08df545c76a4
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: TYO1EPF00005022.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB11963
 
-On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
-> 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
-> 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> 
-> Move device_remove_software_node() after platform_device_unregister()
-> so the secondary software node link stays intact until the child
-> driver and any sub-devices have been torn down, while still detaching
-> cell->swnode synchronously before mfd_remove_devices() returns rather
-> than deferring to platform_device_release().
-> 
-> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> acpi_unbind_one() moves the secondary node attached by this device
-> onto dev->fwnode and clears the shared fn->secondary, so the
-> subsequent device_remove_software_node() drops the reference taken in
-> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> so device_remove_software_node() clears the secondary node directly.
+Hi,
 
-> This change strictly depends on "driver core: swnode: only release
-> owned secondary software nodes"; without it, reordering leaves a
-> shared ACPI primary node with a dangling fn->secondary
-> (use-after-free on rebind).
+This series fixes two problems in the RIIC bus barrier. Both are in
+common driver code, so other SoCs using this driver are likely affected
+too, but the recovery scenario was only tested on RZ/G3L. They were
+found while testing bus recovery with the GPIO fault injector on the
+RZ/G3L SMARC board (RIIC3, DA7212 codec as the slave).
 
-This paragraph is not required inside the commit message and can be
-moved to the comment block after '---' line below.
+Patch 1 fixes the BBSY poll timeout, which passes the adapter timeout
+in jiffies to readb_poll_timeout() as microseconds. With HZ=250, the
+driver waits 250 us instead of one second before starting a bus
+recovery.
 
-...
+Patch 2 fixes a race after a successful recovery. The recovery ends
+with a STOP, but BBSY is cleared only after the bus free time. The
+driver sets ICCR2.ST while BBSY is still 1, loses arbitration and
+BBSY stays set, so every following transfer times out.
 
-Thanks, LGTM now,
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Patch 2 depends on patch 1, which adds the microsecond conversion it
+uses.
 
-I also think the best is to route via driver core tree.
+Tested on RZ/G3L SMARC (r9a08g046l48): with the GPIO fault injector
+holding SDA low, every transfer after recovery timed out before this
+series and succeeded after it (10/10 runs each for a stuck write and a
+stuck address phase).
 
+The sashiko.dev review of v1 noted that jiffies_to_usecs() returns an
+unsigned int, so a timeout above about 71 minutes would wrap. I kept
+it, as i2c-rzv2m, i2c-cs75xx, i2c-ls2x and i2c-keba use the same
+pattern with the adapter timeout. A zero timeout set with I2C_TIMEOUT
+already meant an unbounded poll before this series.
+
+v1->v2:
+ - Rewrapped readb_poll_timeout() arguments on logical boundaries in
+   both patches (Andy).
+ - Raised the poll interval from 10 to 100 us in both patches, as the
+   poll can now run for up to one second (sashiko.dev review).
+ - PATCH 2/2: Stored the poll result in ret and added a comment on why
+   -EBUSY is returned instead of -ETIMEDOUT (Andy).
+
+v1: https://lore.kernel.org/r/20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com
+
+Thanks,
+Ramesh
+
+Ramesh Shanmugasundaram (2):
+  i2c: riic: Fix the bus busy poll timeout units
+  i2c: riic: Wait for bus free after bus recovery
+
+ drivers/i2c/busses/i2c-riic.c | 42 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 36 insertions(+), 6 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.53.0
 
