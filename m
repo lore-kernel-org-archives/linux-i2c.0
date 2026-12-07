@@ -1,68 +1,160 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614890;
-	b=e+qXYBf30HrmQj1xR8/bW7M1yuu1f6T+lgY1IYzFwWSiTfnUKfWsbl5VMMbrXousfjU/
-	 5UPDsqjNJn/OT4H8kH3JNwJ73YFibwvHBRsEotZerOrBc+bbf3fDFAs1t9+rZQfKBr+Mw
-	 qJvWAsNVsZA5uf8L963yh82GaO/6V8BAJXaDVIvv+XdV32Q+/h8CC1Bz7B6JhW3tmXPoa
-	 z1v17JvUS3zTmOx3kbNva/88qwkRkos/IURcW1DRd470FagtUl6k7A2XLh+HzL7jOEmmZ
-	 RNncBRoCTikOiFwMAsjXLf39Z5tC7VDK6xm1nX9I/8t8SGfSu/H/l4fGMDI/cmQ/HBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614890;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=Aeo19kfX0QLeJzAbHLTXFcrSaNL6HmwpSgguHv2xmkc=;
-	b=s8OSgY4ZE+w9OQ+oSa2WVyvUcmR+VVPc/2ZmbTBM1JA4tqap1AVNEKzkPI9onda3ZX0A
-	 WjuanvKQqh//ZiQeLP7IRuhCiMxVNCuhvcFSE1rjxzBAip8hzUbC3hj8wuKKDGVg0uQdn
-	 E2kdWEdR8EC3ucn+ICRJ2l9PXowFPP0CJBx2vGwrSLK2AIGgIa6GIwIt5eAliUqznccb3
-	 4UZJNhe9Py/RffEL0Zq9p8cIrzQgiIxROoGYdBH2w2WMTpWMXos70R97RhUG3nWtMp5dR
-	 AcA9+XDc1jy+Ol/6m6mN5vvLS646J2EAqRDU6OZ3g10NU6lOoImZElfflfOytYIOC8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kOMKZao3;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796622532;
+	b=sRhrX1aeeSuQyi6qqHcUgCoF7u2YU0QeAlPTnBOH28ftx0NIfH7UpxiUJj5TESN/4a2w
+	 KC/gnfqsM+M9LxX6sCqzFPie1uK3YofwlRj3TU1HzxPtpAJrRMP7MaUxEnU4NXpaNqxI0
+	 dr1Lvls3yf+b0pzcxhL7v89Zhz6Dv7ZBk91ZbCBnTXqnxSedKJqrx5qVLha5KSUgTt2jc
+	 q60ulo3bSBOdAQfcqXa58TzuXeqYci/diaJsVXvVcO7Pvvz5kyNrOESsaB9+yqsehhfFa
+	 mNKl9S/YsvERoCHOOZWGIZC5SvbyIVifWj1N6oOlSIoh8uOHnx7S+wEL2cN1oplEWng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622532;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IfTy/LWDK53rvV6XwYDin6L9eYKnv7PTEcif1k21BR0=;
+	b=kyy+X7rQdZwYvSdV50XHeY4L0tW6kp9CJZOP92fQhtG652m0gkaSqyjfMjwTpt4IhYDC
+	 oxmubZVqBEzpRiUTGVI/692MZ+C8JRUk0z025cbNESm72KyF/TuBpASRjeKhqsinYJZQa
+	 ZllXf6F5v04PVTRmvJa+jKiiFqYzFFemR7ZKiG33532eNHLaGqry8iqXn1Ok9iP180I6j
+	 gVEDxNnS2w1ZC1kceb6u2r7Mj4is4zsUkDL9tVg1qZ7J+mtCMNjybBOsfGWNpgqQzeu4k
+	 wpS9tGbMEYj/YoSntN/rQeGGpy+34gU3p5q9Lt3zJI5yh8M6YWkTx9Pj+r7/wLjwHkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jabil.com;
+	spf=pass smtp.mailfrom=jabil.com;
+	dkim=pass header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b="kV8/Dasn";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.0
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010000.outbound.protection.outlook.com [52.101.85.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD788606A321;
-	Mon,  7 Dec 2026 03:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD788606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC205606A337;
+	Mon,  7 Dec 2026 05:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC205606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jabil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jabil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kOMKZao3
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=Aeo19kfX0QLeJzAbHLTXFcrSaNL6HmwpSgguHv2xmkc=;
-	b=kOMKZao3pjSY8kgV2Io/F0ar3If449G7/dh3fY1qgrZxXQNSF3YWYKjk4MhVhKBqaZUCox6H7
-	j7VZQE9wkDfc+NnvXLovNiIROJXhe1rH4q5NIVf6GQZM0/V+4GsFB+pXKlfiLuDOToYtPCDrnK9
-	ERiFAk0xA3iZYMlMUHKoMqA=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jjSXY1mZGzKm9V;
-	Mon,  7 Dec 2026 11:39:57 +0800 (CST)
-Received: from kwepemo100017.china.huawei.com (unknown [7.202.195.215])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3004740563;
-	Mon,  7 Dec 2026 11:41:25 +0800 (CST)
-Received: from localhost.localdomain (10.50.163.32) by
- kwepemo100017.china.huawei.com (7.202.195.215) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 11:41:24 +0800
-From: Bowen Yu <yubowen8@huawei.com>
-To: <linuxarm@huawei.com>, <linux-i2c@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <andi.shyti@kernel.org>,
-	<liudingyuan@h-partners.com>
-CC: <zhanjie9@hisilicon.com>, <prime.zeng@hisilicon.com>,
-	<wanghuiqiang@huawei.com>, <xuwei5@huawei.com>, <yubowen8@huawei.com>,
-	<ouyiyong1@huawei.com>, <dengtao44@huawei.com>, <tangbin55@huawei.com>,
-	<mojunjun4@huawei.com>, <wuzhanlong@h-partners.com>
-Subject: [PATCH v7] i2c: hisi: Add I2C bus recovery support
-Date: Mon, 7 Dec 2026 11:41:23 +0800
-Message-ID: <20261207034123.494155-1-yubowen8@huawei.com>
-X-Mailer: git-send-email 2.33.0
+	dkim=pass (2048-bit key, unprotected) header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b=kV8/Dasn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=R6JE9RMGb/z7fvh4YhP6nFEGIXDahfuhnk5i1YKMAWr8BKQjQr7F/4DjhQFC62ah2fO6p158RLCqyLq6CBteWgjpiwzaxHv071EzF3dvGr3uImBpvZvJTrUZ5EAsaWcys30V1IcNUfQhxYoaVnIw9Wr3NnnZGhd5xKC/vQpHUTSj7ZwtJN/y5/ie5oyRazg2HHz+VpPt/o3/hSGBcI5GlGL6s2StqdP5/8RQkHM2SXXvJmQP+lTbq1ORMb7d3a5lw2XHdlksgIFa3h5mjMM2x8I5hzaEB+l+tjGMldJKKmvGBOVABSieESyIcFunFcahzpYR39yaXpidwTXwxCHctw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IfTy/LWDK53rvV6XwYDin6L9eYKnv7PTEcif1k21BR0=;
+ b=P2S2aC3fQZF28ihXOdGYtOGF7zk7fW4XqPCFJxJpYPdfeQS0yuRPx3D+CBIL/efdTc6v6dA/GoXU029F4gqEG3nMFs6fsE5F+CzV+Iaz9C0kOaXzKUdRQ8gEq7vWUv1P5r3N+6YCA4GMfyRZiQ6yM+cbqdRUUWKfEMCxsnO9ToY6C6M45lk6Ur9Za2JoHIhw2oD/bCGQ0/EbUq1cPDnWa5vS8QbUdEXZa10WwkB6yQDVOdF6Bxa3sjc2FabP2WWXJPz12zdopTJ+k+5E/cP6HjmQJkVSOJg6dRNS7ey13m60br+iVD75SwIcBQ/Me+t+8Lf3BlkS7dqK0SNnL0kR2w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=jabil.com; dmarc=pass action=none header.from=jabil.com;
+ dkim=pass header.d=jabil.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jabil.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IfTy/LWDK53rvV6XwYDin6L9eYKnv7PTEcif1k21BR0=;
+ b=kV8/DasnlVcHWuhgPKMG7DYamIkFN+qDLUEze7lqTe2pzoLZHTYDU6sH/RDtvni6OPX974GZwizodUDLsF5wu2MhRbkPpRNeN7NOnCiAq7cPqIKpYMWklgvaVtHnb/puQeyU/VK1YjSBstaOJ680BPVD4aBOVSOdu8kqEqYmGcyDDWULF48XHP7MsquVt4DSqncilOhrVqizYFGVK+pT90ZdbysBRCEgPqUQtiU1VqP3W1BJoHSEEoBJANqCNndvWDYQMhFClhAHudvpdjRe6Q6S4AwT7MOPZtme4WN903coXmKIcXfvj3UgQYr3+ddf58wD7vGDLYmEhZ6qZ6Phsw==
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com (2603:10b6:8:1b::11) by
+ BN0PR02MB8221.namprd02.prod.outlook.com (2603:10b6:408:153::6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Mon, 7 Dec 2026 05:48:50 +0000
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497]) by DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 05:48:50 +0000
+From: Kenny Hsieh <kenny_hsieh@jabil.com>
+To: "willemb@google.com" <willemb@google.com>, "netdev-bot+sashiko@kernel.org"
+	<netdev-bot+sashiko@kernel.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"jk@codeconstruct.com.au" <jk@codeconstruct.com.au>,
+	"matt@codeconstruct.com.au" <matt@codeconstruct.com.au>,
+	"andi.shyti@kernel.org" <andi.shyti@kernel.org>, "peda@lysator.liu.se"
+	<peda@lysator.liu.se>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "linux-i2c@vger.kernel.org"
+	<linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next v4] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Topic: [PATCH net-next v4] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Index: AQHdf6/Mbidr06d+p0+SVtGE2ooZg7dMJ88AgATNGIA=
+Date: Mon, 7 Dec 2026 05:48:49 +0000
+Message-ID:
+ <DM8PR02MB80873A15ACD0D0442A605EFA8E572@DM8PR02MB8087.namprd02.prod.outlook.com>
+References: <20261125025411.986998-1-kenny_hsieh@jabil.com>
+ <179592208656.3146.6280669830648235309@kernel.org>
+ <willemb.875d5a1a4520@google.com>
+In-Reply-To: <willemb.875d5a1a4520@google.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=jabil.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM8PR02MB8087:EE_|BN0PR02MB8221:EE_
+x-ms-office365-filtering-correlation-id: 8918c424-f024-40a9-e488-08df5425c4b8
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|7416014|23010399003|376014|1800799024|5023799004|11063799006|4143699003|261021121427099003|22082099003|18002099003|261102123227099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ NTVWWW4ZZ40wkz1gpquetjtjJMhNNgiIGOlXPBBttO2BbpiGqwADcg763jNuHfYGZQlIlAJhbiA8iF0PG0iXrhEsEXTPenEI7U28C27zvNFcRyRM7xnq+NQh83pPjzRZ2pu7+jsmfqEHPElpxWaP+2ecvIVBvFpHvQUw3lucfdoyRKkB+E/u48Ic5760XmgW00styqgsOWACAWDewGjHGV9U0AVPHaAoRUwpTnKV1ztv5Wu0nnPMZorMxYCn5+04ELLA0S3ejaNm5unf/fcJBuJkuu4Hq1kEixWIRzAaz0h7FdrBv0dnDt9Hn8VG/M7ZfE74I+1vptk2CxvowQ/JAE+FiT9boXqw8UXFAIrlgEA7xR0Fx59hKPrC1r43a+lSAItR+xByRr3uE6h6+oScH2U5/wwBwDaMA+qDrg6n9EmtUf7ZArbjWQahP2vHdd2wk48X8dw2sB0+ylD0JqSPIGl0sdts6OcQW/2YrXE/PR6hLnqVg82ob/3ns1Q6eoM3mtBn3zpTgdnvXZ08Rc1wNdTjYS4rNkrHeeEFjSrPJqkAawpmZe10pcO4kZikf1/IEJdgQ1jHFdu0VtT+bwiBVxvkXLo/X8HsCZnahTMkmi/KbMOpgh1T7opT7pgdyNQIYMoBSV7aPCyzEtqKm/rnXxymkRuE5vckQnyabz+dxdzioNE5xMyB4Ogf7iNxXe94U4SW9i+c34ml+4RORZhZe8zD0eMtKNdBE719iWSpbG4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM8PR02MB8087.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(376014)(1800799024)(5023799004)(11063799006)(4143699003)(261021121427099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?VGJjUFlDQmNFMkQ1N25ybk5MUUdNeUJSVHY5WVpaUTEzNGUwUnFFYUNNNThN?=
+ =?utf-8?B?SjkxUER0QTgrWXVaYS9YeEJ4TStFWUN2cWp1UkFTdkQzRUgwMlNNSDhQSTIw?=
+ =?utf-8?B?SHlwWjl2MDFIa3lHOVhIWE1sSkxCYjZqMjZ0TDU1SzVhckRLeG5rWlFHMWNw?=
+ =?utf-8?B?RDRzRW96ekJtMU12OWtJamsra1FjTysxRkpxTTl6VVJPa0R1ZlNWalFjdDlM?=
+ =?utf-8?B?c0RXcGhiT2FYNHRFOXhnSDRJTHhKWU5yem9mZ1cwcUlybHZraU1rVk5YNUhV?=
+ =?utf-8?B?Yy8vVXljZjdPRndMd3VuYk5PT3piRFN5K1VkNmtXdkx1UWhxWW9CSW9WaGpT?=
+ =?utf-8?B?YnRDUDZUTlZVc1dUOHB3dU96cWoxZEl0K2hQUTlJWENST2pRVCs1Z0ZoV0dq?=
+ =?utf-8?B?VGtYbDlsaWpGWGxIekxLb3VjVko4ekphYWR1QnNLWjlJODliMjgzVmgyT05h?=
+ =?utf-8?B?bFlNdE5wUURleU9jOWZCTHZtZVhJU1ZraTZkMzlOU2lnVUU2ZWZHb0ZQcFR6?=
+ =?utf-8?B?c0YyQTZPeldPbkdjcWVQa0QwZTdvZU5PeW52UmhDTXNXVDhGR2QvVW13VGFN?=
+ =?utf-8?B?dlYvUHlldVR6UHhQbTFHL2JHaG1OU29XdCtjZHJ2S2NIY0FXdlpuQXFZUjdM?=
+ =?utf-8?B?SEtLU1c2ZFN6d2hnVVFmNmUyVGI3bTkvMXNJM3FSL09HVkxTQUMzb1hPSUtP?=
+ =?utf-8?B?KzhNYmljZFFSZTVMa0pENjZ4VUdpUGNyYW1SdHRsZHJQUUpXU2lKL3hQSW0w?=
+ =?utf-8?B?ZklxK1czVDhMWkVOOGVqaHVhcCt6TUMyRDZza0JhMzE3R004N0lGM1BOcGVp?=
+ =?utf-8?B?cU5lc3RHclZGVHRRV2NFWFJNWmNnZ05UQUJHbnNhc2NkakM4dTNzYWc1bzBx?=
+ =?utf-8?B?RWExZ3BYRXBaYUlSMEZabyttWWxIYmM0OGpaQ1BzcmswOUhVeHVNRjV5QkYx?=
+ =?utf-8?B?QUpJQU80V0dEV1F0UE12UEJqQ1h4YzJmcEwrWDdtamNQcmtaRTJHQ0NueVRi?=
+ =?utf-8?B?T21RZmszbVhoanp5U1gyRjNmTDJxZ1RaNTFueUxibDRzTUFaZThNV2hMU09v?=
+ =?utf-8?B?cjhSS09wTXlzQlF6eitQTnNqbDAxVTVHcXJTYlVOMzB1enZzQ3RyVzJPamlS?=
+ =?utf-8?B?WnRwaWZzYmFtM1RCRDN3OUlTMjhsVEhuQUlmcStLT3V0ZjVNQWw4QTJLUk83?=
+ =?utf-8?B?Qk1vZ3MvQlI5WHcyMXFON2pySjhRNTBoMHNEMTJUQ21neWdlWXQxdzA2b0l3?=
+ =?utf-8?B?V09JSWd4dG8zRnlvV3N5ekVTUjQ5a0NFWFFoWElZOVJGYUhWUi81UkV3eXJz?=
+ =?utf-8?B?Y3MvZVZmeXBvM1Y5dnU3TnZaVWNxTENUQ2xvTXZ5TWhBQVdJdmdPUCtneUth?=
+ =?utf-8?B?VDZMRjRzZ2toNWZGcjVQM2tZaTJkTUpjcWJHU0pYdGpJQ3UzMm9jRG1ja0M0?=
+ =?utf-8?B?c0pXOEVrK05NaURCVUF3U01Ud1JJWTZvRW5NZW1jY0czV2pRekV4SjBzWXhz?=
+ =?utf-8?B?RDhRR0RTL3hwNnBybzliZmh1dVlNNEVGNTRVRGNreHBLZUZNcEVHQmVhanl6?=
+ =?utf-8?B?NU1HMXZtaGJFTC9NSzl4TnZsbUhWS3lOODErcHM2L281VkFxZXVKTEkyczVr?=
+ =?utf-8?B?UGFwVWRuTFQwdzZEZ2hoQ0VTc0d0Q0Vlbm5VOUlMVG5CWm5rQlM0NTVFeGRP?=
+ =?utf-8?B?bWVTZncyRkQ1d3BEZlNOL05Ya1BOSXpjeDIxNmwza08vNkhJZmFEcDRlalVu?=
+ =?utf-8?B?Z2crenZFTmpTSzNzUzdzSHROaURKKzFsT05Pd0Nxc2luVmFpa3dmRmk2U2g3?=
+ =?utf-8?B?cFZxc09rNmt4OVYvVS9vanR3Q1VnSW5JSk1zOXlOSW56OFF0VVZaSGIzM0hH?=
+ =?utf-8?B?cDFCcVVTUEwyckk5SnhiT01yQnRMVGplcnZjN1YrNVovOE1UUlJiNitMWVJm?=
+ =?utf-8?B?c0xSRW55VU93TWYwbTNVQW9VWFhpL1ltWXFWRXNlMVV3UmRYSzEyUGxTdzZv?=
+ =?utf-8?B?Yjdtd05icEJ6TFQvUXR4ME56N1pDS0RhOWcxeTB6bzcyTk9RSWVubkxvSmdO?=
+ =?utf-8?B?eXZqbkJ1aUZlQ0M3VUpaNXc0T2xTT01SVjJCWHNxaUVMdHREc3pVOWZ1TnZH?=
+ =?utf-8?B?S29POHlHUUN2T1ZaclVOeDVMdTdHdjVJcXZPU3J1eWtseThtTDhJNS9PTkZP?=
+ =?utf-8?B?eHRNVzZQTDVRcGRReUVXNm5LOFh6SnBFejRaSXJpWDh6UWZ0QTArL21tVURO?=
+ =?utf-8?B?NXp2MFdFbzdCKys4emdIajhBUXFYOTUyb3lnK0Z3eEMrR2pzNnczK0w2U2ND?=
+ =?utf-8?B?dWYra09oZ0NmdE9TQkM2MkFiZzFJSlJ0SmJMaERBK0dVVmQ2ZGFzUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -72,234 +164,41 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemo100017.china.huawei.com (7.202.195.215)
+X-OriginatorOrg: jabil.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM8PR02MB8087.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8918c424-f024-40a9-e488-08df5425c4b8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 05:48:50.0345
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bc876b21-f134-4c12-a265-8ed26b7f0f3b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: BlPJ+CoblUK95QxkO4l32i8+rZnzZ9XBSOgxlUuvU9t4SCPMRpB0+ynKgVzBF16EN5gZYdY4e7H3sYopmxDPOw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0PR02MB8221
 
-When the I2C bus is stuck due to a slave device holding SDA low
-(e.g. during an incomplete transfer), the master has no way to recover
-the bus through normal operation. Add bus recovery support using the
-subctrl register to manually toggle SCL and generate clock pulses to
-release the bus.
-
-The recovery is performed via a second register resource (sctrl_base)
-that provides direct control over SCL/SDA lines through mux and
-output-enable bits. After recovery, the I2C controller is reset through
-the ACPI _RST method and reconfigured.
-
-Recovery is only registered when the subctrl resource is provided in
-the firmware description, keeping backward compatibility with existing
-platforms.
-
-Signed-off-by: Bowen Yu <yubowen8@huawei.com>
-Reviewed-by: Jie Zhan <zhanjie9@hisilicon.com>
----
-
-Changes in v7:
-- In hisi_i2c_unprepare_recovery():
-  add a dev_info() on success and reword the failure message.
-
- drivers/i2c/busses/i2c-hisi.c | 146 ++++++++++++++++++++++++++++++++++
- 1 file changed, 146 insertions(+)
-
-diff --git a/drivers/i2c/busses/i2c-hisi.c b/drivers/i2c/busses/i2c-hisi.c
-index fca1ca011312..9e0fe0469d57 100644
---- a/drivers/i2c/busses/i2c-hisi.c
-+++ b/drivers/i2c/busses/i2c-hisi.c
-@@ -5,6 +5,7 @@
-  * Copyright (c) 2021 HiSilicon Technologies Co., Ltd.
-  */
- 
-+#include <linux/acpi.h>
- #include <linux/bits.h>
- #include <linux/bitfield.h>
- #include <linux/clk.h>
-@@ -62,6 +63,8 @@
- #define HISI_I2C_INT_CLR		0x0048
- #define HISI_I2C_INT_MASK		0x004C
- #define HISI_I2C_TRANS_STATE		0x0050
-+#define   HISI_I2C_TRANS_STATE_SDA_LEVEL	BIT(5)
-+#define   HISI_I2C_TRANS_STATE_SCL_LEVEL	BIT(6)
- #define HISI_I2C_TRANS_ERR		0x0054
- #define HISI_I2C_VERSION		0x0058
- 
-@@ -86,9 +89,26 @@
- #define NSEC_TO_CYCLES(ns, clk_rate_khz) \
- 	DIV_ROUND_UP_ULL((clk_rate_khz) * (ns), NSEC_PER_MSEC)
- 
-+/*
-+ * SUBCTRL SC_I2C_CTRL register
-+ * Set HISI_I2C_CTRL_DAT_CFG_EN and HISI_I2C_CTRL_SCL_CFG_EN to control
-+ * I2C pin behavior by subctrl controller; use HISI_I2C_CTRL_DAT_OE and
-+ * HISI_I2C_CTRL_CLK_OE to control input or output; use HISI_I2C_CTRL_SDA_OUT
-+ * and HISI_I2C_CTRL_SCL_OUT to control output value.
-+ */
-+#define HISI_I2C_CTRL_DAT_CFG_EN BIT(5)
-+#define HISI_I2C_CTRL_SCL_CFG_EN BIT(4)
-+#define HISI_I2C_CTRL_DAT_OE BIT(3)
-+#define HISI_I2C_CTRL_CLK_OE BIT(2)
-+#define HISI_I2C_CTRL_SDA_OUT BIT(1)
-+#define HISI_I2C_CTRL_SCL_OUT BIT(0)
-+
-+#define HISI_I2C_RECOVERY_REG_SIZE 4
-+
- struct hisi_i2c_controller {
- 	struct i2c_adapter adapter;
- 	void __iomem *iobase;
-+	void __iomem *sctrl_addr;
- 	struct device *dev;
- 	struct clk *clk;
- 	int irq;
-@@ -108,8 +128,14 @@ struct hisi_i2c_controller {
- 	struct i2c_timings t;
- 	u32 clk_rate_khz;
- 	u32 spk_len;
-+
-+	/* Bus recovery */
-+	struct i2c_bus_recovery_info rinfo;
-+	acpi_handle acpi_handle;
- };
- 
-+static void hisi_i2c_configure_bus(struct hisi_i2c_controller *ctlr);
-+
- static void hisi_i2c_enable_int(struct hisi_i2c_controller *ctlr, u32 mask)
- {
- 	writel_relaxed(mask, ctlr->iobase + HISI_I2C_INT_MASK);
-@@ -151,6 +177,122 @@ static void hisi_i2c_handle_errors(struct hisi_i2c_controller *ctlr)
- 	}
- }
- 
-+static int hisi_i2c_recovery_get_scl(struct i2c_adapter *adap)
-+{
-+	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
-+	u32 reg = readl(ctlr->iobase + HISI_I2C_TRANS_STATE);
-+
-+	return !!(reg & HISI_I2C_TRANS_STATE_SCL_LEVEL);
-+}
-+
-+static int hisi_i2c_recovery_get_sda(struct i2c_adapter *adap)
-+{
-+	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
-+	u32 reg = readl(ctlr->iobase + HISI_I2C_TRANS_STATE);
-+
-+	return !!(reg & HISI_I2C_TRANS_STATE_SDA_LEVEL);
-+}
-+
-+static void hisi_i2c_recovery_set_scl(struct i2c_adapter *adap, int val)
-+{
-+	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
-+	u32 reg;
-+
-+	reg = readl(ctlr->sctrl_addr);
-+	if (val)
-+		reg |= HISI_I2C_CTRL_SCL_OUT;
-+	else
-+		reg &= ~HISI_I2C_CTRL_SCL_OUT;
-+	writel(reg, ctlr->sctrl_addr);
-+}
-+
-+static void hisi_i2c_prepare_recovery(struct i2c_adapter *adap)
-+{
-+	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
-+	u32 reg;
-+
-+	reg = readl(ctlr->sctrl_addr);
-+	reg |= HISI_I2C_CTRL_SCL_CFG_EN | HISI_I2C_CTRL_DAT_CFG_EN |
-+		   HISI_I2C_CTRL_CLK_OE | HISI_I2C_CTRL_SCL_OUT;
-+	reg &= ~HISI_I2C_CTRL_DAT_OE;
-+	writel(reg, ctlr->sctrl_addr);
-+}
-+
-+static void hisi_i2c_unprepare_recovery(struct i2c_adapter *adap)
-+{
-+	struct hisi_i2c_controller *ctlr = i2c_get_adapdata(adap);
-+	u32 reg;
-+
-+	reg = readl(ctlr->sctrl_addr);
-+	reg &= ~(HISI_I2C_CTRL_SCL_CFG_EN | HISI_I2C_CTRL_DAT_CFG_EN);
-+	writel(reg, ctlr->sctrl_addr);
-+
-+	/*
-+	 * Invokes the specific ACPI method "_RST" to trigger a soft reset
-+	 * of the I2C controller to help the I2C controller recover from
-+	 * the abnormal state after the bus recovery process.
-+	 */
-+	if (ctlr->acpi_handle && acpi_has_method(ctlr->acpi_handle, "_RST")) {
-+		acpi_status status;
-+
-+		status = acpi_evaluate_object(ctlr->acpi_handle, "_RST", NULL, NULL);
-+		if (ACPI_FAILURE(status))
-+			dev_err(ctlr->dev, "I2C controller reset failed: %s\n",
-+				acpi_format_exception(status));
-+		else
-+			dev_info(ctlr->dev, "I2C controller reset succeeded\n");
-+	}
-+	hisi_i2c_configure_bus(ctlr);
-+}
-+
-+static int hisi_i2c_get_bus_recovery_res(struct hisi_i2c_controller *ctlr,
-+					 struct platform_device *pdev)
-+{
-+	struct resource *res;
-+	int ret;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
-+
-+	if (!res || resource_size(res) != HISI_I2C_RECOVERY_REG_SIZE)
-+		return -ENODEV;
-+
-+	ctlr->sctrl_addr = devm_ioremap_resource(&pdev->dev, res);
-+	if (IS_ERR(ctlr->sctrl_addr)) {
-+		ret = PTR_ERR(ctlr->sctrl_addr);
-+		ctlr->sctrl_addr = NULL;
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int hisi_i2c_recovery_init(struct hisi_i2c_controller *ctlr)
-+{
-+	struct platform_device *pdev = to_platform_device(ctlr->dev);
-+	struct i2c_adapter *adapter = &ctlr->adapter;
-+	int ret;
-+
-+	if (acpi_disabled)
-+		return -ENODEV;
-+
-+	ret = hisi_i2c_get_bus_recovery_res(ctlr, pdev);
-+	if (ret)
-+		return ret;
-+
-+	ctlr->rinfo = (struct i2c_bus_recovery_info) {
-+		.get_scl = hisi_i2c_recovery_get_scl,
-+		.get_sda = hisi_i2c_recovery_get_sda,
-+		.set_scl = hisi_i2c_recovery_set_scl,
-+		.prepare_recovery = hisi_i2c_prepare_recovery,
-+		.unprepare_recovery = hisi_i2c_unprepare_recovery,
-+		.recover_bus = i2c_generic_scl_recovery,
-+	};
-+	adapter->bus_recovery_info = &ctlr->rinfo;
-+	ctlr->acpi_handle = ACPI_HANDLE(ctlr->dev);
-+
-+	return 0;
-+}
-+
- static int hisi_i2c_start_xfer(struct hisi_i2c_controller *ctlr)
- {
- 	struct i2c_msg *msg = ctlr->msgs;
-@@ -496,6 +638,10 @@ static int hisi_i2c_probe(struct platform_device *pdev)
- 
- 	hisi_i2c_configure_bus(ctlr);
- 
-+	ret = hisi_i2c_recovery_init(ctlr);
-+	if (ret)
-+		dev_dbg(ctlr->dev, "I2C bus recovery not available\n");
-+
- 	adapter = &ctlr->adapter;
- 	snprintf(adapter->name, sizeof(adapter->name),
- 		 "HiSilicon I2C Controller %s", dev_name(dev));
--- 
-2.33.0
-
+PiAtIFtNZWRpdW1dIFRoaXMgbmV0LW5leHQgZmVhdHVyZSBwYXRjaCBhbHNvIGZpeGVzIHR3byBy
+YWNlcyBpbiBleGlzdGluZw0KPiAgIGNvZGUsIGJ1dCBpdCBoYXMgbm8gRml4ZXM6IHRhZyBhbmQg
+aXMgbm90IHNlbnQgdG8gbmV0Lg0KDQpSaWdodCwgYm90aCByYWNlcyBwcmVkYXRlIHRoaXMgcGF0
+Y2gsIGFuZCB0aGUgZmluZF9kZXYoKSBjaGVjayBhbmQgdGhlDQpSRU1PVkVEX0RFVklDRSBjYXNl
+IGNsb3NlIHRoZW0gYXMgd2VsbC4gVGhlIGRvdWJsZSBmcmVlIGZpeCBmb3IgYQ0Kc2ltaWxhciBy
+ZWcvdW5yZWcgaXNzdWUgd2VudCB0byBuZXQtbmV4dCByYXRoZXIgdGhhbiBuZXQsIHNvIEknbGwg
+a2VlcA0KdGhlc2UgaGVyZSB0b28uIHY1J3MgY29tbWl0IG1lc3NhZ2Ugd2lsbCBzYXkgdGhleSBh
+bHNvIGNsb3NlIHRoZQ0KZXhpc3RpbmcgcmFjZXMsIGluc3RlYWQgb2YgY3JlZGl0aW5nIG9ubHkg
+dGhlIHN5c2ZzIHdyaXRlLg0KDQo+IC0gW01lZGl1bV0gQSBzeXNmcyBhZGQgY2FuIGF0dGFjaCBh
+IG5ldGRldiB0byBhbiBJMkMgYWRhcHRlciB3aG9zZQ0KPiAgIGRldmljZV9hZGQoKSBsYXRlciBm
+YWlscy4NCg0KVGhpcyBwcmVkYXRlcyB0aGUgcGF0Y2guIFRoZSBwcm9iZSB3YWxrIGhhcyBoYWQg
+dGhlIHNhbWUgd2luZG93IHNpbmNlDQp0aGUgZHJpdmVyIHdhcyBhZGRlZCwgYW5kIHRoZSBzeXNm
+cyB3cml0ZSBvbmx5IGFkZHMgYW5vdGhlciB3YXkgaW4uDQpIaXR0aW5nIGl0IG5lZWRzIGRwbV9z
+eXNmc19hZGQoKSB0byBmYWlsIHdoaWxlIHJvb3Qgd3JpdGVzIHRoYXQgYnVzJ3MNCm5hbWUuIEEg
+cHJvcGVyIGZpeCBiZWxvbmdzIGluIHRoZSBkcml2ZXIgY29yZSwgc28gdGhhdCBkZXZpY2VfYWRk
+KCkNCm5vdGlmaWVzIHRoZSBidXMgd2hlbiBpdCBmYWlscyBhZnRlciBidXNfYWRkX2RldmljZSgp
+LiBJJ2QgcmF0aGVyIG5vdA0KZml4IGl0IGluIHRoaXMgcGF0Y2guDQoNCj4gLSBbTG93XSBUaGUg
+bmV3IHN5c2ZzIEFCSSBkb2VzIG5vdCBkb2N1bWVudCB3aGljaCBuZXR3b3JrIG5hbWVzcGFjZSB0
+aGUNCj4gICBuZXRkZXYgbGFuZHMgaW4uDQoNCkknbGwgYWRkIGl0IHRvIHRoZSBBQkkgZG9jIGlu
+IHY1OiB0aGUgbmV0ZGV2IGdvZXMgaW4gdGhlIHdyaXRlcidzDQpuZXRucywgYW5kIHJlbW92ZSBk
+b2Vzbid0IGNoZWNrIHRoZSBuZXRucy4gT25seSByb290IGNhbiB3cml0ZSB0aGVzZQ0KZmlsZXMs
+IHNpbmNlIHRoZSBjaGVjayBpcyBjYXBhYmxlKENBUF9ORVRfQURNSU4pLg0KDQo+IC0gW0hpZ2hd
+IFRoaXMgcHJvYmxlbSB3YXNuJ3QgaW50cm9kdWNlZCBieSB0aGlzIHBhdGNoLCBidXQgdGhlIG5l
+dyBzeXNmcw0KPiAgIHBhdGggbWFrZXMgaXQgZWFzaWVyIHRvIGhpdC4NCg0KVGhlIGRvdWJsZSBm
+cmVlIGlzIGZpeGVkIGluIG5ldC1uZXh0IG5vdywgYzUwMjMxMWY4ZDU3LCBhbmQgdjUgZ29lcyBv
+bg0KdG9wIG9mIGl0Lg0KDQpwdy1ib3Q6IGNyDQo=
