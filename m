@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796658415;
-	b=ryiS7mnPXVuerbnK+cg5XAjwsWTPE+nCM9/Vc6DzE5fgerl4i9Bn3a8Tj3gVEF0R+gXI
-	 3K6pPa9mDh8a9ReKvbdLuc4Q5LU7XOBOJN097xGj3v0bXCipQyXTT0Mf4RqAT/QYotMKO
-	 la0BvfeTBRT4mXUFV4wADbZWYXHOup8fJuUkHydq3PqRrilRQ0GpfSf1sjzWza+aNO6jM
-	 vTbseNSu/JHRWhM/bZ8jiaY+Ye0HCz5bDygMZ5GrcfX0Tfk1Kk9NtRhiB4JdJxF5xvi4p
-	 AeF/KpHfhHbR9zZpUK1+Bt3VQKBtGk5NdBV/m5gfYPXo/DAz9OZ0e4dZlUwfTY5kfyg==
+	t=1796660205;
+	b=hkMLvJqZo9/FaYowXMkqU8wgWJ3ztjLaMDAWQsWQFyNdMgNF/cP8BfOtknS08BQsRBMh
+	 pKbpsiv8RRcJOaWETgejgJeegjdUBNzAZCCNxOv2KqI1KE3p6PvjkVBIbJ2nK83eeO40C
+	 tzhF7g73Kz1fa9rgkQejPlE30zwISpfCveiv008ZmRo+Ihn3/MGCH3FiCGJK+Nr434W70
+	 ZaK8jXWGNj12VHNGEyn41B7pdzB+opvzNGGMW0HSncSLzX9iyuUs/Aa2YzLwvP4X46i5i
+	 tg1NKRiRZpxe1on846K9TbQsUIuvnwRApxXyCLlq0og/+RgFHKE27xPtxOFr0hOkzdw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658415;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
-	b=ITcZ3gjNQ7/m3vI9xVMLOmbae4k++nGzLqyO8ptvajfP3+XYtCZe/7VvmdoTcxgqJlND
-	 pg5vrAi3j331AeiA7TLjNMU2J0UdOn7UH26uUVpVbn7KxyXBpwPCmXHK0vLpZ0Skstfpz
-	 y2GRO4uGSgPHQ7QRXgiKNog/et17t3ATmQTAuyUNddrF4/+qO/YTNfBw/vIWSnh0ODfMi
-	 o39uUrNdrNTzE/heug6QTpa9PjfjSex9NvIQ9oCEBASqVRjUo6kwwzQMjA/uTfpX3YvAE
-	 NcZU3z9OGLh9YBiDe0qGva+A5lTeNpXL19RAu5ZDaUjwAWE75uGs8F7sER/kL/b/z/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
+	b=aAb5XhAH24l+Ykwav72icHxG/Wphn7W3Yi8U5h6X8Kr+Fd/eRT/NKIG8nQ/XR0+F9dBb
+	 eduv4qWo/jlrD+TizhPS9LZgAfsKQjWrSRdmAxm7Ub4xCnVRTm0W/shfubsfs9K4hUbrA
+	 3yrhsQNUBAaV2BY8s6ZC359J12//aRUzrQxpGX1qZnJekYgzTmGplftKVcj7m7ED5/Wzx
+	 kHkZiNUulDk2vly8NZo5HXAqWp9j8H7i/ITGisIZB1HaSajHtubS227PjlCAwj3QcI2KL
+	 BTLquyKfCdxgMHHNRBXYPihi6F/MWF/ZSMv3Ev7Zj+L1sgZjBojROtGtLV2PExLtAow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3dD9jxs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CEAA606A31D;
-	Mon,  7 Dec 2026 15:46:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3dD9jxs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796658415;
-	b=bXv5ySRg/LpSKhq5l3WJLgLcxFX39OlgoF3J05ZkDV1LdcL+TxeZFq0SaXXahIgzGGOS
-	 KWJoCvezAsxLm8Sm7wzx7EujydvwBCgq9D8rxQFcfdCfH87CZI6YAW4x2zeHW36hiFsTl
-	 osFC9VztiN1MxFNgHkymK7YAU1icpqZUOx7u5HJc+29/4XrFXieK0XShLO2g6jF0hHUKl
-	 DnDerGaq6Hw2D3zgNYFxNap10JH83pobGW9LETxMHKGSVXvD7fy4jep1JiKBMHNWTPNr6
-	 RRQFhLHfhfm/WxHbAZTzF1RDWTGw/3A2Ma2EILzZQr3KPOB1m+k5j3pfRN/ZxLMdqbA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796658415;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
-	b=iSMMmXFkLZO/ndhZM8d9eHWXzaG9rzUQpFCpLyG/1NuuoQifejFznZZ/UnnH6zlfNTJK
-	 LCRvlDNCeIlJ/OGQrVIXBVZGcH2Zv6V0boFcN/zyjM+TDSQU5UcQ/Im13pydazzWjLobd
-	 58R5X1VA0U4Q9ZhxLtyfavetBC50sBsZvf0F8KsvHRlpLhHKdQAHxL73OddUdelX1ePS7
-	 uq81z+Um8iI631p5h0L8RuQQuS1q10Jwg12XiYk5UETfvi1bd59jPRFwaWCVovtcI7m7Z
-	 7Gc4v1rYDghHxlsbXrZ8Bzy0l1GOkChFgmUqXhJY7ao5zYypLB9tzQBC3nYYRrmYibg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtha7gQD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8780A1F00A07;
-	Mon,  7 Dec 2026 15:46:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658415;
-	bh=R8sfGFedbL3MrDDFxAggq7bqs1q8RSg5uS+mdTUOhW0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=U3dD9jxsKLxC3aeg/ooDy2zZwPKucEKJv/K/fCvxTbwBZnGyB+8zRIXwq3d7UPLyY
-	 0xtuHmSIEwnWXX4EPp+AmJy3pi+oQmNyVoUnQV+pC62Ol3QmlqZuobapEcjem9mQh2
-	 UmK/BCmjtI3onAlEiJNLQLMRjt3J+bFNO4qde/neKxese1uMkKGfPHm6BxZnDVx2iP
-	 zt9fiDSmh8AjydiknrDzG95e2SbEKLZ8k1XWl0qh84sXL6q6kQxgBcEBkJOi5D73dE
-	 zAFGUNxEL5pB1Hig/+syZExoX/FhcltL8kGDHJ17qBXrvhViarkAGOCJhNbPRuh4wr
-	 f6FJJMxQXJBkg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DBDBF50DBA;
-	Mon,  7 Dec 2026 15:46:53 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 15:46:53 +0000
-Subject: [PATCH] i2c: sh_mobile: Disable runtime PM on probe failure
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7BE9606A339
+	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 16:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7BE9606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rtha7gQD
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so7344981fa.0
+        for <linux-i2c@vger.kernel.org>; Mon, 07 Dec 2026 08:16:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796660203; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rWmYx9Ow92mTX0PDHvV4XN4mXwAzcW9GwPsGnN+NKCX7DyfPASitTzdYJpvQ7wkIIt
+         +XP1808XCeJNOd3fnDEUGARXpp9oZsDGkwRR4Izxx8kCVH/bSG3tirsgUGFYhSNhjMvA
+         L3wfMGabXZ9sJyFR453BDZVJOW+di4Bgdmx82ygxGPM69Qx4TKfcykf2G8nz0Ame2Uk4
+         SF+Io8vhKYbF1MhqmBdnkMFmAjR6miUfKt2VPmOzw5sBoEU/nrpRHHdIDgJyBgRwo4fu
+         piDOlKbfguRLAVgogcHYIq96+Jk8nBfZUAnwM02b3HuWj79W1EjyNkOr+59STHHVjBvr
+         akRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
+        fh=5OrT+VyiKMeBMeOeejjUcKwxKcJQEj0B2DfdCYN3StU=;
+        b=qMm+380ysD01FGf/yhJh4GKSbhzXKfaS2r2JN1Dgy7msb6AyZE0EENokg9XCxEGBs9
+         2uOzOXwPunbMo5bHPVlv7wPRr8V299hIJaH+AnAal9grWP+bFunPq50Vo05WXvEE1P7a
+         55nxzYgVFQEdrAGlcp1XERwNRFypSBuRNicwgNJNQyER9UP+KGtsxG3/wyWwvqK/UpI4
+         60+COvNX4AtARVzeye9oY6Qs429svKHCyv13hdVvNoXA8IqIiwhTZsp/ttxnX6HNVjH5
+         AjtMYiDmo1SyHy7JSMoCVx+fvNShi+9/mxgqfyBbnJhdh2ggtWwTwxbEL6kM5lHQ39gp
+         NGDQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796660203; x=1797265003; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
+        b=rtha7gQDajOzjML7750GFHPiDTAKAn31rkVZW7LLEWE+lX1DRQ9lAqbaDaDWKyWj8O
+         tc9ZpKxze7hTPQI/+OjqaGnxQJ6L2xZdK5RhHS7LDPDLf5P2Ul+6bbg3C3OSXoOzb4gY
+         vVKHR9fHOe4c5lRtGfR6WiZ4NVQRhYo1VWoxZgUfod96Cz8MEDvEOEdYtmgpmRkWr4IU
+         m69a5Fp9TfIZS4zx2EahLzul3qEi/jXeEDykaLV7dzm+Z6aT0dBZuc8Y3itLE3m4eRzo
+         4ocG1Enp0D6wNF9Gcp4EGQ6aqzNYuxixVutr8ATkIZihgEYg9AWQUfz7eWekPNmaZIGS
+         qJYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796660203; x=1797265003;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GkZBsrnC7WDkcx/dGwiL1ZUL+o5ELm7BSwMHlIAmBV4=;
+        b=wHzMkXRY5gzVsPeQj3lAi1YpcVoQY1QPlaNRY0UZinLpgjHkaotWG+w35GthBXeh7C
+         z+6nBv1q0NruQWcxqVhj2EagHLzWvPGnlAHA0FlEovAEFSrwep7E7nJmIFsIl8AWpjFc
+         rhGm6q6C3LTWyE1MoChOIGBEbGseC7ysNHp8ufYRnAivYku+KFUlbkMKHMHezUbdNiNg
+         zOwW0UYYvRIInetQwTKG/nCjj86y9Vg2Pu/ABFwK9it5oIH42svSS81F+Hro4Oyd2jjX
+         3IGVQzklWr16TUDOWhp9HI1QIz020+GBll3O6MwTj7JaVa4VQEb6HZhtpO8w04MDQ8CY
+         yAZw==
+X-Forwarded-Encrypted: i=1; AL+hErE6psbeZJHaUxrhc9vvlC3B9NpytBewdfe5Ub3DXUZBJujG9s960TbUXI7N6vc0LTecjd7TcGm3/j4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+vtGwUGuYS5nOqV5qqCltg//3tcWubJbpOFzt2HD1APtmZltC
+	DrAgmMfXG2waQA+9BZbsHGWlfIqUQgERe1mumBTKbsaAL8CqqYfU9M2TxjvJN5SKPF9uVfK2Mn6
+	tFih6pZuF7UAoVv2xcafJKRRdBBoBH+w=
+X-Gm-Gg: AZFdTZcQ3SYgL/pFROykeLgVf5W2TuplfWx19x+kOoY+TaKmyAYDAG4GCs5r0KPL2rZ
+	+aBczrbgraYf8qLDdwRpSq0KXUrJp2HbzWay2E0AkFLDX5WLmwwkDur9UyrjGAaXRFqN2WTUd7a
+	LcN7T+B8ng4oNmdgMS6ftVV+GRaTb995PBnZTbvg8ZrCKKZFSnOZKEQFGQz6p6Fhza18OnSNVdv
+	edpOUT9zh1P7eSngIh2RhXWY5XjsRh6ztSJoASCTrlLJxWja9Io+i00KBRjOJbEigGTlyllhmSs
+	6b7vO/WeqSGTXVTk8hPEnu8KgnRdNYK2gkdVM40E81GgmLyXlkDbOzDzr/OJSLYrTU24FAJQbL5
+	MUOe26KOvyAiuB32TWHkzeAYVYMmz6PgpB5I=
+X-Received: by 2002:a05:6512:3a8d:b0:5c1:4bbc:45cf with SMTP id
+ 2adb3069b0e04-5c3861bb0bfmr3301803e87.48.1796660202657; Mon, 07 Dec 2026
+ 08:16:42 -0800 (PST)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -82,77 +103,95 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-sh-mobile-i2c-v1-1-3095369181f3@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAOzUFmsC/yXMyw5AMBCF4VeRWWvSVqJ4FbHQGoy4pYNIxLsrl
- l9Ozn8BoydkKKILPB7EtMwBKo7A9fXcoaAmGLTUqdLSCO7FtFgaw6CdUCZPGpNJxNxA+KweWzq
- /Xln95t0O6LY3Avf9AE1RQ/RxAAAA
-X-Change-ID: 20261207-sh-mobile-i2c-1793d780ee97
-To: wsa+renesas@sang-engineering.com, andi.shyti@kernel.org
-Cc: linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796658412; l=1609;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=MM4L9/0TkmYf/Fy6a9LuhRbwyMxV6S/qwjsVgKzCrzQ=;
- b=8lOv4K+ClsBq1/97b0QKyOoME59BgJsJYOlPBadUM2Hi5J5qjdX6e9JC7HgwEuL1h5OT7GGm5
- Y6Bu+mMxdNdB7U8wdITwYbFNjAMxw83ZBzPRzieFt26Md+u45CTrLMY
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+References: <20261201165508.39336-1-muchamadcoirulanwar@gmail.com>
+ <20261201165508.39336-5-muchamadcoirulanwar@gmail.com> <axFMTvsIz1CbQJuF@ashevche-desk.local>
+In-Reply-To: <axFMTvsIz1CbQJuF@ashevche-desk.local>
+From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Date: Mon, 7 Dec 2026 23:16:30 +0700
+X-Gm-Features: Aa3M54r-G3qvALLhVH8hVYVpV8fCcimwwR3Jyfv97iKtlSFRB9RFhw6ok8Ezv34
+Message-ID: <CAO26r3S2PP1kHS53no18A3vOfBbQ4oVgMUwTqzgDzvi1fUA9uA@mail.gmail.com>
+Subject: Re: [RFC PATCH v8 4/4] iio: position: add Rust driver for ams AS5600
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+	Igor Korotin <igor.korotin@linux.dev>, Danilo Krummrich <dakr@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, 
+	Mark Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, 
+	Markus Probst <markus.probst@posteo.de>, Shuai Liu <847807867@qq.com>, linux-iio@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi Andy, thanks for the review.
 
-sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
-setup and before i2c_add_numbered_adapter(). Both can fail, for example
-the setup returns -EINVAL when the timing can't be met. These error paths
-return without pm_runtime_disable(). This leaves runtime PM enabled
-after the failed probe. If the device is probed again,
-pm_runtime_enable() warns that it is unbalanced.
+On Thu, 3 Dec 2026 at 18:02, Andy Shevchenko
+<andriy.shevchenko@intel.com> wrote:
+> > Suggested-by: Shuai Liu <847807867@qq.com>
+> > Link: https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B70907@qq.com/
+> > Link: https://lore.kernel.org/all/179286358623.55649.5397316745104390556@linux.dev/
+>
+> Again, do not put unreferred Link tags.
 
-Call pm_runtime_disable() on both error paths, as remove() does.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested on arm64 (W=1). I don't have the hardware.
----
- drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 1aefa1bb54ce..c34c969c2fee 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -911,8 +911,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	}
- 
- 	pm_runtime_put_sync(&dev->dev);
--	if (ret)
-+	if (ret) {
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
-+	}
- 
- 	/* Init DMA */
- 	sg_init_table(&pd->sg, 1);
-@@ -939,6 +941,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	ret = i2c_add_numbered_adapter(adap);
- 	if (ret < 0) {
- 		sh_mobile_i2c_release_dma(pd);
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
- 	}
- 
+Sure, I'll fix how I write Link tags in v9.
 
 
+> > +     tristate "ams AS5600 magnetic rotary position sensor"
+>
+> Make this line to be the same or very similar to the top comment in the file.
+> (or other way around)
+>
+> > +//! Driver for ams AS5600 12-bit magnetic rotary position sensor.
+>
+> > +    description: "I2C Driver for ams OSRAM AS5600 Magnetic Rotary Position Sensor",
+>
+> Same for these.
+
+I'll clean up and align the Kconfig and driver descriptions in
+v9.
 
 
+> > +     depends on IIO=y && I2C=y && RUST
+>
+> Huh?!
+
+I followed the `i2c.rs` pattern of gating on `=y`, even though `iio.rs`
+currently has no non-generic methods that trigger `vmlinux` linkage and
+could still work with `=m`.
+
+In v9, I won't force `IIO=y` and will allow modular `IIO` again like in
+v6 (while keeping `I2C=y`, since `i2c.rs` still requires it).
+
+
+> > +     help
+> > +       Support for the ams OSRAM AS5600 12-bit magnetic rotary
+> > +       position sensor. Provides in_angl_raw (0-4095) and
+> > +       in_angl_scale (radians per LSB) via sysfs.
+>
+> Unneeded details, what we need is something like top level parameters (12-bit,
+> for example, that's already mentioned). Sysfs and related Linux kernel pieces
+> are usually not being interested to the users here.
+
+Ack, I'll drop the sysfs details and keep the help text focused on the
+top-level sensor parameters in v9.
+
+
+> > +       To compile this driver as a module, choose M here: the
+> > +       module will be called as5600.
+>
+> ...
+>
+> > +            // Scale factor: radians per LSB = 2*pi / 4096 ~= 0.001533981
+> > +            IioChanInfo::Scale => Ok(IioVal::IntPlusNano(0, 1533981)),
+>
+> Please try to provide calculations based on the proper constants,
+> use PI constant (for now open coded) with desired precision and
+> shift it right by log2(2048). I believe you want 9-sign (yes,
+> 9 in the fraction part) PI == 3141592654 (or ...53 if mentioned
+> in the datasheet).
+
+Ack, I'll try using that 9-fractional-digit PI constant (`u32` should be
+sufficient for nano precision) in v9.
+
+Thanks,
+Coirul
