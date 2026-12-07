@@ -1,64 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.79.152.223
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628042;
-	b=KN7ICiPL2fq3omK6stHBClOgeT3XzLCqD0D2tAncanmCTQSbraptsv7ogbKyp8FWtRKY
-	 +z/agYZuzaIJRWXaBfoEILgZZaiSdcxgBhoem0I6HQ7+QvJsP/UU5uxdB7iNtEtjrvryi
-	 tfmVdi4zFQI8dCJ6XsJMuvjiwj5A/1xBi8DprjgAGBkJvJEzRYDa6Ww+zit2Fg7h9JYKd
-	 VSCBUlYXrQpPnu6FmLFqUrGG6RK1SUK6XVTt6ORwl5MVaUtnC+m6P1049Ae9Kn/vez3vt
-	 8v4L9oR3r1Rb/iZs50FUETlsnZZpIp+RW2EA2sEEDf4q8/tRBJSesGQDCk7LyOkHRsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628042;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CRM114-Version:
-	 X-CRM114-CacheID:X-CRM114-Status:X-CRM114-Notice;
-	bh=4k9jRhjnMcDCzBEyq5e703mYZ5i83KETz6Hu0CilkrU=;
-	b=oZLJ1iGB19DSuitVdBtKvdWL3n0aYh82bqepjGgy4GFTDCF77y6LBSisCUBZ57UOXHJd
-	 lCODKa8SBtQHruQma0laZyuWFeu8Oq9yT6P40byx1NvVPA8vOmuc7VGQxBzDUPf8Na7nO
-	 mPhKQITz/en2PN5/KbourFWOsPxO8TYjkNoQ1KC5IMVOzLx6GNgxzJm/2us6ETWenW+KH
-	 mMKCe8NtysKLSp2f7t/oRDt6NtiFN6fpux8Vqn5DIQ4UOAMNrar3cttPPgxlWnqvk7U7n
-	 CLam/ZFYk7V5NeUGdDDgezblRCzczrEr6YH+qa8sQRkp5pdDfksWsWenq0oclPvSF3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mleia.com;
-	spf=none smtp.mailfrom=mleia.com;
-	dkim=pass header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=W6WzKs9v;
-	dkim=pass header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=W6WzKs9v;
-	arc=none smtp.remote-ip=178.79.152.223
-Received: from mail.mleia.com (mleia.com [178.79.152.223])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796629840;
+	b=IMCcvNr0t+1pKPrnawikSwIAkL/HaZcd80riY2GNMbsFosGgFnInv9L+DCaglctXyeiP
+	 hkje9xv+fODaxOO6ZGqaelFmhi6O1RVc+EswU7tFHYE3bpOMmABnXZ6tlQ5LjtfXp5qkz
+	 YiTXNShts7I1Axr6blpo7pJ/RJcN+abI+8NFbKIwQtJJjPRZiiHUBiJHJNB+X2pl8rp/t
+	 YrnWsjhxdIWMY7BAYe8dP89/IZxBXjJkSGdpNKuU5nSJ/SyC3650qDieQMDj0NU3rj1+5
+	 hta1kXemfqE3IhbpIzbUNu96k359kzwv7vOiaJNBNdns9OjO8oyxthSGyMbhFAHl+4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629840;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=54VMuYcAKNS4ToF4TdDsnu7RcXLJa+45Q2i87DZl2iM=;
+	b=4v6FeJmrSUtyn55QBrhRoRGMc2knR2n+3hOteNAzo+pD0q4yhSbKoPMV9JPU4q8vQs27
+	 W5GnNRz+rU9lyzizgFe089jku/IvRp+oqwFTYhzj0xIUEzNE3THwVtudYCtUHGUWzcbDr
+	 hb78PuFVtVZL4b5nqWsyqV4lIdKWojTkyajDS31JZM+b4e008FrTAbw9QPaVBdSznoWw1
+	 WzfGocX1olOrQVZ9pU2pt6HSwT2q3lDXboEQxeuCImyxmSKhupxbq2ortKXHsWZL1q98k
+	 OEaUUpvy09LRown8jFbYiFxN7IR7zCIy3ElS3OUk8MWodA5WzyQlL2RLC7nyGHFqo9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2+lLKAE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED97C606A31D;
+	Mon,  7 Dec 2026 07:50:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2+lLKAE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796629839;
+	b=eYcHk/ri2bkEOL+8/g+IqFHelAyRjhCIITyXSvK0vHPkRGrTgl6jR67389uY7CSKo9aR
+	 qrB/guazcaPBa6S34XjIjITp5YaZwN18wbrJ/DGMvE5xlntdEceHu6fwhYu+QQSR0X1/d
+	 6XG8P+P7K0BWh1H5SwRxK7+2x5EiV0w/QZEeiz6KynPSlVpsS2EzBKgJcON/TMTgZ6Qg+
+	 LwWuuDmkR73lGLPAAxxFAehLjdmrnzIa5sHg648X8VT6vJVUXMk7G0xSs3Sj+OCG+eI0U
+	 JlxAobSFJT69m+l4nFD7iZb+ArUmBzF70EclLMVbR2S7UGvqOHxXqWLfhyEaQjJXEZw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796629839;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=54VMuYcAKNS4ToF4TdDsnu7RcXLJa+45Q2i87DZl2iM=;
+	b=uDs2WfHyXp8VOidCyF3FgO5Uk3oc29w34mSBGPY8+eGLWPGJH0c5LBWh1Qq3oMNRZxmf
+	 pYwp/YYeAh/HvXeQ4A5JHNd8UTyTzXEIzGbpPcpbaYn8k/clI5GQUkNm3Txk/F5TSZmZ0
+	 zFgK4gtFxHx5kOTPCUEX9VAONxrFX+Hfov+a68YRx5+2DynFIR/JS71jZC8bpeWl8QncE
+	 3c8qXEX+miuSCeSeHYuSqeuYH3aKGEutsZsgi07I3b872KFzQ1P8xcmmeSiiWB3rBaQvN
+	 +KV6yZjQAhbBLPv5PiEqxBi/+MA1M9lVUMsTHKXWUnxwuvaV1AV6JLcF6pA4eIyD3UA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60377606A31D
-	for <linux-i2c@vger.kernel.org>; Mon,  7 Dec 2026 07:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60377606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mleia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mleia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=W6WzKs9v;
-	dkim=pass (2048-bit key) header.d=mleia.com header.i=@mleia.com header.a=rsa-sha256 header.s=mail header.b=W6WzKs9v
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796628039; bh=yIfJH0FysmLotGE+lRiV9IXmDxIu5/iloOYll/77z2w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W6WzKs9vMunXWdqWb+HC32VEWwmjjX0u6i9cZg0437RIpU+hRoR5rny1abKAGsOom
-	 iMS0FpsPPOTCF0P2Mc8IoyjpDKdwgBCm7c8XNN5xm7q/iKUj7Vp47oPH3VJkeqXV0t
-	 K3Jc1C3/NVWB+L7Nwi6QKZ6RnRjbOpxpn+syMbRqlc5gp4/XCAAluGiASTdxISZB2a
-	 xL0MrcPXJkQyE6GAFlJw32IITGeQc/6Gk8NvZVnzLF5MahuTigm6qWEFLDOGygzCUz
-	 PFvtSEb2IHiI5glP/+T681f4omIoo5lhVuk+3vTv9L7jnDu6Wd90tjL/2QerWFcvNu
-	 uZ9ObQ6iwXS9A==
-Received: from mail.mleia.com (localhost [127.0.0.1])
-	by mail.mleia.com (Postfix) with ESMTP id CC09541726E;
-	Mon,  7 Dec 2026 07:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mleia.com; s=mail;
-	t=1796628039; bh=yIfJH0FysmLotGE+lRiV9IXmDxIu5/iloOYll/77z2w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W6WzKs9vMunXWdqWb+HC32VEWwmjjX0u6i9cZg0437RIpU+hRoR5rny1abKAGsOom
-	 iMS0FpsPPOTCF0P2Mc8IoyjpDKdwgBCm7c8XNN5xm7q/iKUj7Vp47oPH3VJkeqXV0t
-	 K3Jc1C3/NVWB+L7Nwi6QKZ6RnRjbOpxpn+syMbRqlc5gp4/XCAAluGiASTdxISZB2a
-	 xL0MrcPXJkQyE6GAFlJw32IITGeQc/6Gk8NvZVnzLF5MahuTigm6qWEFLDOGygzCUz
-	 PFvtSEb2IHiI5glP/+T681f4omIoo5lhVuk+3vTv9L7jnDu6Wd90tjL/2QerWFcvNu
-	 uZ9ObQ6iwXS9A==
-Message-ID: <e842369a-4a9e-4586-bb17-2f00a0f96742@mleia.com>
-Date: Mon, 7 Dec 2026 09:20:37 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C2B71F00936;
+	Mon,  7 Dec 2026 07:50:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796629839;
+	bh=54VMuYcAKNS4ToF4TdDsnu7RcXLJa+45Q2i87DZl2iM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=l2+lLKAEhyYr5CRM0rnKkib3aoKPgTY93OZww+VSxCBtumR2ESsAtelvkixqo5XoY
+	 EaDD0vjfos4OO5eJfvTtnVUq+R2k6Av80PpOFYMRfTFxiI6YQp+5u5nCcc7wf7chpF
+	 xnMlyxClDUfd3kddf0c0pXFBDZ0mJ0hHvJoeHVRVL+DzX+trSgfPe+RyQqQ50+VHQO
+	 g2JLzTyxByJ8gG0gMFbRvIMzAF/7whmP78RKRbKG6VqNMWxSAs5aOwrfmyvA6uxHZp
+	 9pq5UJTsbs6SzEfNmwGiBgrMDJdUZjNxaZi6Sik8ZWRNofq4xf7cV/dosogIK4aDhi
+	 SySrQg+KfKcVA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D0FBE50B82;
+	Mon,  7 Dec 2026 07:50:38 +0000 (UTC)
+From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
+Subject: [PATCH 0/2] arm64: dts: qcom: sc8180x: add Camera Control
+ Interface (CCI) support
+Date: Mon, 07 Dec 2026 08:50:36 +0100
+Message-Id: <20261207-sc8180x-cci-v1-0-ecab520a9597@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -68,52 +84,65 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] i2c: replace GPLv2 license headers with
- SPDX-License-Identifier
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>, linux-i2c@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Cc: Gregory CLEMENT <gregory.clement@bootlin.com>,
- Andi Shyti <andi.shyti@kernel.org>, Robert Richter <rric@kernel.org>,
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, George Cherian <gcherian@marvell.com>,
- Peter Rosin <peda@lysator.liu.se>
-References: <20261207032157.15535-1-enelsonmoore@gmail.com>
-From: Vladimir Zapolskiy <vz@mleia.com>
-In-Reply-To: <20261207032157.15535-1-enelsonmoore@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.8.0 (BSD) ) MR-49551924 
-X-CRM114-CacheID: sfid-20261207_072039_854107_DD048081 
-X-CRM114-Status: UNSURE (   6.21  )
-X-CRM114-Notice: Please train this message. 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNz3eJkC0MLgwrd5ORMXTPL5MRUEwMz40QTCyWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgDDxVhRbwAAAA==
+X-Change-ID: 20261207-sc8180x-cci-69cae4063a48
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Robert Ijtsma <robertijtsma@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796629838; l=1149;
+ i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
+ bh=/nWXuVQZO079lLVY+9fFvK2Xucq0Xdgh0fxmhsRi2f8=;
+ b=Ugnf+1RZ+9F8RL2N1A4GVa+UWYIMI9qquZEUXNHMathElE2UWrg29GZrKWjYCu3W6XdIc2AHf
+ semfr/d0zHGDcKvIHZDdIVi3NzyzOZKRdrSwGNoe6YoRdi3hKq8RXvM
+X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
+ pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
+X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
+ auth_id=1604
+X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
+Reply-To: robertijtsma@gmail.com
 
-On 12/7/26 05:21, Ethan Nelson-Moore wrote:
-> Many files in drivers/i2c contain GPLv2 boilerplate text in their
-> header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to fix a few formatting issues
-> noticed while reviewing these changes.
-> 
-> These changes were largely scripted.
-> 
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-> ---
->   drivers/i2c/busses/i2c-mv64xxx.c         | 7 +++----
->   drivers/i2c/busses/i2c-octeon-core.c     | 5 +----
->   drivers/i2c/busses/i2c-octeon-platdrv.c  | 5 +----
->   drivers/i2c/busses/i2c-pnx.c             | 6 ++----
+Document the qcom,sc8180x-cci compatible under the CCI v2 Devicetree
+schema and add the two disabled CCI I2C controllers (cci0 at 0x0ac4a000
+and cci1 at 0x0ac4b000) along with their TLMM pin states to
+sc8180x.dtsi.
 
-Acked-by: Vladimir Zapolskiy <vz@mleia.com> # NXP PNX
+camcc-sc8180x is already present in mainline sc8180x.dtsi and wires the
+internal RCG parent clocks in the clock controller driver, so the CCI
+nodes consume the three leaf branch clocks (camnoc_axi, cpas_ahb, and
+cci).
 
->   drivers/i2c/busses/i2c-sun6i-p2wi.c      | 7 ++-----
->   drivers/i2c/busses/i2c-thunderx-pcidrv.c | 5 +----
->   drivers/i2c/busses/i2c-xlp9xx.c          | 5 +----
->   drivers/i2c/i2c-mux.c                    | 5 +----
->   drivers/i2c/muxes/i2c-mux-pca9541.c      | 5 +----
->   9 files changed, 13 insertions(+), 37 deletions(-)
-> 
+Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
+and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
+OV5693 camera sensors.
 
--- 
-Best wishes,
-Vladimir
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+---
+Robert Ijtsma (2):
+      dt-bindings: i2c: qcom-cci: document qcom,sc8180x-cci
+      arm64: dts: qcom: sc8180x: add CCI nodes
+
+ .../devicetree/bindings/i2c/qcom,i2c-cci.yaml      |   2 +
+ arch/arm64/boot/dts/qcom/sc8180x.dtsi              | 140 +++++++++++++++++++++
+ 2 files changed, 142 insertions(+)
+---
+base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
+change-id: 20261207-sc8180x-cci-69cae4063a48
+
+Best regards,
+--  
+Robert Ijtsma <robertijtsma@gmail.com>
+
+
