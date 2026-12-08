@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747658;
-	b=XNDZOlp1gRYMGTGVup/ooj3foh3KvJ2Ba0edAHbx1Uen4VrxuYN1S4psEZkVLD1HpLP7
-	 TUPTxqekFidvv7EFAachwf3d2WvsZutCpFuudG1j1xH+7dVAGuhfc+dwf3pzRpcX7eY+Z
-	 4hR1BvqHITIyjGOLIH3EU1C2pj1KZVFntJnn9TloI9OUjXTHSi/2v/OpzIblbkQqwzFc7
-	 N/IemVsbVM0AFuuzbRu/9Y1grghcWruYN8KKRi4tvy+gEyiiJrhad+X+LshlgIaTzymau
-	 aVVK7V8NIHeQP1Fy2i+D2BWj0Jfu5pPb+GhnNj05K9Oe+qeXr9RQUu8M9Wrn1+Ga+Wg==
+	t=1796753441;
+	b=VJvlOczAA6oEXvkncSHQjVB/0hYFWNSAbAHBkTcE7dN5TyIgz0ecfC8AeGJ9lVaHidUJ
+	 cLVcjrtUim/EDZpuhanD8uibjYvCpvro33zhVs274vrbXpiqHbad3svbn9AgpjClbHiM2
+	 dKygruvZXIZP9YhevNZhkKKtmSLDMrKd6kSvdHaIzeIdZvm+P16xLF9wtR0sdxXdcLevP
+	 7Cdu7bnldo2GYD+0d1+mydIS+mSfQmOesAC4yR5iAfLIH297NPhqlC3gIVJbkMgAjfLwb
+	 1Y7klBon25HdyPoWvYkULo9wg6OxNA7/mO8K/MN/Gtp0NlkE+mXO/opaBC6bbqCJsyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747658;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oKODejToKs0AE2hgTgT1nz9wif4JvFQK8hcsL21xYjM=;
-	b=Xx+3LKfMnVDb0aTPubF9Oyg1wUtwTJtsFPVjn7VLOr4to/BMWB8BfxT0Zg+MWiPntNaR
-	 vAXhZpQZPbu0S5GzN5B6cHTMB7iB7LvmHebBWPBnvmDAlVs8nEGqPQ4cuiF0fWq7ArbKq
-	 4/qLSbHWVsv0RvjANusIUoBiKiGEQ0exsSU9jFkw7rvj6vK3Z3z8zSwidQlfnXo5sq04O
-	 rLmaoHGFdjKdzHiZm7uF4pvPnajYXb7KUdaKOzVCHA4f4Ip4s6NPxwbRHRSbAkURO2wbE
-	 b7DYMlh1aIMryTdAZ5hzWbmqLpmBigm/jioOkLiwFKEpUSlcKcEve4eoSawQUsLVCWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796753441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NXxas2puShyRC5cLcNXs1HhblJuFeee3PLdc0KlOwME=;
+	b=XnKQKmLWxx4nBisZqMq4ek5Bxmi+W0HK+32UYrmC9fjHSswB1zoOlqWGdfzP6HSg2Emk
+	 GahLjqk3AI/B+dMK4bZd6GduijZfBLOOeb+PfSDL92uBNtLH5l5mIo7POejgBmow7R7bi
+	 pVq7XfyrL3saIfFx5rHg8vSUXdBLPctLBLP5Tk1pe/A9Es8+zAc7RKbYJ3cBgm/V3tjRE
+	 1xwEPv46Ovk4u/jqGyjHcv7AvJFvcxiG1eEIGffcUUw50sodYzFP9LCbj/ICkaFPdq8ja
+	 r4+pspr/RAv9V1aJ0luEYF6Z9O5eMfdrxNi3CRnF6rR9hJoXyRHaUS4C9GCg8f7An2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAtr9+6K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RTCMNCNV;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4059A606A334;
-	Tue,  8 Dec 2026 16:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2865606A31D
+	for <linux-i2c@vger.kernel.org>; Tue,  8 Dec 2026 18:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2865606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAtr9+6K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46ABF1F00A10;
-	Tue,  8 Dec 2026 16:34:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747657;
-	bh=oKODejToKs0AE2hgTgT1nz9wif4JvFQK8hcsL21xYjM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QAtr9+6KJaMU8rLhpZtzqnaOWydc44yHjH0QcQ4BtqG+fSlqxhqogoSthS9U4+DTd
-	 fZlWlxFZ+GsN7fBaLHCrULhTUmTGlwiEBEvZG3+2g5gjl+7QkNxGhunAB3JbEhW0jj
-	 XzKYesWdn3y9QvKs03Xav96PYtIDx37VUVADaDnZoW5g+WqQWJeYrM1aYfRfV+KNV8
-	 we14GvNb1zCSLAe2LXzPAhqK9lI/roGpckPsx5TaDAbulBDIsm4mFbXo19AKRrSjOR
-	 aCRWtiSJtlvqn02YSic/5Ca0gjsCIsbEqHD7CCk54x78XdbpjwOBkp360KBkGRIiYA
-	 Dk130LTaei8eA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Robert Richter <rric@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Siemens Networks <michael.lawnick.ext@nsn.com>,
-	Piyush Malgujar <pmalgujar@marvell.com>,
-	Suneel Garapati <sgarapati@marvell.com>,
-	linux-i2c@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 9/9] i2c: octeon: Guard to_pci_dev() with dev_is_pci() in octeon_i2c_set_clock()
-Date: Tue,  8 Dec 2026 16:31:52 +0000
-Message-ID: <20261208163248.1658285-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
-References: <20261208163248.1658285-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RTCMNCNV
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso28385e9.3
+        for <linux-i2c@vger.kernel.org>; Tue, 08 Dec 2026 10:10:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796753439; x=1797358239; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NXxas2puShyRC5cLcNXs1HhblJuFeee3PLdc0KlOwME=;
+        b=RTCMNCNVlnCUBttzZnyRwxOehO2/vC0uUHptrWZ5hTMkl/j+7lpDmhb58CrLxQNcbG
+         hI9D4WqZNnhnrT6d2xJtCJQcoqo6pdIntZRzHqpycNwhbKwgFT4ok9yXzsg17yVj7038
+         tYym1C23oApYFWIquh7mQN+dSpf7NwOQ3bX6QqhrstEnwtuyLdNs5QYs/OePoK14BbSl
+         Px2nAkqZ1fdSqeE9BGm5ngHy2DK4BHH0CUNLJGZFHMNzXtElVZG4yNQZ0lfYPcgrOpqO
+         XRd00j4LOvvCQ/eKj8xgebLHF0fg6Gi2BF0ZiHamho/1imq+7LyvDB1K1zMeptfVsZ1r
+         fgNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796753439; x=1797358239;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NXxas2puShyRC5cLcNXs1HhblJuFeee3PLdc0KlOwME=;
+        b=YTio5uxOklkYz9r1XlhG2gNUyCXY3PunsKCgDdVPNTYqCrQQXjEyrzvFGsrt0cZ+vF
+         92aI39zCmRzw4lcbSMi6OWmCIYkS/zQ6F9A0FWDS5HtoPM2whlbmVubon2gwipFBMeHS
+         arzBfCeGMKK77c2sUHW1BDthbVvyC741FH72B8kTt+FBNeW4kVHS1IsUdXSRtq/fvPDQ
+         vrhp27YJvtF2/Ti5JZ2tujDHwaRJYqDjj4apJbj5bfkbrDPd2PuskhFYB80YLMUNc2DX
+         4dIJrJT1dQaVx2fwd7SJv5aFWKFlJyR2mJhUrmo+Fo0zkUEdw4TnnjvyDTjAUPwAMHtq
+         sUjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEnv8qtGn5yZ5tbyD56Uw9Afdfx6i/tYLapNexMP/CR2eDNSOkYQEZVJtXAvo/RI/y04MFisQjx+1E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/CBK7y0B9X3XrE8wqbd6zl5bo+D4e3ATW41TLGISJ/nTTwsapa
+	JoevyL826Fi75jzYAQZ8+vKELbCOUctyT8/5ObHI/+vPp9ThuvAX0nb5
+X-Gm-Gg: AZFdTZcXcs6NA4MisHXck1l661EbixV/ZukR7188uY0VcO997A3629/28LSB8pOtatw
+	wZ2pErY5SAV3JnZ2JIfWbsYzqXRsE8uGra6BlhzvyOBrRVqZx3JL1/3A5Lex1nloNcLl/FR1hmn
+	pMcRm3iatzPEJB37JVc2c9awPss4TXkRDAah3m1Ii2qWPexgehQQ8Bsll1FCAysugqRjiPl+YSb
+	TGQ0HvtVzKWOwVY2s4HPDhNMqEKgcByfffh0UTZ4LiWVT277Rd+gCSYKjUn1Li+pSkprYO6SKSF
+	h6HBrYdHaDosPg2N4BQpLyC59gBCfHRmgv+9xuY/qYN1nCax/7CwYMWeVKxbtrBSQLip02IoKtt
+	WA4FOi3PqgDiXZgAORQZZxKr1ePybCkZNTWPEvJxNXjH1o53RdEeOWB23GArTDC7DkAXib+fJdh
+	7xWK9ErsPKfEnGuyCtYFJjgaVtZ/sN/hNkolDQPuWNkMs46hED64jJYRmERt5bNJlZ7ZPAmNBoc
+	jahRd4sTQm+ImqLytza1JYKJiCXdty4k2cUQKYuKqm6ii3TgScvrMKj3hZN6iTy2kBcp6sU0hRr
+	Z/2U3UbmpaDRdyEbKJQ/Eas7kf8mxielY/c=
+X-Received: by 2002:a05:600c:8116:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bc0ed39842mr2871125e9.27.1796753438878;
+        Tue, 08 Dec 2026 10:10:38 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ecb97a8sm2446845e9.12.2026.12.08.10.10.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 10:10:37 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Yao Yuan <yao.yuan@freescale.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH v4 0/4] i2c: imx: fixes for a DMA write that is not acknowledged
+Date: Tue,  8 Dec 2026 19:10:32 +0100
+Message-ID: <20261208181036.1795541-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -66,39 +108,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-octeon_i2c_set_clock() unconditionally passes i2c->dev to to_pci_dev()
-and inspects pdev->subsystem_device.  When invoked from the OCTEON
-platform driver, i2c->dev belongs to a struct platform_device rather
-than a struct pci_dev, resulting in an out-of-bounds slab read.
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Check dev_is_pci(i2c->dev) before calling to_pci_dev().
+A DMA write to an address that does not answer leaves the interrupt
+status behind (patch 1) and its buffer mapped (patches 2 and 3), and it
+fails with -ETIMEDOUT after DMA_TIMEOUT instead of -ENXIO (patch 4).
 
-Fixes: 114c69f4be3f ("i2c: thunderx: Clock divisor logic changes")
-Closes: https://sashiko.dev/#/bug/linux-b92a3410-8945-4cb5-b326-12bdf64a66f5
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Tested on a Colibri VF50, also with threadirqs: 500 NACKed DMA writes
+all failed with -ENXIO within 25 ms and every following read was right;
+without the series 124 of 200 writes timed out and 163 reads failed.
 
-v1 => v2:
- - Rebase onto next-20261207 (no functional change)
+Changes in v4:
+- 4/4: end the wait only while I2CR_DMAEN is set (Sashiko)
+- 2/4: no Cc stable (Frank)
 
- drivers/i2c/busses/i2c-octeon-core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v3:
+- 2/3 split into 2/4 and 3/4 (Frank)
 
-diff --git a/drivers/i2c/busses/i2c-octeon-core.c b/drivers/i2c/busses/i2c-octeon-core.c
-index 93a49e4637ec..206476007351 100644
---- a/drivers/i2c/busses/i2c-octeon-core.c
-+++ b/drivers/i2c/busses/i2c-octeon-core.c
-@@ -833,7 +833,8 @@ void octeon_i2c_set_clock(struct octeon_i2c *i2c)
- 	unsigned int thp, mdiv_min, mdiv = 2, ndiv = 0, ds = 10;
- 	unsigned int delta_hz = INITIAL_DELTA_HZ;
- 
--	is_plat_otx2 = octeon_i2c_is_otx2(to_pci_dev(i2c->dev));
-+	is_plat_otx2 = dev_is_pci(i2c->dev) &&
-+		       octeon_i2c_is_otx2(to_pci_dev(i2c->dev));
- 
- 	if (is_plat_otx2) {
- 		thp = TWSI_MASTER_CLK_REG_OTX2_VAL;
+Changes in v2:
+- 2/3: new, unmap the buffer of a terminated transfer (Sashiko)
+- 3/3: check the acknowledge of the last DMA byte (Sashiko)
+
+v3: https://lore.kernel.org/linux-i2c/20261207172344.3616028-1-mehmet.fide@gmail.com/
+v2: https://lore.kernel.org/linux-i2c/20261119134225.265242-1-mehmet.fide@gmail.com/
+v1: https://lore.kernel.org/linux-i2c/20261113073250.1037215-1-mehmet.fide@gmail.com/
+
+Mehmet Fide (4):
+  i2c: imx: do not carry the interrupt status over to the next transfer
+  i2c: imx: wait for a DMA transfer in one helper
+  i2c: imx: unmap the DMA buffer when a transfer is terminated
+  i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
+
+ drivers/i2c/busses/i2c-imx.c | 57 +++++++++++++++++++++++-------------
+ 1 file changed, 37 insertions(+), 20 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.0
 
