@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766343;
-	b=zyRuM1c6DRp0yJ1/A6ReLoH1EVatKDjJiyjWgJs3xSPnE40OkdA0BAax830+cVqocZNP
-	 MoMiWrvqz3Dy1YXAb/nHEfGfhE0U954psr7TDSTt5pNbC07fXe8uJHDZFmFsx1gjxjSN7
-	 UyTWWUw2T2qAMJJg797n0U49hjyiC/Nal17LivTnSF6AZxWH7DtzA1ZpyY1ZyQO22GKXB
-	 bGNQHrqoC3Ja+Pxnc3tiFhl2H08VoUMf7NXJiBt6XDDhKtSa12uTJ2xO9vtsJqhvfPKDl
-	 skYJfeFFcwYr3SmwvmaCg1+rBhQspWpGix77PwClr9eIh2A2zODA/Wc+6dugfCl9ILw==
+	t=1796767459;
+	b=yIlMkx9ghi1+UzP7p+eW6XkdWYtUUvnr0sCatduujSn2s4pK7a2Ok/ufUTh7U/UP6j0n
+	 Sx81Tgzgcmzx/QiLLS0ugrSR1efaASEKz2DkzErI/T3txVBfKBOfERXTa3Uu0kqMQ3UCh
+	 Qr1Ajt8ZODugTgfCZiuR7wQnyIz5OcEStWC4DasExfdmmuiqFwi2qxloaNMq+mLROK1lJ
+	 qOBaMQ81Br0zHAfy19U4Ol+9ZdGsLTIBs5Ew3iV4hAGET1NetkMkrjngcbaKd1OmtP+kw
+	 p1NqAe8UH6GJQmIOSxdIs96BJWONRUySdacqRIP8gljD8MgdNuZXcCFRgvbUGLAOauA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796767459;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=6qwKsTRPniCdNbBp3vaJ0ps//KjEiUOnAH6GlEKrFBc=;
-	b=oTFZR0Da564Pd2l3s39CfV2DKnoYdBvdHEMyoYFn69MNvvDk+I3mz32vzkTmYa2iXDQU
-	 wvnnQ92aVii3euc6CHl/72L9nWMMzsfpoSNAVsmW/OhCdLLtDvdljleKIA7nBYoVHcrN9
-	 DZuOCxllUpNKC9MfINOq79NsSPW1yWaG8kGItY2uBufMtmcoVlbczwsA9auVlFwm0eolC
-	 mkg7rLOwOOpCJwXIZ4tLlAH9kW1/JEfqJeeWjMSzOOxASH2Zav0e/QjScuBqxwHWeYXZw
-	 9S2Z83jw4Tygfl397OUpFkbtbpzaadZevXyuBmPv3boPVuLwL5oAofdDXxMrx+ju0hw==
+	bh=h+vLhMGgvb0d9LelFQIa9FS1tQfZQZ9+Z6iBxKLsItE=;
+	b=nVxpUva7AM1vmo6GHzd149zqBbDt3JNZSvQ5jxGPusc12Ow9xd2LdJMW6G6TOOtGAcXC
+	 sDTUoBmpZv0G87qDvA0WAN49T3QaW0dz8QYgLhB+0ecGig4C2YPFElVJziSHPbYUKHGoH
+	 E80msLM3frZIW0/Z1IU+kuS0/SNM+nLIHqfTWZ7/7Na+1WDNPyBaRNJEo0ZCH4wPzfcsB
+	 YJvS+ZA0mzdGJGs3c8Emw9kyFfbCirPTCqAIL3jvYb55oqol79/oIYuWIkMf8tkRYalJt
+	 xGvumyKhjKqaYkgKQOdCeZ5VhQPHlZQYKyF3PGi0OMX1n0glzPxvZ7CylNv7S0QkuCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=SBaicoOh;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=EL9tPxjO;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BED606A330
-	for <linux-i2c@vger.kernel.org>; Tue,  8 Dec 2026 21:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BED606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FD7606A32F
+	for <linux-i2c@vger.kernel.org>; Tue,  8 Dec 2026 22:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8FD7606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=SBaicoOh
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=EL9tPxjO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=6qwK
-	sTRPniCdNbBp3vaJ0ps//KjEiUOnAH6GlEKrFBc=; b=SBaicoOh5rcu9b/VZ46T
-	cZTw1CNGVXqN9BYbRDLAFvkjYdfv7gzUCDoUkD+aNpipd8N65Nys+9nf/cF7B6Ph
-	yTgKHXiNPjxKn6yXpz8f8eiU5oUpjDuaVY0zBUlZtOrLonzwFg0OLTQ5WYxv9lmV
-	i5iyc/PEmnxEQGyNSqRYwxa1WYGbNi8XEnIwfnrlqxXtwtSKLKda0B6ypdDQx05s
-	5SXThnRbpEFLLmbQ6XZRcC4whCVYPMVbBrayTKxwdo9E1F6y0tyqk0KsvLhTaGCF
-	ev0ngMXi9VuNd6hQxt18v6UeRWhVsyvSHrwqjmQ5iElheeXdKMX0icPmHtJmS7Wy
-	bA==
-Received: (qmail 14382 invoked from network); 8 Dec 2026 22:45:39 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 22:45:39 +0100
-X-UD-Smtp-Session: l3s3148p1@Mq5oQyZiBIwujnsb
-Date: Tue, 8 Dec 2026 22:45:39 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=h+vL
+	hMGgvb0d9LelFQIa9FS1tQfZQZ9+Z6iBxKLsItE=; b=EL9tPxjObIypCYpEweAW
+	CroVeNByfIf9an2fV1v4TvFdObpZLkpsxoMrmRy3nHdTIXhZmyNEPZvYO7CYr+gV
+	M0r5bKhJtU3RoaaDigTYcggMwhhKHPtamgsJ74IfYIXJuYqbj2SufTPNrJti1Im0
+	KQLqFjRAj2SaWTtfwSKvdpV0YKdCQdKOYlqfxEqbN0gdaD8Y/Gx5g2wzEzxRcvWP
+	+/DCcYfNbo3iql3hKenGKchB2mYNX96+6Qo0JLee6cFcr57I0hA1qXRRIhIGCoMq
+	74IpxheFaUa8MgKB4CObS3aRBR5kgzIU1EBcJXip7BO0FqmePMvnPoiErtmp0Xz0
+	aA==
+Received: (qmail 18991 invoked from network); 8 Dec 2026 23:04:14 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 23:04:14 +0100
+X-UD-Smtp-Session: l3s3148p1@+uTfhSZiPoUujnsb
+Date: Tue, 8 Dec 2026 23:04:14 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: chris.brandt@renesas.com, andi.shyti@kernel.org,
-	claudiu.beznea.uj@bp.renesas.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org,
-	andriy.shevchenko@intel.com, geert+renesas@glider.be,
-	fabrizio.castro.jz@renesas.com, linux-renesas-soc@vger.kernel.org,
-	linux-i2c@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] i2c: riic: Wait for bus free after bus recovery
-Message-ID: <axh6g4VxN0RX11I1@shikoro>
-References: <20261207122016.153186-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
+To: shyckless@gmail.com
+Cc: andi.shyti@kernel.org, linux-i2c@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i2c: sh_mobile: Disable runtime PM on probe failure
+Message-ID: <axh-2d24SASK_8fi@shikoro>
+References: <20261207-sh-mobile-i2c-v1-1-3095369181f3@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -69,76 +64,57 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9Lg29uMVv64Q+Hbc"
+	protocol="application/pgp-signature"; boundary="vl56lTzWy9q5dPbs"
 Content-Disposition: inline
-In-Reply-To: <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
+In-Reply-To: <20261207-sh-mobile-i2c-v1-1-3095369181f3@gmail.com>
 
---9Lg29uMVv64Q+Hbc
+--vl56lTzWy9q5dPbs
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 12:20:16PM +0000, Ramesh Shanmugasundaram wrote:
-> riic_bus_barrier() returns as soon as i2c_recover_bus() succeeds, and
-> riic_xfer() then sets ICCR2.ST right away. The recovery ends with a
-> STOP condition, but the controller clears ICCR2.BBSY only after the bus
-> free time has passed since that STOP. The hardware manual says ST must
-> be set only when BBSY is 0, otherwise arbitration may be lost.
+On Mon, Dec 07, 2026 at 03:46:53PM +0000, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
 >=20
-> This is what happens after a recovery from a slave holding SDA low. ST
-> is set while BBSY is still 1, the controller loses arbitration
-> (ICSR2.AL set), drops the start request and BBSY stays set even though
-> the bus is idle. As the arbitration lost interrupt is not enabled, the
-> transfer just times out with -ETIMEDOUT. Every following transfer sees
-> BBSY set, runs the recovery again and hits the same problem, so the bus
-> stays unusable until the controller is reset.
+> sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
+> setup and before i2c_add_numbered_adapter(). Both can fail, for example
+> the setup returns -EINVAL when the timing can't be met. These error paths
+> return without pm_runtime_disable(). This leaves runtime PM enabled
+> after the failed probe. If the device is probed again,
+> pm_runtime_enable() warns that it is unbalanced.
 >=20
-> Move the BBSY poll into a helper, riic_wait_bus_free(), and use it both
-> before the transfer and after a successful recovery. Return -EBUSY if
-> the bus does not become free, as described in
-> Documentation/i2c/fault-codes.rst.
+> Call pm_runtime_disable() on both error paths, as remove() does.
 >=20
-> Fixes: ba9e1b525478 ("i2c: riic: Implement bus recovery")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesa=
-s.com>
+> Found with a static analysis tool and checked by hand.
+>=20
+> Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 
 Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
 Applied to my for-andi-fixes branch, thanks!
 
-> +		/*
-> +		 * BBSY is still set, so the bus is in use. Report -EBUSY
-> +		 * rather than -ETIMEDOUT, see i2c/fault-codes.rst.
-> +		 */
 
-As per discussion, dropped this comment.
-
-> +		return -EBUSY;
-> +
-> +	return 0;
-
-And turned the above into a ternary operator.
-
-
---9Lg29uMVv64Q+Hbc
+--vl56lTzWy9q5dPbs
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsYeoMACgkQFA3kzBSg
-KbZhDQ/+JRFePtPwoRLhl7won9dYPaCekeCXhsRuyZhLWmppvns0F4v38W0CsQ54
-fnCHw294qAqYGWrXBE0r2tmLOVzC/4LOPTUvRFGexJKbzynOMPO0ffPDDzBFQzrU
-R54cmOK4fyzRCMRK9QwNjFqKGF8Z6EUvsfTaMcrVwJQ3FWIeLj4/dGH7h7QchXAv
-/uRTCyIdK17IMAarw65Vq9Qr/N2SbdqBFUpTiSVo5VD5zU/E3JNljAaF6taEbKJG
-4B9IBD0NsqD2fmRUjIwzSQUu37Fq6G9Nq2MYXyTUaMFul4NAd+IyQx75CdTbr9vd
-9nJyBQmLnyOUf+eviK7q5XJwp8K/6jvnjBdNdGQH4Sc6KFqNFXWMzO4RMjJTSwDu
-tin4rAE7Zy29KGWiVJ2SL1OQTE7COV8alpm9dFMgHlGjanzKfMc8rxbUQMrh7FcV
-0C7Etj8mJ9kaIF3n/J4/6/7hrWFtfjBjZ8uUMdDdkW2WnhwNnHLvyMAcqrTs4HYQ
-MPFp5t405kMnGYsi9HNGn5OluaN76+SY/mMx+G8ZG6XPfWAtS5e9IXC7Cl7QApMk
-mbCa2iSiZkfaNnx7EAhD2GvagteyvWdJQMeXuqK16Q2wlUOC3M4yObHJ3OMF0Y3v
-9QiSFrnys+YPEyESG3PfQbjPdjcudAPkRJt2TSEn7Rd6MAmEYho=
-=TpRe
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsYftkACgkQFA3kzBSg
+KbYctQ/+LbwroLX4bwq/T3p5DlNXqWcMMsl3zc2C40QHG+adJhBMieB1uzaA2tXa
+YuCSCJDdHKe519TDHP4TNV6rjK6KqTVDfX/6vhDh7v9AX9sObQiZ0AQz22h1pry9
+4rDBrSGV/xPTv30uGCP7VQdmWEz9X4hUAR1RQODA1I2egCPOpCuURv1hapY9rfIs
+8CZBO4F5+vJFRQjJ3gcBk8UiUhOQYzJxGZB/pj3lALFxykftGS+bveJGj3exUJMp
+dcv6l7cQSW94ZylD7xHNJYhQXbJbTFl6NUIPmZDg/vYHNbLA51vbWt5X2TQkjabj
+IgZkrYtScq6jE9qWrWC5UiBqacLZAh6HiArk20HAIRSFj7FZWN+mllPd/2/XKYVQ
+1F4L3jlZb6pT85rfYOLj+RL9m/D1/da7YrpBnt2q5CbfV1OVoDAexUuMXQ0tEbbi
+FYHmm/K3iNXVpBAo8fc1KKh3s/45UsKM7O+G8RFO1VlhLNLnqXA+I4iPvRY1dsir
+i3CJwgY0Th2dl2n3pEHtXR9MiAVQj5bRree/KTFRI9150vkXykzSLO3Vh38Grqjw
+7GXSL2MHNPcP/EHi5wCtp5od3WrEo/jp6EnVxBIKvPHPhw+8A0fefGYci3BXB0tC
+WnoDG+x85AicgvlBhW9Dj0QGX4uIZ2Tf2l8xUvILFXEs7syFf/k=
+=lnt3
 -----END PGP SIGNATURE-----
 
---9Lg29uMVv64Q+Hbc--
+--vl56lTzWy9q5dPbs--
