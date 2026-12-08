@@ -1,87 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769651;
-	b=xQgFtQ4RVjFDJZW+N77Eyt7glxCD62cT4iDmvzYrHPU38daU/LvFRWYE7oIoQ50iXLhC
-	 oS8prSDcsR6zrIAG++IHZKJiYOZOmZo1ZCpZdN2eU3xiZQw32LP6XkBbaes8Y5EXTT7gL
-	 vc86nC8Xpi0tH1L/lrMwk6pIp/EdKZjkrSBVPGkGmYu2+DoyYCr3wne1dOlHKbm6LXNDG
-	 uDVnFUr9ykYyn6Q9KUoLmwEk4GpXB0vIxTz/kQruTLXyB6x/RUwoqEX5EueXk4WaC2m/x
-	 DSNpcmO3UW8jTcUCgGXPbf6l82aReenXJSpd+CJHPEhgK6FmYyVWNDBVIQjcIc5oihA==
+	t=1796772948;
+	b=dpqGCPCRZpqQpfmTohtsjRcq+uj6vJ+n14L0XD/FUQeZ0zCvdmyrRRSuUdqdQYBKIIJ1
+	 g9LkHEfvigcv0imDyrIeCnBhtLbZlu0Q7gRT/1gyWcHOnHMJNrutZkxoxUh5TGn4eV6yQ
+	 LxL+dAuhLHC3qytb+7LADTWv7oIr34gyN1NlFpxRxS/MUk16DYNwrZpTrDDnpvnxpC+QY
+	 Etz+kFAfl5PrwFhTYz0A8dqVKCq/kChN6oVGm54lFPmoShwRJFx9uW9a65s5pNUjA5Exg
+	 XggVr2/aQBiktreICkdnvVeBGbZjXZVEtUKgKMR+yaAfw5J6DeR+amszomrpANHCVqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769651;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OPJSixGv+FEPaGKN7Brj8afI10/jFHONOKkvT51omFk=;
-	b=0vgvvA+TAtq8ASAKHIRgutPWNdKkt0sBXv2DiiH7z6i7U7fVJ+VMm7ZidTxTluwjHhAp
-	 BUopUET05Jc1vZn5R+CDp98YtvgGoDGEPjiu2igLFdG+M8CEYvUmWPxOvz6E6StacGLjD
-	 LkwyEVoojiwldYlHkTglusA5FbtFXsV846Njz7wzTvzthg9Bu0JHl+r0ECNV1ULPY7yMY
-	 JIaKvreGNkhvJx3XifyAGoB3beaHyd2lUE3abnSH9XaQ0ahXS2p1eCU2t9yXJ0tgp9xC8
-	 KyRGrLiHd3tU1dRrs/fHSjxgc/vEqCcfsyXH/yoaROAeQerfc8uBrfqiquQ9Yv3l5rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772948;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=;
+	b=srQaH7f3pLRMUKmZQVgL8lMV+nKjMC/8GXT2unlISIvqBkm7njt2La/TLSxDGrmCufkK
+	 jzsz1jqsosb/GvoUU2TgV5Ts5HM1GGqMA9ssxq6m3aJru4yj3UDBF/b69g6b6UifWvRlu
+	 jn/phw/PuJlB3uPEf0VNe3mrnZD2eFsjOrfmbQSC+4AdL1+RUa1+CIywZr+XTXupad6b2
+	 I2ocj+vgrya3KOJa467H1/rt6HgWg13qK2xRN0hGPLYTRLICl0t/P0AgEvp9PdZYbyjpY
+	 jVEc/a0ym7BWC7nlYDlsmY3H8DcPS/+Rzltx5kOkKal1dZfMn/Ao+kWNKhRug2V/JPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dsGc3n4i;
-	arc=none smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A70606A330
-	for <linux-i2c@vger.kernel.org>; Tue,  8 Dec 2026 22:40:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A70606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4474606A31D;
+	Tue,  8 Dec 2026 23:35:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4474606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dsGc3n4i
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3ab888421so7802e87.2
-        for <linux-i2c@vger.kernel.org>; Tue, 08 Dec 2026 14:40:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796769649; x=1797374449; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OPJSixGv+FEPaGKN7Brj8afI10/jFHONOKkvT51omFk=;
-        b=dsGc3n4itGPZgCaQAvvTT2TC0ar23TFW5JmeL2m/QXdYLz6jNktvgGWAmsuo3UDkI+
-         lcUzTyn60AzoxiS6CuQP/uX09Bb8a6DgM0cJKd8ufNBfobRUwpWTTEkfjUSZdQyMavVg
-         tQMUcBWLMxb4vnKMBXqIsCVEA5OVgXQH5/EIxMBn0f7MrPgCXahIzito4wsdQVgDE8cH
-         egrWBeHINjfGTjtAskUhlqcic2758mQvs+sZ3ilhmWWGa6u0/jHvs5tYJHQRdUfgNoYq
-         +nWz7mrfUPupoTWiBIruY2IRTly8fxanIReTd1bdRRIpH26vKnoG/OkzYX4TJvqcQiEI
-         wc9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796769649; x=1797374449;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OPJSixGv+FEPaGKN7Brj8afI10/jFHONOKkvT51omFk=;
-        b=SLIecqh+YHm0zZ+Glyl3xGqzICHAC8tXf97RfCNOqnT3WWZw+LeUW4ZRihjl4CWQsU
-         DdWrstPic9DIF4tJ0RRtX9WP/gvBoTQoSKdUbLaXW8iyk5I97eutoQrLzVFrb2nTFzkI
-         rx3KmH2qdMFtRotsfdHU6S65WG+yD6F9AOElQvh+yaTg4WdIF2f9CpjfT3f04bABAXkr
-         63sIM6oNDK8xOagplUmuijb2gOK37F4B+gxSrnQZhH3OZasLzqpGW0xUm9NDPofP1GP+
-         n9MXJU32Dgwweib1iGaZjeTErYq8vqfZPJGD1KDuS+jrErsH6b4HgpcpGg+vAjdGY6K1
-         ijUA==
-X-Forwarded-Encrypted: i=1; AL+hErEsVrc8VPY9M3cvdIXnlNJyMBtuPSc+msc1fEZHYyXhK6q5fT0x1jytMf7z2lmVe00YbJ7YOf6Vqps=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmW/zihBxWTPfo97uETYkhHMZWjfAOb/eNtPLXMBrtK5gX4dpz
-	9uAEZWhrPIVpDVl8xzcQ6lxz85XSK+/Xp+Z3cbNn4By7PBJwjGVKF03Pp0bVU0fhMaQ=
-X-Gm-Gg: AZFdTZcPaov1j+H3SweENVsvnq8p/uSKU6MnvciXpWStIcY5Y1ze/suZqmqyRgyMHLf
-	HFUMlxoYQFyjMnixwu4H1Z4B4piCErttuDFiWXgmOVRqks88D4TH4RllzEOTa44AksN2yTKKvL4
-	jo5DmpQsb7Ktyg2kBCb/PsfXDEW/md9DvkLSTB7kFqgQzNMHq4QeKnmjpZ9vvShJWQfIKddv+Rh
-	Q4wVkhOYqn6PXNgFu1TKJriih8YsGnepiqfd5+ZIlRU7MqBAYzfKlQ4e6srUqr8Ols/fzQ4Jepl
-	rSrssNt5FogTrtm6FykbBy7P7xq+9xH7wfKR27bfXyURlfPfpC8zGfvp6dJCWdDeCvyNv6bEbzN
-	jIABO1dMZeL6QhE/uFHqzIe7N9i9Pjk0XlNJ+ufxgHG6H3eSyQJ3Mzfoz9KEQZcbOCYzVEohCVF
-	fIKK33DriTypX3hWxJiEA20xNyiEZkJvH8Q1DqBUwJ3CJeObFKlas+fNlzM73hYGIEipUAeUXHr
-	tR8XqrX8FDwIis20DIoLZJl/FDfqvh/dpjY9XPXWULBhbIVOmUgWRYc0Z6/H2bcpKkXYb/jC9+a
-	jDX3179/xwM1+/+T77hNnpNl3i0NtlowFQeHNB0oHrskKNoZ7d2BIFkdG7eXxPWGVqH17umhiBe
-	Sb3+xNQ==
-X-Received: by 2002:a05:6512:4505:b0:5c3:9e05:140 with SMTP id 2adb3069b0e04-5c3b4b7ac23mr181087e87.3.1796769648920;
-        Tue, 08 Dec 2026 14:40:48 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04583c9d1sm858541fa.13.2026.12.08.14.40.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 14:40:48 -0800 (PST)
-Message-ID: <6a06d5f8-1f70-4c20-b4f2-f48ef7d5ca99@linaro.org>
-Date: Wed, 9 Dec 2026 00:40:41 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=; t=1796772947; x=1797982547; 
+	b=tXGDjuuwkgz+ScifAsLtJ24/u1eQuiONgtLpm1n6Jm9/VZh7Yy6KskSFSbEVUl8MFLtuVOL2HZe
+	N3YSEw2S6KbjiSngKBlBJSp4V0v5GFaDM8k6ufLIjJecnReVd79S/SuhTs1QB/F6vIPqgaR6q0QBi
+	o/5BpF7yJfKz9ikNuRhA2eR69szEuadpQQkP93F4NfGYyso7Fl79yv3xw/YxbGnF6HrWHLNA8hTBy
+	6Yvm9rIqqvqK24Hxg0nsR9Kudw7zLLbeZ1fMn9chKpjLEbwknp13mD4YADgvGOR1Ci/8R4hioumOR
+	P59WZGYbDp+hZAc0AfzGXNxfaWE15wtbXfEw==;
+Date: Wed, 9 Dec 2026 00:35:28 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Lee Jones <lee@kernel.org>
+Cc: Vignesh R <vigneshr@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
+ Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
+ Lindgren <tony@atomide.com>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Andi
+ Shyti <andi.shyti@kernel.org>, Imre Deak <imre.deak@nokia.com>, Juha Yrjola
+ <juha.yrjola@solidboot.com>, Syed Khasim <x0khasim@ti.com>, Nishant Menon
+ <nm@ti.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Shubhrajyoti
+ D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>,
+ linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, "A. Sverdlin"
+ <alexander.sverdlin@siemens.com>
+Subject: Re: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses
+ in data transfer helpers
+Message-ID: <20261209003528.2cdcd7b0@kemnade.info>
+In-Reply-To: <20261207102746.GA12361@kernel.org>
+References: <20261203183214.1939736-1-lee@kernel.org>
+	<20261203183214.1939736-5-lee@kernel.org>
+	<20261206203737.7b7c0c1b@kemnade.info>
+	<20261207102746.GA12361@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -91,40 +73,54 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
-To: robertijtsma@gmail.com, Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
- <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/7/26 15:18, Robert Ijtsma via B4 Relay wrote:
-> From: Robert Ijtsma <robertijtsma@gmail.com>
-> 
-> Add the first two Camera Control Interface (CCI0 and CCI1) I2C
-> controllers and their TLMM pin states to sc8180x.dtsi, left disabled by
-> default for boards to enable. CCI2 and CCI3 are omitted until their
-> register and interrupt assignments can be verified on hardware.
-> 
-> Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
-> and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
-> OV5693 camera sensors.
-> 
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+On Mon, 7 Dec 2026 10:27:46 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+> On Sun, 06 Dec 2026, Andreas Kemnade wrote:
+> 
+> > On Thu,  3 Dec 2026 18:31:08 +0000
+> > Lee Jones <lee@kernel.org> wrote:
+> >   
+> > > omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
+> > > omap->buf without checking omap->buf_len.  On controllers with
+> > > OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
+> > > one byte past msg->buf and underflows omap->buf_len; FIFO counts
+> > > exceeding omap->buf_len also overflow the message buffer.
+> > > 
+> > > Guard all omap->buf accesses and omap->buf_len decrements against a
+> > > zero remaining length, matching omap_i2c_omap1_isr().
+> > > 
+> > > Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
+> > > Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Lee Jones <lee@kernel.org>  
+> > 
+> > I looked again, seems that 
+> > 
+> > https://lore.kernel.org/linux-i2c/20261203080245.572992-3-alexander.sverdlin@siemens.com/
+> > 
+> > also practically fixes a visible problem the problem and touches the same code.  
+> 
+> Are you saying that you'd rather I dropped this patch?
+> 
+> I have no problem doing so - I just want you to be explicit.
+> 
+I did not look at that series earlier, my main intention was just to
+raise awarenes.
 
--- 
-Best wishes,
-Vladimir
+There are some more issues found by Sashiko in that other series. Probably
+that needs more cooking than your series, but fixes more, but can
+be easily rebased.
+
+So you should not drop your patch, so that this critical thing
+can go in more fast-track.
+
+if you need to add a v2 anyways, you can add a comment like "reported after a disturbance on the bus."
+
+I cc'ed Alexander Sverdlin
+
+Regards,
+Andreas
