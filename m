@@ -1,61 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833780;
-	b=HtIJ4lKSAMdN4Jkc1AzPh2+TsGO9Ea+NXlN2WiQVCHRkfDRApjv+uxl+uxSmXZXUZDiO
-	 rVsNDBTDlUDaw3dNjFpEOzA6PEw0UcAt2q/2SFBuF1uoGk1AUJ1zGXelV864OZcmar1s/
-	 BLSNGvGOJ7CzZBbwr7PuiGutqLI6z7PFzaKNOFmw+pDrlfze3b/Cb0bkvR4T3G2NYF8CF
-	 NXRprdcZRH/fTi/AbO6on2xDI4MDbU6PCT7rUWmkMlnnWdhgabwQOYUEjx1StnkANykBS
-	 ihF9XcaSdTmRzZbtSlShU6vr4+1SnXpmqKN6a6nvMQGY33roycqP5JdOmb5KqczkFUg==
+	t=1796834782;
+	b=uKbQwCJ7J4nglkQ1iMsZrt1ADT69kITy0HRQ7/7kkqKiD8U6SF+e2vGDU/9veUy6CDKa
+	 KQ8+Z4UfBdkpHXOdcwGqbglMEhfVyhQl5x97+jVlxRP6gSMTjTe/3WHE3v7ITmke7XX+u
+	 xGWJmLJDGw9uc9bUqy852Ug/1QD7XHpbVjXtGEu5jQApCCnOcreqJUfObTsnyez78/A8R
+	 dnuXsCioShXo6L4Y7D8wEMN8NPdC/aITmfTUJX7oGJ95kV7kgUj1+mzuedXT863O+jtWC
+	 cpJOZHHt1NZ9xMouYO5lQBoZrmPo2gzw3587rnbMdM+lv8Mn4lefX4Lx4SiIwJxGBuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833780;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=BprO1jGaA4AOEvPKo2KtZ+oneqbc+EHUJxLIMOR7T2A=;
-	b=S9wi3qWPDQN3Ip3cYgCq9O9VoDRAHDfiONVR7dhfm6k0KBhTParak3gAdvYMJY6fw8QA
-	 jLKxhj2b6aVsl5ejpCRMsH7qR2Z2/SZ0WuxKRVzPFZSFq6MxtFzRkB+8BjWU3STQ2gmZu
-	 oGJs0oCb/pM7+8KgTxo51lgnNyAzwIezoEAJ5FV/C9V8aBy1hNBUPUvAI4U/H8LVpqfdS
-	 oKOFlGIXCXggYV+5id2t5aVzldQcwqHJhDylonb1KnUTk3THJJCCk9PVmithMGY9pzgJA
-	 AISKjo7nAMNpDv5kH2RjtZ0wlf4DX2W1A28GAj+ew/sTS69uOi2C5UWBx2shH7bGqGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834782;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YT3K4dvsgWHZKuxp8y9+A7XhTuQjxTQEg4w+lB7GDY8=;
+	b=knmBy2ALY2C3Y1+6opufQlJ12vsP1waPDdD4zu3vvwEN4239paOgAKTMRt5Mxs5g9omy
+	 4zLnSrHWgFpkJjfdP930sSuStzAqY5Hb7w2TiqxO3jz+zYgxQUdJszPD9panf9miR0H0T
+	 LZYS1NR4JEIDS7nBi4JeTwh+W5YzG+M5eT3RMv4qiEZ3N0tHNIIypiDcjXjruWoMvHO+h
+	 YPmaD+lP45bPpRMGD/z5JtPx1WgSjIawFINm7VLF5PnunLUE7vt3My0GWof2gM5rxFDkn
+	 wxROcwW8f2iQqsHYx5Ww63fI+SPBsM9mewLpU9J4RdBMRchArtu9KDt6GggBofNtkYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIzAnsI0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=P63ZNwcq;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11550606A32D;
-	Wed,  9 Dec 2026 16:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9853C606A32D
+	for <linux-i2c@vger.kernel.org>; Wed,  9 Dec 2026 16:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9853C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIzAnsI0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A861F0092B;
-	Wed,  9 Dec 2026 16:29:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833779;
-	bh=BprO1jGaA4AOEvPKo2KtZ+oneqbc+EHUJxLIMOR7T2A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GIzAnsI0U8eTJ2JxHoKi/jBNiUfa1mmqHH2n6co3qLkgoLS1A3qjOJb6q5O8RJHuz
-	 oweU4T/PB/D/t7KL62CAkOvL7ffcIEhSPQFeIc/B7ur0wUOPsbtgvuutvlZi2ChrSH
-	 X/jc7bC5WuU6G5Z0sDaFG4ia2ICpsAGOD5LTeZMxoqYwvMnJl+cFRsxuZ3WNdnsSCg
-	 TDJA68QE6qtN0rzKp7sOKxpRcWYbaZsjInNIoN8q2dH0HrexCqL3M0QAiXzXgNzbvk
-	 1OiqVPZ2jgMp6ocVY3DmSxo36XiFroGQ3+0LbKS9F9s45QOVE5PnRZ0VVg7nthUozJ
-	 1TrmDLHSHsZjA==
-Date: Wed, 9 Dec 2026 16:29:34 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Aniket Limaye <a-limaye@ti.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	lianfeng.ouyang@starfivetech.com, s-jain1@ti.com,
-	andriy.shevchenko@linux.intel.com
-Subject: Re: [PATCH v5 2/2] i2c: Add Synopsys Advanced I2C (DWC_i2c) driver
-Message-ID: <a91ac72f-7898-436f-8e0b-31dc1cc87d11@sirena.org.uk>
-References: <20261111-tda54-upstream-i2c-v5-0-280a4a779b24@ti.com>
- <20261111-tda54-upstream-i2c-v5-2-280a4a779b24@ti.com>
- <9c6d2830-f502-4b88-84fe-59f2dfb4e71e@sirena.org.uk>
- <af910e71-4f7b-4f27-b659-4c5875d6dce5@ti.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=P63ZNwcq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=YT3K
+	4dvsgWHZKuxp8y9+A7XhTuQjxTQEg4w+lB7GDY8=; b=P63ZNwcq83Kt7ECsZtEK
+	OSHwA6ViISr2zXJHdo9AfKRC8EJSAwa+/0zRIgX9p0x79GDWdGwSQk7y+COl+SK9
+	cpjunUFIw/Yc7yCIgil/gepuJJsoJOnVAqO13CktyA5lxM2WrewTS2YgIXGXfsac
+	oJie1vwslUwgR1DqYuDqrMU2OhiyTjh4xNqeY3p3d0/pOSgY3i7onTXFvurYakNO
+	D4EX5JHUMaMlw93yoMshq60I0eygzD5QN2kO7b23W69TwUjzsdz1AV8eZNQbHqYc
+	4AvvmPTxHX9pRyOdYYLEGnlSQtXJphtx1f0Hkn/Y0Jbsp290yHmma+w0ljLSPn21
+	rA==
+Received: (qmail 366238 invoked from network); 9 Dec 2026 17:46:16 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 17:46:16 +0100
+X-UD-Smtp-Session: l3s3148p1@xzCJMjZiarIujnuP
+Date: Wed, 9 Dec 2026 17:46:15 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Carlos Munoz <carlos@kenati.com>,
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/9] i2c: sh_mobile: Terminate DMA before freeing
+ bounce buffer in sh_mobile_xfer()
+Message-ID: <axmF0oMsCPJ5B_12@shikoro>
+References: <20261208163248.1658285-1-lee@kernel.org>
+ <20261208163248.1658285-4-lee@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -66,47 +74,140 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="QKf6iEMdppFnybOI"
+	protocol="application/pgp-signature"; boundary="+GYpQ2XCAf5cSnei"
 Content-Disposition: inline
-In-Reply-To: <af910e71-4f7b-4f27-b659-4c5875d6dce5@ti.com>
-X-Cookie: glibido:
+In-Reply-To: <20261208163248.1658285-4-lee@kernel.org>
 
-
---QKf6iEMdppFnybOI
+--+GYpQ2XCAf5cSnei
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 03:30:55PM +0530, Aniket Limaye wrote:
-> On 01/12/26 23:13, Mark Brown wrote:
+On Tue, Dec 08, 2026 at 04:31:46PM +0000, Lee Jones wrote:
+> sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
+> time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
+> or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
+> channel is still active or its callback is running, causing a
+> use-after-free.  In addition, sh_mobile_i2c_cleanup_dma() reads
+> pd->dma_direction before dmaengine_terminate_sync() and without
+> re-checking it afterwards, which can race with
+> sh_mobile_i2c_dma_callback() to select the wrong channel or double
+> unmap the buffer.
 
-> > I need to sort some non-technical things before I can send the support
-> > for the platform I'm working with publicly, it's all extras to support
-> > ACPI enumeration and add the relevant device specific data.  Thanks so
-> > much for doing this, you've made my life a lot easier!
+That are two different issues then?
 
-> I will incorporate the backup-compatible suggestion in v6.
+>=20
+> Select the DMA channel from the immutable message direction flag rather
+> than mutable pd->dma_direction, terminate and synchronise the channel
+> on timeout or NACK before calling i2c_put_dma_safe_msg_buf(), and
+> re-check pd->dma_direction after dmaengine_terminate_sync() to avoid
+> double unmapping.  Normal completions continue to unmap in
+> sh_mobile_i2c_dma_callback() before advancing pd->pos and
+> pd->stop_after_dma without incurring dmaengine_terminate_sync()
+> overhead.
+>=20
+> Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buff=
+er")
+> Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f14=
+0f3
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>=20
+> v1 =3D> v2:
+>  - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so no=
+rmal DMA completions avoid dmaengine_terminate_sync() overhead
+>  - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap f=
+inishes before SW_DONE can wake sh_mobile_xfer()
+>=20
+>  drivers/i2c/busses/i2c-sh_mobile.c | 15 ++++++++++-----
+>  1 file changed, 10 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-=
+sh_mobile.c
+> index 0d10742a8ec0..cf4552c61df4 100644
+> --- a/drivers/i2c/busses/i2c-sh_mobile.c
+> +++ b/drivers/i2c/busses/i2c-sh_mobile.c
+> @@ -445,12 +445,17 @@ static irqreturn_t sh_mobile_i2c_isr(int irq, void =
+*dev_id)
+> =20
+>  static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, boo=
+l terminate)
+>  {
+> -	struct dma_chan *chan =3D pd->dma_direction =3D=3D DMA_FROM_DEVICE
+> +	struct dma_chan *chan =3D (pd->msg->flags & I2C_M_RD)
+>  				? pd->dma_rx : pd->dma_tx;
+> =20
+>  	/* only allowed from thread context! */
+> -	if (terminate)
+> +	if (terminate) {
+> +		if (IS_ERR_OR_NULL(chan))
+> +			return;
+>  		dmaengine_terminate_sync(chan);
+> +		if (pd->dma_direction =3D=3D DMA_NONE)
+> +			return;
+> +	}
 
-> Although I am also working through other commitments, so will only be able
-> to send v6 by mid next week.
-> Hope that is okay
+Basically OK, but I think this logic is easier to understand:
 
-That sounds great, if I'm still waiting for the non-technical stuff by
-Friday I'll try to send out the parts of the change that aren't held up
-then.
+	if (terminate && !IS_ERR_OR_NULL(chan))
+		dmaengine_terminate_sync(chan);
 
---QKf6iEMdppFnybOI
-Content-Type: application/pgp-signature; name="signature.asc"
+	if (pd->dma_direction !=3D DMA_NONE) {
+		unmap();
+		direction =3D NONE;
+	}
+
+> =20
+>  	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
+>  			 pd->msg->len, pd->dma_direction);
+> @@ -682,15 +687,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data=
+ *pd,
+>  					pd->sr & (ICSR_TACK | SW_DONE),
+>  					pd->adap.timeout);
+> =20
+> +			if (pd->dma_buf && (!time_left || (pd->sr & ICSR_TACK)))
+> +				sh_mobile_i2c_cleanup_dma(pd, true);
+> +
+
+Hmm, instead of handling all these corner cases when to do cleanup, why
+not move i2c_put_dma_safe_msg_buf() to a later point when we know that
+the cleanup has definitely been done?
+
+>  			/* 'stop_after_dma' tells if DMA xfer was complete */
+>  			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
+>  						 pd->stop_after_dma);
+>  		}
+> =20
+>  		if (!time_left) {
+> -			if (pd->dma_direction !=3D DMA_NONE)
+> -				sh_mobile_i2c_cleanup_dma(pd, true);
+> -
+>  			err =3D -ETIMEDOUT;
+>  			break;
+>  		}
+> --=20
+> 2.56.1.987.g2ec0ab4260-goog
+>=20
+
+--+GYpQ2XCAf5cSnei
+Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZge0ACgkQJNaLcl1U
-h9A7Uwf/Wef82N3vv8Mw6qEOMPV7nlrE4xW4Rlkka6SH9r3ue+Sb8EKjdJ4iuE2E
-w1yKt4z/z7R8b41qVbY8LiL3U4HQ8Q4OUtu9PxWRGPf0ozsGMWzYHJdHsvOu/LcZ
-t0u1pRxx851VSh5xQthWVq2LNFPHDz9U1iAhbYG4UcCesQE4Zw4Z2pdc/Fpbict3
-jTiTCj4Fb1DvsMzW2GsQ6UkkIIaduipngNrqc0sHGjvrIm1METSUQ28Mwsr6X2rN
-Oj4d3crv+9tNHN1YruPRmtLhU3Skf10jashZQVRlsQtn3YoAcL781hHRftbaSFB/
-18KXdnrerjRAlboTfIWW1+3A2fom1w==
-=eYdl
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZhdIACgkQFA3kzBSg
+KbZAiw//e/fLJ63pMVNIUMIoKM5o8GuDn6E6Ju68WgHtdz0J8lnygyoORD/khw/O
+Bn1UsFlaAYhy+qLFWoC0jqjp9jRK9Iwf4ovduShoayB5wL2zaK7GDn1X6lX9S2vH
+/ROixPeB/nZRyTtQG2R2fFm0fOJ/YoW0QAnOGY+ZC7bHTq/fvvkD4iP4mJmPG6lK
+4PCu2ATa2bCtD8s7QKrRFYUFCtqVPxwZyyTkK/AjMh4n6i/EbZvvB4t5V8u5AajC
+m5Bxviw75+T09c8m3OlavfI2HRYs7O6M5OfIhGamdcaK7B+uwi+ZPTlAtUEAsMtA
+8hd0yzPYcT7spquNeA5HdJVBMTBgPhPO06Tm58C6JYrzf6dCa14BGRjpUy/aChMf
+ifJzMjy6TIs+PKwY63nypz77VxMj9EDwEom/IvBoxlO+c78Ul93BJB5DIBO6bOeX
+udbniokFmi8gRbHZWG5wrCCH0m8vB4P0QwGfMDpqlcaOwggmYfhvxsP6obYHz5w6
++W3ydtr7MMoNefQ7EcFoqQQr10YrFjzTP/Of56xq/NQObkWOjdoxIQWz0bCO/+HX
+D+PHZsRKkpy1gmP6TvFlGflP7/yKTqdUqGDQzmmagM4Dlu9JOCHTEkVTZGE04xRi
+vtdRqpQiHzY5y49pX1IltWdmwltsT77VT/dWr2SdjK1wktK4ZOs=
+=7IFf
 -----END PGP SIGNATURE-----
 
---QKf6iEMdppFnybOI--
+--+GYpQ2XCAf5cSnei--
