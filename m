@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843396;
-	b=hnIV69egitlEeppr1Xrjy0oCF0PS8GPhD/7S/xgyTndSpB2hLy7aIZzFdz9fsg17SQU2
-	 h6lUt06xpuqvvFGCA1BiZKqy3uCmeLS5+4vwg3GYg1MuqAUrY/ILAPdKfzc/zo3edU08O
-	 t/xxDYpjxgM4gokcO2iioHFTZT1lukEPVZYBuJ1LHj4hFU9zNx+GC33x1+XEr0Z7HgVsy
-	 FEdiSbGfbcKDy04dBox7oLVo9JZ3GXvvzE0l0rrY352Q4fDoA3Co6OYMvgp73P7ALJNJf
-	 38L4Tnox4qrxpx+C2i4OJaMt0ibpWZlOE7ZAJ6+wGmeINiHKP/u0r1znytu7f5kZ38A==
+	t=1796843963;
+	b=KECusrgd82IsTc61pg7UJtJDHC3GcQ2V5eOJA0asMIgUAtu6F73TVJFOrHuce9etMqIE
+	 23uQDO4ImqaIFPv4Q1spnHYgJL/GRXpE1sFgzN7Dnb1/MU2WhJiSd/P6bHLNCsVeDnZBT
+	 EwPMosl552fZEIlSCcyG5jhFuqpDfxXWpCn6wa5J8N7l3YtoJNEI1/qCX5rL6uUDBujvT
+	 0/usnLtTu6wg+sFaOCqO1/u5JgQ2B+EzHkB0bdBnGbgFj6mfP5CSHLuyL5GDNeTAqYQ/P
+	 GK/Kft2nPitcJGzAP5Vi+7g5FSQqmWVPdbqxFUTlsmbNWajPjyIMHpMfEcuM5XwIXFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843396;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+Xsiip1VAK7coiC9xdZyS4qDPFtGymovI5JRUg3aDRE=;
-	b=3wsBNfWWY6yHsOSIYMODXxTCWqe69bFSQo36Vb2ikaw933EExwqpiewLRElCobVyURlW
-	 03/uMBvrLXUbv23AEM6nydBoBQaPiUsXIEhZz7nbViHDXFQnuiOBWLmazOaV87G1O20Mx
-	 JrIj/jzrdImjG7ajTD0nB2zlE1iUxEVi5pqVTeEQQSIFo5+zYWKSr85Ws0Ip4vCOTfzzG
-	 4bQIQ5uXKYVMgDz4e0Nwez9YlEgue14mRrCwZQcLSOVNQYuHQZPxBj3PxdZrcuJ++yyDl
-	 ErRPZx1oQhPwC83683ODqmNPn7ptPNCHr4K28fyGCAQ1HN3TTuxIwj93bXUe9lcbjtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843963;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xS7XU04sltsVDCQ3vHiOzvjab0StOjFcw3NcbpJqxHY=;
+	b=hZWZFfT89Oti9z+IkjQOq9jSNj78UFpwN+dqNNfUJZK+U6awp8SNiA0v38Kv1QzH4DoV
+	 Wf0GvVBVZktPpY4Ok5afuAy/ez8P2ULoKsPTrrZnnYC72C2Hfh1V4RId/erRBxIMJVOKj
+	 VXjBDPgmh9RBdclw02TjNUDqwrLKfCtI2dH2Ku5q6Am1zC3c+jHt6DESDs0fC4vW7Cy04
+	 fm07jQotmkfEP0dn8x71UqYkRrbqdMtNaoY9kTX23+QgaXpwly6Mi1iFZBKeNYhCZJlaX
+	 snkLgXtHCh0JjgQf3GvTLSo7z6cXL2ZjhWAgzfJYbmLcTxOvYATJVWeqhKC8UNT5mZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=MAuOaJAD;
-	arc=none smtp.remote-ip=109.224.244.16
-Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HVNh3HqO;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24126606A31A
-	for <linux-i2c@vger.kernel.org>; Wed,  9 Dec 2026 19:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24126606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A50606A334
+	for <linux-i2c@vger.kernel.org>; Wed,  9 Dec 2026 19:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A50606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=MAuOaJAD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796843394; x=1797102594;
-	bh=+Xsiip1VAK7coiC9xdZyS4qDPFtGymovI5JRUg3aDRE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=MAuOaJADbmVQ7wIJ6KgicQrfRZI7JlfB8IBbm7f/rTMUZOEJOkvrlzoZqzMrkCtEr
-	 +yfesgQM6K30TC2Vfr1gtOn7Ho34JCQqlSHvkCEAlUl5S+sQNCiMJMmELNOLWTRMLV
-	 VrrhyO8KauWj3L+m4rZHLIVjQKmJjtdEdEmSYgjQdBjNZjptHlgYlDxDiNfwcnke4s
-	 QxSvw2HkFJhVRPMqOmDkev6MIYxBuU1Dd+uzeacONKrdb/sgWh605uWMmXdVic0AJW
-	 GC/U8JDk+2fV0lSi2PjR9DyRjJttpMATUJNuB3I05YTU7fvcTNPdt5BHQR57tSzaKH
-	 tuhCsZgBBFNGg==
-Date: Wed, 09 Dec 2026 19:09:50 +0000
-To: Rosen Penev <rosenp@gmail.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: linux-i2c@vger.kernel.org, Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>, Guenter Roeck <linux@roeck-us.net>, =?utf-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Subject: Re: [PATCH] i2c: piix4: don't register SPDs on the AUX adapter
-Message-ID: <d1h8j7i5kxnApotcXlWHPRZqOcwGHU17XckGWnrqdc4Xc55Ysqmq6QZks8gAOmmRRHVyzPeUn9E9RTKgQAQ8BJe1yWaqNumjYijvm4ZRQW4=@protonmail.com>
-In-Reply-To: <fjJ79c5UIRXTGwRoG-bsonTCce8PfeIjTh2n0flwk_6hCed9eFiEranMDE7q7G-YqRu-PlClNqU5mCvC403cNq2xBTVEfv5DaFwsXRlt1JU=@protonmail.com>
-References: <20261123041947.9411-1-rosenp@gmail.com> <Hxio4OISO4BpzufY_-NQWwSXJzWvlUG_t4VkubEIIcUHv9gDTwCKAn048_LYdOjwS23i87a90jQV4IINva4LzMPOev18nF0Orh9MrKVYbOw=@protonmail.com> <fjJ79c5UIRXTGwRoG-bsonTCce8PfeIjTh2n0flwk_6hCed9eFiEranMDE7q7G-YqRu-PlClNqU5mCvC403cNq2xBTVEfv5DaFwsXRlt1JU=@protonmail.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 3c407c2f09417ed8fd568ab15e9b0828ea808b36
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HVNh3HqO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=xS7X
+	U04sltsVDCQ3vHiOzvjab0StOjFcw3NcbpJqxHY=; b=HVNh3HqOvttnbM5T9qtQ
+	2ZNqhQgSE4wfoBVkua18Bxw0JP9UveOi4taVE9VXURdMUNNhxkbBZhKe1V5tRn3Q
+	7S6SHxuGlJq0YyEsxmm46RP207b9Ht0j/iA+HW4Gki74W1qsDme4pmuPoGin8REF
+	TRXWF5Oz8ywSAVM2jq2nHWWAl3h84Y2BRMQ8hy0Kb1HKcrPbDKM597xiNK4NWYa0
+	uCv0SABbJ0L3qP+DeB3/po8xX9ViSBHAUVopDhS+3m13RSWitqqyXNuCzbGEO1AV
+	JGZ9wjuV3/4+KTb5D19N5OB4YxGvnsGV7zt9Fm5dofsQtHWsXll1nu8Val4rwYQw
+	dw==
+Received: (qmail 410877 invoked from network); 9 Dec 2026 20:19:17 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 20:19:17 +0100
+X-UD-Smtp-Session: l3s3148p1@nBbMVThi6rcujnuP
+Date: Wed, 9 Dec 2026 20:19:15 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] i2c: rcar: release DMA channels in probe cleanup
+Message-ID: <axmpsDjHQGzH8B1P@shikoro>
+References: <rc-vc182-v2-20261209-20f566d68802@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,26 +66,52 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="en9jr+G276lYyDV+"
+Content-Disposition: inline
+In-Reply-To: <rc-vc182-v2-20261209-20f566d68802@gmail.com>
+
+--en9jr+G276lYyDV+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi Andi,
+On Thu, Dec 10, 2026 at 01:55:38AM +0800, Yige Jiang wrote:
+> The out_del_device path in rcar_i2c_probe() cannot leak DMA channels
+> today. Only a Host Notify setup failure reaches that label. The driver
+> disables Host Notify on Gen3 and later controllers, and earlier
+> controllers do not support DMA.
+>=20
+> As Wolfram Sang suggested, call rcar_i2c_release_dma() after deleting
+> the adapter. The call does nothing on the current path. If a future
+> caller reaches out_del_device with DMA channels allocated, the same
+> cleanup will release them.
+>=20
+> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 
-Sorry to ping again so soon. I saw you're queuing i2c patches this
-week, so I wanted to bring this up once more before the merge window.
+Thanks, I like it! But I will give others some time to comment as well.
 
-The two fixes for the i2c-piix4 AUX adapter SPD probing, mine [1] and
-Rosen's [2], are both still waiting. Only one of them is needed, and
-I'm fine with either. If you prefer Rosen's hw_port_nr check, I can
-send a v2 of mine based on it with a Suggested-by for Rosen, or test
-Rosen's patch on the MateBook and send a Tested-by.
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-If Jean wants to look at it first, that's of course fine too.
 
-[1] https://lore.kernel.org/all/20261112-piix4-aux-spd-v1-1-5b23f779122e@pr=
-otonmail.com/
-[2] https://lore.kernel.org/all/20261123041947.9411-1-rosenp@gmail.com/
+--en9jr+G276lYyDV+
+Content-Type: application/pgp-signature; name=signature.asc
 
-Thanks,
-Eren
+-----BEGIN PGP SIGNATURE-----
 
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZqbAACgkQFA3kzBSg
+KbZwYQ/+MtwzG30SWAJ6TJ1NBn9blz8Jto4M8bSPcFzM/E6N0LZEQA1ATJ5GVjOX
+OdhFoFBpE364GFccKbWWn5cKGMzWghp7nepVBTA5Lmdk3G0UmqhamtAD5PGrOqdC
+0hgmg5FS3Txs7jEVGEMhIyEj3due1WpisLmgpHRoZ1soZ2Uyqohc3QTqLVPHEF/S
+70iNBJEDyEYhCWSa7FNqCzniwdAfa788xj6APO0QIQdsUQo7Y2yAGEu6Ukz9w23T
+4oVS5qpy+3/Q6xgska8HC4gnKmn8rYugTFDFQ6QAwDuAggHdpjRRVFbjFU0XIRWe
+/PLdmpLLWQtbuhAXWgbcr1FC9+uq1Ei5mfqo8jzUk/WC4DQsJ3RsLkGVa3wp8Tyx
+D93nr3hZ5I5LHiSD7UyxeI/lI4nGcifVJ+nmCcvhsqD69RWxaK2+UizZ991qNELT
+uxjqx8Vlx10rt66mzeV02x6RE3DWwAsUl8IyoxsUJr8sopivHg9ceYqf+12Cm4F9
+GUpMiYO29/zkMDGfxm5fhP3K0kijPNlqKfK61RGnFdnMsLUdwiXrsVFcrWwNjC0f
+du/xD7yRQqlaJzOHV6N5prfStWv/D+392AWnnLfPxPpFpnvl9Dm/glSUqbskbyRU
+sjT7wck8x24Sv5dRSDz2sjlWto2T8FPWmH+lSYqK2dmqFLI79aY=
+=cSXk
+-----END PGP SIGNATURE-----
+
+--en9jr+G276lYyDV+--
