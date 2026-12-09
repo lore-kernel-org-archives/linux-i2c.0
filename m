@@ -1,82 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800406;
-	b=uXAntbXa5rVEXK7cI7mRb4K2zK7RfKGU+8JAahkSPeDbi/rI48O5os6shzwMHbauNzV0
-	 6/e/YE0Vs8AsUF+3b7I0rZjk/JoR9+4BECEuKvVt1cOYVkPXxZaYMe5ur4En1YkGy4U1d
-	 S2Zb8JMLt7u2aFARoDsBvp+VQqLTWlJEHRtyj4LRdU9TvenjEt9mi2vMwOdK0He+8lgjI
-	 Dh77uPtFCtbrHqaDJSwOICTwhu5kQ+dyQIWLe1DpJsuuLB8n4nP2yuxJPyoqkXqCdLQ5w
-	 g/NT04SUcURvdcokzM/OrKPEl1wu+ruiciQVrjyQdMUSoOI8ORtfoTpesos6TRNBNmQ==
+	t=1796802291;
+	b=Cmurkv/k+fFfCle+5SJIKuqF6/r1BTHPWVDKgIU8MEi6M4tchMSaxBbxfhgHV+eWX2PP
+	 a85AdS1tSBnnJStESnD2JeyalUyKcLb2gAfjnSkuxcn1DXvoijW4XeNxxhrEBM8SPXphs
+	 guXXXL6LiSjnVLCKQv9mWX2HAMQMEptMZtBzXewgD0vSynMi93RwUtSfhY7V5wzuE13A/
+	 mQRrfDr+pGlGZsK5btqVkmMD6ejv8uFD4057keW+B/u/IZi9rC+ciLECnWShM9nAq9Qmo
+	 R51BfqOOm2H1dE5fJngp5c7+aqa0OkflejkkUHZ8B57f2zSA3M/RMlVt2XJmiS6Y7Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800406;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
-	b=TiRYTnLaA1FmvrYBh3puE47TnyhecPcn45F5hK95wmdOU1/AfWEPBmpmQTtwHui0nZD5
-	 vIn7cmE2EvnYSfTOKUFjBQ8CMSlumUkkL4hTu2+wU+HHfFvBk9nvOx+TqsyDXr2oBBlxH
-	 nWyZvqldbTZzWThTtefB5IjWemSO1vdXZNIVHQlwP4uuyMA/i38FDRkHFMq/oW9y9mihe
-	 3pAeGWohThnifdHFUmJ3btVtizwaV3ghL6wgsh6gyjsVy+MzX3KOYXQJYjvilPadxcWBV
-	 PEWU4r2pas6dMnebqLeHgRyvhnGImpJfs9etpSApycIVDxObWTCXOX5ayYmTaJ+Wwvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4/qMRjFT7nFlhmgT1l0HOYmI4pprfg/2rFa/Ho9VEiQ=;
+	b=LyfYXQCYe56e9tgPpVAIWLRDUIYimCM9+dlcA5AfMmyiDKONFlpmfI9nvPnltzmYaPS3
+	 yOtAC1aes7wR79+wwWvep36qpUE7Wz+Au2ZNnP176uwYROm6gLFTup0CbXG/bRYi8+fzY
+	 Flb9lJ3BAW4QSUGMNRWd4yeBBrw93Ctai9WISOUXEMmoGObZEQlulvvCFJiCfNSNablfS
+	 1ivjnwzBZhKOlOju1MjwLxtFcepOIV+qHqgzyAq+KC5f99qPt+qdE/4UqaBbqT4nxqiSR
+	 BkOvN2QJq8qSTAAj6IdvOFgamqC0MRxSzTaUNZwWRuDlRY6PW55mGcvhYUMTU3tRzPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4LTm46Z;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07488606A32D;
-	Wed,  9 Dec 2026 07:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C895606A32D
+	for <linux-i2c@vger.kernel.org>; Wed,  9 Dec 2026 07:44:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C895606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nr3wbQwW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09021F00936;
-	Wed,  9 Dec 2026 07:13:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800405;
-	bh=b2Szok9+yzhXBRZtTfSNzRveboTkFueb0JJ6Qhi7A+E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nr3wbQwWzLkEOBUwoYHeDCrYgFR/HS/ba5uHhQmNZc1zumNfrTQhlf9qkgDoyCbSh
-	 UvgVu8Rw7evRxq+WXLjitWLRv0vl4CtjwNpZ6Y/1j9SUDKJXf3sdGMtdjxCIhhrNSZ
-	 64/4B4JCb2fuG+bCGm5yNJHZ76hZ+LLHSDY856IsQyuOMl3NJq1vrXfeEHeQe3OMAh
-	 lGfOsOJ+IHn2tHljvhJX7yFpCOLd2/Mt8LBBZLjbFq8ziMPjfTJtqPj287nH6CRTQo
-	 mX4z9Nsii/HdyZCk3Pyz1cAg0qyykaaArhSxMI6XU/LT2RGaBqHxILrli3Jm+ffIc3
-	 rCwTg6EKjfUzA==
-Date: Wed, 9 Dec 2026 08:13:22 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Ajay Neeli <ajay.neeli@amd.com>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
-	Andi Shyti <andi.shyti@kernel.org>, Abdurrahman Hussain <abdurrahman@nexthop.ai>, 
-	linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
-	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
-	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
-	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
-	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
-	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
-	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Alain Volmat <alain.volmat@foss.st.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-Message-ID: <20261209-great-bald-dugong-2e9cdb@quoll>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4LTm46Z
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f02f04a426so6304525ad.1
+        for <linux-i2c@vger.kernel.org>; Tue, 08 Dec 2026 23:44:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796802290; x=1797407090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4/qMRjFT7nFlhmgT1l0HOYmI4pprfg/2rFa/Ho9VEiQ=;
+        b=R4LTm46Zm4nV3cQhSmqwY2uMbnLX1B1qZWRJAvp7I3YM/8VDXuVFFeVDzuZAWHa1Bb
+         li/4z8zxBh3Ta2Eb+1HwQeRFTLFgcW8bJY3MyZb4Ea3MlhvyqOC2eObjWTfypH7py/no
+         6l/OGwGJ8MXi60+qqRWCJRjUZjrTPsOeT28o0cUfSnHH2+jHtFaN2f/C6XuyS1ERIu4Q
+         00G+nGpLz2H7eohnyr9iaEs3WUYi4G8TbAwEtXBkhgG65Uj0aYC9HxPxwWuMRUXQANc1
+         YOzBmRfMVXi1JJ/hGlxwm+v4SQbOx0/VTYImWwuZ+EeVx4VA7hr7oRM21jKqlU+dh07U
+         iKkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802290; x=1797407090;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4/qMRjFT7nFlhmgT1l0HOYmI4pprfg/2rFa/Ho9VEiQ=;
+        b=1k6Uir7eQ1IPb8RgWENSBgMEqygu86F1r8ceI4wFtwIRLgQ6EGGSSfiRFK3FVACcio
+         K0EWpeod44mopyBHD+6+uVSWyHcvy/29oFLHQu3ubPBL53H/CyUzPo3/oKlEAef29kMN
+         g8xDj0Lt90YSn/3HmMHXstF3C2cHtBafGrWc1LtM4i3uGdFrDz7G229x9KrF6zNfAe8M
+         5atpfuDsh9v9YocVoyuaQZSFHkROW6fiUKVx1R7fjAnYZ3rlr46NfrbnDoarmyrAp+Ul
+         4IVqrhm7H3N8vhbgPtaHdHFaCMZ0CNrKlgs82c4VppoEwz03SMSHK0FiixhGjL/uIi3P
+         6UFQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9irgqvSZCoV+Ufrl+o5xaGnBiAY9kdaf2RaxmnB3t+lhcTqRAoELafXgQsSXpkt2lg6d4oQh9sko=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG75o4rqf9nzKfhLjzryYFrtbZi4OBARbHAl1EweX9mQ7WA9Sya
+	Q29vjgI1F47fR8q2kYibO8xxF4VkY9WGYTnxxiMBTDiqRwBiYbXTasXf
+X-Gm-Gg: AZFdTZeTFfCj2eIhMBnGJwHuZ9rXjByglJ8bohRBEz0U+3+ucOzZI6bNVhG0lCcl+X3
+	Jo+I3efLS9tbsCmXPtjg0quc2L+u6j5wgHpFlHNe11FHm/EQ4LKZu07qCwd7f2GCGLELLIRrIkB
+	sFdgdmiDEsG+nfuq93z2fC1MRxjk2BR1+DWdSd31dOEHDP5I/wQ/aceoASZRNV+N2RlZdQ03Evw
+	DTXQGI8iO7VzWWsXqj71bH3QOotc2c9/jDfsRets8XQphc1oWTOVrZNaSJBAjBBAZa9a5aVDMSk
+	VZa5gcE6h0w2Fhe2RJKVjGaETv8nhoZb2s49VayB4xq+CpU5FmRgLsm4F8DlahD+asmf+woJO8M
+	+mp4DidDpuTGuLOb0LhivmoeCX84EiAvmsHyGFYvAgv/YIu7Q+FD+hqGOaTFRPlqxid2Ovrksth
+	Cau8FoRnd+dhHUHeClWC+ohjoM6gWPWgMt6JErBQpdWftSeNe9o9LOahI4ClM623QPPuFloGNGz
+	4CKkhRv6mRnIG9Wac5qw4p8tDkC2IissobLSNcs+RhPgSh/a757ILs0pnUKLwSV8JVE8yG1Ca82
+	1AZ3et13l16yQVqNyRk0j7kgrIwlN47WsZo7j18AA+MflLD7a/fleFyDP/U3M9ZoQJPRNUHw5N2
+	1WWveiDYGsZk=
+X-Received: by 2002:a17:903:291:b0:2e9:8ef0:cf6c with SMTP id d9443c01a7336-2f42c53fba1mr21116295ad.26.1796802289881;
+        Tue, 08 Dec 2026 23:44:49 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3de2f9sm10265935ad.45.2026.12.08.23.44.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:44:49 -0800 (PST)
+From: Zi-Yu Chen <zychennvt@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Zi-Yu Chen <zychennvt@gmail.com>
+Subject: [PATCH v13 0/3] i2c: ma35d1: Add support for MA35D1 I2C controller
+Date: Wed,  9 Dec 2026 15:44:38 +0800
+Message-Id: <20261209074441.2726458-1-zychennvt@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -86,21 +105,49 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
-> 
-> While at it, replace the kernel.h with units.h.
-> 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+This series adds support for the I2C controller found in the Nuvoton
+MA35D1 SoC. The driver supports controller mode, optional target mode,
+and runtime power management, and is intended for single-master buses.
+Multi-master arbitration is not part of this series and can be added
+separately.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com> # s3c2410
+The implementation has been tested on the Nuvoton MA35D1 SOM board.
 
-Best regards,
-Krzysztof
+Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
+---
+Changes in v13:
+	- Use devm_reset_control_get_exclusive_deasserted() (Philipp).
+	- Use DIV_ROUND_UP() for the clock divider (Andi).
+	- Fix target-mode races and recovery paths: issue STO on bus error,
+	quiesce the IRQ in unreg_target(), and send I2C_SLAVE_STOP on
+	target data NACK.
+	- Drop the arbitration-lost target handling (0x68/0xB0) and the
+	redundant zero-length write case.
+	- Misc cleanups, including I2C_FUNC_SLAVE and the Kconfig wording.
+	v12: https://lore.kernel.org/all/20261016010448.324856-1-zychennvt@gmail.com/
+
+Changes in v12:
+	- Synchronize IRQs while initializing transfer state and issuing START.
+	- Clear wake-up control if enabling IRQ wake fails.
+	v11: https://lore.kernel.org/all/20261001075101.489660-1-zychennvt@gmail.com/
+
+Zi-Yu Chen (3):
+  dt-bindings: i2c: nuvoton,ma35d1-i2c: Add MA35D1 I2C controller
+  i2c: ma35d1: Add Nuvoton MA35D1 I2C driver support
+  arm64: dts: nuvoton: Add I2C nodes for MA35D1 SoC
+
+ .../bindings/i2c/nuvoton,ma35d1-i2c.yaml      |  63 ++
+ .../boot/dts/nuvoton/ma35d1-som-256m.dts      |  20 +
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi       |  72 ++
+ drivers/i2c/busses/Kconfig                    |  13 +
+ drivers/i2c/busses/Makefile                   |   1 +
+ drivers/i2c/busses/i2c-ma35d1.c               | 774 ++++++++++++++++++
+ 6 files changed, 943 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/i2c/nuvoton,ma35d1-i2c.yaml
+ create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
+
+-- 
+2.34.1
 
