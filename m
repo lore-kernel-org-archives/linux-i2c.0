@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828006;
-	b=D8Rmyd1fHHhkJHCdKLrpWiwMANc3ORitfHQRkxorb1NuqRXjf85EiaPF6MreIc//nBgH
-	 WpzfZWj6zvpsbmQDYZUltdLQS6dtvJ6kjWdIbN8KGw4QcsfJFOK4NK8aqvkFS+MZ8Vgc8
-	 ns2hfF5JlTjb/vB304bXjdxvtAy6yXrE9YUz2dvBawVsMtSxKaLB+2QVl8QX1N3nmAzYi
-	 +qLd7i8Epvz0UOtM60Ump68nNTF4OWNZh3UPSgbKRVqd4PhnWH8wSy09s90M48s8gWExx
-	 /bNRZ5ci4g543r3TK7E6i2ZhRzUZY51OmHjuemNQmmd4WjM9jO+5/wiAqaeolASPx/A==
+	t=1796828009;
+	b=gQtldWu2onUhN2Yu0qd7E8fGGbpCIs7zwOLKHhJb4CyZd4MISysST86f7WvH6Tp2dlcl
+	 ZMKlGIYHaWgHPp7eM4zUSieDDDCzdYO5oJhKrWK1o0EqCPjR1tmRMfhA76MkVaSeSueXr
+	 r1+B90z9hi47Zvj/osOZ01xNyGGuf12NiGPP089h2u+jsDGAJ7xn/6Mpc6GlcpH3sg34I
+	 O40TXVKCGZ6yAzeVAAEFPdhS5wpQMak5QBI9JaU0plshI//quN2Fk3alyIuQPw2zpJE6t
+	 W3k6//RhEP8d7kCTL6yPrf+DBOaKbYgXz3eJ6nBPmqpTf0PGeFegiby93yRm8WBNu4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828009;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=PNE7UeFD3CZT2HYsECuluNDjft8DjsFlTkIlEltoOEg=;
-	b=REwBq6Tg9aF/s6aN6QmUPazGjcqWdOveVnFb/2uD3OISKgDhnvo+1oIt7XhMr3ywPgGY
-	 oyDLcjuJYFunw2X7xsJAmdTagkJgpzjb6fy0EiXLm3UOfZZEO6Xtnt3GM4VR6ZMZjs2tE
-	 Nfaj/4ybntYp8w6ukgOuqQ8TwUtQh5gNYSj4NwI/aA+NZ2iXAG/ztdNidT4O1m02/hvt0
-	 YzUAG+X0vCgFHAE3r2GzhN3J77Yn6s6HrDhWH5ZkhT3Ag3ia4k7OVIkfdTx67UzJqbdr4
-	 nOn4/uOKyDphx18jYiRB8C9AXN8bKSY7RDyDOLyI0kqZn+ONBToXNPaM8SSBAXe6cog==
+	bh=awj9EjaXq4tAdLPBvFBjqNLjtNoC2HoxyR/lYVK+DV0=;
+	b=RjJCIc+P6FJFLZ1UnOF2CgOdZdyhjDKeuZPOSjstQdtqC44+bTcLviNWSiT+qVIORwRD
+	 8krSu8ltNPfwkpiHlrQ/eZhlrJKqotjIrqalDLiTsZjP12M20iU0m3lKvJsCnqFbqi/Xo
+	 bNn9a/ffeZW+vzxlvbFcYxaydvg3t9+7zbQm0MRN+ZdHk72mtGYRp5HQiaOYYEbL2Xz9G
+	 bqXH++AimkjW8cBoG7r+Qzl0coZqMxYPrPN7yDyjoudSnLw7aMgqrQrpUF/CFVr8o4cr2
+	 PLu6vj4le+Bz+KHq/Rzlr3DoGoi5FEthJOuS/N7vAMx5GP8KTY3xy2Rp29o09qdrz6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gR8aTmNC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vpp7II3n;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="mCW5/tUZ";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i4xUVFIL;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E934606C3BF
-	for <linux-i2c@vger.kernel.org>; Wed,  9 Dec 2026 14:53:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E934606C3BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4C5606A6BD
+	for <linux-i2c@vger.kernel.org>; Wed,  9 Dec 2026 14:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D4C5606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gR8aTmNC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Vpp7II3n
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9BEh1e1062890
-	for <linux-i2c@vger.kernel.org>; Wed, 9 Dec 2026 14:53:25 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mCW5/tUZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=i4xUVFIL
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASm4N2234452
+	for <linux-i2c@vger.kernel.org>; Wed, 9 Dec 2026 14:53:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PNE7UeFD3CZT2HYsECuluNDjft8DjsFlTkIlEltoOEg=; b=gR8aTmNCgg2+iiPc
-	IpvStBp7olvFwXcA0b/l1P6wFMLX2ROxUdwyN2EvPYFEegmhLYZOE1sizjSUpeSd
-	kyS+GlVOsZpl9CvjK2LrMQJRaA8FliZGEZ1v8zHdEZnRqh+c9eNwKD1l/bbhplPe
-	kwEOyYXlfidN083mQ9ZTgLtWDJqQJUC8SONpbnBJU/vZtw1F3iMGD8C2vc3mbXmH
-	+Zt39oWCCxrpffvyI89CTDmyTx0Spm+jkSnodjS688b/BPfbimkv67cSH2UN/2QK
-	/HHGPMMcy0FUKV+OA3NeSuvc5hYPORpvj+Lu8i6M/clj8U2CPnatekm+FWRy4X2E
-	ZDFTuA==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf5xqrycv-1
+	awj9EjaXq4tAdLPBvFBjqNLjtNoC2HoxyR/lYVK+DV0=; b=mCW5/tUZdnss0uXk
+	oXWbqkMC/t99JUzzjKRLn4s72oJ2g4JAAy5oaTU1iNKJ7BDhKMRPzZ/ThV87gYhn
+	28UgvgXJ25l1116yOptLYSXdObYj0WEOeqaX4j3EFZGrHVOnDlSluIpGJ0OHMyc+
+	lgZScDNqu1v5OtVFHcEaSuQtC+H3zQxzpXObdLV58+/+VDfvpHC7eBELvUTiyv08
+	TsSR934I5v9LMGaH9qIyZoBw4XqQmCAdDesFFg8kUJ9oJEq2/IWsB4/x9p0YMOsB
+	av4N/IpLGNvkVePedCsxCM4C1/dagkOqm7z5CWuzcem0lhzTmF+eR8JcXCEq2A67
+	DO8Rlg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtcjv72-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-i2c@vger.kernel.org>; Wed, 09 Dec 2026 14:53:25 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d53d0bd3dso16237701cf.1
-        for <linux-i2c@vger.kernel.org>; Wed, 09 Dec 2026 06:53:25 -0800 (PST)
+	for <linux-i2c@vger.kernel.org>; Wed, 09 Dec 2026 14:53:27 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d414ff1e9so24356351cf.3
+        for <linux-i2c@vger.kernel.org>; Wed, 09 Dec 2026 06:53:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796828004; x=1797432804; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796828006; x=1797432806; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PNE7UeFD3CZT2HYsECuluNDjft8DjsFlTkIlEltoOEg=;
-        b=Vpp7II3ntpJMqKINfBB+OZuboumKVyjgMKU9T8A/xwVtiApIwq/0P6mIxWZ6MnWa5g
-         KqpyqPhNLhUQh3gOeIN4PiN7ylYlScbtjXhdxyBdXua4BZE66RzibbSW7E1Ff3SBpNZD
-         DxHoA+WSn6+pTlufnMdwO81tKhNnC0MoEvKgHKA3XCIKdz5H8s2Z8gsXz8qPwxyW7ABG
-         vXMR6RDERbhm0Jyb4MORA8erQepbnwCXLGdVDNw2h+sLRpPqYGMcaGE/JpO+lHHdE1xW
-         9BXVD15aOGGDo5Ai02syFlCwBIS0O0RbpnseM3ENZW7urSIyWyrvxc4mo2sqo/vo3cvI
-         b9Kw==
+        bh=awj9EjaXq4tAdLPBvFBjqNLjtNoC2HoxyR/lYVK+DV0=;
+        b=i4xUVFILMsZJciou8Gt1RhiREtPOmgbER1hu6THDuwoAE7EYxSPqyYCVpOyF97ZjyE
+         Lpmh+08dZkSJN/VVbkPu1KnFRhvg2O5koE6wyRl5Fdoe1T1ngEEm0PLL3Ujkvoo/Uo1m
+         b5CbnXroreV8mDqRwWQlz+3LqNmdYX/54cowwezLxPXLiwsKioehwtX1/c+/co9oShpP
+         7v9eV1ACwm2bXqKBXR+edYmQcqCUfjgoDw5oYsXaJ2s+wB2MeA09F8r5YT7XySj5/A83
+         eeLAAjz0DDAPGK0Gt2r5gid7cZ8ka6Vj3P65+2v0JPnjtcgDHmwABNxpvLAUxD5K5fnJ
+         cXZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828004; x=1797432804;
+        d=1e100.net; s=20260707; t=1796828006; x=1797432806;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PNE7UeFD3CZT2HYsECuluNDjft8DjsFlTkIlEltoOEg=;
-        b=NLiDi11L1MWyeAkbZCizRPwDGDgJ8I38s/S2gXhWS2tzJdRB8GxG71jBMUGn7EZcvm
-         zpKk8C596ZR7FB/048agIRR7yS8xgFf4+zqFcAqoup/jZkapULm7aX8AJ/gDMPwFOVIH
-         tO3ps1b/oXalw0ckSKgQF8xBT4LPPSrelfwE7My2tQ9cBCWgSMoDlVfClIf+Vxxr94cT
-         7nZQMrU5Njdf1EEGyLWg1w2LieRHYgxAAO30biJRZzeCQxX1uqcyPP23yHDu+qwk8hgX
-         bNGFWk3hJUXg9f16MCR9E09pSal8oStedxvV4k7bGKgSzXAf1LM0sJKjgF/KygXY76Ri
-         6VEw==
-X-Gm-Message-State: APuU4Z+NSlttTQmfqYW3m7HNYvZnnmcNW33l66kSP3iLfqQLk4ni+H6i
-	IqMgbTm/y8B4q7I2qKx+IUdyOGzxcuRMSAN+IS/7YgRQQKIeK4gKGmFp8eqccwU13ieG2PblUmC
-	oIlmTRI4cJB7MBuziiVQuzAOI4Xwjc2x5A74eKinCC/LKcUG8iTSMdkGxUrKYXZdzPApSHWk3JQ
+        bh=awj9EjaXq4tAdLPBvFBjqNLjtNoC2HoxyR/lYVK+DV0=;
+        b=1K2VxjBaYrh3NjYBBoZHHkMy83qgW7TRUoDEeVbeWpHU6xNak/L3T7oicdZpQetENk
+         X3depxXnh/SsElyZjidl9wA7pbi0aZEe65H/3kxKK/STx/xt0wjX9EJnjiRMl2u/Bdbt
+         zBCthsWqA0+e7VyADSjtbyoq+LBonUdjZ6CEeit4Hns7Y96HkRlusRr0xo/NdLXh/mCg
+         GMnv6neNPSp7rjVOCGDPCOyA26SWJ3rEEKJKc+gIrpqceMz9kyxQmEAi1YHlYXwjgAHG
+         NwQQC472XKzW3xoFc4l1LHDsbsRyj/WSmSwXPxnx751jE+icF8NHI+DtRXR8AyT+VPJg
+         lr3A==
+X-Gm-Message-State: APuU4Z9ABAaKZaEmaeMcHC20hOfcXsoHjtfN7pE201PhFodF1fZXK0+e
+	k/rlh98M3D31G+jUxHDYJnGjbWg7sNNPoq2bhAwBh46CExXvZ+CXfQXFSAWsEo5tqJw9ljX6sWr
+	aauVV47KW/VHCvpm80kNIgl18fqYIiDczIikJ+KLsH751Bw/XYfHUt+bcikIr7VJghE2iq6YiKg
 	==
-X-Gm-Gg: AZFdTZcUKQJv3dNGl+WOz8yrObYd61RUFwiw4AuxyHBqivYOVF3EqWKu0SCBBwEEPja
-	T9L8VJme/3nBsj2Y4+URJDRz1tD/LSNe1Q2JTEufI22zP3aZ4lHgwPuv+KBHvjBsLCbtYVlN+7b
-	/DJF8q5bj9Lk5gzYDHjwA3bitKZiMHOw4kuUo9I8kQ3spzHMIXL0nCu0IgHMhON/po7qwVwVFvk
-	qmhfohxl2we527WDGoBGq1vnXuy6u3EYZtArb2BgJvL3nAJI64yoy9CHCHk76KM/pGRmZTKEWfN
-	Zt3GI2Dbt1e8Tou4TnpDpQ4OM1GVku7cYRNmOeKZRicZGAMx+H+5aQFqMfH64cQm2+Psj3+K5hL
-	l6gLosTCCWc9nepBO9tsJDfHNyQ7Ce8XkDK1MhKxw5Pfrk9b6rzI2r6gFGB+vOgEwaotvLV29IR
-	mf5rcWRe065zdjNyg0ri14hesMDpAUB7Q+PrqekiGAMuPMi5Hb/0McYVZMYafFogK3Z+4+TG2H1
-	r23704hMkzXitu8wGZN0MQ+vsqz
-X-Received: by 2002:a05:622b:190:b0:55e:6ee6:d0b8 with SMTP id d75a77b69052e-55e6ee6da5bmr50845821cf.25.1796828004331;
-        Wed, 09 Dec 2026 06:53:24 -0800 (PST)
-X-Received: by 2002:a05:622b:190:b0:55e:6ee6:d0b8 with SMTP id d75a77b69052e-55e6ee6da5bmr50845391cf.25.1796828003799;
-        Wed, 09 Dec 2026 06:53:23 -0800 (PST)
+X-Gm-Gg: AZFdTZe+L5HmHVPS3ypi9mIx5zWiju5hhgqj0EoULFjGz1icmcg6SUtDXDL9HBmeTvf
+	lfryJbULeWQnouuWl13PaYqiYUgzMELes6BiimlP7QQWpJyrgVtbQrIb3ypzWL2rdPJ+2kfVJZC
+	0xIEuHaF+M+1A2+NvZHVVILBFZbL8P8jNvnCxiIn9MMJIjhkRu3649u/2/EBaX8oehXwpbDmypS
+	sqqyXjG0b4NRP0Mlaz/8h9YH5PeX7m5tSQPsxCMoUN2W7Jc9/PHU3rrJlWy5JpODsLb9mJ0rID8
+	3RYX8CFqfpMhQifogRCLHLrc0Er5vC9pN1IUPxz7JPtlgnmoAr7TQbfpmvkE7tDypqqFpL8qZ0e
+	GqqmKFyPV3dBkJ8Yf6jjjpAxC4+bWXv68D8v70ZNVRbMPeEwKm2pZP4VqPLwKTQphKvj/LhETS0
+	smw2ui16RuKKXoylzlxROVXf/1WsJGbLGZIuTmwOnLNNj4ZKehKU2BeTINNdUTVvImsYNm7u/g0
+	101cipO0Gb2TwNpkjr9W0APwUAm
+X-Received: by 2002:a05:622a:1e91:b0:536:9980:9a66 with SMTP id d75a77b69052e-55e7d9f058cmr41916371cf.41.1796828005953;
+        Wed, 09 Dec 2026 06:53:25 -0800 (PST)
+X-Received: by 2002:a05:622a:1e91:b0:536:9980:9a66 with SMTP id d75a77b69052e-55e7d9f058cmr41915681cf.41.1796828005258;
+        Wed, 09 Dec 2026 06:53:25 -0800 (PST)
 Received: from QCOM-eG0v1AUPpu.na.qualcomm.com ([2a01:e0a:830:450:34e1:94a5:f7e3:6faa])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d10704sm39616375e9.15.2026.12.09.06.53.22
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d10704sm39616375e9.15.2026.12.09.06.53.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:53:22 -0800 (PST)
+        Wed, 09 Dec 2026 06:53:24 -0800 (PST)
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 15:53:17 +0100
-Subject: [PATCH v8 3/8] i2c: qcom-cci: Handle and report queue
- overflow/underflow interrupts
+Date: Wed, 09 Dec 2026 15:53:18 +0100
+Subject: [PATCH v8 4/8] i2c: qcom-cci: Detect capabilities from
+ CCI_HW_VERSION at runtime
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -119,116 +119,371 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-cci-imp-v8-3-4f8457a4e6d3@oss.qualcomm.com>
+Message-Id: <20261209-cci-imp-v8-4-4f8457a4e6d3@oss.qualcomm.com>
 References: <20261209-cci-imp-v8-0-4f8457a4e6d3@oss.qualcomm.com>
 In-Reply-To: <20261209-cci-imp-v8-0-4f8457a4e6d3@oss.qualcomm.com>
 To: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
         Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-kernel@vger.kernel.org,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+        Loic Poulain <loic.poulain@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Authority-Analysis: v=2.4 cv=OJWyTiaB c=1 sm=1 tr=0 ts=6b196b65 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-ORIG-GUID: K5JZjhQ_W6Q9Lty46VysOr63BfXzAzrt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX2ex2jwBXDu0u
+ d+B8ouWbFM1Bjhq2O2fglTIj7XNtzx7s3PVuEvwDJdkdKntCEj/+YT5+NO95feA77YoxPIKJlLx
+ N2ZG5KdR/Pw0HnHpegCLGAFKu4E1qG8=
+X-Proofpoint-GUID: K5JZjhQ_W6Q9Lty46VysOr63BfXzAzrt
+X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b196b67 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=KKAkSRfTAAAA:8
- a=EUspDBNiAAAA:8 a=evMMxQzpuMoYWPS4nqgA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX9W1wOyT7KVcO
- sPxyQD17Tdg0sFbniK/GI4EdXe5fJ/+ZGAhYTCnpcmbNXr+FbsxHKqsAmI6LdD/TVK3TR5SOhfz
- wpX4JQGPJNAu5MrZh8Xleo2aLijqXDw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfXz1/qX/LBi10Z
- qh66V26QzIQyiFZLkCtw3+3R61LVCjDTVtzHoBTrYrsVa6oMqDE1cEQfUJBVKjpgU8QgwgVwleT
- WjB78Bud5H+8JRnmEQje7B5OgwXA9XPsW+IcO1205my5W9aQJ4A2mIARjgH7eo0qQXS4cFaXWly
- 3xRKfNk1FOE1NKb2pY2aHpF7wusNpDkP7jLUwicQXDOISa7JSP0R3hxOKnQpesIkbIZfiz4s0uy
- ukvBMwJPXEpeXQZZ0gjDAzyJY0heLZQtFcxj7fr1KUD97cm+VmczdgNPCptGHWpcEWwjViPwqXy
- BSYWaLw90POCWuocQwprsDRQJ3Osmw8iSvn2FeyBxcuDGN/1R0i2VbY8bj3kCcFMWxKnk/tMFgM
- 4YTtsEMBYCIY57taRHm9TAK1ZtXhFBKSLGX6k3OY9Gio8UDnTRHm39IHv26S6YRNNH931v1kzUU
- /vIym8x/egzUAxrKoKA==
-X-Proofpoint-ORIG-GUID: q7mqmQL5857iUGk6Pam5MLp6Qd2LtWIa
-X-Proofpoint-GUID: q7mqmQL5857iUGk6Pam5MLp6Qd2LtWIa
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=lNH6V7c_2qqbs7OJHXcA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX0casSssLGPHJ
+ hAuH1ZT0ssOPTPwMJU6De8aUHM0vLm6bMIenkOyIKmJCnlSJFXXQ8K+RMimbP0+z0FLLh9PqC/o
+ EJJwSzm84mKl10P5QwMgf+9kH8JwGAVwhKbgIsPcKR7+vF9PQtDYldepoeOq8AS4qyOszF1klES
+ f/HbTrBEyL563NkeCgHzTE3MC5nnk/PI97sWjf/NGP2pwBuRARG+4d/QGJWtqWngJ6a3mftV640
+ eTIWKhQ5tfbKprAw3J5sxnw3Kx1OaloZpsbn6CAUnj7EvWjzamUb1X/+phrezEawhyWo+dT8kwG
+ n/asdRlb56Jsu3CGfujIsuGNQKMsQ6GxH1V5gLjjm/uapIWiwyR4lHQr419swF9SVocxsF2OgbS
+ Sdo+JaL+xJBpEX2p4eru7mud9S7MSPQAeP+AnDJ2S06TWDmuPqVSfj/b+4ZH3Y+/gJLK7GdLZv7
+ JuvUavQcK//1WdpGpVg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 bulkscore=0 adultscore=0 spamscore=0
- priorityscore=1501 malwarescore=0 impostorscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090056
+ lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090056
 
-CCI_IRQ_STATUS_0_I2C_Mx_ERROR aggregates the per-queue overflow and
-underflow bits together with NACK_ERR. Only NACK_ERR was decoded, the
-remaining bits were reported as a generic -EIO and halted the queue,
-with no way to tell a FIFO overflow from an underflow in the logs.
+In theory, every SoC integrating a CCI revision that differs from
+an existing one should introduce a dedicated compatible string.
+In practice, most CCI instances still fall back to the msm8996
+compat (v1.4.0), one of the oldest supported versions. In order
+to take advantage of capabilities introduced in later versions,
+such as larger queues (v1.6.0) or threshold IRQ support (v1.7.0),
+we need to properly distinguish the different variants.
 
-Decode the individual overflow/underflow bits for each queue and
-report them with dev_warn_ratelimited() as such errors are not
-expected in normal operation.
+Replace the static per-compatible cci_data definitions with a
+version-sorted capability table keyed by (hw_major, hw_minor).
+During probe, read CCI hardware revision register and select
+the newest capability entry whose version is less than or equal
+to the detected hardware revision. This allows revisions to
+automatically inherit the closest supported capability set
+without requiring additional compatible strings.
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Several compatibles that currently fall back to the msm8996
+configuration (e.g. sdm845, sm8250 and sm8450) will now resolve
+to the corresponding capability tier, gaining access to their
+larger queue sizes instead of the conservative msm8996 defaults.
+
+- v1.2.x CCI increase I2C write payload + burst write support
+- v1.6.x CCI has increased queue sizes (64,16) -> (128,32)
+- v1.7.x CCI introduces threshold IRQs (leveraged later)
+- v1.10.x CCI increase queue 0 size (128) -> (1024)
+
+The number of masters is not a property of the CCI revision, so it
+no longer belongs to the capability table: derive it from the master
+nodes described in the device tree instead. Picking the core clock
+rate now depends on that count and on the capability set, so it is
+programmed once the hardware version has been read.
+
+Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 ---
- drivers/i2c/busses/i2c-qcom-cci.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/i2c/busses/i2c-qcom-cci.c | 165 ++++++++++++++++++++++++--------------
+ 1 file changed, 107 insertions(+), 58 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-index fa328143459f1b80678001e06f6b6d6239877581..75d8c0dc2f4136127a32a9cb73bda8cdf7dc9cc5 100644
+index 75d8c0dc2f4136127a32a9cb73bda8cdf7dc9cc5..46eed2d85f1b3e73a5e07a872dd7de9c6c239136 100644
 --- a/drivers/i2c/busses/i2c-qcom-cci.c
 +++ b/drivers/i2c/busses/i2c-qcom-cci.c
-@@ -55,10 +55,18 @@
- #define CCI_IRQ_STATUS_0			0xc0c
- #define CCI_IRQ_STATUS_0_I2C_M0_RD_DONE		BIT(0)
- #define CCI_IRQ_STATUS_0_I2C_M0_Q0_REPORT	BIT(4)
-+#define CCI_IRQ_STATUS_0_I2C_M0_Q0_UNDERFLOW	BIT(5)
-+#define CCI_IRQ_STATUS_0_I2C_M0_Q0_OVERFLOW	BIT(6)
- #define CCI_IRQ_STATUS_0_I2C_M0_Q1_REPORT	BIT(8)
-+#define CCI_IRQ_STATUS_0_I2C_M0_Q1_UNDERFLOW	BIT(9)
-+#define CCI_IRQ_STATUS_0_I2C_M0_Q1_OVERFLOW	BIT(10)
- #define CCI_IRQ_STATUS_0_I2C_M1_RD_DONE		BIT(12)
- #define CCI_IRQ_STATUS_0_I2C_M1_Q0_REPORT	BIT(16)
-+#define CCI_IRQ_STATUS_0_I2C_M1_Q0_UNDERFLOW	BIT(17)
-+#define CCI_IRQ_STATUS_0_I2C_M1_Q0_OVERFLOW	BIT(18)
- #define CCI_IRQ_STATUS_0_I2C_M1_Q1_REPORT	BIT(20)
-+#define CCI_IRQ_STATUS_0_I2C_M1_Q1_UNDERFLOW	BIT(21)
-+#define CCI_IRQ_STATUS_0_I2C_M1_Q1_OVERFLOW	BIT(22)
- #define CCI_IRQ_STATUS_0_RST_DONE_ACK		BIT(24)
- #define CCI_IRQ_STATUS_0_I2C_M0_Q0Q1_HALT_ACK	BIT(25)
- #define CCI_IRQ_STATUS_0_I2C_M1_Q0Q1_HALT_ACK	BIT(26)
-@@ -196,6 +204,15 @@ static irqreturn_t cci_isr(int irq, void *dev)
- 		else
- 			cci->master[0].status = -EIO;
+@@ -2,6 +2,7 @@
+ // Copyright (c) 2012-2016, The Linux Foundation. All rights reserved.
+ // Copyright (c) 2017-2022 Linaro Limited.
  
-+		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q0_OVERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 0 queue 0 overflow\n");
-+		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q0_UNDERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 0 queue 0 underflow\n");
-+		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q1_OVERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 0 queue 1 overflow\n");
-+		if (val & CCI_IRQ_STATUS_0_I2C_M0_Q1_UNDERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 0 queue 1 underflow\n");
-+
- 		writel(CCI_HALT_REQ_I2C_M0_Q0Q1, cci->base + CCI_HALT_REQ);
- 		ret = IRQ_HANDLED;
- 	}
-@@ -207,6 +224,15 @@ static irqreturn_t cci_isr(int irq, void *dev)
- 		else
- 			cci->master[1].status = -EIO;
++#include <linux/bitfield.h>
+ #include <linux/clk.h>
+ #include <linux/completion.h>
+ #include <linux/i2c.h>
+@@ -14,6 +15,10 @@
+ #include <linux/pm_opp.h>
  
-+		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q0_OVERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 1 queue 0 overflow\n");
-+		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q0_UNDERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 1 queue 0 underflow\n");
-+		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q1_OVERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 1 queue 1 overflow\n");
-+		if (val & CCI_IRQ_STATUS_0_I2C_M1_Q1_UNDERFLOW)
-+			dev_warn_ratelimited(cci->dev, "master 1 queue 1 underflow\n");
-+
- 		writel(CCI_HALT_REQ_I2C_M1_Q0Q1, cci->base + CCI_HALT_REQ);
- 		ret = IRQ_HANDLED;
+ #define CCI_HW_VERSION				0x0
++#define CCI_HW_VERSION_MAJOR_MASK		GENMASK(31, 28)
++#define CCI_HW_VERSION_MINOR_MASK		GENMASK(27, 16)
++#define CCI_HW_VERSION_STEP_MASK		GENMASK(15, 0)
++#define QCOM_CCI_VERSION(major, minor)		.hw_major = (major), .hw_minor = (minor)
+ #define CCI_RESET_CMD				0x004
+ #define CCI_RESET_CMD_MASK			0x0f73f3f7
+ #define CCI_RESET_CMD_M0_MASK			0x000003f1
+@@ -133,7 +138,8 @@ struct cci_master {
+ };
+ 
+ struct cci_data {
+-	unsigned int num_masters;
++	u16 hw_major;
++	u16 hw_minor;
+ 	struct i2c_adapter_quirks quirks;
+ 	u16 queue_size[NUM_QUEUES];
+ 	/* Highest I2C mode supported by this variant. */
+@@ -144,6 +150,7 @@ struct cci {
+ 	struct device *dev;
+ 	void __iomem *base;
+ 	unsigned int irq;
++	unsigned int num_masters;
+ 	const struct cci_data *data;
+ 	struct clk_bulk_data *clocks;
+ 	int nclocks;
+@@ -245,7 +252,7 @@ static int cci_halt(struct cci *cci, u8 master_num)
+ 	struct cci_master *master;
+ 	u32 val;
+ 
+-	if (master_num >= cci->data->num_masters) {
++	if (master_num >= cci->num_masters) {
+ 		dev_err(cci->dev, "Unsupported master idx (%u)\n", master_num);
+ 		return -EINVAL;
  	}
+@@ -366,7 +373,7 @@ static int cci_init(struct cci *cci)
+ 
+ 	writel(val, cci->base + CCI_IRQ_MASK_0);
+ 
+-	for (i = 0; i < cci->data->num_masters; i++) {
++	for (i = 0; i < cci->num_masters; i++) {
+ 		int mode = cci->master[i].mode;
+ 		const struct hw_params *hw;
+ 
+@@ -616,7 +623,7 @@ static int cci_get_required_rate(struct cci *cci, unsigned long *rate)
+ 		if (clk_round_rate(cci->cci_clk, cci_clk_rates[ri]) != cci_clk_rates[ri])
+ 			continue;
+ 
+-		for (int i = 0; i < cci->data->num_masters; i++) {
++		for (int i = 0; i < cci->num_masters; i++) {
+ 			int mode = cci->master[i].mode;
+ 
+ 			if (!cci->master[i].cci)
+@@ -696,6 +703,81 @@ static void cci_put_of_node(void *data)
+ 	of_node_put(data);
+ }
+ 
++/* Hardware capabilities, ascending by version major,minor */
++static const struct cci_data cci_hw_catalog[] = {
++	{
++		QCOM_CCI_VERSION(1, 0),
++		.max_mode = I2C_MODE_FAST,
++		.queue_size = { 64, 16 },
++		.quirks = {
++			.max_write_len = 10,
++			.max_read_len = 12,
++		},
++	},
++	{
++		QCOM_CCI_VERSION(1, 2),
++		.max_mode = I2C_MODE_FAST_PLUS,
++		.queue_size = { 64, 16 },
++		.quirks = {
++			.max_write_len = 11,
++			.max_read_len = 12,
++		},
++	},
++	{
++		QCOM_CCI_VERSION(1, 6),
++		.max_mode = I2C_MODE_FAST_PLUS,
++		.queue_size = { 128, 32 },
++		.quirks = {
++			.max_write_len = 11,
++			.max_read_len = 12,
++		},
++	},
++	{
++		QCOM_CCI_VERSION(1, 7),
++		.max_mode = I2C_MODE_FAST_PLUS,
++		.queue_size = { 128, 32 },
++		.quirks = {
++			.max_write_len = 11,
++			.max_read_len = 12,
++		},
++	},
++	{
++		QCOM_CCI_VERSION(1, 10),
++		.max_mode = I2C_MODE_FAST_PLUS,
++		.queue_size = { 1024, 32 },
++		.quirks = {
++			.max_write_len = 11,
++			.max_read_len = 12,
++		},
++	},
++};
++
++static void cci_detect_hw_caps(struct cci *cci, u32 hw_version)
++{
++	u8 major = FIELD_GET(CCI_HW_VERSION_MAJOR_MASK, hw_version);
++	u16 minor = FIELD_GET(CCI_HW_VERSION_MINOR_MASK, hw_version);
++	u16 step = FIELD_GET(CCI_HW_VERSION_STEP_MASK, hw_version);
++	const struct cci_data *data = &cci_hw_catalog[0];
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(cci_hw_catalog); i++) {
++		if (cci_hw_catalog[i].hw_major > major ||
++		    (cci_hw_catalog[i].hw_major == major && cci_hw_catalog[i].hw_minor > minor))
++			break;
++		data = &cci_hw_catalog[i];
++	}
++
++	dev_dbg(cci->dev, "CCI HW version %u.%u.%u, using caps tier %u.%u\n",
++		major, minor, step, data->hw_major, data->hw_minor);
++
++	cci->data = data;
++
++	for (i = 0; i < cci->num_masters; i++) {
++		if (cci->master[i].cci)
++			cci->master[i].adap.quirks = &cci->data->quirks;
++	}
++}
++
+ static int cci_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -710,9 +792,6 @@ static int cci_probe(struct platform_device *pdev)
+ 
+ 	cci->dev = dev;
+ 	platform_set_drvdata(pdev, cci);
+-	cci->data = device_get_match_data(dev);
+-	if (!cci->data)
+-		return -ENOENT;
+ 
+ 	for_each_available_child_of_node_scoped(dev->of_node, child) {
+ 		struct cci_master *master;
+@@ -724,14 +803,16 @@ static int cci_probe(struct platform_device *pdev)
+ 			continue;
+ 		}
+ 
+-		if (idx >= cci->data->num_masters) {
++		if (idx >= NUM_MASTERS) {
+ 			dev_err(dev, "%pOF invalid 'reg' value: %u (max is %u)",
+-				child, idx, cci->data->num_masters - 1);
++				child, idx, NUM_MASTERS - 1);
+ 			continue;
+ 		}
+ 
++		if (idx >= cci->num_masters)
++			cci->num_masters = idx + 1;
++
+ 		master = &cci->master[idx];
+-		master->adap.quirks = &cci->data->quirks;
+ 		master->adap.algo = &cci_algo;
+ 		master->adap.dev.parent = dev;
+ 		master->adap.dev.of_node = of_node_get(child);
+@@ -785,16 +866,14 @@ static int cci_probe(struct platform_device *pdev)
+ 	if (ret && ret != -ENODEV)
+ 		return dev_err_probe(dev, ret, "failed to add OPP table\n");
+ 
+-	ret = cci_set_core_rate(cci);
+-	if (ret)
+-		return ret;
+-
+ 	ret = cci_enable_clocks(cci);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	/* Interrupt */
++	val = readl(cci->base + CCI_HW_VERSION);
++	cci_detect_hw_caps(cci, val);
+ 
++	/* Interrupt */
+ 	ret = platform_get_irq(pdev, 0);
+ 	if (ret < 0)
+ 		goto disable_clocks;
+@@ -806,8 +885,9 @@ static int cci_probe(struct platform_device *pdev)
+ 		goto disable_clocks;
+ 	}
+ 
+-	val = readl(cci->base + CCI_HW_VERSION);
+-	dev_dbg(dev, "CCI HW version = 0x%08x", val);
++	ret = cci_set_core_rate(cci);
++	if (ret)
++		goto free_irq;
+ 
+ 	ret = cci_reset(cci);
+ 	if (ret < 0)
+@@ -820,7 +900,7 @@ static int cci_probe(struct platform_device *pdev)
+ 
+ 	pm_runtime_use_autosuspend(dev);
+ 
+-	for (i = 0; i < cci->data->num_masters; i++) {
++	for (i = 0; i < cci->num_masters; i++) {
+ 		if (!cci->master[i].cci)
+ 			continue;
+ 
+@@ -851,7 +931,7 @@ static void cci_remove(struct platform_device *pdev)
+ 	struct cci *cci = platform_get_drvdata(pdev);
+ 	int i;
+ 
+-	for (i = 0; i < cci->data->num_masters; i++) {
++	for (i = 0; i < cci->num_masters; i++) {
+ 		if (cci->master[i].cci) {
+ 			i2c_del_adapter(&cci->master[i].adap);
+ 			cci_halt(cci, i);
+@@ -859,51 +939,20 @@ static void cci_remove(struct platform_device *pdev)
+ 	}
+ }
+ 
+-static const struct cci_data cci_v1_data = {
+-	.num_masters = 1,
+-	.queue_size = { 64, 16 },
+-	.quirks = {
+-		.max_write_len = 10,
+-		.max_read_len = 12,
+-	},
+-	.max_mode = I2C_MODE_FAST,
+-};
+-
+-static const struct cci_data cci_v1_5_data = {
+-	.num_masters = 2,
+-	.queue_size = { 64, 16 },
+-	.quirks = {
+-		.max_write_len = 10,
+-		.max_read_len = 12,
+-	},
+-	.max_mode = I2C_MODE_FAST,
+-};
+-
+-static const struct cci_data cci_v2_data = {
+-	.num_masters = 2,
+-	.queue_size = { 64, 16 },
+-	.quirks = {
+-		.max_write_len = 11,
+-		.max_read_len = 12,
+-	},
+-	.max_mode = I2C_MODE_FAST_PLUS,
+-};
+-
+ static const struct of_device_id cci_dt_match[] = {
+-	{ .compatible = "qcom,msm8226-cci", .data = &cci_v1_data},
+-	{ .compatible = "qcom,msm8953-cci", .data = &cci_v2_data},
+-	{ .compatible = "qcom,msm8974-cci", .data = &cci_v1_5_data},
+-	{ .compatible = "qcom,msm8996-cci", .data = &cci_v2_data},
+-
++	{ .compatible = "qcom,msm8226-cci" },
++	{ .compatible = "qcom,msm8953-cci" },
++	{ .compatible = "qcom,msm8974-cci" },
++	{ .compatible = "qcom,msm8996-cci" },
+ 
+ 	/*
+ 	 * Legacy compatibles kept for backwards compatibility.
+ 	 * Do not add any new ones unless they introduce a new config
+ 	 */
+-	{ .compatible = "qcom,msm8916-cci", .data = &cci_v1_data},
+-	{ .compatible = "qcom,sdm845-cci", .data = &cci_v2_data},
+-	{ .compatible = "qcom,sm8250-cci", .data = &cci_v2_data},
+-	{ .compatible = "qcom,sm8450-cci", .data = &cci_v2_data},
++	{ .compatible = "qcom,msm8916-cci" },
++	{ .compatible = "qcom,sdm845-cci" },
++	{ .compatible = "qcom,sm8250-cci" },
++	{ .compatible = "qcom,sm8450-cci" },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, cci_dt_match);
 
 -- 
 2.34.1
