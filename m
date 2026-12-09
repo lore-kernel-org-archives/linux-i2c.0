@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772948;
-	b=dpqGCPCRZpqQpfmTohtsjRcq+uj6vJ+n14L0XD/FUQeZ0zCvdmyrRRSuUdqdQYBKIIJ1
-	 g9LkHEfvigcv0imDyrIeCnBhtLbZlu0Q7gRT/1gyWcHOnHMJNrutZkxoxUh5TGn4eV6yQ
-	 LxL+dAuhLHC3qytb+7LADTWv7oIr34gyN1NlFpxRxS/MUk16DYNwrZpTrDDnpvnxpC+QY
-	 Etz+kFAfl5PrwFhTYz0A8dqVKCq/kChN6oVGm54lFPmoShwRJFx9uW9a65s5pNUjA5Exg
-	 XggVr2/aQBiktreICkdnvVeBGbZjXZVEtUKgKMR+yaAfw5J6DeR+amszomrpANHCVqQ==
+	t=1796784291;
+	b=EhERlTPsJKkfQeExGA812QzbFicPca0yoffwpLlhWFJ8+hHRPk9bVu/0yrD2K/sPLUw4
+	 jcyqkuZ2t16sX1I624mlwfpPOoHzW1FdPkFttEaCYt0DTk//+qmwxJxZoGz809dO86Kak
+	 L5YmnBL5uHLJELqXuzFQyYPgTC0gdSeTn88VlbiQdiA27WZdbGrj+FmOJJfOmXwnGbk43
+	 6uY5SJ+rtQ3mVTcuvIjDqRLDyi78/z1nL5rXXTpgRK3VTgFQOJEtxdAmzDBuync58EmOO
+	 xubLKXvwrEsyEHBEMbq74qpLaAeG2ib/wkpV1iFAseU7vpjqVchbtRpO5QW9+cqfYkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772948;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=;
-	b=srQaH7f3pLRMUKmZQVgL8lMV+nKjMC/8GXT2unlISIvqBkm7njt2La/TLSxDGrmCufkK
-	 jzsz1jqsosb/GvoUU2TgV5Ts5HM1GGqMA9ssxq6m3aJru4yj3UDBF/b69g6b6UifWvRlu
-	 jn/phw/PuJlB3uPEf0VNe3mrnZD2eFsjOrfmbQSC+4AdL1+RUa1+CIywZr+XTXupad6b2
-	 I2ocj+vgrya3KOJa467H1/rt6HgWg13qK2xRN0hGPLYTRLICl0t/P0AgEvp9PdZYbyjpY
-	 jVEc/a0ym7BWC7nlYDlsmY3H8DcPS/+Rzltx5kOkKal1dZfMn/Ao+kWNKhRug2V/JPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KvmT5X02oMjMGFXIeHm1mtW6meTwLmAWDBm34fYZez0=;
+	b=eKl1pVJa5crC4w/JPvwkp0lXgf9Qp1CCfy7zmvO7GFEgDJurXnzsJzijuJmzU5aSY/wm
+	 YnCqgGqiN8kbB861SYZxHmpxKWog41rbCWmHkBBm0Ew4Ja1/TtQrMpeFS4XgBtHlHyWpB
+	 zyYnFHyke4eh5EZzW/dXaUyuIx02T1x5RRl0AnWXu3VNThZxU956DiayII/5+VP0SAEsu
+	 MXw6fFgE0ycali+leVW20GMcTJ1921mtSHG6gHruxLvj4LupNliDRzec0zDwbmjLENaXv
+	 mWccV11BWVl0PcC2s3jUzOcA92PZIRYcHztHV0ZHjoxK5gnwltXFGKM3k26Q5uvs97w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=URagRoD4;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4474606A31D;
-	Tue,  8 Dec 2026 23:35:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4474606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C679606A31D
+	for <linux-i2c@vger.kernel.org>; Wed,  9 Dec 2026 02:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C679606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tXGDjuuw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=Nb1GvxDavzTHu5JnMPC6U5P/NImvF4zYseiLCPpJU4k=; t=1796772947; x=1797982547; 
-	b=tXGDjuuwkgz+ScifAsLtJ24/u1eQuiONgtLpm1n6Jm9/VZh7Yy6KskSFSbEVUl8MFLtuVOL2HZe
-	N3YSEw2S6KbjiSngKBlBJSp4V0v5GFaDM8k6ufLIjJecnReVd79S/SuhTs1QB/F6vIPqgaR6q0QBi
-	o/5BpF7yJfKz9ikNuRhA2eR69szEuadpQQkP93F4NfGYyso7Fl79yv3xw/YxbGnF6HrWHLNA8hTBy
-	6Yvm9rIqqvqK24Hxg0nsR9Kudw7zLLbeZ1fMn9chKpjLEbwknp13mD4YADgvGOR1Ci/8R4hioumOR
-	P59WZGYbDp+hZAc0AfzGXNxfaWE15wtbXfEw==;
-Date: Wed, 9 Dec 2026 00:35:28 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Lee Jones <lee@kernel.org>
-Cc: Vignesh R <vigneshr@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin
- Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony
- Lindgren <tony@atomide.com>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, Andi
- Shyti <andi.shyti@kernel.org>, Imre Deak <imre.deak@nokia.com>, Juha Yrjola
- <juha.yrjola@solidboot.com>, Syed Khasim <x0khasim@ti.com>, Nishant Menon
- <nm@ti.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Shubhrajyoti
- D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>,
- linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, "A. Sverdlin"
- <alexander.sverdlin@siemens.com>
-Subject: Re: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses
- in data transfer helpers
-Message-ID: <20261209003528.2cdcd7b0@kemnade.info>
-In-Reply-To: <20261207102746.GA12361@kernel.org>
-References: <20261203183214.1939736-1-lee@kernel.org>
-	<20261203183214.1939736-5-lee@kernel.org>
-	<20261206203737.7b7c0c1b@kemnade.info>
-	<20261207102746.GA12361@kernel.org>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=URagRoD4
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso255058b3a.3
+        for <linux-i2c@vger.kernel.org>; Tue, 08 Dec 2026 18:44:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796784290; x=1797389090; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KvmT5X02oMjMGFXIeHm1mtW6meTwLmAWDBm34fYZez0=;
+        b=URagRoD49VCtM0OS/jTlUh2YiVNcdPLdiZkJWqJ2ABQgeX+11hMwy/BMXiOWOFwqEj
+         n6DD4eyia4JI8z7SCMWwDr/RRAzf77LRvgBgJkU8SqDwlJsvcfMfYe3esh1OD2s4GxlP
+         OFeKBgamWx27jaPSnivDwL2Ps9GDfs0adpyWpT3Fs3K5Zo/VLcBlsYaNusk1UCIRX6ZL
+         h1mwQNB+Th91ukCpZ/9wWsqPlZCvW+4PxGrRx1GduWA3pRWdu87yy6PElSo9V93Z+u6J
+         HnGft89BBgdVjn/sJ27ENLfePK2lxq8hqiT4nQb7IULr5RcLk++g3MYmghd7WMtKlqdW
+         68JQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796784290; x=1797389090;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KvmT5X02oMjMGFXIeHm1mtW6meTwLmAWDBm34fYZez0=;
+        b=KNZxXtSlV8fTxIHF/G15ehyKxpO7X4rPx4toHrmjuPtSI5QFWm4p9flVZ0WYKjedWU
+         QauE5kgaGkyMPK3G2gFNU/pn0nmzOfLsqtILlYxw5eGFokZQxC2gW2YGOUZdURr7HIIK
+         seEY2Hnqiu7qV07MxDK3aAxtYFYQ2qajBxnsq+rVU7HrNuZZjRn1DnyTCJxesmQl3eK5
+         hliDjDdrUnRC6gC/NK2F6OLNFCg8iRMY2wONFuidEh8+ipPK9/48AIu0YBh5xXPQgv7E
+         RSTyTRPR9Jyfv1+H1323K7RR47LbaL+AMZ02DZRtVvKWkiJkyU8N1Zc6wCWajOAhVloN
+         ipmg==
+X-Forwarded-Encrypted: i=1; AL+hErGrcu5XdBk5WkSdBCffXUzqd0lBTbwksGcIagU2yQwA9B+Hoy6dBW6dsR631TL68umRsWgmGKS4im0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6H3jOFfYMvBjeMsn9uiE8ZRNrr1/WgxYF8ImD1x7Xtse72W6l
+	EF0BoHr9sLluX0ksXLNrtqpbRUxxataAhDpJypnwTENoqaZv8L63iPek
+X-Gm-Gg: AZFdTZcq9EGBzLDRELAhhDwbd328eF7K2Aezo4XW7oicHyG0+faN8TAwkzV6IyRTHzT
+	xnVuTCG+wny1s2M0WoZPqARH32ImmyLgDcaW6baWlRnNmvRzoXZOZ+8auAt4EDyjW3cgViLagfM
+	BQGn2O/Nxl6m83bG18NSMjYm2gn5Wnos8ADYTF9WYsLFK8oDXrKeiHxDrALdtn8as7YfFCqCLnt
+	+/UtNm4eEGC1jXyCbWNnJtYhVtPlygcIdIxCW4ZXCz3lpSazf0GB7aMAuSE52EvCz6yMCN6bymf
+	97EHoky70F1E9PvyuA6F7CZjm27ful1oYV6MjX3ze1yMxeO5TX6reI7zwqhAEtsY02U7V3dCsqy
+	UV3kSn2/QFnNoj1ZK12KLrRM/FmeWFDFmoZWy1VscY/lKie0cU5FNHJiHKQL5pdNFNIiycnM6f0
+	nscgN8PjQEXDOYTv1uHQaEfinjS2Rkvc5YoXe+VIcS+CQYmQpCEKlL7XRTJzPNC1iJGo9/ZzSa9
+	ihNnL+eoY/LYZG4pTGue3Fi0u8Qhz5q4Gd+aphiBnnznFIrXa+e4w7Zu10OjkNWV44GbcnlvtA+
+	znPWKbgid6X0HPMY8Nye6HWsjUTFKcDFTEbt62XSGkSvZZkLjRIVgAqWxHOobgTCJv9unDI=
+X-Received: by 2002:a17:90b:184f:b0:3ac:403d:6239 with SMTP id 98e67ed59e1d1-3b86f6dc7afmr1422774a91.43.1796784290525;
+        Tue, 08 Dec 2026 18:44:50 -0800 (PST)
+Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b870b0e5a0sm1515828a91.17.2026.12.08.18.44.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:44:50 -0800 (PST)
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] i2c: core: default read events to 0xff in i2c_slave_event()
+Date: Wed,  9 Dec 2026 10:44:12 +0800
+Message-ID: <20261209024412.1551919-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axhZiQKpYJ-tlo3q@shikoro>
+References: <20261204052916.2712613-1-ericyunlinchiang@gmail.com> <axhZiQKpYJ-tlo3q@shikoro>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -73,54 +98,16 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 7 Dec 2026 10:27:46 +0000
-Lee Jones <lee@kernel.org> wrote:
+Understood. I went through the slave backends in v7.4-rc6 with that in
+mind (the 8 callers of i2c_slave_register()). ipmi_ipmb, ssif_bmc,
+i2c-slave-eeprom, i2c-slave-testunit, i2c-smbus and ibm-panel set *val
+on every path of both READ events. Two did not, and both have a fix
+posted: ipmb_dev_int, queued by Corey [1], and mctp-i2c when no netdev
+is selected, pending on netdev [2]. I'll drop this RFC.
 
-> On Sun, 06 Dec 2026, Andreas Kemnade wrote:
-> 
-> > On Thu,  3 Dec 2026 18:31:08 +0000
-> > Lee Jones <lee@kernel.org> wrote:
-> >   
-> > > omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
-> > > omap->buf without checking omap->buf_len.  On controllers with
-> > > OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
-> > > one byte past msg->buf and underflows omap->buf_len; FIFO counts
-> > > exceeding omap->buf_len also overflow the message buffer.
-> > > 
-> > > Guard all omap->buf accesses and omap->buf_len decrements against a
-> > > zero remaining length, matching omap_i2c_omap1_isr().
-> > > 
-> > > Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
-> > > Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Lee Jones <lee@kernel.org>  
-> > 
-> > I looked again, seems that 
-> > 
-> > https://lore.kernel.org/linux-i2c/20261203080245.572992-3-alexander.sverdlin@siemens.com/
-> > 
-> > also practically fixes a visible problem the problem and touches the same code.  
-> 
-> Are you saying that you'd rather I dropped this patch?
-> 
-> I have no problem doing so - I just want you to be explicit.
-> 
-I did not look at that series earlier, my main intention was just to
-raise awarenes.
+[1] https://lore.kernel.org/r/20261203063440.3753378-1-ericyunlinchiang@gmail.com
+[2] https://lore.kernel.org/r/20261204024210.3013397-1-ericyunlinchiang@gmail.com
 
-There are some more issues found by Sashiko in that other series. Probably
-that needs more cooking than your series, but fixes more, but can
-be easily rebased.
-
-So you should not drop your patch, so that this critical thing
-can go in more fast-track.
-
-if you need to add a v2 anyways, you can add a comment like "reported after a disturbance on the bus."
-
-I cc'ed Alexander Sverdlin
-
-Regards,
-Andreas
+Eric Yun Lin Chiang
