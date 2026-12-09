@@ -1,63 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853654;
-	b=f8NlT+vziF+nnR82PQojQ/sGAvyam6iABAFziJhpR21oiMXR/EC9MGl80E5mvIPnrJdW
-	 +L1sr0TS8ZVGqpSDTz9ZfkCQHXqQFdLyErZeYkGPImb+gOPI4wllrPBAYlH8QYhs6e1y4
-	 elZK/RrhxAVPwFDayktt2kN/ePHlLm5Ch+KEvfA9vaok0dMW6gfdC/EsdnZdXG8S2x/ow
-	 egVZfAYltpHaZBD+ftNA346ijZX2iYITc6SjH4o6sjHNRobX+T9/PeJePSfBCg29cPmw2
-	 t4Jwg1n/KL/KhuTSryu4ImXUKJIjFNHb8HDWbk1jT5s5tYAyAR6P/8rVjb2Jttd9EVw==
+	t=1796858456;
+	b=KbeeQ6vO7qI+/mHElSCw6fdvdCZOqvDWMjpnRGyfOtiWz0hkepns3jR7qJTkXdTaOjzL
+	 +zyEqS/gpXeChXFPSA817Xw+I+sNiDgdS94SnGKnguXASRDQXJ4p8Khx3N1S3VaNZejht
+	 LyRe97dlaVUwXM40PejcL4wOIdn/S+oLDQRzRA41n0pKOgkLOl2Zv0xb+nMjiYOwycx4j
+	 w/2JJJ9JyT1De3F+0EeZCzZbF2Ecl6lfJaRrm14UqXkxzVvUxcCcsPNdZhtavhi0xSxN0
+	 XQBTseFv8zPnFjOXEbfDnWtl7FF41d1O7l/YVLqWX4Xmjnl/b3V8lwacD6uRwpDq5gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853654;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k5es15/wJlwIxMDHcF26gtqbJnd9yMWkl04XIYrywg8=;
-	b=eWHbrcj38DzIzlxZMxYkbnp9GPFkS/y8b9ZOu3qT+CUTnqGpSMC+EPmI1Gg2RGzdPfxp
-	 Pg3LrmQJrcDpHuRw4zIqe+h/s//3F07VUdPgQVU3XpwP3+1OPjgsnWrpm3kC1JISzqc/N
-	 hbc/4dICI4w+tjALlnoZC7uuc2zgm1bJmvo9Wgko7LR/W6FX/DX9kFbWxi2pHCz9I+mJB
-	 OCLK5FN1ZGt17qK+VIw4WMzJslqot3WSWvp0mtV2jmOcrRwYSvfFn5Q7lInvZ6LvCpsj5
-	 YoDXcpTFuBHNE5XRLo2ys4jDsZCMdFAcVZm5arZYqT1Prw0DHl4bceHNHLjX1Sb1KoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858456;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
+	b=tMN+fVmeVKbIwNHJxAVQi5kLnFTWcBJHompwXdUzNMuHbwQK13/Sl9fuJ6N+4dFPHIJb
+	 7H1ZI1Mv556NfWX1KUgRjty3NxeFK7oBa5Nbku0tw5XiJfcrXd2QT1ej8RFwlJaNGjBoB
+	 i2FIQR3vE6ti+nDvUvHNbaMuAs/t6MxShlJoUQs2YFv1KsSJdogXIaFOA0oIV2sJwOHNZ
+	 Gu5UjJYtVlvmxwFi1r2/HtfCloS82fyDU/NV1sasZ0IzaK7HSsSChr7IdfFmtJIJs9IOP
+	 cZ7k1uUfRQDOjIZRirAUskmzk/5DkS7iYlDFyxAj5rzptBktBgl1WX1TUULghDkjqzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="S3UQ/BhS";
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFD2606A31A;
-	Wed,  9 Dec 2026 22:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFD2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31B8606A31A;
+	Wed,  9 Dec 2026 23:20:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=S3UQ/BhS
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=k5es15/wJlwIxMDHcF26gtqbJnd9yMWkl04XIYrywg8=; t=1796853653; x=1798063253; 
-	b=S3UQ/BhSQNskXu0CxQhIeU/WsySR1a25dyCYnmfHPz58sT8F8YY1YtudHxJw2mzOadlB37YxGeS
-	xXdLuOAbNwPkD8BkFnm5EBnp8D/UhsYa046dimj0waqhFUnv84tsUogDwZGFeTujn7x2Mr+fxpjj9
-	MefrLQHhdKwiPozwc4t8TSEL8BXNA1CydZpZxnKueKXI5SdqzFeMi0jQyXaYHgVkK74Jx8IcJ8eye
-	Eno52A6LBPVO9OdRYfhVkoJiDUQBJXigPtZqTEQPJGgf114voQKdZEvrzuW0AyjPNVooGy1EfRu0U
-	DabT8E76Pda4Yc1ID4++WfMYirGClHTBJwkQ==;
-Date: Wed, 9 Dec 2026 23:00:35 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Antoni Pokusinski <apokusinski01@gmail.com>
-Cc: vigneshr@ti.com, andi.shyti@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, aaro.koskinen@iki.fi,
- khilman@baylibre.com, rogerq@kernel.org, tony@atomide.com,
- jmkrzyszt@gmail.com, sumit.semwal@linaro.org, christian.koenig@amd.com,
- phasta@kernel.org, linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linaro-mm-sig@lists.linaro.org
-Subject: Re: [PATCH v4 0/3] i2c: omap: add support for DMA
-Message-ID: <20261209230035.432d7ade@kemnade.info>
-In-Reply-To: <20261125184750.57866-1-apokusinski01@gmail.com>
-References: <20261125184750.57866-1-apokusinski01@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262431F0092B;
+	Wed,  9 Dec 2026 23:20:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796858456;
+	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oygBm6JaviqTcwLGfkXGOItARpV086/VvbRF1jeQvRrWxjItzy32ou4Rj/Q4YydVf
+	 ZWAxZ+FzV5cEe3cWhnVfFf5VczGKA+6K4+KQ8ZF5KZioP7ErU1Q9T0MaMkOzo7inIX
+	 Pjgw16eLfM6+5Se966RdMiIlezCWd+m9uCtn8AHR73hUCSyTSc971CJZFk6vA9tOPn
+	 UrGVh6nqbJlGf6p1WynQtEPzxPyXuoadnWsV3fJW5peWJcpYWQzLir+oZrgLtkykwq
+	 6Dj760ps0afLmUiB85V4y9T5E2zU/zNBPRUZPelyehpvdFMu4e+4Nz6m2Si1H99CJw
+	 fYdWOKIThkAsg==
+Date: Thu, 10 Dec 2026 00:20:52 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clement.legoffic@foss.st.com>, 
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>, Akash Asthana <akashast@codeaurora.org>, 
+	Alain Volmat <alain.volmat@foss.st.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Antti Laakso <antti.laakso@linux.intel.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
+	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>, Carlos Munoz <carlos@kenati.com>, 
+	Carlos Song <carlos.song@nxp.com>, Cedric Madianga <cedric.madianga@gmail.com>, 
+	Dong Aisheng <aisheng.dong@nxp.com>, Elie Morisse <syniurge@gmail.com>, 
+	Enrico Zanda <e.zanda1@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Gao Pan <pandy.gao@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev, 
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>, Johan Hovold <johan@kernel.org>, 
+	Khalil Blaiech <kblaiech@nvidia.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
+	Piyush Malgujar <pmalgujar@marvell.com>, Robert Richter <rric@kernel.org>, 
+	Roja Rani Yarubandi <rojay@codeaurora.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Shyam Sundar S K <shyam-sundar.s-k@amd.com>, 
+	Siemens Networks <michael.lawnick.ext@nsn.com>, Suneel Garapati <sgarapati@marvell.com>, 
+	Vadim Pasternak <vadimp@mellanox.com>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
+ drivers
+Message-ID: <axniCDnkOnPp2RCj@zenone.zhora.eu>
+References: <20261208163248.1658285-1-lee@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -67,66 +80,32 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
 
-On Wed, 25 Nov 2026 19:47:45 +0100
-Antoni Pokusinski <apokusinski01@gmail.com> wrote:
+Hi Lee,
 
-> Hello,
-> This patchset introduces support for the TX & RX DMA transfers in the
-> am335x/omap I2C controller. I tested this implementation on AM335x 
-> (Beaglebone Black) and things seem to work fine.
-> 
-This creates no havoc on OMAP4/3 in PIO mode.
-so:
+meanwhile...
 
-Tested-by: Andreas Kemnade <andreas@kemnade.info> # OMAP3/4
+> Lee Jones (9):
+>   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+>     lpi2c_imx_dma_xfer()
+>   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
 
-> Kind regards,
-> Antoni Pokusinski
-> ---
-> Changes since v3:
-> Some minor changes to fix the issues reported by sashiko:
-> * resize_fifo: changed type of the `size` argument from u8 to u16
-> * xfer_msg: fixed style of the REVISIT comment
-> * xfer_msg: implemented fallback to PIO if DMA transfer setup fails
-> * xfer_msg: disable the DMA request as the first step of the cleanup
->             (instead of the last step)
-> * probe: introduced intermediate `dma` variable
-> * probe: all DMA init errors except EPROBE_DEFER are now treated the
->          same way: dev_warn() + fallback to PIO
-> 
-> Changes since v2:
-> * dropped patch "i2c: omap: remove unused is_rdr and is_xdr function arguments"
-> * added `omap_i2c_disable/enable_pio_irqs()` helper functions
-> * probe: added `if (omap->dma)` before the DMA free
-> * xfer_data: signal DMA completion in the case of NACK interrupt
-> * complete_cmd: signal DMA completion in the case of bus error (e.g. AL)
-> * xfer_msg: removed incorrect checks `if (!omap->cmd_err)`
-> * xfer_msg: added handling of DMA/IRQ cleanup in the `b_hw && stop` path
-> 
-> Changes since v1:
-> * new patch "i2c: omap: remove unused is_rdr and is_xdr ..."
-> * probe: added `goto err_dma_free` instead of `return`
->          in the case of failed `i2c_add_numbered_adapter()`
-> * changes in XRDY/RRDY, XDR/RDR interrupts management:
->   - init: do not enable the above-mentioned intrerupts
->   - xfer_msg: enable the interrupts before any non-DMA transfer
->   - xfer_msg: disable the interrupts after any non-DMA transfer
-> * xfer_msg: added checks on `omap->cmd_err` to catch
->             NACK or AL error occured during DMA transfers
-> * general: moved scheme-related macros to the top of the file
-> 
-> 
-> Antoni Pokusinski (3):
->   dt-bindings: i2c: ti,omap4-i2c: Add DMA properties
->   ARM: dts: am33xx-l4: Add missing DMAs for I2C controllers
->   i2c: omap: add DMA support
-> 
->  .../devicetree/bindings/i2c/ti,omap4-i2c.yaml |  12 +
->  arch/arm/boot/dts/ti/omap/am33xx-l4.dtsi      |   4 +
->  drivers/i2c/busses/i2c-omap.c                 | 377 ++++++++++++++++--
->  3 files changed, 370 insertions(+), 23 deletions(-)
-> 
+... I pushed these first two patches to i2c/i2c-fixes while we
+sort out the reviews elsewhere.
 
+Thanks,
+Andi
+
+>   i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
+>     sh_mobile_xfer()
+>   i2c: stm32f7: Prevent duplicate execution of
+>     stm32f7_i2c_dma_callback()
+>   i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+>   i2c: usbio: Validate full reply length in split-read loop
+>   i2c: amd-mp2: Synchronise IRQ completion with command timeout
+>   i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
+>   i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
+>     octeon_i2c_set_clock()
