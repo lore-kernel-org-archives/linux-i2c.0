@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886033;
-	b=bjIFSslSqkr+mTClq2xMVuvYyCX2xMmKYCaasspu9gujae6qYvr5GaQelchOVm3H33oe
-	 tYaooSfkDQsJdMduS75X90fnPhsoRKZHMpEZBeK6lrq5yCHIEM2yXQ8x17D51n0j/1vpf
-	 Zf78pobb76HBVaOdzMv14bWDwJfFE3xmaAl2+Jjf5Q9Ew4Dv60A3ktL+w5m+/Komuh0qm
-	 ViRyNktGqxUQUg6rbVLVR8wx5cKtLNfk7+vjGEoogm42RCBYYIl8ZmWqkvW8YnIeLXM9H
-	 zJpfL9ntbXr0zEpD9sZzlbUa2AeiPo7UZI785oDT4Rwoza2lExjY83DwEan/MF9KZCw==
+	t=1796889809;
+	b=Ewus1eiAwJKhAk10p6WsINq5DDSsxgKWYy8FxQN/tM2gYJoAm/JUVs1+vxirNcIrUOHY
+	 M0wsTlIibc5l+FXHBy8slraQkS8iX8Or2BmqVpa17eUFaYlzbfIBTuFMT5CUhCrQSQ3vb
+	 DbMM8tTaZgji1f6SoL6Qt24ViAJJNMSgAgooFj8PPnVWOKv8qKVaIkxygNT2tWVwGAIgz
+	 vsocprAncQHkmKg9NDiPS+9i/u3PHRFN3+BEb4SwL7BYdfWlUby+Soth/4u7v66ulo1OT
+	 hB+BL+k9hYJvG8EO7oOLi/wNC62Gc6WSJqAByonZTagba6Sbv/UotX0dbWdiBxmOR6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886033;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=jswWB4s+aApK2zrTCuPxWoAWDsGfbKbpxD0X4wz9Gdw=;
-	b=ik0/HWnNv4xydjAarT66P4ON6DKGErtgXjdyPZyiZGayiIC6wbN2PsO0DhuFRLAAdcSI
-	 QdmON+zzP1OK3T5vQgwfHTlnzKhYcYgpcsx556IoImdr1M5Biscy6OpnmHuJ0rfV+E5P1
-	 c45Bz4cMtGl+3MFgavNV13jx4Hxf07oW5pe7IpWVqLYXhkc6z5QQMmTH0QMF7u0Cvx9gK
-	 KAdrHH0LIM/6Zsh6ubkJIRlmQS+xm0U7eBuVYSKHk90D/EwtuSPWq58CZNRGmWku9KsUo
-	 NlB04jq2iwu5kVZJcGtEBQRcgIP0CWWBmkcywAEP/mzlKemHsTzJB2hSU+xztzROqaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889809;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MSDo8n3hl9GxDNGOPWmty9H+QZ2XLOxd5s3+btHeZus=;
+	b=h1lGgZvWlJF5MLDldWbcQTu7C7JreOOKEmUinqjg3f6t+rGuqq5NApfT/SubzZwzU7FO
+	 Cmeygq0uCoINpvvZEcUF9Wejp3VUI7ONYkEpuLnDvtKMUUfJ7NxpHqasgFw5E6HvrkKRZ
+	 OaZU5/xfiNNuze90RSFybugU5sZAD3qH6ylG74JLRow2MdydceYu+TRQCycXaLZdwSN5u
+	 3Q2H+iZ3q90rmJiFE2v8RVg96T2hXvUjy+HaAIAc3kVVcB+4o87ZU5jPhXjxbqnzwYcsr
+	 fAkTq8Cz0M1NHY2m/rbKnBLTGY2gf6NPYY2Fo947VJ0zK0PuoyAPBqtCUB+x94mxb4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=R57WDjKe;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GnS6AivK;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DC9606A31A
-	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 07:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37DC9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9416F606A31A
+	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 08:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9416F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=R57WDjKe
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9MpO7J1844432;
-	Thu, 10 Dec 2026 07:00:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=jswWB4
-	s+aApK2zrTCuPxWoAWDsGfbKbpxD0X4wz9Gdw=; b=R57WDjKeliEvbwd/AdtssO
-	ZTmFqlQpYBr8Hc4M0yd3EJ84vtSRFAZ5qC0xvoSgwezk/mjWz5vmZvUeegLbDdGf
-	mr1zUb1vOH+bP0B98ukcPlCL68fYOVjkmFaKHt3lTWUCqLzbqnBxNYLihOsm1T9d
-	mqbzuYYIf3sDBi2/AaA99jSxqYe76TxBTls9Kv2xjq5urOY71LUwvmGt1AN+RCT7
-	jsnsfKZ98cSGQmBeSVxf6iGEheP6RpBV29FsiHCrXUcAKn1CPBOlmTWv0y5oSaG0
-	0aQ3LDOPvrA4UmvxwfywbbdZndk0OEVMzDE0GKuTWcHdjJo5QXIBgrMnT+PIxNfg
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qyxh7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 07:00:03 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA23lQg1052784;
-	Thu, 10 Dec 2026 07:00:02 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6cqtm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 07:00:02 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA7021R14549744
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 07:00:02 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2058758067;
-	Thu, 10 Dec 2026 07:00:02 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 012C45806F;
-	Thu, 10 Dec 2026 06:59:57 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.115.185])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 06:59:56 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
-        Jochen Friedrich <jochen@scram.de>, Andi Shyti <andi.shyti@kernel.org>,
-        linux-i2c@vger.kernel.org
-Subject: Re: [PATCH] powerpc/82xx: km82xx: use IS_ENABLED(CONFIG_I2C_CPM)
-Date: Thu, 10 Dec 2026 12:29:55 +0530
-Message-ID: <179688591767.472712.18419937029655282774.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179635151046.74470.3710088250720310471@163.com>
-References: <179635151046.74470.3710088250720310471@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GnS6AivK
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso443446eec.0
+        for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 00:03:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796889807; x=1797494607; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MSDo8n3hl9GxDNGOPWmty9H+QZ2XLOxd5s3+btHeZus=;
+        b=GnS6AivKeTX3au1CAiN0vtI1InWITwDdMxoPca0IifgPEmVRmFAFb1MdPAV/RmwN/a
+         gmhBfOrvFfQsjyhhxLb0F4aRZHIUTCtt+PYvJDXZ2AAguACAJEv9zTOFXAR7GZHAnTsG
+         juS4+33xQgHgdBnOdBAKhmlN5VdfKdSRPENzekUsGUjMVuybTCGzUKWK/MtXbDdab45D
+         uLF4voVQFFz6Pgy9cGR9WxpbZYaZKAsFdo8hAi6fN1ofzACOqTlUcpIwls3wPQu00JK/
+         1wsjRb/V9xOo5i8lIy+/u7yCu2kNRPQnTyWupLN9DfmEBJTLQw+zCDDWGghDf/iFI7ek
+         s2Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796889807; x=1797494607;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MSDo8n3hl9GxDNGOPWmty9H+QZ2XLOxd5s3+btHeZus=;
+        b=FEbgtKfMrjxAx7NHFTSNPHk4N+2FnQVaa1G6ILPdxQjVyT7FcCA75/vz8W8s4fC638
+         0zMKKX4xhEy6pN5QiPNXBEjdANuFKE/Vv8ztZTd0igwKbNwpcSn1fkvhYUwW7M4VDx6H
+         sJcehTKe89Xr/k8XeOt2eSPDswqauEvoVw46rLi3661MD4qlecbM3CXQcnOCLXQIH+Lr
+         +oVHFq+1k3YybqdXnOS0ljLNSWzwAXQs6/d0sUhuXczohJAU4Jc02BUq3SfNkQx5R3qF
+         8Ovpr5qDPdfIfaVIin1768hR8ftNLVrenhs62E8QCV9trezSHp/yKFxwgIblzJ8UzaBd
+         yuOg==
+X-Gm-Message-State: AB4q+uEegzt6yWqc6e//O+WKRuOJCmTGqwW7omG9U1Kgl2c2DYYU0b1h
+	syBwY/qsAwlGp/aaBHBpBXgQs8ElmUQsEFmwRHJ3s4avPf9sQMG556lSNRbvCHOw
+X-Gm-Gg: AZFdTZe9TiVPeM9MmbFuFzvEaBzJaqLAQR3v2x4Odm5SF7OM4TsTU8qJKqqDvP9u588
+	XIKOUImoq1jpvvjc47x9dH39NOf1BtuCzwArrQmeliPGFgblc698IraT1p0S0YDcNYA2gRAHOtA
+	KeXWxbUWCSS4R10hyyINeVvgwxebumrWjeIsR5l7ETli6BeFAg1MZLu4yhKPkGsgsBj5TP2UMb4
+	2Fntbq6fOvYD/HwZ4WOszJG359lhs26gVv3JK7P+nYSJmWGIvrC8qUjee6epfRnUxRQRdBO8pb6
+	nS7eNvfXyWcodrD8TUQ6LACTdObJEMBD9vrZ0xctki5PfIkfwwHgfku5FP6NMfKBJSiAAHQtIqv
+	/G/q7AHYv4RQXFL7+uPRIIDBb34esgcba50UEgPQ1OU3J+pY4kRjo4ambX6t/ZcgXw8GldOB19E
+	26atnUY1ITn7/ra+1GBvGlQ0+08coH/xBj9s2wqeT0DPTjR0rdL3e3yEv4MLjmK6hjV29KHc3Hd
+	76OL07YK1EWMCV464koxAxgwTv2ZbO2Bv2TJMC7cTgo/pXI13lWXeFGpZ/6G+bYpXf0OBY+rk0Y
+	cTs3XPSdWBPHtR6vOZttwBryLxkkdpmqb39p
+X-Received: by 2002:a05:7300:1c1a:b0:387:474a:c46c with SMTP id 5a478bee46e88-389bc32a70emr4995054eec.12.1796889807330;
+        Thu, 10 Dec 2026 00:03:27 -0800 (PST)
+Received: from fedora ([103.120.31.122])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b06bsm17651748eec.12.2026.12.10.00.03.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 00:03:26 -0800 (PST)
+From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>
+Cc: linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+Subject: [PATCH] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
+Date: Thu, 10 Dec 2026 13:32:56 +0530
+Message-ID: <20261210080256.479846-1-ankitkhushwaha.linux@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -97,50 +98,109 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: cZpk6R59Yt2Ef1WpwEf7E1iF-g1ywtVt
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyNyBTYWx0ZWRfX7HGyu4BxarK8
- Gizh8avxcBv747OfVH7un0kWISshoo2z/uEPZzIAQpv9lHXWoKraeu+qxcccIalp6rMpFMJPqmO
- zZwA8vKhlWEgWPbft/n4aJdElnT2GH4FI6BT7oa/SW25Hm8tDUsg2FftzLHsnLkCMLmuuzfkNEs
- 1JoVSQEhvXjEZeqmKvIn6MqF0bLapix6ee4lJ4TPBn2GEKsLzDtmVBi/iUsEeyHULaWTMQluEVb
- HvAnE2EzcRayJmip2kEnBsM/kbDu9gAJzd89H4NraxzbFJ0cSqpDJpKzp17f2JNKCydG63PLRrT
- WEZsbFpskOJpyoEch2IUAF8Xkt6vlWcGIoOC+7TxLj9MCQ09qGWef80AbSeKrj6ACC8LWasotCY
- pHAoIB2sd/8NwovfG9Zl8lXQOdugjrotTv/Cs+ETQdPAoEporgyEY2LETwKJ39tkg94qJ8uqr2V
- 9udxMnNRxsvXMUVPTYQ==
-X-Proofpoint-ORIG-GUID: _Rq_V0qcCFlzjZ1JtNXv0Hy9bi0wdeWV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyNyBTYWx0ZWRfXwi5soLApqB50
- YTEYltZrHoK53mYsMWWRUK4wknipTvq2v143aejvZpZtuw7IreFVyaPBlPS6ARg3ycnRuw65KuH
- DhHoVmq2UOfTPxlEQfslwh/Rj+7OoPk=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1a4df4 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=n_n1FIKC7Yi34TtOuFYA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1011 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100027
 
-On Fri, 04 Dec 2026 10:31:50 +0800, Pengpeng Hou wrote:
-> The KM82xx board pin table omits the CPM I2C pin setup for a modular
-> I2C_CPM driver. The later controller driver still needs the board's
-> open-drain pin configuration.
-> 
-> Include those pin entries for both enabled settings. Do not change the
-> pin configuration of other boards.
-> 
-> [...]
+Convert the Nokia CBUS GPIO controller bindings from legacy text
+format to modern dt-schema (YAML).
 
-Applied to powerpc/next.
+Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+---
+ .../devicetree/bindings/i2c/i2c-cbus-gpio.txt | 27 ----------
+ .../bindings/i2c/i2c-cbus-gpio.yaml           | 51 +++++++++++++++++++
+ 2 files changed, 51 insertions(+), 27 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
+ create mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
 
-[1/1] powerpc/82xx: km82xx: use IS_ENABLED(CONFIG_I2C_CPM)
-      https://git.kernel.org/powerpc/c/080fbcbf0f64d49e6e3d76816b84c41c41cb3c88
+diff --git a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
+deleted file mode 100644
+index c143948b2a37..000000000000
+--- a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
++++ /dev/null
+@@ -1,27 +0,0 @@
+-Device tree bindings for i2c-cbus-gpio driver
+-
+-Required properties:
+-	- compatible = "i2c-cbus-gpio";
+-	- gpios: clk, dat, sel
+-	- #address-cells = <1>;
+-	- #size-cells = <0>;
+-
+-Optional properties:
+-	- child nodes conforming to i2c bus binding
+-
+-Example:
+-
+-i2c@0 {
+-	compatible = "i2c-cbus-gpio";
+-	gpios = <&gpio 66 0 /* clk */
+-		 &gpio 65 0 /* dat */
+-		 &gpio 64 0 /* sel */
+-		>;
+-	#address-cells = <1>;
+-	#size-cells = <0>;
+-
+-	retu: retu@1 {
+-		compatible = "nokia,retu";
+-		reg = <0x1>;
+-	};
+-};
+diff --git a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
+new file mode 100644
+index 000000000000..b73acebe517d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
+@@ -0,0 +1,51 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/i2c/i2c-cbus-gpio.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Nokia CBUS GPIO controller
++
++maintainers:
++  - Aaro Koskinen <aaro.koskinen@iki.fi>
++  - Andi Shyti <andi.shyti@kernel.org>
++
++description:
++  Nokia CBUS is a serial bus used in Nokia Internet Tablets to communicate
++  with peripheral devices such as the Retu and Tahvo ASICs.
++
++  This binding describes the GPIO-based CBUS controller, which uses
++  three GPIO lines for clock (CLK), data (DAT), and select (SEL) signals.
++  The controller is exposed through the Linux I2C subsystem.
++
++allOf:
++  - $ref: /schemas/i2c/i2c-controller.yaml#
++
++properties:
++  compatible:
++    const: i2c-cbus-gpio
++
++  gpios:
++    minItems: 3
++    maxItems: 3
++    description: GPIOs for CLK, DAT and SEL signals, in that order.
++
++required:
++  - compatible
++  - gpios
++  - '#address-cells'
++  - '#size-cells'
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        compatible = "i2c-cbus-gpio";
++        gpios = <&gpio 66 0 /* clk */
++                 &gpio 65 0 /* dat */
++                 &gpio 64 0 /* sel */>;
++
++        #address-cells = <1>;
++        #size-cells = <0>;
++    };
+-- 
+2.56.0
 
-cheers
