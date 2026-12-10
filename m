@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944054;
-	b=mJMTZRWUM+gdVWT4XHW14UkrCJ7ydbpfa5ASEMhS3jDuJN6ljkARuAfB5KT1sWrSQIzp
-	 4WJj2kcvOzzMvsV4ea63uHxqLZgh4zm4MpwFkMM8Xs0QJ9Xr8dEbz46fwtQQ10U7WyWLb
-	 ZCsKnY4oGLolaVpsdCKPWX7bS7dqcNuD5xV7a5Yg0O216JmhwuvFN0GDZOfFOuIdp/+rU
-	 XXZWc5D6TNWQ8TtLawvkBFuA6Acw+/s0zRmVZPp7Gf9I0FakVVDGH+Act/V5AqxWVSxQv
-	 H0rDR5YQb9byXn0mlIJ/mB5blfSqVBueGn/VKdWrNv9hxubLD9sBqP9zIxKpZlJCl7A==
+	t=1796946040;
+	b=SSl/CmFVY1br3xvwH1r5XEXz9Cg7TR9Cb/Ohv0cIke8WCHFC0H6Ault2RBOoUdz/mtT0
+	 cSstdQdcT7HDAkPcBmvOQggCwwpr3LUr43XK0WBBm+16UZjKiOtwEhM48O1U8iWkXhW2y
+	 17FoAuu0k51g67hSy3D6uY1A0WtWP9A6s0npf1rSum5/S3pkM51j0eVh7kWNqa/IQWi9G
+	 lsIqGxxUeOviEkL76ltHgOVqG52FqDAwYa0FCsF4DioB8TItbSAYufo64ssCm8K6w3Nb2
+	 shrIzM2bDP8N72fhLy1lIrZGPmnfyuCVhCxAeZlV3MN0DJ/V48/CjYZjGCh4M33mvQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944054;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JU6VsCQGhIHdGs5cjOwQINk9qdIAq6/sCxmF6mHbGhM=;
-	b=eSAJU+gCy2dtwt1CwnFlxg9qt3oGZpCzrJdSGfOv7+BwTFJQSp9VV8YhsrAb80GKiL6O
-	 w1izG+gBcDViYaURws07xBFSmeoB5sNxmUPHfvW3/+MLT8dWkWSpG+u5HH4c/Pkw/l/yW
-	 mmY/khmfl0CP4twdQ9aaNVTray160/21Wz52me0knbYwUZ1mwpkYyES2D4U94AQNYJHig
-	 ReCx74Obq7EvJSMFZO9PMd3lesvrbFw9WAZMl4cEtj7YxIZTzRL7sKplpuxzWYDZUQmzd
-	 JY7PipQUX3ZFD7Mdp691f6OGHV6W2lo5d5Wy/FvSXmmYUzCt0qwb3Wqy1GQBoBKE5Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946040;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=djL3Ju65a3YHLlFxBFVO1KQFX3f56jXpLNssgPDNFnI=;
+	b=kKC6OZ0PDRiM3qRGp2+DV4NpGrwXPDujDkBBAvgs19uWOoesyhO/E6T+3hSCYZbk7iKv
+	 gUUZK3C0g0CRCWiR+5ENOVBNRk3Rm+Lf1L5/qxa+0ssYFP/sqB0B/E1sDeCJORcWgYpVo
+	 hMXekA8GpYS9wuuSC6bGvbP5Xo+RF7+cyFu8Hptx837yKUrTNwYzBa1xSoxjC1U9pMXdQ
+	 yoVLC/uvT6C+F1jAfkyqeijq5uD/oApBHKRWCHQ/A8A4zbG//mpdzEzBzWmtQqpR5eSGd
+	 upmNuYkrmSpXnS9rt9o3E3QpfzNB7ncoduaibegoXFuknY8WJ4f7fsJaTj3axhp6zzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Zz2kBYv6;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YjV79q+3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4416C606A31A
-	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 23:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4416C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A47606A31A;
+	Thu, 10 Dec 2026 23:40:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Zz2kBYv6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=JU6V
-	sCQGhIHdGs5cjOwQINk9qdIAq6/sCxmF6mHbGhM=; b=Zz2kBYv6DPmIea8noUaV
-	Lz9EWC8I6nB6BiAoVBhYsDZ4yfFcNnm1HuxcifzFXSQFFaOaDlDVns30+D/VaLwX
-	edtFmn4rVFMhQMr8wQ+ifSw1lsoaUaePb9s5EIm6B7cZibvuBEZi8i2WjQIuOr6n
-	ZDT/9AS1fxGutJ2Mw+FK8UPscpYSiLtiEzZn2dAXyTsCKC2nTriOhENM92kW2/QP
-	7oYUu54lfHMG0zrDQQU/c7GvFRZPO45TX0/Lo4dTXlGbvJDPg29K1UxJl7BcgWGY
-	Qvg5QcL+0q5xB6DnWZvFyReWKhift9i4XWQA+ctBtdoJiKI/E4/Km7J+nTME9eg4
-	uw==
-Received: (qmail 947868 invoked from network); 11 Dec 2026 00:07:25 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 00:07:25 +0100
-X-UD-Smtp-Session: l3s3148p1@oGqEo09iWIUujnuq
-Date: Fri, 11 Dec 2026 00:07:25 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Luc Bertho <luc.bertho.kernel@gmail.com>
-Cc: jdelvare@suse.com, andi.shyti@kernel.org, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: i801: Add Dell Latitude E5510 to accelerometer
- allowlist
-Message-ID: <axswrTeuVHPLjFzF@shikoro>
-References: <20261107222911.36830-1-luc.bertho.kernel@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YjV79q+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82101F0092B;
+	Thu, 10 Dec 2026 23:40:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796946040;
+	bh=djL3Ju65a3YHLlFxBFVO1KQFX3f56jXpLNssgPDNFnI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YjV79q+3yMiNuANXaim8xEj+Fapslb0eNtm9Rl0TxBOkHjK45/50CLigSOS5AT1Wq
+	 5XLCUTV1+CgxCzfQjqJJcKSa2jL8CekG8v7DENU9Ite/qxPu+REXjkNarZXXDpnJeL
+	 tRCjGXzIqlXtWhc8apWGQxiDYydD+yfowDyuRQ3Rur5V2QfGDZf0MdpmQLE16tBV9g
+	 XJY92UaEPcEo8ESbL8+JxxHBHKV4EFgTdNGA2jycmYIb1kOITXT9orxncvtr8Ni8F+
+	 zskPpOc8Lka6I10Ruu2XJ/LIoehzGNzho6bmHJbhm9zacV94DHNMX0tK2Hp08g/rLE
+	 uKvHBahc1CFzw==
+Date: Fri, 11 Dec 2026 00:40:37 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Peter Rosin <peda@lysator.liu.se>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Hans Verkuil <hverkuil@kernel.org>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>, 
+	Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon <daniel.machon@microchip.com>, 
+	Steen Hegelund <steen.hegelund@microchip.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v10 1/6] media: rtl2832: Use I2C client device as mux
+ device
+Message-ID: <axs4UpaVyiBv7Eeg@zenone.zhora.eu>
+References: <20261118133927.366482-1-herve.codina@bootlin.com>
+ <20261118133927.366482-2-herve.codina@bootlin.com>
+ <20261210124304.645af953@bootlin.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -66,16 +67,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261107222911.36830-1-luc.bertho.kernel@gmail.com>
+In-Reply-To: <20261210124304.645af953@bootlin.com>
 
-On Sat, Nov 07, 2026 at 11:29:11PM +0100, Luc Bertho wrote:
-> Add the Dell Latitude E5510 to the i2c-i801 driver's allowlist for the
-> LIS3LV02D accelerometer. This model features the same accelerometer setup
-> as neighboring Latitude models, enabling proper sensor initialization and
-> functionality on kernels ranging from 5.15, 6.1 up to 6.12+.
+Hi Herve,
 
-Useful, but with 6.13 this code has moved to
-drivers/platform/x86/dell/dell-lis3lv02d.c. E5510 is still missing, so
-adding it there is still a valuable contribution. Do you want to send an
-updated patch?
+> +To: Hans Verkuil <hverkuil@kernel.org>.
+> 
+> I didn't receive any feedback on this patch and is blocking the whole series.
+> Andy is ready to apply the series.
+> 
+> Mauro, can you have a look in order to unlock the situation?
+> 
+> Even if he is not mentioned as a maintainer of rtl2832 driver (orphan driver),
+> Hans already applied some commits touching to this driver. I've just added in
+> To of this mail. Hans, can you help ?
+> 
+> Andy, what's the plan if no feedback are received?
 
+I'd take it through i2c.
+
+Andi
