@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906966;
-	b=yd2SLXwB5hwIEYybY17oB03FZmfs6rwI6cXedvmoIvCQBbTM+21O0C3s4yVWJzot9BbF
-	 Dv5M/uTsATYdbfh0Ibw2z1vacDPwXreVseSgQKuMwonZUcLw4Fjg9K75kiZgog2nMFk7g
-	 2HAUHLtm0zhQaxu9aOLLaKb71B0V1kPFmQ/b8ueZjP1+iuWFxU4RdOVD7Q0pQDLX0m8V+
-	 oSP38bT2ffrdFYlf3IasaZwjQkPm3Qy5XeKsfDaKpKcCexM/sNZdcowO7XYWNzhMCFUDR
-	 ibbxcoXYu2y6Q3o71saaq2WiFeRmyYZZjpxBSOPrl5VAzH5+GHN0DrrG0nOgQzVZe0w==
+	t=1796907055;
+	b=UjI6WNDME1Ihspl3SJtB1PeGlmhtd70NPmszVae6VWWauSb9BQDcRqxy5ooS+JzP1T0x
+	 JGfFGIGb/Dq7tDl0EMJiMnt7uafwv75iCzFfcHW8HInLmSaj4hsf/L4TQKqWFmAXTMI1P
+	 t4hmcK5ZgSMeFpX0rrwgWD00T5k4HOSXlub63yaStIG2dWiSDynOYva1Y7h4pJryD9GJa
+	 +5yYYxlBvPMXBrVN7liomsjUO+HUJY7iVE3iqldpbKSa6OkJK3SEJBUybNihY9o0dXVay
+	 YARYNYyD23dRzfsHXwTUX1k6SW/O/XTbghgL8A66bQ2MwJN290YO9q1xTswZP8hQb/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907055;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=m26F/1FyITu+Tgfu/3F9ZKmez5Kpl3+HPvjVo9Oai6s=;
-	b=dM+Qm204fMf+PBccvnXJDsevZg3ztWAMDQO0gKaF25cmC4kzM/RzDNERmbJg7ChtILTx
-	 ilyg9u+weYTJgwRkwp1NSPYMpWHcQVdTvmI71L5h8t5+huyPbeauFcBNdgjzhKwZh/IEQ
-	 f2P3EidgmyRozrNmFFBR/0ak7booexzvrM6HVcdz8pJDqGzkORmUcHtzJ0NT4JCw1hVm3
-	 u1oVOo5RkLMT3mVcqFCEG5vcFa8kzTmMJkdtuXe/Aoh1XqlDtVJklZyKy2rNAbI2SNqJW
-	 xXIcc1CvprtN3FeJXjNFZiEWK4s+Y5gDKi9vgiYvbvPk3U9NzoyH4lZuP2HC0kqMsww==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j1MegGXO7kWtmZQvs8O9WuVrErrRmtPFTbWFqDATVQI=;
+	b=nxmRJtyUACTvPxQT374ZdQpqZrZzTa86TtBKWIqO2egFdBA19nZcQ7pQVM8vpQH87gAR
+	 eMwplX1PM4SmaM7tdQoTlYCP0zMYGCf1yoJP1cPhplYq5BPrbCf0XGFy1dZ+gGF6rlZlE
+	 jNKhPy0uUYSO+cptTekkyxM1iWxRRDcBIAor3xg1Gli6Z1GvfUcR3jCuICjA6/ylEfnVt
+	 GutYJjKtWNQnkpujatYovlXaAl/XmAum8rBuhlqED3lpKXaIl9DEvewmL8c4C3w9u5jpS
+	 sVnaxj91xHAVd7POnvxYvwKsvWT3ZLc1wsrmAdfiDuT/BbwCHeurGkPxO7hqQdOAb/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhNUvNHz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVrYh62T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A40606A31A;
-	Thu, 10 Dec 2026 12:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3125606A32E;
+	Thu, 10 Dec 2026 12:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhNUvNHz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90B11F0092B;
-	Thu, 10 Dec 2026 12:49:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVrYh62T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744091F00936;
+	Thu, 10 Dec 2026 12:50:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906966;
-	bh=m26F/1FyITu+Tgfu/3F9ZKmez5Kpl3+HPvjVo9Oai6s=;
+	s=k20260515; t=1796907055;
+	bh=j1MegGXO7kWtmZQvs8O9WuVrErrRmtPFTbWFqDATVQI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UhNUvNHzoKYf0BR02IOoEGBJdSaTjwPEgKw/WTEGwEkH80XYFBR84JoQSBougJf2u
-	 yUNnNnSSzX2V0Xa4lDsFDJ/XgjpOndYN538vaop59D3jXSJG182hecQwXvvw9WClK9
-	 u/0hW2b7Ot3p1YthY4XiaUTkLl+dLM2ay3f+EWE2bsdk6D+TYSuucaKVR3CDKXKXVN
-	 lwxzSha7IQyofGpfNWfELlBOTVAk6Oyh7C/x0cY/lwpSFaHBgWh/iLSVYExlQpUWvg
-	 Qcgr5DPdtrYFUnoMYAasxWKl4yQkwJ6TepUd956ZR3MjM3D8hXx2q/wtHOHZLhxchE
-	 eM96SnNmQFmfA==
-Date: Thu, 10 Dec 2026 13:49:22 +0100
+	b=FVrYh62T/EWT05icFGmmwLccps9wI77qOtyKxOrDqKGLRNCbTqC+jyFKlbuDPoL7M
+	 g82XtacQSF6kSjd0oSF5NNjhuVWvPmI767y1FBxdj4SjFLgfzrCqfLE/7PBJ/YViUj
+	 ckD+7BqwVyQHDEu1BH9FsJUvZdm4A+LsIypzIkvuntRi3mScQyAiAqn1/vGDJPrbiA
+	 9qENXdPB08U7TVnwtajBWHUFkL+2P4M2KdA7HXg7DQ1RnLtNN1Qf+3OlAtfNGH+vaW
+	 pAcZtd5DpXNCCh3Jj9Lg7QMr/5/wkwkGBWb1OHQGp27ZfDVYHESpul7xHKaHnBpPHz
+	 8nhwRTREyWjgQ==
+Date: Thu, 10 Dec 2026 13:50:51 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
 To: Paul Cercueil <paul.cercueil@bootlin.com>
 Cc: Robert Richter <rric@kernel.org>, linux-i2c@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
 	Sunil Kovvuri Goutham <sgoutham@marvell.com>, Umesh Kumar <ukumar@marvell.com>, 
 	Shashank Gupta <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>
-Subject: Re: [PATCH v2 4/4] i2c: thunderx: Use polling with delay in HS mode
-Message-ID: <axqeA4b32X10bV-K@zenone.zhora.eu>
+Subject: Re: [PATCH v2 0/4] i2c: octeon/thunderx: Fix DMA mask + improvements
+Message-ID: <axqf6j1MZSsKKt7b@zenone.zhora.eu>
 References: <20261113134128.58826-1-paul.cercueil@bootlin.com>
- <20261113134128.58826-5-paul.cercueil@bootlin.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -60,34 +58,21 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261113134128.58826-5-paul.cercueil@bootlin.com>
+In-Reply-To: <20261113134128.58826-1-paul.cercueil@bootlin.com>
 
 Hi Paul,
 
-...
+> Tanmay Jagdale (4):
+>   i2c: octeon: Fix infinite loop in clock divisor calculation
 
-> @@ -65,6 +66,9 @@ static int octeon_i2c_wait(struct octeon_i2c *i2c)
->  		return octeon_i2c_test_iflg(i2c) ? 0 : -ETIMEDOUT;
->  	}
->  
-> +	if (!IS_LS_FREQ(i2c->twsi_freq))
-> +		return poll_timeout_us_atomic(, octeon_i2c_test_iflg(i2c), 1, 1000, false);
+I applied this first patch in i2c-fixes while waiting for your
+reply on the rest of the patches.
 
-So now we wait up to a millisecond before giving up. That means
-an operation that used to succeed could now time out.
-
-How about using poll_timeout_us_atomic() and, if the poll times
-out, falling back to the old way of waiting for whatever’s left
-of adap.timeout?
-
+Thanks,
 Andi
 
->  	i2c->int_enable(i2c);
->  	time_left = wait_event_timeout(i2c->queue, octeon_i2c_test_iflg(i2c),
->  				       i2c->adap.timeout);
-> -- 
-> 2.47.3
-> 
+>   i2c: octeon: Add error state recovery
+>   i2c: thunderx: Set DMA mask
+>   i2c: thunderx: Use polling with delay in HS mode
