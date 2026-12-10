@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901513;
-	b=bAHZZO2xsbzjvT8xyErSAEjvp61RiO6RFW7ARa4NpDehmWOy0FONLqwqvv0Sc6g/Fdr6
-	 Mnsy9yE9fYPep48OiePfVF7D+pHEWq+nbyLTVQArhRQJMvx2ExYQoqk4Hv0H5njjhxlco
-	 V1I90kZKVMx9UNFqwzavQDrugbUJJSNnQNiMeFYuSfxx3w+9nZOqG6icfuJicW5uHDQ4g
-	 HU6y1h5zweglWefKshkS9QOzL1zC2TWNcLAQvHAJjV7T6zNSe++7fW40/KW6fiRcTIK7S
-	 kMXHDPsCYtihRSLNMGacxsrd/B1mfzp/wir64ZkROLJhSqD6vlx/VnG+T/ebn+hilgQ==
+	t=1796902995;
+	b=zzqoeK1yJXj9prS0vNBRHw6EViMPGShaJJJQdKR1HPDXn/UMDTEfhaq7VF9uJ/KjT5X3
+	 EjdnyOGxGWfO8KILtjbqdMhX+l4U2AEMhioU+SOyjS0J4XhdPJ0SMu9rc99eDMe+gDToO
+	 Z1e0wYZr4h64nJ5ZkE3N578J/wky+18zEoyUhkyiwPpEGP/44FkjELvVr+VzIoGiGd4DD
+	 D4OywCACk5mqHkzIuO/6te851xRkhJlKVTwjH30QBx83g9+ROzmW4GAZfWTG6Vq3rBTsR
+	 krjvPTVjYKVCXxWeT19G6NQ297An54kQQilgP08PrMiYOdeLCU7x240JrDyWd8Yb76Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901513;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=IFnC78lkg4gXKHSUgIFjcUZh7jHxuUIYbxinV4gzrUY=;
-	b=SlxMs52cK/ZrZ0rqDhKD3ZfPSr+nBh8WsCbdxL9jH7zkkkyFGJ0sCCoRJlfmaDZ5qbNX
-	 q6mLkez3Zp0J4NBijCiW6vG+jpxFI3qvISHy+VaCL9WBjxxYftlVJCPWcW+OElRGDlVfr
-	 uTbDdS9QHQz1GuXf4AAyY5J3nwRT0yKvusk2bld+R3DBBM3PQEDJA7V/OvlnwuqzYAK1U
-	 TYL29rZ3iqbZ+d59iHFui29jIr9pUq21q0MANldvNEohpZs2Zffs2YwmSahKzYY8MNsA2
-	 jiwP1hNdlcBVESLIEOVZfuXDWosxrVPh/yotT4njzEeNnJLAOI4qHEYY57mWBMaoImQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902995;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=weyaPhGaDgh0hFBHlcKepYaWooP3tPrW8XeZtSze/Q8=;
+	b=M2kMh0rPE262RHB3r4OKbF+poNlu2bygC/wcQ2pLDZVkmKbWtaJO6JEAS5B1PmYzxpUs
+	 +kjjP40iKUXgrI6zmBa23LKxhm4iHOVfzIi7r8iGFNoHaTS+UzvJYoUf6rn7R2k/9mIN3
+	 AHMLc61DTvrfkahyDBJJZDzIBanqf5QyXbhsIk5U91Sdd3p1zPBo3QdUzlyAd+fwZc/9J
+	 rwFOVWL/p5Z7KyZQGmsLuUuWjrylb1FoS79fkx1C9q5qHSeSfdUakz7kTdgMolXzYYPIK
+	 0WA8rqqw+Z7ey9QPpuJfbxkgGu0hPUBJY8nJlcH80WEhQTIx14Ui0fa4HwVBthk8ubQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT51yIf8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FjnRdN5R;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59050606A336;
-	Thu, 10 Dec 2026 11:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDA9606A31D;
+	Thu, 10 Dec 2026 11:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDA9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT51yIf8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04E91F00936;
-	Thu, 10 Dec 2026 11:18:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796901513;
-	bh=IFnC78lkg4gXKHSUgIFjcUZh7jHxuUIYbxinV4gzrUY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OT51yIf8852eTiY9M2CTOW1wUPDAR12LGJy8zJBKGhrW7OVY0T/Xtgr3IWjIfbqiD
-	 +G4+uSAHFu03cqGRkFj0CLgjx7D0Wbwu5+UuaqliPyFMLTZ8IfsWd7Tex8li4Zmqcf
-	 tH5PIHvOKAHGrebz5b5yaMVFuE7Wvq/O8Q8G95Y7e9quZ+jupY3r+VG5gTduZiwetF
-	 +1JxKdV1n07QcPrM5ELGdhpnCiWNsVZaT4y+ukFrYcv5tBS4ntcdi6HFlVZA6R1X20
-	 5fFStt1gH4VGxURdkFUtsqmMY5b0hYBwKvGKghNYIVyuacPdEW7073BeMlwE0evthp
-	 Dap8tcheqvOIA==
-Date: Thu, 10 Dec 2026 12:18:29 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: Robert Richter <rric@kernel.org>, linux-i2c@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	Sunil Kovvuri Goutham <sgoutham@marvell.com>, Umesh Kumar <ukumar@marvell.com>, 
-	Shashank Gupta <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] i2c: octeon: Fix infinite loop in clock divisor
- calculation
-Message-ID: <axqKUZAGfjOoCjZX@zenone.zhora.eu>
-References: <20261113134128.58826-1-paul.cercueil@bootlin.com>
- <20261113134128.58826-2-paul.cercueil@bootlin.com>
- <5879612808355316fb7ac7a0a7749f6ea96484cd.camel@bootlin.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FjnRdN5R
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 339CF1A1A10;
+	Thu, 10 Dec 2026 11:43:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F1EFD604ED;
+	Thu, 10 Dec 2026 11:43:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 70D2F11ED000E;
+	Thu, 10 Dec 2026 12:43:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796902991; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=weyaPhGaDgh0hFBHlcKepYaWooP3tPrW8XeZtSze/Q8=;
+	b=FjnRdN5RZ2vHJpPKpxa/O8qfawOrfaweAHgtEatjodlIkg8ZLO61ikOn9SquT/WXxmUEi5
+	gzz1Yo2vEac+U9+ciW3w7NgdOrpECH/oOdvcfp6zBrolS7ozYRFGr/g/Ka87l9sHt+AUpa
+	ud2SKb9RwaDLqggPSdBcltgOvKNJoqrFRcgR6TlOK6CMPzww5iWlT9wPzz0RxU4xoWvL4L
+	sKeBQzPNLxb8TyEMtf77hGMxxdLhapwCrLahjx8U8o9aGMdRElUqDVzfSLBJ+dehEFUMjQ
+	THU/ZNkeTAGRx1h9hrJcYJxU+juzx837H5JY1so/CQzYRzsRI0DbK+VWxhCVnQ==
+Date: Thu, 10 Dec 2026 12:43:04 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
+ Kannan <saravanak@kernel.org>, Wolfram Sang
+ <wsa+renesas@sang-engineering.com>, Tomi Valkeinen
+ <tomi.valkeinen@ideasonboard.com>, Luca Ceresoli
+ <luca.ceresoli@bootlin.com>, Andi Shyti <andi.shyti@kernel.org>, Peter
+ Rosin <peda@lysator.liu.se>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>,
+ Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon
+ <daniel.machon@microchip.com>, Steen Hegelund
+ <steen.hegelund@microchip.com>, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v10 1/6] media: rtl2832: Use I2C client device as mux
+ device
+Message-ID: <20261210124304.645af953@bootlin.com>
+In-Reply-To: <20261118133927.366482-2-herve.codina@bootlin.com>
+References: <20261118133927.366482-1-herve.codina@bootlin.com>
+	<20261118133927.366482-2-herve.codina@bootlin.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -62,33 +83,66 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-15
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <5879612808355316fb7ac7a0a7749f6ea96484cd.camel@bootlin.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Paul,
+Hi Mauro, Hans, Andy
 
-On Mon, Nov 23, 2026 at 01:58:14PM +0100, Paul Cercueil wrote:
-> Hi Robert, Andi,
++To: Hans Verkuil <hverkuil@kernel.org>.
+
+I didn't receive any feedback on this patch and is blocking the whole series.
+Andy is ready to apply the series.
+
+Mauro, can you have a look in order to unlock the situation?
+
+Even if he is not mentioned as a maintainer of rtl2832 driver (orphan driver),
+Hans already applied some commits touching to this driver. I've just added in
+To of this mail. Hans, can you help ?
+
+Andy, what's the plan if no feedback are received?
+
+Best regards,
+Herv√©
+
+On Wed, 18 Nov 2026 14:39:10 +0100
+Herve Codina <herve.codina@bootlin.com> wrote:
+
+> rtl2832_probe() currently passes &i2c->dev, the driverless parent adapter
+> device, to i2c_mux_alloc().
 > 
-> Le vendredi 13 novembre 2026 ‡ 14:41 +0100, Paul Cercueil a Ècrit†:
-> > From: Tanmay Jagdale <tanmay@marvell.com>
-> > 
-> > When mdiv_min is unsigned, the signed mdiv_idx variable is cast to
-> > unsigned as well in the inner loop condition comparison, leading to an
-> > infinite loop.
-> > 
-> > Fixes: 03240f826b02 ("i2c: thunderx: Support for High speed mode")
+> This leads to the mux device set to this adapter device instead of the
+> physical device handling the mux, the rtl2832 device.
 > 
-> I get only one complaint from Sashiko on this patchset, which is that the Fixes:
-> tag should actually point to 114c69f4be3f ("i2c: thunderx: Clock
-> divisor logic changes").
+> This is an issue when consumer/supplier devlink are involved. Indeed,
+> the physical device with a driver attached need to be pointed to by
+> devlink.
 > 
-> Do you want a v3 with that addressed?
+> Use the rtl2832 device &client->dev instead, as done by the other DVB
+> demodulator drivers.
+> 
+> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
+> ---
+>  drivers/media/dvb-frontends/rtl2832.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/dvb-frontends/rtl2832.c b/drivers/media/dvb-frontends/rtl2832.c
+> index b31cdb44b383..57707d84701b 100644
+> --- a/drivers/media/dvb-frontends/rtl2832.c
+> +++ b/drivers/media/dvb-frontends/rtl2832.c
+> @@ -1075,7 +1075,7 @@ static int rtl2832_probe(struct i2c_client *client)
+>  		goto err_regmap_exit;
+>  
+>  	/* create muxed i2c adapter for demod tuner bus */
+> -	dev->muxc = i2c_mux_alloc(i2c, &i2c->dev, 1, 0, I2C_MUX_LOCKED,
+> +	dev->muxc = i2c_mux_alloc(i2c, &client->dev, 1, 0, I2C_MUX_LOCKED,
+>  				  rtl2832_select, rtl2832_deselect);
+>  	if (!dev->muxc) {
+>  		ret = -ENOMEM;
 
-No, no worries! Normally I check the Fixes tag myself before
-applying and I fix it before merging.
 
-Thanks,
-Andi
+
+-- 
+Herv√© Codina, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
