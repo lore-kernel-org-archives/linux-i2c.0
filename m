@@ -1,158 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796929822;
-	b=Ra7xKlyXHo1GKe9t3KpeGAsoo/Oh5+jXLFYUUIeIDgL4P6qr5yXC5FCZoFLTh3DuiC/U
-	 78St2NBkqI3sIZ0aBlEJ0/s2s99xgKCzUrN7g00sLiWxd64to8KFwWEZiRfFPzgmoQM/x
-	 miy1jT8hvR/pFEXHstvQRjQ7VSPWqfNGf1/11pu2W8rzkKcJ6skWes5feB5uVAKj7r/9a
-	 NUpSPz35PX/HinvvHhgxRg326l3f5QvSF8qjv3owasIgTHNCYFIg/MMSm28nnsUshGq92
-	 daBq/ZGcoLQKqYW/rlH2PNHX2EaqQtxRdUeZYIkzqVUBDm1KJ61Pnt0I1rccHRDfQdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929822;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NRo4wWG/NbP6RZuXmVN0tInoH5isduB9HzDxZldHR5E=;
-	b=mgAYrpFcuEJ2e34ux1w9bJOtVWhqS2SPEY0DY8pR/t8YiNf7H+nRd1Jq74C9CYAt7cpB
-	 f+UdZNWR85x7kiHsWmWUyp0INBulTMx8HdkirQo27VtD6n6PF+ZG40DCooqDl8fy3Dt9H
-	 OkNd9zVG3I3Y6PVBV0505QA0MrnWdpgFLtpgO+4ibY41UkJvRw7aXDCGVC3Sd+WS5Ptie
-	 jKFWt3aXmqQJEQYrmtXOIFDkb5qlYfaHwBy+koUWcU9FYDlz6T2inDd1sfN1hZhQO85Kd
-	 8crGv/1Ktc774nInOBJv5ZJMHvdoi3kK3Gu/9kk/VKOt3+OKEn+A6n0YBGCi5vgFLrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=Kigk1Mt4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.28
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010028.outbound.protection.outlook.com [52.101.69.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796933842;
+	b=IlG5b/zaJwNblnGCcLqphPar6sVTflhYp5xxzh69QJFLjucTuZoZ4HY9aFPwxLd8VAzS
+	 E2VR8F1/RgCDTKO2kG9qQSIOvrG6vME/qwoCB5miHnoV/7u86PzFmFWdYKEBtoCpNbGNt
+	 pXX3JTV5VxN2lk6ZTcsXdrkM7czkcJEsexOrRtBCXWsoufxoCQOERMcRfm3gRRkXArQD+
+	 ldWFAxEe6dYW0JolW9tuuMyrm/J4nZtHg+YBoHDPDkrlF5qNF9uglOTAKIDYY6+Q+uSFQ
+	 LwAzNqmqby4A6A/kABln+kZwyOzNzzMsOXIOuz9t2yBTj3MaTMHRFIWVi0hO189Zj+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933842;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/lyj4/BZU47ACip2Qo2WhvkjLhX/1LCtLhQmeH3AsmA=;
+	b=mWMtchPxyJK3i7IOzmqdX6fh80ROWA5uRgVy/3ziirbN1rPWXxJm02Xta9j5hG7PJKHA
+	 Yg1V4cgnCezzMmeqfoQHAxDSHXetmW7XXnARpuahN2l8aeCj6tI5JZa4hsTIiHnR5SRCS
+	 QRUshyjBB0spAQTWz2MZpgKsbA/oaqezelkeffDj4NqYoidDO5o58SMeHXq75iedyqeY/
+	 90QfFx3LDLWgIXgNgriVobhI2BdxBgxkZzzKy3pbwmHOu1ER1rb+ELfhc1Dyfnf9J99+w
+	 FMMpYQa29ZYrnuz2z+my/YNgfXq1WKaBxhq3L6Rox8waabaWuxHpMo7f08uz2rEKzSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0kj5Sdd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88138606A31A;
-	Thu, 10 Dec 2026 19:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88138606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F57606A681;
+	Thu, 10 Dec 2026 20:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=Kigk1Mt4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oD8zOieyVDdT41yvi91Q5MvwiD2HWZGduAYJeqkKdLe48LXVp+xeTFgyBXqYk4Nam1TRyqf6xIOv/k2ecwn3mshpmbwR96068O5H5PctTzxW67kvPDczOsUQ1L+tmYnRkEzUpN+jNbupfaRyzKD8oy8XQivUkZqxVMU2J6k3eHuA4teopcGBdoVpSBEqQqcfRiqzUR4mDKmhFbGINtHmgBad6ExLqReyAOz6R40ZBVXMI8b1bwCyGR2NU3FaGkSpXylPCr0enBz8ShKx5U97skPe3V0SoCszFM+jmP+U/hfsslxph6wtBXIR61E2DYa4LZ5GbjHTpL2zsTkglA5olw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NRo4wWG/NbP6RZuXmVN0tInoH5isduB9HzDxZldHR5E=;
- b=iyV+OFXEXK2i0Iev/BZrWh+b/WNiUkba3BWk1RjLDndxkKs64tdT4nZwBbJGkN2sZPl9jcZ//ZlNzqQdsqDcS6vsfP6tRgDRgAT3s7T4w9FUAc/tFgdW7IzKNheA2WNu7dbmpN/Pkuc7/guEZKtr5yX3KE1HwN0L4NMTWhJPPpp4I1GdCWxz8aPvLP3m3IiWB9tUarA6axjA/Syw+J2jt/qeuQbsL8ZSDsg9sp/sM6zW/ifIpt0rcAgMs+SJ5XPnKVJCdVrBbAdKFtgpjyc15puB7EPIMrE1TCSJHvX36Dtr9SGIu0mke/Cyw8i28ABNy8YHu8pvGMRzDSdq3wTvNg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NRo4wWG/NbP6RZuXmVN0tInoH5isduB9HzDxZldHR5E=;
- b=Kigk1Mt4YkTgbzqZa0Eq/c+6ESwDmGlS/EDu6pne6DzoykZtO2x2DXdkF52nIpaOGMCiwJcnThO4arBfN5o/TcivkE5/QixgOqjrHgCAb3TPznhHT3ojOTuLpil6rlP8vHhDgwtiL4l5z47GuFHHbiAx7Gf8gnJ6qSjWKr3MWz0Hu0eenk+NPi7+oGK8C2audt4FAeIn3lzfqmFwmV3j2L7ox2mNqD1lPIHznkN3WSNBxgxTBZ2nqCh8QyIzfaTd/Nl1VzlEYTkIwO5T8zcXoLYe834ghdnOIHxVD0dBx+sAZ16pxWr+TlKC+L+I0SvbBjU4FgiECN4GoBM4WQ4VXA==
-Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5b6::22)
- by GVXPR10MB8614.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 10 Dec
- 2026 19:10:18 +0000
-Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::9126:d21d:31c4:1b9f]) by AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::9126:d21d:31c4:1b9f%3]) with mapi id 15.21.0731.000; Thu, 10 Dec 2026
- 19:10:18 +0000
-From: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
-To: "andreas@kemnade.info" <andreas@kemnade.info>
-CC: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
-	"andi.shyti@kernel.org" <andi.shyti@kernel.org>, "linux-omap@vger.kernel.org"
-	<linux-omap@vger.kernel.org>
-Subject: Re: [PATCH 0/4] i2c: omap: Fix interrupt storms and overruns after
- bus disturbances
-Thread-Topic: [PATCH 0/4] i2c: omap: Fix interrupt storms and overruns after
- bus disturbances
-Thread-Index: AQHdgvy2cjPogkebhkW4oLr4t5yI4rdVJnyAgAAD1ICAAM9RAIAAHAgAgACYjIA=
-Date: Thu, 10 Dec 2026 19:10:18 +0000
-Message-ID: <53f7c94c40088eb2c1dff9fc8d83aa9bf72a407a.camel@siemens.com>
-References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
-		<axmwFl7xqDSX1x76@zenone.zhora.eu>	<20261209210157.5a830e99@kemnade.info>
-		<012bdfe979d7f120ade8894259b25cc6eb49baa2.camel@siemens.com>
-	 <20261210110418.0c55f5cf@kemnade.info>
-In-Reply-To: <20261210110418.0c55f5cf@kemnade.info>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-user-agent: Evolution 3.60.2 (3.60.2-3.1.fc44) 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-x-ms-traffictypediagnostic: AS8PR10MB6867:EE_|GVXPR10MB8614:EE_
-x-ms-publictraffictype: Email
-client-request-id: cf36fe30-b699-4518-a720-4a2f54da743c
-request-id: b4443203-8883-447a-3e7d-08df56f13ae1
-x-ms-office365-filtering-correlation-id: b4443203-8883-447a-3e7d-08df56f13ae1
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|56012099006|4143699003|261009223027099003|55112099003|22082099003|18002099003|10067099003|261026121527099003|261022105027099003|261028144727099003|261021135927099003|261026140227099003|38070700021;
-x-microsoft-antispam-message-info:
- yxDh6/VSTnG/a2YEHx8Apxndxk/+nwZ4TGrVjZnvRsogLLITAd36/zPiuRkNcivnXwNDh0rkIp8X5GQQ9DpMLt0OliNTtl5qd/1cbp6AnW+usOCn5lxJOnBmsajD0x54p3DRguquX5PwAQmHiP7W9p2N0cbHEAU0ewyBw7n8iyrtIEglamOT82+K0Ljpmb28zVdwDj01CNFyP3gg6Pu2zTwHtBDFBo9FjWQkFWIvMSLvsxrWEhda2KnOwRPwMLbeMd7pTJCpnlLV+2lvUes1AmG26HZOdW7Zk1UcWmcHfOu6qp0n0X30xedD6GWa/QRxZy0PoFhLkD5edkMJz7LdcSsK9ttIMJ7bJOZkKs4J5oQ94xPQ3QuqGsjN14Re+WSlPJDfqecJAYg8F28dT7fdBmDKPjpRocsALfbLR2DuKUiNSlNKUNdfxr4+j2so1sScY86SMc2qaffbXu/Zk2yTP+kY+tg3IHmifVGPvXGCnmMaCD0xYe3C80WzaFyJISpgzuc+h5RVja6yjChk3AmvRXaWK0eEL/KTrnlJNGDmPyIBb7+bIWu8yOKQlmlyjUM4AhlYMXlwXw0JUH0mmNZiLk7gKu/AOHxKR72RNjJy/mjQvHLktFY10CTNE6295ZuO32WGVnqL6lDoRxkbT+t5oIohUa0f0XlQuN+OuwYyYY0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(261009223027099003)(55112099003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021135927099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?azJUdkhERUNpbnF0WEVwM3JQRTRkU1VCbWozLzRDb2hJSlR2dGRSNWMzdld1?=
- =?utf-8?B?bGkvaERuWmZVd1lEaXFMdmliOXNSZ3Fhay9Xam84dDg1MjQ3VTFncmY0L2J5?=
- =?utf-8?B?d1ZERWJTRzRKbGozdU54djltZ092NE5EL0x0YVlqTmNOamxsRjJWZFloM0pt?=
- =?utf-8?B?M3pNTjkzNFNRUmJJSExwRlBLZkVIVzUwR21CTFdRRndRQ0RUTlNoUFE5d2RY?=
- =?utf-8?B?S2RPWGpZMkh1dzJEMHN2WjJCNzZmL0VGYndzS25uR0taK2xJa1JMRHdGR1ln?=
- =?utf-8?B?T0QvMlVvZHZ2VkNwL2Q2emlTZkZ5VHlrMWxZMHV3WVF0OHNvVzFwSWsya0dQ?=
- =?utf-8?B?b0RaT21vdGlFajBUOHpPME91dnZQTTFJSG8wdFMzWkZVNUpZZHloYkh2MThG?=
- =?utf-8?B?aHYyajViTkpNeDM4djJyZW9GNC9FSk9VRG8vZkYyMnJLcXVkcGxDa0FPNS9m?=
- =?utf-8?B?VmZ2eEM5YTF3MCtWdFJTK2RhSUpDb2MxK1dnTEJIZHMxVFBqcThxcmhIdWxz?=
- =?utf-8?B?V2lUQ2kxY1M1Wk00eHJUNUdpcHFRUklFS1Jvc29SSEhyVmFhSHdiRE1mWkVF?=
- =?utf-8?B?R0p5cXBiUVRnVnJFMjlHU1pNZGJCakFjbDdIcXBXaWpJUlpqaFVTWmEzeDBt?=
- =?utf-8?B?RmkvRWdNOW9aMXRIbVhGVVJ1NFdrLzVOeHlueEN1SkdYZE9DZTNNQUZSeDBQ?=
- =?utf-8?B?dVpUYnVUOENmd0NOUlU5YkpTL0lLazRUeW9jOFk3UTBkL0cvR0hnNm1HWmV6?=
- =?utf-8?B?K0pMU253S1lNVjFyZ1Q4ek9zblUrYjhIUnFEOG41ZUZKblVNNUQ3Qi9rQ2pI?=
- =?utf-8?B?dG5mdTVKWmlJYUlMZFFzY2RvUzVUYXlzQnNEb2xtcElKTVl5dlJaSFVxZmRR?=
- =?utf-8?B?bW53ZHl2VnE1dCs1anhRcjd0N1lsN1ZqZStKMHlxZmtidy9naGtrSllSWnE1?=
- =?utf-8?B?Qll3V2tlQnp3c1ZTNFJVR2ZFcFFOa2hCY041OFdqUmhvaXNPd3JHb3AvWGZi?=
- =?utf-8?B?S1drTFdPUDBqdDZSQ2RDN05oS2QyalFNM0l0eGloVkdYUjM1ZXRZNHUxMGFp?=
- =?utf-8?B?bWxGWk1pd21admI2QmpQcWI4N2psQlgvdGh0SGs1NW9sM0pCRzBqYUxvOUlR?=
- =?utf-8?B?aXJzTGNOZjVCYU9FWlZ0eS8zTGV5MlhlUG1DbHZOb3BWZ0dZWXY3MFNVOG1v?=
- =?utf-8?B?RmQvUm1VMVR0K2lsUEp0M1hQSExodW5JVE5vKzFadW9nSkl5SCtKaGQ1Y2tZ?=
- =?utf-8?B?djBDNGhWd0E0dlJKUTN5Z0ZPMmdPak1GdkhaVGMzRHNEbGFyd3JDT291T2t6?=
- =?utf-8?B?TkhoWnppZStZZ3RNTGM4Nm1qVzFMU1VZUWhFSmJQVURhYW1DOTJwdWgyZmJt?=
- =?utf-8?B?d0puSVFQL3pBZFpiNVJaV25IRTZtQ2M2YWlqajRNQ1pTVm5Od1dhYWlOdEJy?=
- =?utf-8?B?M3R0RjNBZWxqN0NuRnBRVTZwdmhiQjUralB0ZnpLTGprSlQyaGtjTmJMS0lw?=
- =?utf-8?B?WGw3Nm5SQ3dQTzJxdll3U2czSnQyNkEzekV2eVdPTmVIU3c4anFWZkE5M0hD?=
- =?utf-8?B?MW50N254ekpTVkJSMGwwaVdobHpreTZiUGRvam5LVE5HYU1sNUd5SzRVeHNr?=
- =?utf-8?B?L3hwV0lzRURkU2Y3WGVPRjdwUjdHREJwRk40MEVLeDA5RnVjMndWazQwYmlr?=
- =?utf-8?B?eDh6RnBrMTdicjlJY1ZHWHJ2WFpkeW5VVDRKTmt3UDFXRENGWWZlTHN5NzVv?=
- =?utf-8?B?ejExZFM0TmtpcklCa0NDR0QvQVhrUm55MURyd1YzQzJpakQ1UGFoN1NvVC84?=
- =?utf-8?B?VkJBWWJtTXgxTzluRXg3TXhFTFVrNzh4Sld4bmZBSWR4bklCNlhwWGpYTERr?=
- =?utf-8?B?cmlMRTNLV2tqT3N3WFZ0Ukh6eFNtaVpPT3hEYm9VWjJNc3hKaFppS21OOE5w?=
- =?utf-8?B?OUc5eFpRUU9sdWJNRjVwUHhyNU5RdUxhSDhHWXR0NWxqazhwZGl1ZmlwS2JF?=
- =?utf-8?B?WEtMWUQ4ZXNPOWtObjBmSW9HcnJJNWZPNE9zb0xBVTF6bXVyTzhVekRUU3Zp?=
- =?utf-8?B?TWpyWkVWZnJsTHUzRW42SlBiZEZLZm1odFlheW1QMTdjdVhpblE4b2VVMW1s?=
- =?utf-8?B?SUl1TDZVdnBQWVZNSWthQXgvU21KeGt3WnA5d0wwYURYVDRTbWxCYUFmTWhV?=
- =?utf-8?B?d3prcmNzdU4zeHdpaUNhK1dCZDV5YzY5L09LUmd1bHFVVHVsZ2pmbWpnSnBi?=
- =?utf-8?B?NW9Qd095VXRsT0p5dncrRU1xajNseWxhVUN0QTNwU1lqc0JBa2ZSUDJjMnFV?=
- =?utf-8?B?K1RiK21yanl2M1NJa2RpSWdFcnY1aTB4OVB1eERqbUhnTVpleGdkOXFxNC9W?=
- =?utf-8?Q?3qcl/bQBnqzqd1gA=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <FB651244F27CF440AD26F33517D2FE65@EURPRD10.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0kj5Sdd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC90F1F00A06;
+	Thu, 10 Dec 2026 20:17:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796933842;
+	bh=/lyj4/BZU47ACip2Qo2WhvkjLhX/1LCtLhQmeH3AsmA=;
+	h=From:To:Cc:Subject:Date;
+	b=D0kj5SddHSbkUh/sgPBpDd3asLwyHE6chNlljjljy+0QxUJPw5nPEF/rLaxjSuX4z
+	 rl39SxqXAJ217ZUtgRTK38RxhRethvvMiZOB9r6HTxzj6niTMoPIwfJvqSJYQYTJS/
+	 QpQk0hBRgbEmu+8e5EVFwhSYEPpncJMgt+M1IWwB9eSXKKWprZuBfGYBn/WVXpyHVy
+	 n76iWr95U2Hf7l+gx4wHo+suLpeDxjlZFdDMKG3d61uRuCQNF+UPMHTlaomvEFEp3+
+	 TQHkZaKnYltOW3ug6CFCQmfLU7/zv4WBl9V/xxlRpReznT3zuU1EF0JfZPFgrqS/GC
+	 AtBye6Ph2uU0g==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	bpf@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>,
+	=?UTF-8?q?Beno=C3=AEt=20Sevens?= <bsevens@google.com>,
+	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
+	"He, Bo" <bo.he@intel.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	"Zhang, Jun" <jun.zhang@intel.com>,
+	vojtech@ucw.cz,
+	Andreas Gal <gal@cs.uni-magdeburg.de>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bastien Nocera <hadess@hadess.net>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Charles Wang <charles.goodix@gmail.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Jason Gerecke <jason.gerecke@wacom.com>,
+	Jiangshan Yi <yijiangshan@kylinos.cn>,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	Lopez Casado <nlopezcasad@logitech.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Michael Haboustak <mike-@cinci.rr.com>,
+	Ping Cheng <ping.cheng@wacom.com>,
+	Rishi Gupta <gupt21@gmail.com>,
+	Roderick Colenbrander <roderick.colenbrander@sony.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Stefan Achatz <erazor_de@users.sourceforge.net>,
+	Vojtech Pavlik <vojtech@suse.cz>,
+	Wei Liu <wei.liu@kernel.org>,
+	Zhang Lixu <lixu.zhang@intel.com>
+Subject: [RESEND v2 00/10] HID: Fix race conditions, UAFs, and bounds bugs
+Date: Thu, 10 Dec 2026 20:16:11 +0000
+Message-ID: <20261210201714.3623433-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -162,38 +91,77 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: b4443203-8883-447a-3e7d-08df56f13ae1
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 19:10:18.4289
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3SgSuU8GCeggV58ULxqLkMoOUjDWRuEd/kaL5XTiLoZAnFSHV3w9dXgLENXtYr7WFVU3PARhYtNrfG8liTdnixVRNzByAKSvQ88KBA+d7jo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB8614
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-SGkgQW5kcmVhcyENCg0KT24gVGh1LCAyMDI2LTEyLTEwIGF0IDExOjA0ICswMTAwLCBBbmRyZWFz
-IEtlbW5hZGUgd3JvdGU6DQo+ID4gPiA+ID4gwqDCoCBpMmM6IG9tYXA6IEFib3J0IHRoZSB0cmFu
-c2ZlciBvbiBwZXJzaXN0ZW50IHdyb25nLWRpcmVjdGlvbiBzdGF0dXMNCj4gPiA+ID4gPiDCoMKg
-IGkyYzogb21hcDogTmV2ZXIgbW92ZSBtb3JlIGJ5dGVzIHRoYW4gdGhlIG1lc3NhZ2UgaGFzDQo+
-ID4gPiA+ID4gwqDCoCBpMmM6IG9tYXA6IEZhaWwgdGhlIG1lc3NhZ2Ugb24gdG9vIG11Y2ggd29y
-ayBpbiBvbmUgSVJRDQo+ID4gPiA+ID4gwqDCoCBpMmM6IG9tYXA6IFJlc2V0IHRoZSBjb250cm9s
-bGVyIGFmdGVyIGFyYml0cmF0aW9uIGxvc3PCoMKgwqAgDQo+ID4gPiA+IA0KPiA+ID4gPiB3b3Vs
-ZCBiZSBuaWNlIHRvIGhhdmUgc29tZW9uZSBmcm9tIFRJL09NQVAgcmV2aWV3aW5nIHRoZXNlDQo+
-ID4gPiA+IHBhdGNoZXMsIGJ1dCB0aGUgaTJjLW9tYXAgZHJpdmVyIGxvb2tzIGFsbW9zdCBhYmFu
-ZG9uZWQuDQo+ID4gPiA+IA0KPiA+ID4gPiBJJ2xsIGhvbGQgYSBsaXR0bGUgbW9yZSB0byBzZWUg
-aWYgd2UgZmluZCBzb21lIHJldmlld2Vycy4NCj4gPiA+ID4gwqDCoCANCj4gPiA+IA0KPiA+ID4g
-d2VsbCwgU2FzaGlrbyBmb3VuZCBpc3N1ZXMsIEkgd2FzIGp1c3QgYWJvdXQgdG8gYWRkIG1lIFIt
-QnksIGJ1dCB0aGVuIEkNCj4gPiA+IGZvdW5kIHRoZSBTYXNoaWtvIGVtYWlsLsKgIA0KPiA+IA0K
-PiA+IGRpZCBpdD8gVGhlbiBJIG11c3QgYmUgZW1iYXJnb2VkIGJ5IFNhc2hpa28gOy0pDQo+ID4g
-RGlkbid0IHJlY2VpdmUgYW55dGhpbmcgb24gdGhpcyBzZXJpZXMgZnJvbSBTYXNoaWtvIHVwIHRv
-IG5vdywNCj4gPiBvdGhlcndpc2UgSSdkIGFkZHJlc3MgdGhlIGlzc3Vlcy4NCj4gPiANCj4gVGhh
-dCBpcyBhbGwgc3RyYW5nZS4gSSBmb3VuZCBpdCBpbiB0aGUgd2ViIGludGVyZmFjZS4gSSBkbyBu
-b3QgdW50ZXJzdGFuZA0KPiB0aGUgcnVsZXMgd2hvIGdldHMgd2hpY2ggcmVwb3J0IHlldC4gQXQg
-bGVhc3QgSSBhbSBsaXN0ZWQgYXMgTWFpbnRhaW5lcg0KPiBmb3IgdGhhdCBmaWxlLg0KPiANCj4g
-aHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjAzMDgwMjQ1LjU3Mjk5Mi0xLWFs
-ZXhhbmRlci5zdmVyZGxpbiU0MHNpZW1lbnMuY29tDQoNClRoYW5rcyBmb3IgdGhlIGxpbmshDQpJ
-J2xsIGJlIGFkZHJlc3NpbmcgYWxsIDExIGZpbmRpbmdzOg0KDQpwdy1ib3Q6IGNyDQoNCi0tIA0K
-QWxleGFuZGVyIFN2ZXJkbGluDQpTaWVtZW5zIEFHDQp3d3cuc2llbWVucy5jb20NCg==
+These issues were reported by Sashiko.
+
+Resending v2 after two weeks on the list, rebased cleanly onto
+linux-next with all previously collected Reviewed-by and Tested-by tags
+preserved.
+
+Cc: "Barnabás Pőcze" <pobrn@protonmail.com>
+Cc: "Benoît Sevens" <bsevens@google.com>
+Cc: "Filipe Laíns" <lains@riseup.net>
+Cc: "He, Bo" <bo.he@intel.com>
+Cc: "K. Y. Srinivasan" <kys@microsoft.com>
+Cc: "Zhang, Jun" <jun.zhang@intel.com>
+Cc: <vojtech@ucw.cz>
+Cc: Andreas Gal <gal@cs.uni-magdeburg.de>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Bastien Nocera <hadess@hadess.net>
+Cc: Benjamin Tissoires <bentiss@kernel.org>
+Cc: bpf@vger.kernel.org
+Cc: Charles Wang <charles.goodix@gmail.com>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Jason Gerecke <jason.gerecke@wacom.com>
+Cc: Jiangshan Yi <yijiangshan@kylinos.cn>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-hyperv@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-iio@vger.kernel.org
+Cc: linux-input@vger.kernel.org
+Cc: Lopez Casado <nlopezcasad@logitech.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>
+Cc: Michael Haboustak <mike-@cinci.rr.com>
+Cc: Ping Cheng <ping.cheng@wacom.com>
+Cc: Rishi Gupta <gupt21@gmail.com>
+Cc: Roderick Colenbrander <roderick.colenbrander@sony.com>
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: Stefan Achatz <erazor_de@users.sourceforge.net>
+Cc: Vojtech Pavlik <vojtech@suse.cz>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Zhang Lixu <lixu.zhang@intel.com>
+
+Lee Jones (10):
+  HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
+  HID: mcp2221: Synchronise rxbuf access against raw_event callback
+  HID: logitech-hidpp: Synchronise send_receive_buf against raw events
+  HID: sensor-hub: Serialise synchronous read teardown under data->lock
+  HID: roccat: pyra: Resolve USB device from parent in actual_profile
+  HID: hyperv: Validate VMBus packet and payload bounds on receive
+  HID: hid-goodix-spi: Validate package sizes in goodix_hid_irq()
+  HID: wacom: Stop HID hardware before releasing resources on mode
+    change
+  HID: debug: Hold driver_input_lock while dumping raw report descriptor
+  HID: playstation: Cancel DualSense output worker on create failure
+
+ drivers/hid/hid-core.c           | 16 ++++++---
+ drivers/hid/hid-debug.c          | 12 ++++---
+ drivers/hid/hid-goodix-spi.c     | 34 +++++++++++++------
+ drivers/hid/hid-hyperv.c         | 12 +++++++
+ drivers/hid/hid-logitech-hidpp.c | 58 +++++++++++++++++++++-----------
+ drivers/hid/hid-mcp2221.c        | 47 ++++++++++++++------------
+ drivers/hid/hid-playstation.c    |  1 +
+ drivers/hid/hid-roccat-pyra.c    |  9 +++--
+ drivers/hid/hid-sensor-hub.c     | 29 ++++++++++++----
+ drivers/hid/wacom_sys.c          |  4 +--
+ 10 files changed, 150 insertions(+), 72 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
