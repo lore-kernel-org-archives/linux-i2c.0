@@ -1,87 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933842;
-	b=IlG5b/zaJwNblnGCcLqphPar6sVTflhYp5xxzh69QJFLjucTuZoZ4HY9aFPwxLd8VAzS
-	 E2VR8F1/RgCDTKO2kG9qQSIOvrG6vME/qwoCB5miHnoV/7u86PzFmFWdYKEBtoCpNbGNt
-	 pXX3JTV5VxN2lk6ZTcsXdrkM7czkcJEsexOrRtBCXWsoufxoCQOERMcRfm3gRRkXArQD+
-	 ldWFAxEe6dYW0JolW9tuuMyrm/J4nZtHg+YBoHDPDkrlF5qNF9uglOTAKIDYY6+Q+uSFQ
-	 LwAzNqmqby4A6A/kABln+kZwyOzNzzMsOXIOuz9t2yBTj3MaTMHRFIWVi0hO189Zj+Q==
+	t=1796933857;
+	b=5ILewKVOueBzXkGSzFUMFmrYptV9TZR/RRT6HO72IgXYFvD7kYqw+ynckppB6VACKR9D
+	 z/UWRq7jxlnkRJ5g+Vuo/FhqhYNnFsCCMNHHV+h88Q1T2qWOQP5s5cK5gF1A+1p4bjKn3
+	 0Phtu8oCYq5cLivTbgjd1j3F2OHIsypbvg1UkRgUGMKjmZqAevrm8C6xMOIz142/K8tTx
+	 2CAaWZjtyoIREOpgSO4YJjFwRnihbznF57WOzaSEB0mwaLQVXbYKoLnVoJu9pT0ZK3qAa
+	 rNGOln7ubDtzOVHSeGo9A7rpHE/bi7CY/Hyzo3BzbzpS6W3dwWZeZZlsisIQE6HuK/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933857;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/lyj4/BZU47ACip2Qo2WhvkjLhX/1LCtLhQmeH3AsmA=;
-	b=mWMtchPxyJK3i7IOzmqdX6fh80ROWA5uRgVy/3ziirbN1rPWXxJm02Xta9j5hG7PJKHA
-	 Yg1V4cgnCezzMmeqfoQHAxDSHXetmW7XXnARpuahN2l8aeCj6tI5JZa4hsTIiHnR5SRCS
-	 QRUshyjBB0spAQTWz2MZpgKsbA/oaqezelkeffDj4NqYoidDO5o58SMeHXq75iedyqeY/
-	 90QfFx3LDLWgIXgNgriVobhI2BdxBgxkZzzKy3pbwmHOu1ER1rb+ELfhc1Dyfnf9J99+w
-	 FMMpYQa29ZYrnuz2z+my/YNgfXq1WKaBxhq3L6Rox8waabaWuxHpMo7f08uz2rEKzSg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GA/Xsi5k+2u3kkAjC5nlGYutyihtjn1+UM8gYSzPRAs=;
+	b=3baPXVB+xvIDHodOmSBoPqAZ+J+0zFnTY1zX/WY5k1S0HByvlfbqbrgtygyUpDYw1OPV
+	 cTHkksS8NyGxmarTHkG+p+IkmCrJnlY2hzGOBuP/WmO2kCjo0JnACPmh+7Qh27e73umQI
+	 Dm430yVmgJqgZ/VSn+500LooZyiVVKen2GF3uYfGNQCkAZ88Y0DIrJmlA3WAV9z9RfUHK
+	 aTiwMUGap3tOjC+HM/rovZ9k2NqSyCZ0dBZL9ZA9TGkpJNIprcvW3KDv0V8ktDLiDw3v7
+	 7HzxgbirFkvRp1Ma+k1PtR7P41gMUxsiNAplAIx1Favr35zTXmadVvbE1fXGFOBxMWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0kj5Sdd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IXr/1/jZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F57606A681;
-	Thu, 10 Dec 2026 20:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07075606A31D;
+	Thu, 10 Dec 2026 20:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0kj5Sdd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC90F1F00A06;
-	Thu, 10 Dec 2026 20:17:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXr/1/jZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C5D71F0092B;
+	Thu, 10 Dec 2026 20:17:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933842;
-	bh=/lyj4/BZU47ACip2Qo2WhvkjLhX/1LCtLhQmeH3AsmA=;
-	h=From:To:Cc:Subject:Date;
-	b=D0kj5SddHSbkUh/sgPBpDd3asLwyHE6chNlljjljy+0QxUJPw5nPEF/rLaxjSuX4z
-	 rl39SxqXAJ217ZUtgRTK38RxhRethvvMiZOB9r6HTxzj6niTMoPIwfJvqSJYQYTJS/
-	 QpQk0hBRgbEmu+8e5EVFwhSYEPpncJMgt+M1IWwB9eSXKKWprZuBfGYBn/WVXpyHVy
-	 n76iWr95U2Hf7l+gx4wHo+suLpeDxjlZFdDMKG3d61uRuCQNF+UPMHTlaomvEFEp3+
-	 TQHkZaKnYltOW3ug6CFCQmfLU7/zv4WBl9V/xxlRpReznT3zuU1EF0JfZPFgrqS/GC
-	 AtBye6Ph2uU0g==
+	s=k20260515; t=1796933856;
+	bh=GA/Xsi5k+2u3kkAjC5nlGYutyihtjn1+UM8gYSzPRAs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IXr/1/jZ3Af72K8VJtRRQfPLo4XqLx3yads7INRL0RZV08RtQPGjcSQOBJtpp5wV2
+	 w7AzFQ5eUtlPFaMIbUf3JPD+gms040Q5JVRmQ21fc3FqNAiKVnvwIz7l+six2UeeTG
+	 jJaU39xHHlhJAW1Xx/zUgQbhlKGCrOv4bxUWxtUVLz0VUm2zEOcSo6AbvZJP2znT8/
+	 U+zL/L6Q4Uq4+NHb+2a1JDredGQ6sosPPLo1mDFZLMxL60J+F3hajwoGvEr15XGq7y
+	 dejxLNyN8D7AgDDuryznkOSILNDLaZ5nwUL4Hjq2RMqe72FfIRiThq/px4pyczhvgw
+	 GA7uoXrd0/wZQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	bpf@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>,
-	=?UTF-8?q?Beno=C3=AEt=20Sevens?= <bsevens@google.com>,
-	=?UTF-8?q?Filipe=20La=C3=ADns?= <lains@riseup.net>,
-	"He, Bo" <bo.he@intel.com>,
-	"K. Y. Srinivasan" <kys@microsoft.com>,
-	"Zhang, Jun" <jun.zhang@intel.com>,
-	vojtech@ucw.cz,
-	Andreas Gal <gal@cs.uni-magdeburg.de>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Bastien Nocera <hadess@hadess.net>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Charles Wang <charles.goodix@gmail.com>,
-	Dexuan Cui <decui@microsoft.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Jason Gerecke <jason.gerecke@wacom.com>,
-	Jiangshan Yi <yijiangshan@kylinos.cn>,
-	Jiri Kosina <jikos@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	Lopez Casado <nlopezcasad@logitech.com>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Michael Haboustak <mike-@cinci.rr.com>,
-	Ping Cheng <ping.cheng@wacom.com>,
 	Rishi Gupta <gupt21@gmail.com>,
-	Roderick Colenbrander <roderick.colenbrander@sony.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Stefan Achatz <erazor_de@users.sourceforge.net>,
-	Vojtech Pavlik <vojtech@suse.cz>,
-	Wei Liu <wei.liu@kernel.org>,
-	Zhang Lixu <lixu.zhang@intel.com>
-Subject: [RESEND v2 00/10] HID: Fix race conditions, UAFs, and bounds bugs
-Date: Thu, 10 Dec 2026 20:16:11 +0000
-Message-ID: <20261210201714.3623433-1-lee@kernel.org>
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Jiangshan Yi <yijiangshan@kylinos.cn>,
+	linux-i2c@vger.kernel.org,
+	linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [RESEND v2 02/10] HID: mcp2221: Synchronise rxbuf access against raw_event callback
+Date: Thu, 10 Dec 2026 20:16:13 +0000
+Message-ID: <20261210201714.3623433-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210201714.3623433-1-lee@kernel.org>
+References: <20261210201714.3623433-1-lee@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -91,77 +64,150 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+mcp2221_probe() enables incoming reports via hid_device_io_start(), so
+mcp2221_raw_event() runs concurrently in interrupt context without
+holding mcp->lock.  mcp_i2c_smbus_read() points mcp->rxbuf at caller
+buffers, including stack-allocated SMBus data in mcp_smbus_xfer(), and
+clears mcp->rxbuf at exit without synchronisation against
+mcp2221_raw_event().  If a transfer times out while mcp2221_raw_event()
+has already loaded mcp->rxbuf, memcpy() writes up to 60 bytes into the
+caller's destroyed stack frame or freed buffer.  In addition,
+mcp->rxbuf was published before initialising mcp->rxbuf_idx to zero.
 
-Resending v2 after two weeks on the list, rebased cleanly onto
-linux-next with all previously collected Reviewed-by and Tested-by tags
-preserved.
+Introduce a spinlock to serialise mcp->rxbuf, mcp->rxbuf_size, and
+mcp->rxbuf_idx setup and teardown in mcp_i2c_smbus_read() against
+MCP2221_I2C_GET_DATA handling in mcp2221_raw_event().
 
-Cc: "Barnabás Pőcze" <pobrn@protonmail.com>
-Cc: "Benoît Sevens" <bsevens@google.com>
-Cc: "Filipe Laíns" <lains@riseup.net>
-Cc: "He, Bo" <bo.he@intel.com>
-Cc: "K. Y. Srinivasan" <kys@microsoft.com>
-Cc: "Zhang, Jun" <jun.zhang@intel.com>
-Cc: <vojtech@ucw.cz>
-Cc: Andreas Gal <gal@cs.uni-magdeburg.de>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Bastien Nocera <hadess@hadess.net>
-Cc: Benjamin Tissoires <bentiss@kernel.org>
-Cc: bpf@vger.kernel.org
-Cc: Charles Wang <charles.goodix@gmail.com>
-Cc: Dexuan Cui <decui@microsoft.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Jason Gerecke <jason.gerecke@wacom.com>
-Cc: Jiangshan Yi <yijiangshan@kylinos.cn>
-Cc: Jiri Kosina <jikos@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-hyperv@vger.kernel.org
-Cc: linux-i2c@vger.kernel.org
-Cc: linux-iio@vger.kernel.org
-Cc: linux-input@vger.kernel.org
-Cc: Lopez Casado <nlopezcasad@logitech.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>
-Cc: Michael Haboustak <mike-@cinci.rr.com>
-Cc: Ping Cheng <ping.cheng@wacom.com>
-Cc: Rishi Gupta <gupt21@gmail.com>
-Cc: Roderick Colenbrander <roderick.colenbrander@sony.com>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: Stefan Achatz <erazor_de@users.sourceforge.net>
-Cc: Vojtech Pavlik <vojtech@suse.cz>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Zhang Lixu <lixu.zhang@intel.com>
+Fixes: 67a95c21463d ("HID: mcp2221: add usb to i2c-smbus host bridge")
+Fixes: db2333f88729 ("HID: mcp2221: clear rxbuf after I2C/SMBus transfer completes")
+Closes: https://sashiko.dev/#/bug/linux-4983b628-f605-439f-95bb-87560531ec95
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/hid/hid-mcp2221.c | 47 ++++++++++++++++++++++-----------------
+ 1 file changed, 26 insertions(+), 21 deletions(-)
 
-Lee Jones (10):
-  HID: core: Protect hid->inputs traversal in hid_check_keys_pressed()
-  HID: mcp2221: Synchronise rxbuf access against raw_event callback
-  HID: logitech-hidpp: Synchronise send_receive_buf against raw events
-  HID: sensor-hub: Serialise synchronous read teardown under data->lock
-  HID: roccat: pyra: Resolve USB device from parent in actual_profile
-  HID: hyperv: Validate VMBus packet and payload bounds on receive
-  HID: hid-goodix-spi: Validate package sizes in goodix_hid_irq()
-  HID: wacom: Stop HID hardware before releasing resources on mode
-    change
-  HID: debug: Hold driver_input_lock while dumping raw report descriptor
-  HID: playstation: Cancel DualSense output worker on create failure
-
- drivers/hid/hid-core.c           | 16 ++++++---
- drivers/hid/hid-debug.c          | 12 ++++---
- drivers/hid/hid-goodix-spi.c     | 34 +++++++++++++------
- drivers/hid/hid-hyperv.c         | 12 +++++++
- drivers/hid/hid-logitech-hidpp.c | 58 +++++++++++++++++++++-----------
- drivers/hid/hid-mcp2221.c        | 47 ++++++++++++++------------
- drivers/hid/hid-playstation.c    |  1 +
- drivers/hid/hid-roccat-pyra.c    |  9 +++--
- drivers/hid/hid-sensor-hub.c     | 29 ++++++++++++----
- drivers/hid/wacom_sys.c          |  4 +--
- 10 files changed, 150 insertions(+), 72 deletions(-)
-
+diff --git a/drivers/hid/hid-mcp2221.c b/drivers/hid/hid-mcp2221.c
+index 43e0f85d4020..e49b9ebb4d54 100644
+--- a/drivers/hid/hid-mcp2221.c
++++ b/drivers/hid/hid-mcp2221.c
+@@ -19,6 +19,7 @@
+ #include <linux/iio/iio.h>
+ #include <linux/minmax.h>
+ #include <linux/moduleparam.h>
++#include <linux/spinlock.h>
+ #include "hid-ids.h"
+ 
+ static bool gpio_mode_enforce;
+@@ -124,6 +125,7 @@ struct mcp2221 {
+ 	struct mutex lock;
+ 	struct completion wait_in_report;
+ 	struct delayed_work init_work;
++	spinlock_t rxbuf_lock; /* protects rxbuf, rxbuf_size, and rxbuf_idx */
+ 	u8 *rxbuf;
+ 	u8 txbuf[64];
+ 	int rxbuf_idx;
+@@ -320,6 +322,7 @@ static int mcp_i2c_smbus_read(struct mcp2221 *mcp,
+ 				struct i2c_msg *msg, int type, u16 smbus_addr,
+ 				u8 smbus_len, u8 *smbus_buf)
+ {
++	unsigned long flags;
+ 	int ret;
+ 	u16 total_len;
+ 	int retries = 0;
+@@ -330,22 +333,22 @@ static int mcp_i2c_smbus_read(struct mcp2221 *mcp,
+ 		mcp->txbuf[2] = msg->len >> 8;
+ 		mcp->txbuf[3] = (u8)(msg->addr << 1);
+ 		total_len = msg->len;
+-		mcp->rxbuf = msg->buf;
+-		mcp->rxbuf_size = msg->len;
+ 	} else {
+ 		mcp->txbuf[1] = smbus_len;
+ 		mcp->txbuf[2] = 0;
+ 		mcp->txbuf[3] = (u8)(smbus_addr << 1);
+ 		total_len = smbus_len;
+-		mcp->rxbuf = smbus_buf;
+-		mcp->rxbuf_size = smbus_len;
+ 	}
+ 
+ 	ret = mcp_send_data_req_status(mcp, mcp->txbuf, 4);
+ 	if (ret)
+-		goto out;
++		return ret;
+ 
++	spin_lock_irqsave(&mcp->rxbuf_lock, flags);
++	mcp->rxbuf = msg ? msg->buf : smbus_buf;
++	mcp->rxbuf_size = total_len;
+ 	mcp->rxbuf_idx = 0;
++	spin_unlock_irqrestore(&mcp->rxbuf_lock, flags);
+ 
+ 	do {
+ 		/* Wait for the data to be read by the device */
+@@ -370,14 +373,17 @@ static int mcp_i2c_smbus_read(struct mcp2221 *mcp,
+ 		} else {
+ 			retries = 0;
+ 		}
+-	} while (mcp->rxbuf_idx < total_len);
++	} while (READ_ONCE(mcp->rxbuf_idx) < total_len);
+ 
+ 	usleep_range(980, 1000);
+ 	ret = mcp_chk_last_cmd_status_free_bus(mcp);
+ 
+ out:
++	spin_lock_irqsave(&mcp->rxbuf_lock, flags);
+ 	mcp->rxbuf = NULL;
+ 	mcp->rxbuf_size = 0;
++	mcp->rxbuf_idx = 0;
++	spin_unlock_irqrestore(&mcp->rxbuf_lock, flags);
+ 
+ 	return ret;
+ }
+@@ -925,22 +931,20 @@ static int mcp2221_raw_event(struct hid_device *hdev,
+ 			}
+ 			if (data[2] == MCP2221_I2C_READ_COMPL ||
+ 			    data[2] == MCP2221_I2C_READ_PARTIAL) {
+-				if (!mcp->rxbuf || mcp->rxbuf_idx < 0 || data[3] > 60) {
+-					mcp->status = -EINVAL;
+-					break;
+-				}
+-				if (mcp->rxbuf_idx + data[3] > mcp->rxbuf_size) {
+-					mcp->status = -EINVAL;
+-					break;
+-				}
+-				if (4 + data[3] > size) {
+-					mcp->status = -EINVAL;
+-					break;
+-				}
++				unsigned long flags;
++
++				spin_lock_irqsave(&mcp->rxbuf_lock, flags);
+ 				buf = mcp->rxbuf;
+-				memcpy(&buf[mcp->rxbuf_idx], &data[4], data[3]);
+-				mcp->rxbuf_idx = mcp->rxbuf_idx + data[3];
+-				mcp->status = 0;
++				if (!buf || mcp->rxbuf_idx < 0 || data[3] > 60 ||
++				    mcp->rxbuf_idx + data[3] > mcp->rxbuf_size ||
++				    4 + data[3] > size) {
++					mcp->status = -EINVAL;
++				} else {
++					memcpy(&buf[mcp->rxbuf_idx], &data[4], data[3]);
++					WRITE_ONCE(mcp->rxbuf_idx, mcp->rxbuf_idx + data[3]);
++					mcp->status = 0;
++				}
++				spin_unlock_irqrestore(&mcp->rxbuf_lock, flags);
+ 				break;
+ 			}
+ 			mcp->status = -EIO;
+@@ -1283,6 +1287,7 @@ static int mcp2221_probe(struct hid_device *hdev,
+ 	}
+ 
+ 	mutex_init(&mcp->lock);
++	spin_lock_init(&mcp->rxbuf_lock);
+ 	init_completion(&mcp->wait_in_report);
+ 	hid_set_drvdata(hdev, mcp);
+ 	mcp->hdev = hdev;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
