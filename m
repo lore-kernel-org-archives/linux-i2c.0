@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894429;
-	b=Dvj13WcjNwpaIKo/ue0nm2GcoWKJfT16CIfwdcTLgRJOthQ+AGuwzFJJriQnIVvhJZ4S
-	 +3QjnT599+wy8YEH9EIYI1IgonyB1H2x3l5ykDhS93IStDxE4dcLYMwjcbborMMIUzGIp
-	 GONQAgl+yWKOtwRpNXMi/y33LXORCxd1+xQ3NaSAwOmBJjAWaGCDoO6BeuOIf9RupcYBr
-	 DxOEtiGrXYvhQG/6QP37/UTPipqyUcAV6bfswJH83mMe/AogMjhCaFDi/ZaQZ5edZEynd
-	 4yOiMzUaDuCp+HCMYd1rCw1R5qpRzsChvxDhhgyhEYTRGlKIjkjncg+emO7AZzq+Lww==
+	t=1796894441;
+	b=BxHr1AgZZe1kIgXWy9imp+axDUzZv3oHffw56wB3Zr3xwq/ipmgr4YtSyhboFZ6Ag3Sz
+	 3uetpLoP0/kBDfM9gkZ95I9caPmnYGwIkOKJajNf3+lYSzeDLhE1k/G6kOXhrKhcmfEcI
+	 QsHdGISBl9ElghZrEn2ETjneKkr6Se4aieVCGuoKjBdkH6q5jg7h/ZqMiEv3tXJiKXYcT
+	 JzWLd+6cCXoQXZj1aUUD4qx3PPKwQzeSmPSweJN24DmiG6IjqRjX7/RpyFNgW+mETfZo2
+	 sZanR10+FGGfpEj0FkrmeOrMD271opXb/DHuF4EdMqUNXFuro/udl1bAi8X13wJ9sTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894441;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-	b=5qWUNXKYG9sLUtLoWIHfyXFVsxi9es++qWt9KJPstS3VyUDiGTU6mzQfE52A7zOMCXme
-	 BXtRhwdYJkBETpDwzR0sS2+0l+BFkkpehzcXVkbRwkVEnz4JG7Z3WVNZgFPOYGf0+23be
-	 SuGZCqKj1LaU2CFB+3KPrttEATYkF1thJuJ+ryEI0oZqLHaMiVirs5cS3yfyVB4sBMxtW
-	 V9R9XZauHHZxklBXmq14GQEaHPi+U5hBmU4YfFqNcG58NS6XB7wqDlNH9VlVG3wAFrcTT
-	 W2BWKdzL7T4pRnk4z93gMXf90pnIzZJVGI0Rl+WzlURyOrQKjiClomBgYt6wyYPbWNw==
+	bh=PbjT/SNeSABiKPHhU/26yJL7DzQi7iZ9qCoRMAIsfig=;
+	b=Df+U7jSqIDIaxUywhlmj27jxke8Cn90U/4Nk38TNxoaxaae3tFD66wwygMsKLV52yIUc
+	 1ksg4XjrUJaOTtZ1Upf7aKy2vP0cqjGrtZRsK0MzEcGSbxXFE1/YoudAmyeU5X8vDoChy
+	 VBRBsxD6pLiPHJSpOWg8+1IL4VxyOHl1nqOudBx7VpWsS7yzUzo0xRZjUnaS4HXKdokTI
+	 tKWEIKhLAz/haVVLYSPbk6BTNrjRN3sr6glRnRLODVUL997VXjQGOVZByLafTCHbEq+AS
+	 kD0ym4LylqNteC6tvMpafigTfZMI+Jo0DiPr6mxLJ2s2JxGI8OD3AJrA7H8E7yvZqRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QicVtcTd;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwEhT77Z;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5282C606A323
-	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 09:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5282C606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FC3606A335
+	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 09:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0FC3606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QicVtcTd
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso1470722b3a.2
-        for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 01:20:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwEhT77Z
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so866421b3a.1
+        for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 01:20:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894428; x=1797499228; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796894440; x=1797499240; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-        b=QicVtcTd7n4USv9IhRAK+UeOgYqUELqKUaBCBZhJ9QcS1XVpZ/g/wxS0yzS/7wxTjP
-         GZS7t6fIPgxWYb1p72QiXDRyE9hk6QDfvJ4rPhSDQkAIe7JfJpbDLZuNvp4UEu9A1lou
-         jMIwTlaZNC5VIMnv2OZbf3mJipeB2PAxMtUy3T+Zy0+IHm2ouWcncjBcAc7PZRJtiUv7
-         1iRn47bTlNZxL1ezMoBCDDR4NzNbeP1/95m2RMDeKpWKDxHffYjsoDn9FJdIVRkOIcXc
-         NRUTTd7EZP76Ti8iq+FHNhYOYQTJIsBhU/6EekekUB1En+kLC5Xy9ZYOChIdVhHqz0/5
-         clGw==
+        bh=PbjT/SNeSABiKPHhU/26yJL7DzQi7iZ9qCoRMAIsfig=;
+        b=UwEhT77Z3VlUpJ22hCFaIvfqJULjgtReNlOtPp0jlVAn5AonqjovAQUt9C9vMbEjNA
+         gdzM2XhzF1XnSfQd/p6Y5ykUiwfL9HgEpbl9O8wk2/NYaO/w7Td2/Y0EnmZlflXHTLRF
+         G4NUMz6QsbR1dEwCSKd4pP6Ema5+Ygxy+TOknGFK5RL25x1Xz8KAbo5NhXt0QYgSueYZ
+         R1IKpqsmKWhOVsIJg2x2Mx1eCvDBN+E6qOPKNJcrpDXXicI58NfO3Yd33Sgdbu+dNXoo
+         8mlMhrBHdT17Ui4lSuegp9y+GPTuh3wrVgFqY2TC80gtPKdqS/qK6Q3tb6QLy+voK1+l
+         BReg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894428; x=1797499228;
+        d=1e100.net; s=20260707; t=1796894440; x=1797499240;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-        b=vTUscxFLDGnPhtb1zDmIcMR3JQ0u9WsHU4kT68ONSfBkXB+kb0Do6llx7vApoLme5S
-         NZuR8CpYYAupwS/wLOyHWvba53RGx5vJM4X5G1AXMd3t3CifUuq2z70hqqQDc38Yhsim
-         kxXxhKR/chKgb32tKvWy0XwCTdNq4ZnVD3LBHZc+rp3QYdhve59fPzm3xmzo5hayAFEI
-         tMiFOPbQN9WivcMhchNAMNHQ5i8+s7WxGztKfok3NPLNvvyZs2JthKH6HDo4lidn+PFa
-         EWQTBLPriA2G81UkddPJV7HI79IweqjJB5gxY/sUTPqIklYBWxyHp8EgyDv/ZpMOAizA
-         L1kw==
-X-Forwarded-Encrypted: i=1; AL+hErGllEqrzOZsNklZexHRxPg4vvhKrZ/m4UgiVxX4l3xIv5SxP9owLld4l+ZtI+Vsis2ml1ihYWUNkBs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGX6rC6H82r1G6XMO1fMLj3MkuZl2dqMQImXEWZ2CxD5Kmc9pL+
-	lXJTuuii89HUGyLtL0E3zCSEBBw0iZAr2ij0M3n9Pz8EgAKUwbaGqAvf
-X-Gm-Gg: AZFdTZdO5JYuN2Sd8xxyJXMXLpuANiZ/DBHMz1CWlvitEY4Ve5eCoOMeD0g9kGopavh
-	uG6nddgScQ2PN2Eq95IXkFGYijW+W5P2V3cxDbK3XOmLkr9xmhFX568Je9EbLoslVKSvFTXT9sJ
-	HFA70gWwlDG+SfK02cPjW/FKlyYKHUQHech88a+9kwWyaNwKDh/0qLY8KMoHSNAJV6Ffj2+KOHr
-	NV2XG+2wU13yKW9I7YcUI1dw0fMIsZNBEZ0NfNNQ/VVlf8NkdaD4togoMhGy8mqWzo6OZVZblav
-	5EZe768newVy30efcTYPM6Bf3/CGf3TWlfh6QFDAXvJsRH8pjBuIxixUyWJR0JJnspeTVsWIsru
-	ItRrN3NRk4tuBMGz5jQtdR0d3WVO4o8Y0SV82TM4GSh30ipVslK2wTK3G4vaoIWo2TMwj82yGSz
-	Uqa1gASa6vslZZHZLRXNt+0ubZvNdvCJPC8jHIBjdAPZvZ9hCTJNsMqoOt1f1oXNWnOfrm06PIb
-	wEisouos3awKJRx6f17jR449+eSFPDmQPNH1B+8fmW4UOESMC4y9F8FjNbEE19fNB8y6Lf0OywU
-	nR+VhakrFHbVO7tO8BZfclix/9EgF0NqYBoktT7EgveA/MWbnqVQc8bDMATnFmnlML033cg=
-X-Received: by 2002:a17:90b:48c1:b0:3b0:97b8:d6b7 with SMTP id 98e67ed59e1d1-3b86f52c46bmr5478572a91.42.1796894427663;
-        Thu, 10 Dec 2026 01:20:27 -0800 (PST)
+        bh=PbjT/SNeSABiKPHhU/26yJL7DzQi7iZ9qCoRMAIsfig=;
+        b=v2AlQPOXYfFN+ejjukDSbrTK2KqYqMOaqkp1iuDkaV15r6m3QqnhcDzTt6n9YCKabB
+         6UEGuWgQf5nQGODYqfWo5IB2EeyP0SxEJuAh+mXb/CIHa86hqsmIj4xI9W/P+OfPjsYp
+         IHWC20NBWfrDPQf0HlM+DXMokMkwUKavK82Clxt/CK1NT3gOhBvoCR0gP9h7OxHzfYVG
+         pLtvFSADE3M83nBhsw8OvvuNC9k24K9Tu6H1cv50LCVr+bsFXoNza5UKRfqi29q4BGjJ
+         uG31zKNToTUNXxKdNUdrcYqHtgEhGH0fnRqG2aOmc95WlowjcOi64ITnSSNFeqPTSMOT
+         DqHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbJeX3EXe7ijnGNYkoQtsK0ar2SgnzdnvJAzkP66qT3SQ1sAbQ6vrmwlp+ffCigUSP7hCCao9m3F4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uET1SbRDAvCJzx2so79IOw5F6ubwdBUMg3G/MynXSlYrBSLhUx7
+	uFtI98i7+FKHQhtlvV+lwVXUrGnapxwquVsbIu4b8yXvXtTdAdXXILBTh9aOxA==
+X-Gm-Gg: AZFdTZeS0Z14fMQJCTxEWmzI9S44G+JAPptApWYnfKYLcExpHELcMnQcc583mAwcfi7
+	K5n3q6DqQTMcmEAilbZ7UEFnHSLLWc54Q/rtCg809Q/ZBtUuvivu1m45MqMNyesWRmcQr5VrOST
+	caB3rWJNFGIO9uiAyOPhNHsTsGJuWWw6iytgxDb2wuEaqEHD+uI1GyM2V5slQieTlNQiVfSm2xV
+	caNxYoIlCnyxzUQvxS2tVjQ/3t90KaEya0Y13SVPOS8N8zI31qp2ke8fsuGMkLf50pybSIr0UUE
+	NIp/0h3vcE/eVIFrJ57rt+cH8athRma+5DbHDzwRme1j96wAtijaZbJulXz7C4FXe3lDgxtA021
+	hs52f3rvvkHI15caZHq6Exst2WW7JMCLwzR1gMB8sVcSa+NWPGEEZ6xbiYPucXSZ6XDhtaVR5mk
+	IqkO9Z3oAe/kPQpV/byNHTlOXAGciQPB8bUjWrZO4UjfEmisZO3gp7Z+uVdsgrxYokJ8VW3Zrij
+	ujHx5Tfq/V0h9li+xwNZXa861tezCDdkkH4MTw+2Ix/pjgXaGf3PX3py74C91uYywNVn/8GVdsB
+	L2DbTdDMh7Tox2L+aAP/Aer7vgi9rybNCwtB/TO5dZXjO8zNJUPBdwY7joEU0CLVmWDE4mc=
+X-Received: by 2002:a05:6a00:2e91:b0:89f:37a0:b2cb with SMTP id d2e1a72fcca58-8e5004a08e5mr6302508b3a.49.1796894440126;
+        Thu, 10 Dec 2026 01:20:40 -0800 (PST)
 Received: from hcdev-d520mt2.. (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm3367425b3a.54.2026.12.10.01.20.24
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm3367425b3a.54.2026.12.10.01.20.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:20:27 -0800 (PST)
+        Thu, 10 Dec 2026 01:20:39 -0800 (PST)
 From: a0282524688@gmail.com
 To: Ming Yu <tmyu0@nuvoton.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Lee Jones <lee@kernel.org>
 Cc: Ming Yu <a0282524688@gmail.com>,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
 	linux-i2c@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
 	mfd@lists.linux.dev
-Subject: [PATCH v11 06/13] mfd: nct6694: Move module type macros to shared header
-Date: Thu, 10 Dec 2026 17:18:06 +0800
-Message-Id: <20261210091813.2572606-7-a0282524688@gmail.com>
+Subject: [PATCH v11 11/13] mfd: nct6694: Introduce regmap-based transport abstraction
+Date: Thu, 10 Dec 2026 17:18:11 +0800
+Message-Id: <20261210091813.2572606-12-a0282524688@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210091813.2572606-1-a0282524688@gmail.com>
 References: <20261210091813.2572606-1-a0282524688@gmail.com>
@@ -116,207 +104,360 @@ Content-Transfer-Encoding: 8bit
 
 From: Ming Yu <a0282524688@gmail.com>
 
-Each sub-device driver defines the module type used by its own
-commands. The upcoming HIF transport also needs to recognise
-NCT6694_RPT_MOD, as report accesses are served from a separate
-register space rather than through the command mailbox.
+Sub-device drivers call into the USB transport directly, so a second
+transport cannot be added without touching all of them.
 
-Move all module types into the shared header so that the transports
-and the sub-device drivers use a single set of definitions.
+Wrap the transport behind a regmap bus. The command header is mapped
+onto a single 32-bit register by packing the host control byte, the
+module id and the 16-bit offset, so that the sub-device drivers can use
+the regmap bulk accessors. The access_lock is dropped as regmap already
+serialises the bus accesses. Transfers larger than the transport buffer
+are rejected, as the length field of the command header is 16 bits wide.
 
-No functional change.
+Add nct6694_write_read_msg() for the commands that send a request and
+read the reply back in the same firmware message, and use it for the
+I2C deliver command.
 
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
-Acked-by: Guenter Roeck <linux@roeck-us.net> # hwmon, watchdog
+Acked-by: Andi Shyti <andi.shyti@kernel.org>
 Signed-off-by: Ming Yu <a0282524688@gmail.com>
 ---
 Changes in v11:
-- Added Guenter's Acked-by for hwmon and watchdog.
+- None.
 
 Changes in v10:
 - None.
 
 Changes in v9:
-- Added Andi's Reviewed-by.
+- Rejected transfers larger than NCT6694_MAX_DATA_LEN in the regmap bus
+  callbacks, as the length field of the command header is 16 bits wide.
+- Added Andi's Acked-by.
 
 Changes in v8:
-- Reworded the commit message to explain why the transport needs the
-  module types.
+- Renamed the transport buffer arguments to tx_buf/rx_buf.
+- Dropped max_raw_read/max_raw_write from the regmap_config, as they
+  are ignored when a regmap_bus is provided.
 
 Changes in v7:
-- None.
+- Made the USB transport helpers static and gave nct6694_usb_write_msg()
+  separate @tx/@rx buffers, so a SET command only copies the firmware
+  reply back when the caller asks for it.
+- Documented in the shared header why nct6694_write_read_msg() is
+  expressed as a read of a SET register.
 
 Changes in v6:
-- None.
+- New patch. Replaces the v5 function-pointer abstraction with a
+  regmap_bus based transport: the firmware command header is packed into
+  a single 32-bit regmap register and sub-device drivers use the regmap
+  bulk accessors. Adds nct6694_write_read_msg() for request/response
+  commands and drops the per-transport access_lock (regmap already
+  serialises bus accesses).
 
-Changes in v5:
-- Split from the monolithic v4 patch to follow the single logical change
-  principle.
+ drivers/i2c/busses/i2c-nct6694.c |   2 +-
+ drivers/mfd/Kconfig              |   1 +
+ drivers/mfd/nct6694-usb.c        | 108 +++++++++++++++++++------------
+ include/linux/mfd/nct6694.h      |  53 ++++++++++++---
+ 4 files changed, 114 insertions(+), 50 deletions(-)
 
- drivers/gpio/gpio-nct6694.c         |  7 -------
- drivers/hwmon/nct6694-hwmon.c       | 21 ---------------------
- drivers/i2c/busses/i2c-nct6694.c    |  7 -------
- drivers/net/can/usb/nct6694_canfd.c |  6 ------
- drivers/rtc/rtc-nct6694.c           |  7 -------
- drivers/watchdog/nct6694_wdt.c      |  7 -------
- include/linux/mfd/nct6694.h         |  9 +++++++++
- 7 files changed, 9 insertions(+), 55 deletions(-)
-
-diff --git a/drivers/gpio/gpio-nct6694.c b/drivers/gpio/gpio-nct6694.c
-index 9d51bf52e99a..b3eba9f344ef 100644
---- a/drivers/gpio/gpio-nct6694.c
-+++ b/drivers/gpio/gpio-nct6694.c
-@@ -13,13 +13,6 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
--/*
-- * USB command module type for NCT6694 GPIO controller.
-- * This defines the module type used for communication with the NCT6694
-- * GPIO controller over the USB interface.
-- */
--#define NCT6694_GPIO_MOD	0xFF
--
- #define NCT6694_GPIO_VER	0x90
- #define NCT6694_GPIO_VALID	0x110
- #define NCT6694_GPI_DATA	0x120
-diff --git a/drivers/hwmon/nct6694-hwmon.c b/drivers/hwmon/nct6694-hwmon.c
-index 32f96867635f..fde32010a66c 100644
---- a/drivers/hwmon/nct6694-hwmon.c
-+++ b/drivers/hwmon/nct6694-hwmon.c
-@@ -15,13 +15,6 @@
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- 
--/*
-- * USB command module type for NCT6694 report channel
-- * This defines the module type used for communication with the NCT6694
-- * report channel over the USB interface.
-- */
--#define NCT6694_RPT_MOD			0xFF
--
- /* Report channel */
- /*
-  * The report channel is used to report the status of the hardware monitor
-@@ -38,13 +31,6 @@
- #define NCT6694_TIN_STS(x)		(0x6A + (x))
- #define NCT6694_FIN_STS(x)		(0x6E + (x))
- 
--/*
-- * USB command module type for NCT6694 HWMON controller.
-- * This defines the module type used for communication with the NCT6694
-- * HWMON controller over the USB interface.
-- */
--#define NCT6694_HWMON_MOD		0x00
--
- /* Command 00h - Hardware Monitor Control */
- #define NCT6694_HWMON_CONTROL		0x00
- #define NCT6694_HWMON_CONTROL_SEL	0x00
-@@ -53,13 +39,6 @@
- #define NCT6694_HWMON_ALARM		0x02
- #define NCT6694_HWMON_ALARM_SEL		0x00
- 
--/*
-- * USB command module type for NCT6694 PWM controller.
-- * This defines the module type used for communication with the NCT6694
-- * PWM controller over the USB interface.
-- */
--#define NCT6694_PWM_MOD			0x01
--
- /* PWM Command - Manual Control */
- #define NCT6694_PWM_CONTROL		0x01
- #define NCT6694_PWM_CONTROL_SEL		0x00
 diff --git a/drivers/i2c/busses/i2c-nct6694.c b/drivers/i2c/busses/i2c-nct6694.c
-index 158a533dfba7..d3e2316ff53c 100644
+index d3e2316ff53c..113171ddb3ef 100644
 --- a/drivers/i2c/busses/i2c-nct6694.c
 +++ b/drivers/i2c/busses/i2c-nct6694.c
-@@ -12,13 +12,6 @@
+@@ -77,7 +77,7 @@ static int nct6694_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int
+ 		deliver->addr = i2c_8bit_addr_from_msg(msg_temp);
+ 		if (msg_temp->flags & I2C_M_RD) {
+ 			deliver->r_cnt = msg_temp->len;
+-			ret = nct6694_write_msg(data->nct6694, &cmd_hd, deliver);
++			ret = nct6694_write_read_msg(data->nct6694, &cmd_hd, deliver);
+ 			if (ret < 0)
+ 				return ret;
+ 
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 87ed55c155f0..3c59ef8768e2 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1182,6 +1182,7 @@ config MFD_MENF21BMC
+ config MFD_NCT6694
+ 	tristate "Nuvoton NCT6694 support"
+ 	select MFD_CORE
++	select REGMAP
+ 	depends on USB
+ 	help
+ 	  This enables support for the Nuvoton USB device NCT6694, which shares
+diff --git a/drivers/mfd/nct6694-usb.c b/drivers/mfd/nct6694-usb.c
+index 8f9c7b7d9471..e8299ef71931 100644
+--- a/drivers/mfd/nct6694-usb.c
++++ b/drivers/mfd/nct6694-usb.c
+@@ -9,6 +9,7 @@
+  * CAN, WDT, HWMON and RTC management.
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/bits.h>
+ #include <linux/interrupt.h>
+ #include <linux/irq.h>
+@@ -17,7 +18,9 @@
+ #include <linux/mfd/core.h>
+ #include <linux/mfd/nct6694.h>
  #include <linux/module.h>
- #include <linux/platform_device.h>
- 
--/*
-- * USB command module type for NCT6694 I2C controller.
-- * This defines the module type used for communication with the NCT6694
-- * I2C controller over the USB interface.
-- */
--#define NCT6694_I2C_MOD			0x03
--
- /* Command 00h - I2C Deliver */
- #define NCT6694_I2C_DELIVER		0x00
- #define NCT6694_I2C_DELIVER_SEL		0x00
-diff --git a/drivers/net/can/usb/nct6694_canfd.c b/drivers/net/can/usb/nct6694_canfd.c
-index e5f7f8849a73..262b4c26c9d4 100644
---- a/drivers/net/can/usb/nct6694_canfd.c
-+++ b/drivers/net/can/usb/nct6694_canfd.c
-@@ -18,12 +18,6 @@
- 
- #define DEVICE_NAME "nct6694-canfd"
- 
--/* USB command module type for NCT6694 CANfd controller.
-- * This defines the module type used for communication with the NCT6694
-- * CANfd controller over the USB interface.
-- */
--#define NCT6694_CANFD_MOD			0x05
--
- /* Command 00h - CAN Setting and Initialization */
- #define NCT6694_CANFD_SETTING			0x00
- #define NCT6694_CANFD_SETTING_ACTIVE_CTRL1	BIT(0)
-diff --git a/drivers/rtc/rtc-nct6694.c b/drivers/rtc/rtc-nct6694.c
-index 501c364277d8..86a03f02515c 100644
---- a/drivers/rtc/rtc-nct6694.c
-+++ b/drivers/rtc/rtc-nct6694.c
-@@ -14,13 +14,6 @@
- #include <linux/rtc.h>
++#include <linux/regmap.h>
  #include <linux/slab.h>
++#include <linux/unaligned.h>
+ #include <linux/usb.h>
  
--/*
-- * USB command module type for NCT6694 RTC controller.
-- * This defines the module type used for communication with the NCT6694
-- * RTC controller over the USB interface.
+ #define NCT6694_VENDOR_ID	0x0416
+@@ -35,7 +38,6 @@ union __packed nct6694_usb_hdr {
+ 
+ struct nct6694_usb_data {
+ 	struct nct6694 core;
+-	struct mutex access_lock;
+ 	struct usb_device *usb_dev;
+ 	struct urb *int_urb;
+ 	union nct6694_usb_hdr *hdr_buf;
+@@ -108,21 +110,9 @@ static int nct6694_usb_err_handling(struct nct6694 *ddata, unsigned char err_sta
+ 	return -EIO;
+ }
+ 
+-/**
+- * nct6694_usb_read_msg() - Read message from NCT6694 device
+- * @ddata: NCT6694 device pointer
+- * @cmd_hd: command header structure
+- * @buf: buffer to store the response data
+- *
+- * Sends a command to the NCT6694 device and reads the response.
+- * The command header is specified in @cmd_hd, and the response
+- * data is stored in @buf.
+- *
+- * Return: Negative value on error or 0 on success.
 - */
--#define NCT6694_RTC_MOD		0x08
+-int nct6694_usb_read_msg(struct nct6694 *ddata,
+-			 const struct nct6694_cmd_header *cmd_hd,
+-			 void *buf)
++static int nct6694_usb_read_msg(struct nct6694 *ddata,
++				const struct nct6694_cmd_header *cmd_hd,
++				void *rx_buf)
+ {
+ 	struct nct6694_usb_data *usb_data = to_nct6694_usb_data(ddata);
+ 	union nct6694_usb_hdr *hdr = usb_data->hdr_buf;
+@@ -133,8 +123,6 @@ int nct6694_usb_read_msg(struct nct6694 *ddata,
+ 	if (data_len > NCT6694_MAX_DATA_LEN)
+ 		return -EINVAL;
+ 
+-	guard(mutex)(&usb_data->access_lock);
 -
- /* Command 00h - RTC Time */
- #define NCT6694_RTC_TIME	0x0000
- #define NCT6694_RTC_TIME_SEL	0x00
-diff --git a/drivers/watchdog/nct6694_wdt.c b/drivers/watchdog/nct6694_wdt.c
-index 57bcc1299973..94c630a9ced6 100644
---- a/drivers/watchdog/nct6694_wdt.c
-+++ b/drivers/watchdog/nct6694_wdt.c
-@@ -21,13 +21,6 @@
+ 	memcpy(&hdr->cmd_header, cmd_hd, sizeof(*cmd_hd));
+ 	hdr->cmd_header.hctrl = NCT6694_HCTRL_GET;
  
- #define NCT6694_WDT_MAX_DEVS		2
+@@ -168,26 +156,15 @@ int nct6694_usb_read_msg(struct nct6694 *ddata,
+ 		return -EIO;
+ 	}
  
--/*
-- * USB command module type for NCT6694 WDT controller.
-- * This defines the module type used for communication with the NCT6694
-- * WDT controller over the USB interface.
+-	memcpy(buf, usb_data->data_buf, data_len);
++	memcpy(rx_buf, usb_data->data_buf, data_len);
+ 
+ 	return nct6694_usb_err_handling(ddata, hdr->response_header.sts);
+ }
+-EXPORT_SYMBOL_GPL(nct6694_usb_read_msg);
+ 
+-/**
+- * nct6694_usb_write_msg() - Write message to NCT6694 device
+- * @ddata: NCT6694 device pointer
+- * @cmd_hd: command header structure
+- * @buf: buffer containing the data to be sent
+- *
+- * Sends a command to the NCT6694 device and writes the data
+- * from @buf. The command header is specified in @cmd_hd.
+- *
+- * Return: Negative value on error or 0 on success.
 - */
--#define NCT6694_WDT_MOD			0x07
+-int nct6694_usb_write_msg(struct nct6694 *ddata,
+-			  const struct nct6694_cmd_header *cmd_hd,
+-			  void *buf)
++/* @rx_buf may be NULL when the reply to the SET command is not needed */
++static int nct6694_usb_write_msg(struct nct6694 *ddata,
++				 const struct nct6694_cmd_header *cmd_hd,
++				 const void *tx_buf, void *rx_buf)
+ {
+ 	struct nct6694_usb_data *usb_data = to_nct6694_usb_data(ddata);
+ 	union nct6694_usb_hdr *hdr = usb_data->hdr_buf;
+@@ -198,11 +175,9 @@ int nct6694_usb_write_msg(struct nct6694 *ddata,
+ 	if (data_len > NCT6694_MAX_DATA_LEN)
+ 		return -EINVAL;
+ 
+-	guard(mutex)(&usb_data->access_lock);
 -
- /* Command 00h - WDT Setup */
- #define NCT6694_WDT_SETUP		0x00
- #define NCT6694_WDT_SETUP_SEL(idx)	(idx ? 0x01 : 0x00)
+ 	memcpy(&hdr->cmd_header, cmd_hd, sizeof(*cmd_hd));
+ 	hdr->cmd_header.hctrl = NCT6694_HCTRL_SET;
+-	memcpy(usb_data->data_buf, buf, data_len);
++	memcpy(usb_data->data_buf, tx_buf, data_len);
+ 
+ 	/* Send command packet to USB device */
+ 	ret = usb_bulk_msg(usb_dev, usb_sndbulkpipe(usb_dev, NCT6694_BULK_OUT_EP),
+@@ -240,11 +215,59 @@ int nct6694_usb_write_msg(struct nct6694 *ddata,
+ 		return -EIO;
+ 	}
+ 
+-	memcpy(buf, usb_data->data_buf, data_len);
++	if (rx_buf)
++		memcpy(rx_buf, usb_data->data_buf, data_len);
+ 
+ 	return nct6694_usb_err_handling(ddata, hdr->response_header.sts);
+ }
+-EXPORT_SYMBOL_GPL(nct6694_usb_write_msg);
++
++static int nct6694_usb_regmap_read(void *context, const void *reg_buf,
++				   size_t reg_size, void *val_buf,
++				   size_t val_size)
++{
++	struct nct6694 *ddata = context;
++	u32 reg = get_unaligned_be32(reg_buf);
++	const struct nct6694_cmd_header cmd_hd = {
++		.mod = FIELD_GET(NCT6694_REG_MOD, reg),
++		.offset = cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg)),
++		.len = cpu_to_le16(val_size),
++	};
++
++	if (val_size > NCT6694_MAX_DATA_LEN)
++		return -EINVAL;
++
++	if (FIELD_GET(NCT6694_REG_HCTRL, reg) == NCT6694_HCTRL_SET)
++		return nct6694_usb_write_msg(ddata, &cmd_hd, val_buf, val_buf);
++
++	return nct6694_usb_read_msg(ddata, &cmd_hd, val_buf);
++}
++
++static int nct6694_usb_regmap_write(void *context, const void *data,
++				    size_t count)
++{
++	struct nct6694 *ddata = context;
++	u32 reg = get_unaligned_be32(data);
++	const struct nct6694_cmd_header cmd_hd = {
++		.mod = FIELD_GET(NCT6694_REG_MOD, reg),
++		.offset = cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg)),
++		.len = cpu_to_le16(count - sizeof(reg)),
++	};
++
++	if (count - sizeof(reg) > NCT6694_MAX_DATA_LEN)
++		return -EINVAL;
++
++	return nct6694_usb_write_msg(ddata, &cmd_hd, data + sizeof(reg), NULL);
++}
++
++static const struct regmap_bus nct6694_usb_regmap_bus = {
++	.read = nct6694_usb_regmap_read,
++	.write = nct6694_usb_regmap_write,
++};
++
++static const struct regmap_config nct6694_usb_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 8,
++};
+ 
+ static void nct6694_usb_int_callback(struct urb *urb)
+ {
+@@ -329,9 +352,12 @@ static int nct6694_usb_probe(struct usb_interface *iface,
+ 	ddata->dev = dev;
+ 	usb_data->usb_dev = usb_dev;
+ 
+-	ret = devm_mutex_init(dev, &usb_data->access_lock);
+-	if (ret)
++	ddata->regmap = devm_regmap_init(dev, &nct6694_usb_regmap_bus, ddata,
++					 &nct6694_usb_regmap_config);
++	if (IS_ERR(ddata->regmap)) {
++		ret = PTR_ERR(ddata->regmap);
+ 		goto err_free_urb;
++	}
+ 
+ 	int_pipe = usb_rcvintpipe(usb_dev, NCT6694_INT_IN_EP);
+ 	usb_fill_int_urb(usb_data->int_urb, usb_dev, int_pipe,
 diff --git a/include/linux/mfd/nct6694.h b/include/linux/mfd/nct6694.h
-index 2022b8fcc096..d752708c2a8d 100644
+index 26e9034daa53..92949f182e2f 100644
 --- a/include/linux/mfd/nct6694.h
 +++ b/include/linux/mfd/nct6694.h
-@@ -8,6 +8,15 @@
+@@ -9,6 +9,9 @@
  #ifndef __MFD_NCT6694_H
  #define __MFD_NCT6694_H
  
-+#define NCT6694_HWMON_MOD	0x00
-+#define NCT6694_PWM_MOD		0x01
-+#define NCT6694_I2C_MOD		0x03
-+#define NCT6694_CANFD_MOD	0x05
-+#define NCT6694_WDT_MOD		0x07
-+#define NCT6694_RTC_MOD		0x08
-+#define NCT6694_RPT_MOD		0xFF
-+#define NCT6694_GPIO_MOD	NCT6694_RPT_MOD
++#include <linux/bitfield.h>
++#include <linux/regmap.h>
 +
- #define NCT6694_VENDOR_ID	0x0416
- #define NCT6694_PRODUCT_ID	0x200B
- #define NCT6694_INT_IN_EP	0x01
+ #define NCT6694_HWMON_MOD	0x00
+ #define NCT6694_PWM_MOD		0x01
+ #define NCT6694_I2C_MOD		0x03
+@@ -82,6 +85,7 @@ struct __packed nct6694_response_header {
+ 
+ struct nct6694 {
+ 	struct device *dev;
++	struct regmap *regmap;
+ 	struct ida gpio_ida;
+ 	struct ida i2c_ida;
+ 	struct ida canfd_ida;
+@@ -92,25 +96,58 @@ struct nct6694 {
+ int nct6694_device_init(struct device *dev);
+ void nct6694_device_exit(struct device *dev);
+ 
+-int nct6694_usb_read_msg(struct nct6694 *ddata,
+-			 const struct nct6694_cmd_header *cmd_hd,
+-			 void *buf);
+-int nct6694_usb_write_msg(struct nct6694 *ddata,
+-			  const struct nct6694_cmd_header *cmd_hd,
+-			  void *buf);
++/*
++ * Each firmware command is mapped to a single 32-bit regmap register, so that
++ * the sub-device drivers use the regmap bulk accessors and each transport only
++ * implements a regmap bus:
++ *
++ *   bits [31:24]  host control (NCT6694_HCTRL_GET / NCT6694_HCTRL_SET)
++ *   bits [23:16]  module id
++ *   bits [15:0]   offset (low byte = command, high byte = selector)
++ */
++#define NCT6694_REG_HCTRL	GENMASK(31, 24)
++#define NCT6694_REG_MOD		GENMASK(23, 16)
++#define NCT6694_REG_OFFSET	GENMASK(15, 0)
++
++static inline u32 nct6694_cmd_to_reg(const struct nct6694_cmd_header *cmd_hd,
++				     u8 hctrl)
++{
++	return FIELD_PREP(NCT6694_REG_HCTRL, hctrl) |
++	       FIELD_PREP(NCT6694_REG_MOD, cmd_hd->mod) |
++	       FIELD_PREP(NCT6694_REG_OFFSET, le16_to_cpu(cmd_hd->offset));
++}
+ 
+ static inline int nct6694_read_msg(struct nct6694 *ddata,
+ 				   const struct nct6694_cmd_header *cmd_hd,
+ 				   void *buf)
+ {
+-	return nct6694_usb_read_msg(ddata, cmd_hd, buf);
++	return regmap_bulk_read(ddata->regmap,
++				nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_GET),
++				buf, le16_to_cpu(cmd_hd->len));
+ }
+ 
+ static inline int nct6694_write_msg(struct nct6694 *ddata,
+ 				    const struct nct6694_cmd_header *cmd_hd,
+ 				    void *buf)
+ {
+-	return nct6694_usb_write_msg(ddata, cmd_hd, buf);
++	return regmap_bulk_write(ddata->regmap,
++				 nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_SET),
++				 buf, le16_to_cpu(cmd_hd->len));
++}
++
++/*
++ * Some commands, such as the I2C deliver, send a request and read the reply
++ * back in the same firmware message. Express this as a read of a SET register:
++ * @buf holds the request on entry and the reply on return. This relies on the
++ * regmap being uncached and byte sized, so that @buf reaches the bus as is.
++ */
++static inline int nct6694_write_read_msg(struct nct6694 *ddata,
++					 const struct nct6694_cmd_header *cmd_hd,
++					 void *buf)
++{
++	return regmap_bulk_read(ddata->regmap,
++				nct6694_cmd_to_reg(cmd_hd, NCT6694_HCTRL_SET),
++				buf, le16_to_cpu(cmd_hd->len));
+ }
+ 
+ #endif
 -- 
 2.34.1
 
