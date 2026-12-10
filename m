@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921665;
-	b=xF6sRM3VIneDrzH8xeKYdSz7T0UCm/65Di5+kFC9V2WG4gzJNoseTaQuWSABDHJQV2sU
-	 vpzOvjPh1zCFOYQd/GbhIwp6cJ18EwU2drZXg/iX90nbhvsl5BDVhA09kruMRuY9cFolc
-	 J8bCUC7Vdm7tOXsC3ayNMpAGzJFADCsP9+EfUienBo8OHE5MfICwEGLMT8rhEA+LucnSc
-	 5UKJsORn9X7pAwRiJwim3D8brlWkmlFKjBuF4XYUNzJF3nCFfHtoPymq1Edbe4IujnVPE
-	 X4A5RX7WCIx+WfTfk9gXdnj4yxonnNd3bIVIy8Dro1I4PvoZlpHZuEZIqW6Xc8Oermg==
+	t=1796921671;
+	b=fGZZUPHxumvBfaRNCSJqIM442waXS7D4fbQUbcrjXzGTma7ZRZ371mNjj4VMaoyQJ7i0
+	 e9vYju3RM4Q19IqYZ7KhOjPBOHNj2+xhJxZggjiafcOpdF2tmNin9CIjAxSSP+CJxYBQX
+	 VWYf4vutbWD8vopSdLf6oVjNBzvpPmxUEWSsWMgL5NJUNF1wpleECCUJYpJMGZ3nJ/Brf
+	 ujLB2ncvDcxhbY+ivMuKrHcvbCUZH4+GV81u9CjGo9dYJaFxbFredNnkqlJyzDfzw6qKw
+	 xwFF7B4+oIeEFPjtoDW9TRPwU19amizbjgjFEX/TTWznMk6iXtoeUsP3yKk5YjvXOSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921671;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=50VvAD7O2a85cmgW6caVLhawMPin39wYmOhKRqNVkG4=;
-	b=Lg/EOBrCMsFTOEXJFRHB8pLp6NFdXFtRSWF1yOgbqIqy/4Ry7fJjR2jJpRl7gQSMpxzH
-	 oZsDe+od2eUDpamE6/ELtpRnFUI/jtl2NZApt+Hsv2c7amDGmJiIbYQOwLH4ybKeUsram
-	 aoZ0k83evRuUGH+XKbilBc7ktTU8r8KlPUYqkg2OhfczwGeCg+kJOZKSlwyvhA9E3mU8Z
-	 J6ZEhj93jW0ZvI39mdRDeQ1cTxFgrATE9O/b0s5dhju1mT7S0DkT2AjXhWpcaV4GSuA0x
-	 Uqk2XhjrWGJMIE2biLFDxzbMvJ0q/XYW7ofUikkmjC/VtEOAiuoRmVsm91Xh2Foy/og==
+	bh=KmavSBA4HLnI5HQqIeXCVd6FQmlXeHh5Jp8oPZzumoc=;
+	b=nHwAF7WlROgC+DVhdSTd7meK1OALbVWx6ocJN49TJkKBh5Vsu6WgBbpDFSbNkkAusBWP
+	 cncpfy1gHhnWXRdPxD9LqFfAx1crVDlCSpiuSrH0ozemGL9GRkUv5BBGUAT27gVXBY6Mm
+	 3/sIEUMjrqUQlkR9ksYxjh0ToZAPtPRSyYTlbQ/gPky7s9Yazkl31WXTrSWR1vEHjyXH/
+	 dRO35YD+HoXY49rHHbVmxfPqLDraB5F0ag9pug4xTzaYTB3b9VRjV53g5nun9UmuVNJwL
+	 aETdpJrB4zdrV6RkHcfDAKh39Zg9R+IdYojtSpFYzJj58dH8BI8sZsmz3KUksu0y55g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2JrtOdfF;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qtss1Zhs;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E5C606A31A;
-	Thu, 10 Dec 2026 16:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E5C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FFF606A31A
+	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 16:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FFF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2JrtOdfF
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qtss1Zhs
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D63DB4E41946;
-	Thu, 10 Dec 2026 16:54:23 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D36FBC026E9;
+	Thu, 10 Dec 2026 16:54:43 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A54B660861;
-	Thu, 10 Dec 2026 16:54:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A164111ED12F9;
-	Thu, 10 Dec 2026 17:54:17 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 459E760861;
+	Thu, 10 Dec 2026 16:54:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 559F311ED1312;
+	Thu, 10 Dec 2026 17:54:23 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921658; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796921664; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=50VvAD7O2a85cmgW6caVLhawMPin39wYmOhKRqNVkG4=;
-	b=2JrtOdfFcrjTUC7Tt3Zqh0eXhwM8TYaq/Q2zIbIkSSElNYg2ZZucc4hUR2xBJYonHC4aqJ
-	QxMXmUI+h0wXL947AQJJGXYH0Nm9+twH6XCD34ml9k1y40+y5YfvHi3EuzlhD19uD/btIM
-	0jUUB4z8tKhH+cR0EMaFJ1EIAOi/gIDdAIIeJYH1Rj0exO2ENqJ1HqJCX28OCvv6lJjUCS
-	aahbRpfaIVSqbe6uCwwT1gL9/rQ2ouuhiL4l0p9wkVoE9Nur6gyQ7TYYwcAOGlYrycO4tw
-	7orsTcngmHWrXRK/4Wt52SHOuSdSqsUD/bkV7F2HNWQhBlwWoh791GFrDBWRVQ==
+	bh=KmavSBA4HLnI5HQqIeXCVd6FQmlXeHh5Jp8oPZzumoc=;
+	b=qtss1ZhsKDexVqVKo776V8fJ52/NKVKapuTtZE4HxkjbRQrXgfk/vpFt/o4skVlpIPeTky
+	RlGwLblyT85ft/frirZ6Arhdd6E+AXPBx5WDhV0HM8IoA8dzH4XbiuXvG3E4dvbvVWq1wG
+	NUfbSgHyFlZs7cRdbbz675OhNpI/idHh2SND9uEZKQ7u3z8UE7NtCloUW00wzh9qpc9B3o
+	Vr/KkGewfv9gw4ec9pa4CR/y2BBPtUpkXV28+XhiccutE7gDlJdn/lAPXI5NcLCo+2H8P1
+	Zsp5zhNwI9Hm5Ymw28sXKmOw7e96kDbn089ODp7IXkJYa4W+GS4QTuD7CSq9rw==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: Robert Richter <rric@kernel.org>,
 	Andi Shyti <andi.shyti@kernel.org>
@@ -60,11 +60,10 @@ Cc: linux-i2c@vger.kernel.org,
 	thomas.richard@bootlin.com,
 	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
 	Tanmay Jagdale <tanmay@marvell.com>,
-	stable@vger.kernel.org,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v3 2/3] i2c: thunderx: Set DMA mask
-Date: Thu, 10 Dec 2026 17:53:55 +0100
-Message-ID: <20261210165356.178563-2-paul.cercueil@bootlin.com>
+Subject: [PATCH v3 3/3] i2c: thunderx: Use polling with delay in HS mode
+Date: Thu, 10 Dec 2026 17:53:56 +0100
+Message-ID: <20261210165356.178563-3-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210165356.178563-1-paul.cercueil@bootlin.com>
 References: <20261210165356.178563-1-paul.cercueil@bootlin.com>
@@ -82,42 +81,77 @@ X-Last-TLS-Session-Version: TLSv1.3
 
 From: Tanmay Jagdale <tanmay@marvell.com>
 
-We want to advertise the device's actual 48-bit addressing capability
-so that the ITS/IOMMU can allocate the doorbell IOVA in the range the
-hardware uses, otherwise MSI-X setup can fail.
+High I2C transaction latencies exceeding 1 second were intermittently
+observed while operating in HS mode. These delays caused DTLS handshakes
+between the main processor and firmware processors to time out,
+resulting in increased startup time.
 
-This is also consistent with the other Cavium/OcteonTX drivers.
+Replace the existing wait mechanism with delayed polling in HS mode to
+improve transfer responsiveness and avoid prolonged latency spikes.
 
-Fixes: 22d40209de3b ("i2c: thunderx: Add i2c driver for ThunderX SOC")
-Cc: stable@vger.kernel.org
+Poll for a maximum period of one millisecond, after which we fall back
+to the regular wait mechanism to respect the configured timeout value.
+
 Signed-off-by: Tanmay Jagdale <tanmay@marvell.com>
 Co-developed-by: Paul Cercueil <paul.cercueil@bootlin.com>
 Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 
 ---
 
-v3: Update Fixes tag and enhance commit description
+v3: Fall back to the regular wait mechanism after one millisecond
 
 v2: No change
 ---
- drivers/i2c/busses/i2c-thunderx-pcidrv.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/i2c/busses/i2c-octeon-core.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-thunderx-pcidrv.c b/drivers/i2c/busses/i2c-thunderx-pcidrv.c
-index d58c97caf6b6..6ee0e458689f 100644
---- a/drivers/i2c/busses/i2c-thunderx-pcidrv.c
-+++ b/drivers/i2c/busses/i2c-thunderx-pcidrv.c
-@@ -198,6 +198,10 @@ static int thunder_i2c_probe_pci(struct pci_dev *pdev,
- 	i2c->hlc_int_enable = thunder_i2c_hlc_int_enable;
- 	i2c->hlc_int_disable = thunder_i2c_hlc_int_disable;
+diff --git a/drivers/i2c/busses/i2c-octeon-core.c b/drivers/i2c/busses/i2c-octeon-core.c
+index ff824a2cadf6..9f5e36a00e1b 100644
+--- a/drivers/i2c/busses/i2c-octeon-core.c
++++ b/drivers/i2c/busses/i2c-octeon-core.c
+@@ -15,6 +15,7 @@
+ #include <linux/delay.h>
+ #include <linux/i2c.h>
+ #include <linux/interrupt.h>
++#include <linux/iopoll.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
+@@ -49,14 +50,14 @@ static bool octeon_i2c_test_iflg(struct octeon_i2c *i2c)
+  */
+ static int octeon_i2c_wait(struct octeon_i2c *i2c)
+ {
+-	long time_left;
++	long time_left, timeout = i2c->adap.timeout;
  
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(48));
-+	if (ret < 0)
-+		goto error;
+ 	/*
+ 	 * Some chip revisions don't assert the irq in the interrupt
+ 	 * controller. So we must poll for the IFLG change.
+ 	 */
+ 	if (i2c->broken_irq_mode) {
+-		u64 end = get_jiffies_64() + i2c->adap.timeout;
++		u64 end = get_jiffies_64() + timeout;
+ 
+ 		while (!octeon_i2c_test_iflg(i2c) &&
+ 		       time_before64(get_jiffies_64(), end))
+@@ -65,9 +66,16 @@ static int octeon_i2c_wait(struct octeon_i2c *i2c)
+ 		return octeon_i2c_test_iflg(i2c) ? 0 : -ETIMEDOUT;
+ 	}
+ 
++	if (!IS_LS_FREQ(i2c->twsi_freq)) {
++		if (!poll_timeout_us_atomic(, octeon_i2c_test_iflg(i2c), 1, 1000, false))
++			return 0;
 +
- 	ret = pci_alloc_irq_vectors(pdev, 1, 1, PCI_IRQ_MSIX);
- 	if (ret < 0)
- 		goto error;
++		timeout -= usecs_to_jiffies(1000);
++	}
++
+ 	i2c->int_enable(i2c);
+ 	time_left = wait_event_timeout(i2c->queue, octeon_i2c_test_iflg(i2c),
+-				       i2c->adap.timeout);
++				       timeout);
+ 	i2c->int_disable(i2c);
+ 
+ 	if (i2c->broken_irq_check && !time_left &&
 -- 
 2.47.3
 
