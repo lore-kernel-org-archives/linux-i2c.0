@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938101;
-	b=cFubWdqItG3YwKoTiXh7LOdwQQoUx2by4fraxAWLen0KxZSfBLiL1FODC7HXpPUsdvkX
-	 vPJ4Z12q3TdEepZs/Ci8evRN/xvRp0YCMs9tzJhGrXkBZJw1JuZwodUD/VOI0jQiB+ulL
-	 DVIh+P+ArLqTsxRQqiV+u3UeKqG5oaE6cR9blsT8aGyhxIA5FJN6NSDVyfwSQnwC+/r12
-	 AN/ILR/nxxd1r2gCd0iFY9xEr9aFEuW9enyM2O30OPdA5aU07nZtx5EGLc8+r4NBgW+Vx
-	 4BrffOwlp4/S+HSH+FOYuRImT63GO9dfD/ZsgngMYShPSii6tIT+0BYl+WqoAHf1K4g==
+	t=1796939197;
+	b=B7c7c8bYADCOIEb142BMPiC/7vPI8lUZB/vnPoJMtr3qlGKim9eBaelIAvRoVi1lQ5zz
+	 a5E8QOtPM+Xoj2LifR3wkThb9lL5mQeg0dFHUC8DBgoAIebNRtiLcAWd5BAgw8vqoYVuk
+	 SE2dmiqo68/SWDEtZLr1thxUa3wUaB2ku2hHb8D38LyrG5hYmq6TdL6NDdEIfDK6erT8A
+	 wA//yUo48Eid9AjFsjnXYF++JAsasMiy41z8jhqmXxZllFeow19/qxby6E9Uq4I1exOaK
+	 oVHtCLwudrBioyMoerlEMrbFduO/QCDU7159bXfY1IU9yqvMNm2B5w53BwrrE5od+jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939197;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J3Jg+BRoXC6C1gQjTTbSkvgo4OXZFAtM6JlEjgTrcy8=;
-	b=VibO2LOJPKpXUiAVuBJub/MJwre3tI+4MF7fU5+e5DZAV0ShL3Pm/9fNCzMlgYC1MFRL
-	 eVSx8bLRxYfA4Nbxui48Ui0Dq/KtglITlwo3+w/bAbKnY68YL1jOCG2VgJe5fUlLtOFUy
-	 Q98avMpbCB7wM1QsFYmcXbYg2cY2Tecx2d3Uo7X3a3Ur27Wsfde6o3W4a1XOdDCqA+oXq
-	 IOzD4mkyueoc77iuY82d5NRiwfOyMs470DXpLS1lRAQWzU5eABZkhWVsbbE8XmOQBjA18
-	 6JbpXssYuLxKuhYlviOX/dnETVxs/9/gU/kA1Sno6XhKLSLyp1luXaCI2vbwzcyJOsg==
+	bh=l9vBFE4m2y4tu7r91W4tvQyXUgTFgBAQcus/tLeEwQo=;
+	b=xvhhNWkBAKRzZYZ6Yd/F5dVc20emDXiBFz1v7iq2/Hnq+glUq7jxMzFs+rhTkAfME7SU
+	 igFmxlow70ZNdtiZBGdyZm/JHOB5bKwR4RzBYYaD+PYJyeanJuWX7/h1lp27oUOVwDhDZ
+	 J4vST5Ym49hdZ5vnEp1x2zYq7z67PbkFAGHwa3NLof8blubx/9oEryfdS+CndYzEGzu2S
+	 TOQyoEGzRMBO9tNO4Djj2g3zkd1IDkoTPHEcI+rMaKJayyZWLbWac8YwIOGkcJSponMFx
+	 UEOFMF1DySEkdGi7EFxw46lrB0RnjNDBY6/u6g6kwvJEKPKSpO+KEtX39UyBuh0Gmqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGQ+bZms;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzhM5gmD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB08606A325;
-	Thu, 10 Dec 2026 21:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19FE606A31D;
+	Thu, 10 Dec 2026 21:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGQ+bZms
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233311F00936;
-	Thu, 10 Dec 2026 21:28:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzhM5gmD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BD31F0092B;
+	Thu, 10 Dec 2026 21:46:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938100;
-	bh=J3Jg+BRoXC6C1gQjTTbSkvgo4OXZFAtM6JlEjgTrcy8=;
+	s=k20260515; t=1796939197;
+	bh=l9vBFE4m2y4tu7r91W4tvQyXUgTFgBAQcus/tLeEwQo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eGQ+bZms6MYxVv6VGnURpt0+4eu1uwHb7pZPydwfiBGfbWDZxjw8e0CHrh9fN2wpj
-	 AwPpYZNx6tZyjGwUl7OudQc1yg2O+I9anPaFHsaoNBLIM7q/+L830XCZMmCfFL8LF/
-	 PwJCPai0TPewmGWzwzLx4R3tVmdExy78/4ATUk7bBYagf/WcKEx1nL3csRaKs8SUE5
-	 IvnOQM5d5fEcYa4OgD3P5aitJAFt+r3XHh2plWx7rsq//rjGv4ej8hlZZH6U6AkfZ+
-	 OeHkm6g3Kwt2g/Iqi7pV0H3SdksRgYsa1bZZBFJOUgyXCspfrPdqhvLwd/XbhGzZmT
-	 6cJePVrcGXk5w==
-Date: Thu, 10 Dec 2026 22:28:17 +0100
+	b=kzhM5gmDKW8NKeyBDJ6iJidnVZ8Gu3Fu2P2rC+Rcp4Kid/pTnV2PmqboPqfpiwjNO
+	 qgtxKrYB9cPS+dnzBZWTOtgTyPGQw1fmLWvMbGk20MPfDnzQSdolhyTJmgKZEgbTkS
+	 rd4ncUYxIkvvgL2Ny0vPL0atrWEv4Z8aItZwUjjme3CfZiPZQzoEcSD/wtL3i5j5pS
+	 EUZMCALpxWjDXKx3//1R4rDGeCEiu6C6jqZt7J5AUp6vnF+/A9EGlDC3Z4YZ4QIDTs
+	 1LyXxZQ9xwnBFgDz8DMS1dMjHMCIqVLZALxS4/3JbQq0eNjEFvmJy07SS/AqcwgHYt
+	 BBnAOFxgVkiew==
+Date: Thu, 10 Dec 2026 22:46:34 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Robert Foss <rfoss@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
-	Guangshuo Li <lgs201920130244@gmail.com>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] i2c: qcom-cci: Do not disable the clocks twice on
- the probe error path
-Message-ID: <axrYCLXNtr99uhjT@zenone.zhora.eu>
-References: <20261130-cci-rpm-fixes-v1-0-45d80c6d6548@oss.qualcomm.com>
- <20261130-cci-rpm-fixes-v1-2-45d80c6d6548@oss.qualcomm.com>
+To: Kennedy Cheskaki <kkituyi@hotmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] i2c: cht-wc: Add Athesi RT80 charger support
+Message-ID: <axsdWBTF57fA8VTU@zenone.zhora.eu>
+References: <PA1P192MB32603328C956769A3F243DB8B74E2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -62,34 +58,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-cci-rpm-fixes-v1-2-45d80c6d6548@oss.qualcomm.com>
+In-Reply-To: <PA1P192MB32603328C956769A3F243DB8B74E2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 
-Hi Loic,
+Hi Kennedy,
 
-...
+Can you please resend this series so that all the patches are
+properly arranged in a single thread under 0/6? Something went
+wrong and I don't see the rest of the patches.
 
-> diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
-> index 9f6d5c3a28e59df6d206d599a71b9c60f678c2a6..dfe8f6c712369b052f813e2ade1aec9ce5aacedd 100644
-> --- a/drivers/i2c/busses/i2c-qcom-cci.c
-> +++ b/drivers/i2c/busses/i2c-qcom-cci.c
-> @@ -805,6 +805,10 @@ static int cci_probe(struct platform_device *pdev)
->  		if (cci->master[i].cci)
->  			i2c_del_adapter(&cci->master[i].adap);
->  	}
-> +
-> +	/* Runtime PM owns the clocks */
-> +	return ret;
+On Mon, Nov 30, 2026 at 01:08:22PM +0300, Kennedy Cheskaki wrote:
+> Instantiate the TI bq24192i charger IC at 0x6b on the Cherry Trail
+> Whiskey Cove PMIC I2C adapter for the Athesi RT80 tablet.
 
-I think this doesn't work with CONFIG_PM=n and it would leave the
-clocks enabled.
+Please leave a blank line here.
 
-Andi
-
-> +
->  disable_clocks:
->  	cci_disable_clocks(cci);
+> Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
+> ---
+>  drivers/i2c/busses/i2c-cht-wc.c | 28 +++++++++++++++++++++++++++-
+>  1 file changed, 27 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-cht-wc.c b/drivers/i2c/busses/i2c-cht-wc.c
+> index 0f1701b..22bf83a 100644
+> --- a/drivers/i2c/busses/i2c-cht-wc.c
+> +++ b/drivers/i2c/busses/i2c-cht-wc.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/acpi.h>
+>  #include <linux/completion.h>
+>  #include <linux/delay.h>
+> +#include <linux/dmi.h>
+>  #include <linux/i2c.h>
+>  #include <linux/interrupt.h>
+>  #include <linux/irq.h>
+> @@ -423,6 +424,27 @@ static struct i2c_board_info lenovo_yoga_tab3_board_info = {
+>  	.platform_data = &bq2589x_pdata,
+>  };
 >  
-> 
-> -- 
-> 2.34.1
-> 
+> +/********** Athesi RT80 charger IC settings **********/
+
+Please use read the coding style documentation and use the proper
+commenting format.
+
+Thanks,
+Andi
