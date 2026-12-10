@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941904;
-	b=SgIoY/bR08Bum6lw4ffgEquadFyRGbRY85HKkMZghDkvXIwtFUIe09jBHlPpqRl7H+I+
-	 mGkVMkgBgW05KnHYIAFDsZ1ifYNkFZZx/jheykNh0SeT2K9hpo1iVLbzvBneUVNv3sLpe
-	 diO3yJs6cgkFPMXvWEWX5JbTs5pqW2v3dfTUSDLAAhxPzSRaf/MCnZis+YheWh7RCbnxM
-	 +30nM+iHy3r6WrgjfwxkEKfQdf3EQX/HXCAif03T+qTRi5uvINA35cC8Lgw/3atRuKV4j
-	 GqMvb2eNnTJTG+GAgaIKYWQVlqNXpbSCYyJFgyzrMGhtF2ZRi8JN2gS+VyirJwcm1/g==
+	t=1796941952;
+	b=etT2Hjt+yF530lMrCn3GYg9w5yxM+O5ipgYXakkRXSMe5BV9GAAfFK7Wqi8cR6YchQSD
+	 dv3OKUo7FwwVIOUEX5zW/022xmptaocVUUIByzu0iWbXN+YJ4D9XWtr2IMOThxXOF05uS
+	 dEDRpBt99udSIiJ9OTBKeNJNhSQ9outOU22xSvcKR38+5uYtV/g+0XwMCgeGYc7i7tRXk
+	 IRby5hYR2Q3U59MRrAezeh/VU7UYtaBSoJrC5i9t/sbxwTzMAfUUz5435gZBNHWl+SPAo
+	 sHtRtnLKOk4dZln7PYVhuj/R7nFKPHTrudGm/kDVpT1nGscX1SFmmCa18Y59EwMN25A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941904;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=y9SZmDD/Vq9JB4L5FqKou7CG5l0V1Sg4H/cDOnXngJ8=;
-	b=AVZ7KiXwH4cgluWjzbbCQtbPSCwMJycMY99ztmmHWTj+t6xcDGqHbW6jCpf5kM020bGp
-	 LQnKiYK1er187i0K3dCJ4zakyGBhZ2OitgwL6/KlLpBT5PjnN4hkzc7IRsUOQD1WHTPjz
-	 QxUErhftlKBwoCOdFQATnHduYFQWsdbf2a6zRsYqnN0dshzds+kO6xsgfkbeMhUGKmZUu
-	 XA3QaEvaye3shfsH9ieiHGUOiKNFkiVndSY+l9m/i5wVbJva3zvpybcm/6/5rYBVqB6b4
-	 t529amx6pS3JqL/ND/gdIaEXjuKI2+uE7AC4SQbxEuNkSlF5w4WF+70jWokiYBvKOcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941952;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=aBDUdGj7PvsNRFuy6HV5ScV0k32yqLIkICOBWQDbyOI=;
+	b=GorjSbEkcZr7QTTJBlzk9YLk4BHpUjvjwXulCwJL73bhftFCzTBQLkBDsk8y47EHDLqV
+	 1gu+/rl0o+mBlDba7XAQkzYzL7S+45cTTe7i1s0QAl0Nr59zNhL7kb91cAtjroVDzDkj0
+	 VcsXOznzXIIobVRU1gZULYx5mJ1QyZm1Qjw2w4yO+9iaqAqtyRDicA7G2DGOEm2lk8w0K
+	 y9+N40Vh3nbf+CX490QIytRlQv5qi/H6Fqgv2DC3BjBxU3nqTUvL3Z3tRf8YfyRy62AC9
+	 6Tb7D6l7y4ODZMWIVpMv9v8Gkl5eROZaS36JCJUPgiIHE+NuEU+HfFyGBSCFEmFZ3wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=aw+cIJKS;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iy3OXEAx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69354606A31A
-	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 22:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69354606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B09606A329
+	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 22:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=aw+cIJKS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=y9SZ
-	mDD/Vq9JB4L5FqKou7CG5l0V1Sg4H/cDOnXngJ8=; b=aw+cIJKSnM01aajWK5Vf
-	b2usJEAL6J87zcBatbwRFgkH+7pykDiDshs92yZzJ7LlIF2oQ0dOYIL0OWb/sY/I
-	wI9HhVR7ElOqAeak/JNspLyK7t48qhD5tliTsCXm4aL/njWnJ9UZLnZZzoIo8CRN
-	W65EAySmp/BXv6L6ymgbsHFJDiknK6+Eg6Y4kF4LKz4QHUJ+44x9PwS6bOVKy5vc
-	Z1lJvsumWNFbLR+m6xOzNy1AtFsnpye0nDnzKDkz6TUNbg4YXfc51ZkS8n3gPi8o
-	elTu8sR1aybCFzKv6gcIQlNHf/N0/s/ST+EeKalZ/V/D1k348BfpXs4IDhAk5fza
-	fg==
-Received: (qmail 937947 invoked from network); 10 Dec 2026 23:31:41 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 10 Dec 2026 23:31:41 +0100
-X-UD-Smtp-Session: l3s3148p1@A9OsI09iFtUujnuq
-Date: Thu, 10 Dec 2026 23:31:40 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
-	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH v2] i2c: add subsys_i2c_driver() macro
-Message-ID: <axsoTGWMI7uXJoLC@shikoro>
-References: <20261202-add-i2c-subsys-mfd-v2-1-56f2cb2ac752@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iy3OXEAx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B12E1F0092B;
+	Thu, 10 Dec 2026 22:32:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796941952;
+	bh=aBDUdGj7PvsNRFuy6HV5ScV0k32yqLIkICOBWQDbyOI=;
+	h=From:Subject:Date:To:Cc;
+	b=Iy3OXEAxGAZ3LmpeICsOEnxOvYsPdzLRHpS0x5JxkR0RjVRs3LmJc+kjnCQLiwvCI
+	 LPfawCi2TlMkMvNx2LJcFuk3ZQiKoL0JlqDxja+vQKt/baZox98fIWfptiThC1OpPw
+	 zOBEAUYRqDOMAR4qqQoZZ+nb7q+VbVpK6uufNzMZ6C/VZw/FAzJcGxABME7bDbnNgK
+	 keEIuPycn8bcxgPOon+keGYsAzCA21ZbG0No9QrA6j01lAE7ebSEVZrCrDmxHFrJVG
+	 YcgH5ORARI9788C1ksxITp7l3uDCmnhx29UOssAUnI85Jd3jgX55vt9oi9kCyC+ZNV
+	 5S2esTuhFShRg==
+From: Mark Brown <broonie@kernel.org>
+Subject: [PATCH 0/3] i2c: dwc-adv: Add Arm AGI CPU support
+Date: Thu, 10 Dec 2026 20:23:08 +0000
+Message-Id: <20261210-i2c-agi-v1-0-619a45558b36@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,48 +53,56 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sS2FZy5h4YNQiQJ+"
-Content-Disposition: inline
-In-Reply-To: <20261202-add-i2c-subsys-mfd-v2-1-56f2cb2ac752@nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAC8KG2sC/y2Oyw6DIBBFf8Ww7hiKCNZV/6NxATi108RHAU0T4
+ 78XtbM7ybn3zsoCesLA6mxlHhcKNA4JrpeMuZcZOgRqEzPBhboKXgEJB6YjKKsCkRcKrdIs2ZP
+ HJ32PpkdzcpjtG13c43/D42dOE/HUmDUBwY19T7HOFp1L8E7tao8hmGO7zo7ldBBbU0qYpxA9m
+ v54ZCmBg6i4kUbrmxXyHilPhazZth9W1gOU2wAAAA==
+X-Change-ID: 20261208-i2c-agi-583ee036eb67
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Aniket Limaye <a-limaye@ti.com>, s-jain1@ti.com, 
+ Breno Leitao <leitao@debian.org>, Joyeta Modak <Joyeta.Modak@arm.com>, 
+ linux-i2c@vger.kernel.org, Mark Brown <broonie@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1323; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=2gtRAPA21ALkuD9BLeXu0SOlSkFj8OPs9N/uuVsPbkc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlNWoa4tMOsGvVbfXRnXVjnna2bLHpS+01fjuEj14Kt
+ i+/18jWUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIlk/2H4H3iQw2fTy6Ztsn93
+ vJ31SJfnu6PLKoUtkddCZWeaPa188ojhf8jrm/o1H/5f3CmuJFRk7JN53rfr/K/z9mKb3I8IKR1
+ p4wQA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
---sS2FZy5h4YNQiQJ+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The Arm AGI CPU uses the new version of the DesignWare I2C controller IP
+supported by the in flight i2c-dwc-adv driver, add support for it
+including baseline support for ACPI.  The patches here are based on the
+series for that:
 
-On Wed, Dec 02, 2026 at 05:43:21PM +0800, Peng Fan wrote:
-> From: Peng Fan <peng.fan@nxp.com>
->=20
-> Add subsys_i2c_driver() so that I2C drivers registered at the
-> subsys_initcall() level can avoid the open-coded init/exit boilerplate.
-> It replaces subsys_initcall() plus module_exit() and is a parallel of
-> module_i2c_driver() with the init call promoted to subsys_initcall() when
-> built in.
->=20
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+  https://lore.kernel.org/r/20261111-tda54-upstream-i2c-v5-0-280a4a779b24@ti.com
 
-Replaced the old version with this one in my for-andi branch, thanks!
+and were part of my testing for it.  If these are OK it'd be great if
+they could be rolled into any new versions of the driver.
 
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+Mark Brown (3):
+      i2c: dwc-adv: Allow clock rate to be specified in match data
+      i2c: dwc-adv: Read ACPI bus speed limits
+      i2c: dwc-adv: Support the controller on Arm AGI CPUs
 
---sS2FZy5h4YNQiQJ+
-Content-Type: application/pgp-signature; name=signature.asc
+ drivers/i2c/busses/Kconfig       |  2 +-
+ drivers/i2c/busses/i2c-dwc-adv.c | 97 +++++++++++++++++++++++++++++++---------
+ 2 files changed, 78 insertions(+), 21 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm master
+change-id: 20261208-i2c-agi-583ee036eb67
+prerequisite-message-id: 20261111-tda54-upstream-i2c-v5-0-280a4a779b24@ti.com
+prerequisite-patch-id: d2b8dc87d418c82e7e58aabf15de0dac9d09d15d
+prerequisite-patch-id: 4a993f5cba22b3509e8eb6e0736d9095b70cebf1
 
------BEGIN PGP SIGNATURE-----
+Best regards,
+--  
+Mark Brown <broonie@kernel.org>
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsbKEwACgkQFA3kzBSg
-Kbbs2RAAtPfO5Cyx8JiFJNoOLoWpRh5iPDx05uu2ZRRM91gqJuXAnnOzTSAuk3jG
-Yip3y5DAwzIbT5KV1RLs1fkNco3L5GJfnVLXHdZhKzvdDmujb8udGkt0yCvXjspI
-IbBW7KvJ35RhfY44GB9UoVinBwXDzCJE8pLJufNT6/Tqh3jLaORElWflt3EahKRK
-RQ9IGPVse/hQtzXR6QLoJLOSwjIrckIyCqjNAYnCf8sIUN3VhV+0scnpJg6+nGPR
-oP5Nhi9Y77OcHpmsigjygbIiLkNuapC0kv/6nnFlokJ5T0jH3/gUleLRPSMHd9rg
-gQjWYHdvDJ8sB/Zzb8cpw48uGX+A/nk4w6q+4QD8rDZw3hG7VulZ6Cc7TT3iwe6k
-ORqa7/iQPujIWZ28gP2MaIT1RlfyBeNUbH00oalB170QU+whax5izvnxtfYYM59G
-UPYAjsUtwgp49Tzv1vLnEUcPnW8CwKD1SEiegjs6LUBV4nwtKM4Eya82wvMY/TSn
-wxLRtJi/flMlpvJk8Yw3hIQ5PYx/QkGyoXgacfI9y6BtbmCMjfs/vg5ZScryuhEF
-+qX9CHKWyfWnYKl/m6fi9Ld1p2JjncuRjQDSlyJvqsz0E6JaO2koQh1+omsnSGJP
-2IrEgKat4eNo4cIM9EcDsaTJU6c1YvmySJDol8eU/Q9Or8NHkwo=
-=RjQy
------END PGP SIGNATURE-----
-
---sS2FZy5h4YNQiQJ+--
