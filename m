@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903894;
-	b=UmxQxkiAAO+4fpTn8QKStecZDVMo/0YxcB02wQarsy/UFPCstit/0WuCTv8vTjn4aXsk
-	 eIySJhhlYSD4Cdn0zg3oNXNIbcW5EgucqUvPGoOSQzlXsqoW9+LMF7CpXwo1BZoCFgCWr
-	 HtqeLQLZFIoj0b0PFUJAiYYjS9KI7tGtq84dG0AEGg/id+r3RxYNudD3jFPBB0imIV/Mt
-	 q+mUUX6fHl2NwJnGXT5rxTxrk9TVsEbd/B83JLE6V1HaJtHWyqRM/ETo88qLcA5oNultW
-	 79QSKorVE8opteeywUQXAKY/8IQdvbOiLNBKN3vbK3dGnisfIpAm2m751lHKXvUDyGQ==
+	t=1796904364;
+	b=FWYkrHk2/RcgCVgwqLRfhTMifg27oQB23SpKl6YYEG2L3T5Mq1QxIhEmPUPDG+8TM9MM
+	 GRS3l7SH5l15+eT1XqOV5fZqCEadt0Iy4o4DyFHtwq06aPn3tOXuTh+gfCfLgvqY6OjvD
+	 HPdwjAVrBs3PIPN+g03tbqT/RcI52mOxLSDGu9A0ar5ukCdLInCmUXvTzUxxrs43RpbIb
+	 grwleXfWhjlgTkDSCa3iqzyHFtmnLn6IvMC/b0MywNlERmQlHwuCx0uSD4HNcGioYvJYM
+	 Osg7LIpnNMgERP95iLVIubVpI2hQa3XLWUjxThfbtJeLxM9XCrpnWrHUkHw9URJLD+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904364;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KzxllkxEP8M8dJhV7IHvafxVB+49hj8qBpYNjC3DPuk=;
-	b=0R2lW7vvQny8E+G0XZFmOwwgPLlcrSWPK+bkPiJ6y0GNfu36fR+MWVtWD0iUV3bRZlKF
-	 k/Ojh3KWkpxFqQ9fJ8O5nYBicuc6lpY2HNIzs2e7RMKX+6Hq4cfgwbf4H5aeUFqTf4EWB
-	 KjYbKjYxPjqQZiJBZ7gK7798g/PWhtMs1G+isPIuchICsuAovBUKY3rUE5hDOp11jgBgW
-	 AoUnmP4sgTdfiNdG5oBknGz40ctMYKGdsotWrYXKqI1WP4+X+gzOn1HSVwct3NiN8YPbz
-	 D+A6euIjSL8EJOniQlBLpKPyVkx277f9LTGig0B7PuH5V2Wou6e9ry8kWVKPnAus0qw==
+	bh=6m7fcGw5wpaU4HW/OBtE6gnSLOnIwCnJTAj9W7GbT9g=;
+	b=TZu4iimxKbPA0yRJYmRK3gY/ozFQD+Dal5wXUYDhWa5K/DGLDH3BHhNP9NgqZuAwESzQ
+	 gBA1pEneLEJMQV99WZL6HwgmpoVcpz/9abExE5VXlEA91e/XVUH7ZRFsoBMdTkZe8BfP5
+	 E3qdsPKp/GvttJzVd7RvbszLaW373A6Gbts0kFjL3APLm4pllu89kmbwsHFh0jFeLL9pf
+	 Zm1fPbQUCp5OuZn7eRkCLDtB7vYJjpqEUpkTTjRKSNfJQOta1ijNJwwF/zeh1nycl27Tq
+	 Fh7LcMDAR0yRspweMN+kSRB33FoDwBnMuTqPpukl2h7bR9GpnyUO1OCWMy3+BDNsqpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFkYsJIh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qs0RPaWo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEFB606A327;
-	Thu, 10 Dec 2026 11:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EFE606A31D;
+	Thu, 10 Dec 2026 12:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFkYsJIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7DE1F00A06;
-	Thu, 10 Dec 2026 11:58:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qs0RPaWo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F16421F00936;
+	Thu, 10 Dec 2026 12:06:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903893;
-	bh=KzxllkxEP8M8dJhV7IHvafxVB+49hj8qBpYNjC3DPuk=;
+	s=k20260515; t=1796904363;
+	bh=6m7fcGw5wpaU4HW/OBtE6gnSLOnIwCnJTAj9W7GbT9g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AFkYsJIhrAamjzJK8V51XumsA3hlukVDLCMRtITMVAJPMCg6WKo9FIKsBBmstEikm
-	 xyWN93Py+vE4/WHLg2FaX/wSOOZ+ShSW0Lg1TqaDdiawqaeH2GMI4TrlWP3Ro0KwYt
-	 0OdESkoEM/Mq38E4Nh1SPmwhtDpqWcV3b6Xx9xuvau2CXb1iGSsDfajF+KY9y2BHXQ
-	 dWgnNGZDkClS3CFZ/FOrrrTWyKJhqmkQJteST8yWLnT2Fl8TDGmxFohl+zFAXkDI9Y
-	 ddU5pAoFOheVFh3N0b02k3QUsI5DsG9gd+N8rZvoGhftyKdpQ4K90R7Ww9s6QmWZNI
-	 keIdrJuqnYGoQ==
-Date: Thu, 10 Dec 2026 12:58:09 +0100
+	b=Qs0RPaWopCDliDI4RGw8jideeuFOATuB9fNYQZvUoNWcBvkRVIx+HgSapQnpkk4/o
+	 +eUdSD7FK8xzP9pyUhK/fVq9MTyDQhksaEQWpHKU/yH55T9W2NQ2DHd0w7CKvOvYu/
+	 YoHn5AjeceB6ZxAuy0a1fHcAccxCxHELKooyKKKhgsIyOr3OhLW9OGJmTl+YAv5JUb
+	 cradMvnEpXuYXFkcjdq5JvqdzYxxsqtvR415lVsHbvd7ejS4iQdiVpOvDcijm9HqS0
+	 5hqGoD3YveFMeUWeqBGrPKGlyTZJUVmsxkTXTH0i1BWmxi250M7dJjrJzwLJoT7KfD
+	 VeGge1TN7Ft5g==
+Date: Thu, 10 Dec 2026 13:06:00 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
 To: Paul Cercueil <paul.cercueil@bootlin.com>
 Cc: Robert Richter <rric@kernel.org>, linux-i2c@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
 	Sunil Kovvuri Goutham <sgoutham@marvell.com>, Umesh Kumar <ukumar@marvell.com>, 
-	Shashank Gupta <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>
-Subject: Re: [PATCH v2 2/4] i2c: octeon: Add error state recovery
-Message-ID: <axqQJvu9flEf_hyS@zenone.zhora.eu>
+	Shashank Gupta <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] i2c: thunderx: Set DMA mask
+Message-ID: <axqUL859wSaNAKJs@zenone.zhora.eu>
 References: <20261113134128.58826-1-paul.cercueil@bootlin.com>
- <20261113134128.58826-3-paul.cercueil@bootlin.com>
+ <20261113134128.58826-4-paul.cercueil@bootlin.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -61,41 +61,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261113134128.58826-3-paul.cercueil@bootlin.com>
+In-Reply-To: <20261113134128.58826-4-paul.cercueil@bootlin.com>
 
 Hi Paul,
 
-...
+On Fri, Nov 13, 2026 at 02:41:27PM +0100, Paul Cercueil wrote:
+> From: Tanmay Jagdale <tanmay@marvell.com>
+> 
+> Without it, MSI-X initialization can fail.
 
-> +static int octeon_i2c_recovery(struct octeon_i2c *i2c)
-> +{
-> +	int ret;
-> +
-> +	ret = i2c_recover_bus(&i2c->adap);
-> +	if (ret)
-> +		/* recover failed, try hardware re-init */
-> +		ret = octeon_i2c_init_lowlevel(i2c);
-> +	return ret;
-> +}
-> +
->  static int octeon_i2c_check_status(struct octeon_i2c *i2c, int final_read)
->  {
->  	u8 stat;
-> @@ -265,8 +276,9 @@ static int octeon_i2c_check_status(struct octeon_i2c *i2c, int final_read)
->  		return -EOPNOTSUPP;
->  
->  	case STAT_TXDATA_NAK:
-> -	case STAT_BUS_ERROR:
->  		return -EIO;
-> +	case STAT_BUS_ERROR:
-> +		return octeon_i2c_recovery(i2c) ? -EIO : -EAGAIN;
+in a world where LLMs write extremely long and unreadable commit
+logs, this one is a blessing!
 
-The issue I see here when sending a write followed by a read,
-where the write can be a command, is that returning -EAGAIN on a
-bus error during the read makes the i2c core retry the whole
-transfer. The target could then execute the command twice.
+I would still add a few more details for those who don't want to
+dig into the code, but it's not a requirement. I'll leave that up
+to you.
 
-I would recover the bus and just return -EIO for the failed
-transfer.
+> Fixes: 4c21541d8da1 ("i2c: thunderx: Replace pci_enable_msix()")
+
+Is this the right commit?
+
+I'd say it should be:
+
+Fixes: 22d40209de3b ("i2c: thunderx: Add i2c driver for ThunderX SOC")
+
+If that's OK with you, I'll go ahead and apply the patch to
+the fixes branch with the corrected Fixes: tag.
 
 Andi
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tanmay Jagdale <tanmay@marvell.com>
+> Co-developed-by: Paul Cercueil <paul.cercueil@bootlin.com>
+> Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
