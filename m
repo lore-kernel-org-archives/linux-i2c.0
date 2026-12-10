@@ -1,96 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914035;
-	b=gPU4BPXf+mZ0pCy2K27BdqasKANLst4mqtLVwOG7K6pRpCQMzQ9bgigO40A3wLH4RVYd
-	 LEGkPzkYs0QoTano24lUyFnGRI/hia/kWPPwONJ1UgDFZH0DVX9HP1MH05a7OU1q8PD7s
-	 5ppM4Oe4VvgJOHQR0OwrEUKzy2pd8lRwXcJuNEm/TBhpoU8JanumWRWewtoR0xwpY9pSt
-	 3MBZyk0ZFcNpac/iKvuxNgfO/Y+0vKOG/1IJvfS9acGhijbkZHMstx2be+xx4yBwE1X/Q
-	 gMvDuTw/97pTZwsrh6TN7DKGhY7HRR0mA4UJS1qCSWV0o52M6BWEJQaOb9+rZUqvVsg==
+	t=1796914681;
+	b=kP8+DBnnUo50Vrd1di0/1kPcbOtnvXISy2WYRUR/siRlKxxaqXVJYvweidqdGfYPkKm9
+	 opCF53x96kUJNGCVw0LGIyetHSQsBlK/u8YmzRwW3ld8fcmIjOx0rtGvDVQJKjOuy9J3E
+	 bOTEMn8Z+8bUB8AY8QxIMqDj+8wVCMg4rwzep9+2/SyS6SQ3lm0v6tK7gPGMYvG1LtoCw
+	 hUI18ztxgfHEkCgTkQ+Jg7Ha2gA94t8LHaGLo+9q3H50J69t/ZT2wsmr2GHtQoSFQrmtH
+	 MRH8WTNqMPrfeNk1TMYGLfi+VOx0DrJJ2OtYAbehA4YrMaT5w18lKeSuxRWfR2/QhoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fvVJBdf4kOcqvBD6cJl3StcBdOnYNE8jWYrPm1DcRYw=;
-	b=D8bp6ENJjd3N9cLZmRPnlj3pkmtTZtEf01ffABhKBS4gBsXqVIzNIRj+IfET6ews0Qlj
-	 0t90ZKlboM7jwkxxqX3NslUeHi+Q44N3o7nCZUH6eNnBaQABNxWAo++rDY1VqQ3o7nhXF
-	 s6x3Y9kHRD0W1uYKoMlf960OllNshvh1MwBRLyxB4SdbgLPlNN+wMiO+MbyvW55rE6JXp
-	 R2KGPyI4QRUCLZXTQ+SnkeWfTzDi3+0lkqy+8EXnsQVruwUNgkPaQfBCP+/tYU3pwt222
-	 AI7kNeSI9d8aJenOF7+GPHRmPk2S6O90G4XVeAISFd9R4abmv3y2RoDX4pELu8x9tQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914681;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=3NpamFU6d6pKEbRBqmqJ7zOb3NMKEGoEO1JeR7KIclY=;
+	b=Mt6lR4RTRwWJXpNHNr4Z4iNOiCl1HjDA3dcLL8xgnQRrvZiTjVQC/mnfA5XOWjYSwRgg
+	 6/esXyYNqogLVdP6fqsXracbRpSu4oIexYtHYVcIW/oqvqhXLm209UB2asXmrTYrlhWBc
+	 XB26N3C90kK6Mkhx7m8mKfEyC4lkfiQ7OZO2nPMgzL79BW5uumKIlqflja8AzLDQ+0hsD
+	 ceyIfw4eoNNsbeUFW8wrEyBj1B64W4XcyFAbpI5Jh0tLMVxFQout0ZdGMb5+if49aNdCs
+	 +flyIeDsDdFpQupZxn9QMLfiVa0NulkepdK8hcxqC6aaxnMDDwBre2zL6taVRg5+mEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dxtDLY6x;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="qMXOdSh/";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51FA606A31D
-	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 14:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E51FA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD1A606A32F;
+	Thu, 10 Dec 2026 14:58:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD1A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dxtDLY6x
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so1433495e9.0
-        for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 06:47:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914033; x=1797518833; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fvVJBdf4kOcqvBD6cJl3StcBdOnYNE8jWYrPm1DcRYw=;
-        b=dxtDLY6xfJNUlFeWznFNcVcr7L7pUFPo4wySLlBiJ6dJIzRIz1k6EEEmYT+QaWyt+8
-         HPdELv9xJAgviV+Pt4RjNKL5MaesOXgzgUjXSAJ1So6H5M3F/YTyV8v2u5bJ4bNon6wr
-         K/GN+zdA+V0s7BVOS6lKbCRGB2Dbl+xfczDCyrvI9HtKTpja9alv69ktuWdOA3IpW806
-         DPPyD+Wrst7v0lZwcQYKnEAjbiMceKXdBHXoFQrY4ycTmMvaoWdJonvhWJuXPqSJKxIC
-         3VJF9seg3hbxXsHV6ueUI7bG/eF6BoHPqAjukyb+i5FvFvCq8paADIQkXUlTgz/+WS9C
-         1fHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914033; x=1797518833;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fvVJBdf4kOcqvBD6cJl3StcBdOnYNE8jWYrPm1DcRYw=;
-        b=BUr4b3VKbsIQgLbEK9mLYuBKfbhnjvvr3asCpbhR6RebycUCvmiMBKnjaSB2QbYvYw
-         W7H0MRTNyiFRvLkioAKV7KOIeQP08LEknO25FZknbcyjVEPgDrORo6I8eBk33S4YLVtg
-         pMQ8YUH635Swmgp8PbGu033oquvbxXx5IfWzL2dJCrkW+T8mPgIZN8nBUwsu1BScBWGD
-         lWAN5nP4zM15gh+8cmR7nnmq9rfjKbFCBQqERBsnD4CdYoIcS4AIraGRNR6eSfRkipXz
-         ptDcjcDBno/72tUYJy/xr+vSfgSneBrpBoUqf1ezvq92Hl7Tf21cLlhEoK35pgLB7zY0
-         OPEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFUqCh1Nt1pHXv3BfFX3OU2t6it6odUXZT4OgSEAzBsSEBrKpKt7tqURJxfOTkCJMNWa5vwlIxDato=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DIpQuO77h5+lt0+Y7yBTgPSAKsAlmFml9UIagErgtXwe4YI7L
-	Yb6YaEwOY5bB3RXic/2SmgFmDJeN8gX6WLWLT0xav0qRa8sbkEZVRdj7LfohBAPG
-X-Gm-Gg: AZFdTZeYSv2wpITZZgkf6B3jozR1FcfCP5COFTCHi3riN/b6D/i4dNYLH62Aom34sst
-	hQB4gVNPZEofOL/7NGdR23ERXCFPfuLaz9UOnsA3itUBhGd0fse1EjqqDO7KF/aTLIIGw7W4hh2
-	MwczcZA57b781AI1nqlj2PNsSW5cUye0VZEazoRArsbx88i5nH68jftuSY24FKSjr3VS07j23bo
-	xEGXzDFlswMhAFaH40ye14CtRn1bsIs5kICcx2SgV1oqguQvRqr4UnFOwsWVmF4UQanLpKyveXh
-	fy3YbxiQcftZF28YjIrhX3FgG1OmTbzA563h3apwKLG8Uxsm5Htkus6SGOdylOju3o8u7s26i7+
-	jL1qUED23OLXEYX15nu9sCM8pUOzK+9vjJz5RjYXe274fMiRAIl70SIMWF7hYFsSn3A0hNjniZZ
-	tcbJmoi3tWYzReHpfyx0bNpNtvos8/Jizhg0WGgLffXBiel1rgtTe78tkz9sIUo1+Is8C9OM5mc
-	PS5S9WeRMcCdu/G4nI5m8+rX30MpvmEoQzQVgKKOL9yTTAO66BzE3fQP4LGETV90a737sk7MMgK
-	M7vmsKRc2WqaW7BJ8uyXXK5H9CZ+eMEsnHcE8VjoBVF9th1GkNdJ3rzbwNpaahTJrzbszvWExHf
-	9M6rGiuapzJhuRs4O/eY8
-X-Received: by 2002:a05:600d:4443:10b0:4bb:b884:7ec6 with SMTP id 5b1f17b1804b1-4bc0ee4b33dmr74122765e9.0.1796914033103;
-        Thu, 10 Dec 2026 06:47:13 -0800 (PST)
-Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4c3a95sm45425895e9.9.2026.12.10.06.47.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:47:12 -0800 (PST)
-From: Thomas Fourier <fourier.thomas@gmail.com>
-To: 
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	Neil Horman <nhorman@tuxdriver.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Wolfram Sang <wolfram@the-dreams.de>,
-	Jean Delvare <khali@linux-fr.org>,
-	Bill Brown <bill.e.brown@intel.com>,
-	linux-i2c@vger.kernel.org (open list:I2C/SMBUS ISMT DRIVER)
-Subject: [PATCH] i2c: ismt: validate the received length reported by the controller
-Date: Thu, 10 Dec 2026 15:46:35 +0100
-Message-ID: <20261210144636.147123-2-fourier.thomas@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qMXOdSh/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 4F4C34E4194E;
+	Thu, 10 Dec 2026 14:57:59 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1AF24604ED;
+	Thu, 10 Dec 2026 14:57:59 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3E2411ED12C4;
+	Thu, 10 Dec 2026 15:57:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796914674; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=3NpamFU6d6pKEbRBqmqJ7zOb3NMKEGoEO1JeR7KIclY=;
+	b=qMXOdSh/V2bDxvpxygl51qm+HoptW823VeU9yBmiN0um2T8kv1XBmt1S6R00FUxyvaXR+y
+	lUPVbiyAnEhTKlKpzXwUsQ+oQdZeOUUtzWkkBD0z3yoeJkzWmmEV7nMTf8lTp1xfPqho25
+	1xLyFfNy3CsEy1+aqj+R+OI0XpgkrOgXX+QHb2Hd3YQ6dxKJndmNUDFBWNRNOlEuXNBDux
+	op3bsIXtr20ivfldcG/pcwO+YD9g/ioWZzlP8SF9Fv+DisOmEO8JDDHYFcRx2BFLFL0f9a
+	2hEK7MvaFKC0S4goGG98ECBsAx7sFKWqVRnDlW5RJjMWd2jvNkvHsx1uUbIEaQ==
+Message-ID: <48b14c6a18f59ee444f1aed1db1010b6f1ba332b.camel@bootlin.com>
+Subject: Re: [PATCH v2 4/4] i2c: thunderx: Use polling with delay in HS mode
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Robert Richter <rric@kernel.org>, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>,  Sunil Kovvuri Goutham	
+ <sgoutham@marvell.com>, Umesh Kumar <ukumar@marvell.com>, Shashank Gupta	
+ <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>
+Date: Thu, 10 Dec 2026 15:57:47 +0100
+In-Reply-To: <axqeA4b32X10bV-K@zenone.zhora.eu>
+References: <20261113134128.58826-1-paul.cercueil@bootlin.com>
+	 <20261113134128.58826-5-paul.cercueil@bootlin.com>
+	 <axqeA4b32X10bV-K@zenone.zhora.eu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -100,57 +77,32 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-ismt_process_desc() copies desc->rxbytes bytes into the caller's
-union i2c_smbus_data. rxbytes is written by the controller in the DMA
-descriptor ring and can be up to 255, but data->block only holds
-I2C_SMBUS_BLOCK_MAX + 2.
+Hi Andi,
 
-For I2C_SMBUS_I2C_BLOCK_DATA it is not checked at all, and for block
-reads it is only compared with the length byte, also written by the
-device. A buggy or malicious device can thus cause an out-of-bounds read
-of priv->buffer and a buffer overflow of data->block. rxbytes is also
-fetched several times from the descriptor.
+Le jeudi 10 d=C3=A9cembre 2026 =C3=A0 13:49 +0100, Andi Shyti a =C3=A9crit=
+=C2=A0:
+> Hi Paul,
+>=20
+> ...
+>=20
+> > @@ -65,6 +66,9 @@ static int octeon_i2c_wait(struct octeon_i2c *i2c)
+> > =C2=A0		return octeon_i2c_test_iflg(i2c) ? 0 : -ETIMEDOUT;
+> > =C2=A0	}
+> > =C2=A0
+> > +	if (!IS_LS_FREQ(i2c->twsi_freq))
+> > +		return poll_timeout_us_atomic(, octeon_i2c_test_iflg(i2c),
+> > 1, 1000, false);
+>=20
+> So now we wait up to a millisecond before giving up. That means
+> an operation that used to succeed could now time out.
+>=20
+> How about using poll_timeout_us_atomic() and, if the poll times
+> out, falling back to the old way of waiting for whatever=E2=80=99s left
+> of adap.timeout?
 
-Reject lengths larger than the destination.
+That's a great idea. I'll do that.
 
-Fixes: 13f35ac14cd0 ("i2c: Adding support for Intel iSMT SMBus 2.0 host controller")
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
----
- drivers/i2c/busses/i2c-ismt.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-ismt.c b/drivers/i2c/busses/i2c-ismt.c
-index 463f22c73a6f..cea07f5376b4 100644
---- a/drivers/i2c/busses/i2c-ismt.c
-+++ b/drivers/i2c/busses/i2c-ismt.c
-@@ -57,6 +57,7 @@
-  *  Slave mode                       no
-  */
- 
-+#include "linux/minmax.h"
- #include <linux/module.h>
- #include <linux/pci.h>
- #include <linux/kernel.h>
-@@ -350,13 +351,15 @@ static int ismt_process_desc(const struct ismt_desc *desc,
- 			break;
- 		case I2C_SMBUS_BLOCK_DATA:
- 		case I2C_SMBUS_BLOCK_PROC_CALL:
--			if (desc->rxbytes != dma_buffer[0] + 1)
-+			if (desc->rxbytes > I2C_SMBUS_BLOCK_MAX + 1 ||
-+			    desc->rxbytes != dma_buffer[0] + 1)
- 				return -EMSGSIZE;
- 
- 			memcpy(data->block, dma_buffer, desc->rxbytes);
- 			break;
- 		case I2C_SMBUS_I2C_BLOCK_DATA:
--			memcpy(&data->block[1], dma_buffer, desc->rxbytes);
-+			memcpy(&data->block[1], dma_buffer,
-+			       MIN(I2C_SMBUS_BLOCK_MAX, desc->rxbytes));
- 			data->block[0] = desc->rxbytes;
- 			break;
- 		}
--- 
-2.53.0
-
+Cheers,
+-Paul
