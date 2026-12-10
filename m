@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898637;
-	b=NOH1YUCJ51CCQGXI7iqOyqO8LNBvEay0Hj7MqYv3pLNSLYkNhmNjyHtN8/2QngqfVGbU
-	 LJ1tx6OpvvN773NKfAgsya9UQImn7v3XFEkICmnvuwV/4e9Mxwl0ca7SnYb0ADkNzU0ko
-	 tu23CiwwKIxX8x5shuZH/zVOL4IzOcjojuq6rYLJo2f+caNcmEA3mDLIiBAq4H+Ai2Gk3
-	 85JQwaNPjURaSnVaeEzjeCszm9QTYz30CoNYYTsAJKz3y0HS82UJXnwuBe4D7Sx4XECWv
-	 LUSO6hFmCt6cNWcOo9sl/gQvwYpySDTLE2Ma59odvJZa268TQvzcBPk8n3xUVpz54Dw==
+	t=1796900491;
+	b=Y69x18cf2mYMQOV/NIjyRO4KvRDy1On9GZ3H94s5cs5otXIekVRe/9gy3yDfQPIF6kEC
+	 nH2youpzOd4DyCd9aUQOXTHkDfUsSQMUQRwsxesKE4F+w9z8lbwTv5hCg5vWT55wgLwer
+	 /1PGaU89U4nHfd+UEu4NUPasSMg2LOUrqbzlngYO6mSZ3rZXM91MLKJq9WvkW+UApMHIe
+	 cNNtxZobQFkCYnyJ+rym80wRBYQqsPOE4C3UjK+oERMVpdQXq4/m0RR8AFziwKo0fr6/u
+	 pLpkNHob/be0BINpolYW4mkZI7Jp03o0ghwzXCNcNCmCYXJHMCP0f1A4cfFurgsAnlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900491;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hL4agXKVNvcXFiE5KsHVPoqoFcqQXFAIA6Jr4g4PHnA=;
-	b=5rMDjx8xXzIaPa0ArUkBDiNZhjWRz8FRdwH1HqSLjb5J4pFR43kPPfkUHjh3bfqlUHe3
-	 W+ajKY8hO3Ckt/F13qI67/mHrvYgNbqoJ2V/qjZOfYEK/SSdlHS2zEdnpNtW3cCJW8n0s
-	 NVHrsy2sZMTHR9vKBVR8Jge2BDPGzplK5oEZe8JRqCLdIrBvaD4jgEXagYOL/vkUMDt9N
-	 4NXl3789TUbfpNav5DK+DpvoYfQBkBV89lDczMAHWiGQ/TtVu3g9vuQnqIZKQs57Q6lTA
-	 pi2oq4Kw3L5SN9Cmdi0rBS6jeWpipJ9FBLBYSqirPDNKfLBfUBAuXkVSj7j0PXoc7BQ==
+	bh=ZLzt/fuyLFBoArzdr+faOY7CNQ819Ld3ThJpxEXrS5Y=;
+	b=JJIyLf1M1RuQPZo9OY7ArTqxYeSeYpmMJKX/Lk6m3r2Hp4xArcl0orWrAZNalsIMKFb9
+	 DudDu6z3vhgKPQa+Bqe6Tsh1kXOD7zE0FC/FCO/3+JbZ6uJQCPLGQzKJj4DYKTAGbQgY4
+	 y3oruyDfH1m6lXCFbLHCpB8b0FtPThubTlwA8k+IOehZroMQSNEqCd5BgVF4912VpIWdI
+	 AGMQvfJGqx/e1fEXseiGIHr3iSM8nmJP0ufZW6mSsF2iwSSaczC3bEQD0Q7bGC1hN21fZ
+	 5CB+BVihHIpAE86vngQz5D4RDIr9wTZWxakNVchJ9NDJNvacZy/026whO3x5GIMHrnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8JtYeUs;
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0X33sQEK;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80418606A331
-	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 10:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80418606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B754606A32D
+	for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 11:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B754606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8JtYeUs
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-386a9c93b4eso334188eec.1
-        for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 02:30:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0X33sQEK
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso673754eec.0
+        for <linux-i2c@vger.kernel.org>; Thu, 10 Dec 2026 03:01:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796898636; x=1797503436; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796900490; x=1797505290; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hL4agXKVNvcXFiE5KsHVPoqoFcqQXFAIA6Jr4g4PHnA=;
-        b=M8JtYeUsf1aAN9kHLShjWb4HCNHzFx26+jzjdE5BkXM/tQgQN+u+VBxok0WA/wYYmJ
-         03BA0iWDcDV8reevwY4rKxRsOR0rJG3WucIWBQjtlsPPGvyA1S4Q7ihyinbB6obH660p
-         YfA/YwA0vukOKnBkg1Gzb6/+kpqx6vmwfF34kaS1vlq2tCLGZd7ruaqeRnrPZtrakG2Y
-         uuphcdJLRFxNpyJ2TYxYS8IqG0Gixbvy6y/GAD/dcsqTFlT92NTnanHA+N/KVvLxrp67
-         dV1MB/fIH5IuMe1hxDT+AEqu7XlQc2TF0YeKofzvFYOWN556Yz0HY9/v1oVoxAJuLeuX
-         gGkA==
+        bh=ZLzt/fuyLFBoArzdr+faOY7CNQ819Ld3ThJpxEXrS5Y=;
+        b=0X33sQEKweru5+6lcCwILIhbaqtZHNjaciutv1dr/S0y/9NqUJs7Yo6ToT7hM42c8T
+         PiifE1W54GroycF67dr+mk0afAzjL9z3wa2uedMFq71XgNNyjE4AEvH8qKN/jVW/8Uzt
+         3wb/c6WgvwA+vVGbqAbm52SqKUBdAa1bz3kD5KthyBEz/MnoJX5qsU7ICEiWHJj2/kB5
+         4W1zaKv6EJnBkqRZ5qf2Mj3xtjppsdQZs4pzm7r66RwXE4fUryjCQLqcLcxroMg2bpky
+         EZKDmZNXMFf4ZmjHI/Y8vbN0XiXEz8Wl/uEOzB+dOfM0gtOdTeqVYriM2O3gLnO4HgNe
+         FFeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898636; x=1797503436;
+        d=1e100.net; s=20260707; t=1796900490; x=1797505290;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hL4agXKVNvcXFiE5KsHVPoqoFcqQXFAIA6Jr4g4PHnA=;
-        b=1LKrbu8tJhFavNSj1cWtRtLuqee2s6JTtS9McGKArZFYBcZEW40wM75SJybAkKy6G7
-         c2l8WvUSnd3azN2zGGLfQnanOoDMh3y2lIgWyEpVpuimYrPmBvZ3K7VxYEVyjutKnScd
-         y56UkCI/DxkME9Yx8nu4xVFVIhtMlsfVBl0/XRAbwg9YBJs+uPpNUSU+CkNNuBGXctWL
-         ZJH5J5f3rjtS84fdx//MZH/7w3klmhpO3c6TB/wsFPz+kOvdj71d/REioBkTukhJWWDd
-         jHmG9gqWIm/aUJGFPWPHxpwPxpXciTKJS5Ktu3mS7M3Rwrd2abNhZodXeZv/DMb+hgqJ
-         ayuw==
-X-Gm-Message-State: APuU4Z8hjU4PVWm2GNGU7ZtnilH5TqiGoSJ0GdPaod9FE6O5p+j23gKp
-	zeQADZ43BQEo8hL3hswxzEtQv8VdUIfRiqFrVLEBQvb/9fcW/BTHa8zBeBo+9SfV
-X-Gm-Gg: AZFdTZflQdRgnnUdGK77BOJU1dVjRcRHWASJMtvNj//NbYTbHwOfQWFNqwwzGi0Kaw+
-	IPooOpJpcHanpN5SKyAzlVNReFOXE2Us8t/RBU1rP0kTTvicyDo6MEEQl3CZBU4VspNwTQVaFIy
-	2Xn5R/o/fj2EV64h96LmJEUdcdx8gFMenf24mXY62I3wwIyLWHRNguoIR0iyWPdVwqubKNx6jZ2
-	7DyfAO2YivF56lgNrGgjP589MNOI6uQVdxG9n7T/GYLkDnPhBdHvjnXY83Msm89TFLH7AOZQBOD
-	eo8tMe9BRjfP+FYA671q+CHj7FknVpAiEL5AhZb3pZc7lxM+FmV8njk5OPjZkn8ISDo8lIEPvtg
-	gc3uwrlEgPob8r1zA9wOuBZlP9sRLQhPnxs0wR+JKpKkIkrPDkNLSnBl8uUiQoUf1o0ZaYOv8DT
-	lDFBn3awA01G2dv3/YUYI1KPDkJiyU/eafz1sO3iDcYF2jnuPuruKxPH1D97mv8GgyIYL4digTn
-	GDvfqb4dvM9kMmtpFH3E2e8krYWwhNPesReF7lkUvNk6TlpgVniwo4LdEwnI8lmp4fct+Lckep0
-	lfexJuJBWr/mT61kADU8MBkME9KcxpDppMYx
-X-Received: by 2002:a05:7301:1885:b0:386:e9bb:d9d3 with SMTP id 5a478bee46e88-389bc393320mr5478802eec.28.1796898636265;
-        Thu, 10 Dec 2026 02:30:36 -0800 (PST)
+        bh=ZLzt/fuyLFBoArzdr+faOY7CNQ819Ld3ThJpxEXrS5Y=;
+        b=UqnrqnQuu4sqnSuDlPwhNNPipjEa5h8xsVr1YG7NduLgY/3AlyVKl1jDG/iB/uw5yw
+         P6eS6kdlkslSz8u4S8WY3G6LpubbAX8ayyXbv/d2kFQihFSX4yUxLGTJAl/dZ2+nNIX8
+         DU6nV0oFzrvKl7CedGpkpTA4W5h3QhLs73kwJMJI99axWV70G+Sa2lJ68w5jttDr8gLx
+         7hg+J6gkSFOXZ8NPuEO3jYKi2n05gNatViqjK0UXkNd4XJfPPC2IFGWlt4JGlFmHhX76
+         YZQOvNBmrJw6SP50qQL7CVCJx1OV0itpZ2vtU0DRFr0Y7dkDdbsKCarVegXoyurSciJq
+         GyZA==
+X-Gm-Message-State: AB4q+uHWkV3VUM6Yj8pq3wKzuxC7V0A/X2PNS7jKFTX1tE3AnndVqnxV
+	RQOEw+OppUXPumgpJ4Ve3cZqpvwikIQOQuVMh2m0TtqhfkMSnTqi8lmP
+X-Gm-Gg: AZFdTZcZzaxe2W0T4EKUostrkdSvpVB266pSHnS0rAztN8xlRth0Xfvg7pOcY9BIN9g
+	2rDVLnmWX8zLq7Aib0BnTn0yNbBX+3SXRsAIHiAWKuGGGTzavr+H6XO4girLgbQ4CVHNh2NnSal
+	zpY4U42fnH83hKnFqQ/d74u+WT767m16Yh8mZtG1loitwZ3Mu7WLM2GhI8AE+xpdShpNhwdDm0I
+	9h7NIboVfTwNi87JHl8BgXkvX85wzlJzLAkk0kL1VvCH9FHhfjOUyxxxcHvPI/j1dTnvLbuhQMR
+	vdvPDe+RE1EvmGnOKLA8UXEORfEvENB5LT75D0gd0nZ30V5oXhZRgAi6pyEypN+Rf/5YhEF8lYf
+	v6l6+KECVRT2Fun4kyIgvJGUo/el+BeveAtJCyGCKPfTI+jS6T4X/sr9Xg0Vm/tl6v9vtcAiMtQ
+	B/oQAbPoUU9flJ8I4W1DCzRu4an47hxXS5AR3srS7+z754TkhT31jKKBk1YZi+GiSfEtrfM+y8H
+	qLuSF4lQL7rncp+YaG0ukvKrJz2aRtYo6bvxxJ5wEYxvqrxvLaITIghRx5HhtFKHy1RoyZ2AVcs
+	AOqoX7f5d9F7f2cghtLPXd1SfYwqfvTquzWR
+X-Received: by 2002:a05:693c:810b:b0:386:e4ce:7524 with SMTP id 5a478bee46e88-389bc3b2b03mr5568744eec.36.1796900489953;
+        Thu, 10 Dec 2026 03:01:29 -0800 (PST)
 Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm17997021eec.1.2026.12.10.02.30.31
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b06bsm19567266eec.12.2026.12.10.03.01.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:30:35 -0800 (PST)
+        Thu, 10 Dec 2026 03:01:29 -0800 (PST)
 From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 To: Andi Shyti <andi.shyti@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -85,9 +85,9 @@ Cc: linux-i2c@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Subject: [PATCH v2] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
-Date: Thu, 10 Dec 2026 16:00:20 +0530
-Message-ID: <20261210103020.539494-1-ankitkhushwaha.linux@gmail.com>
+Subject: [PATCH v3] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
+Date: Thu, 10 Dec 2026 16:31:04 +0530
+Message-ID: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
 X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
@@ -105,14 +105,19 @@ format to modern dt-schema (YAML).
 
 Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 ---
+Changes in v3:
+- drop linux reference from description.
+- use GPIO_ACTIVE_HIGH instead of raw 0 in example
+- Link to v2: https://lore.kernel.org/linux-devicetree/20261210103020.539494-1-ankitkhushwaha.linux@gmail.com
+
 Changes in v2:
-- Fix GPIO specifier descriptions.
-- Correct DTS example formatting.
+- fix GPIO specifier descriptions.
+- correct DTS example formatting.
 - Link to v1: https://lore.kernel.org/linux-devicetree/20261210080256.479846-1-ankitkhushwaha.linux@gmail.com/
 ---
  .../devicetree/bindings/i2c/i2c-cbus-gpio.txt | 27 ----------
- .../bindings/i2c/i2c-cbus-gpio.yaml           | 52 +++++++++++++++++++
- 2 files changed, 52 insertions(+), 27 deletions(-)
+ .../bindings/i2c/i2c-cbus-gpio.yaml           | 54 +++++++++++++++++++
+ 2 files changed, 54 insertions(+), 27 deletions(-)
  delete mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
  create mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
 
@@ -151,10 +156,10 @@ index c143948b2a37..000000000000
 -};
 diff --git a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
 new file mode 100644
-index 000000000000..47fd2f872419
+index 000000000000..7f1882f774ea
 --- /dev/null
 +++ b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,54 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
@@ -173,7 +178,7 @@ index 000000000000..47fd2f872419
 +
 +  This binding describes the GPIO-based CBUS controller, which uses
 +  three GPIO lines for clock (CLK), data (DAT), and select (SEL) signals.
-+  The controller is exposed through the Linux I2C subsystem.
++  The controller is exposed through the I2C protocol.
 +
 +allOf:
 +  - $ref: /schemas/i2c/i2c-controller.yaml#
@@ -198,11 +203,13 @@ index 000000000000..47fd2f872419
 +
 +examples:
 +  - |
++    #include <dt-bindings/gpio/gpio.h>
++
 +    i2c {
 +        compatible = "i2c-cbus-gpio";
-+        gpios = <&gpio 66 0>, /* clk */
-+                <&gpio 65 0>, /* dat */
-+                <&gpio 64 0>; /* sel */
++        gpios = <&gpio 66 GPIO_ACTIVE_HIGH>, /* clk */
++                <&gpio 65 GPIO_ACTIVE_HIGH>, /* dat */
++                <&gpio 64 GPIO_ACTIVE_HIGH>; /* sel */
 +
 +        #address-cells = <1>;
 +        #size-cells = <0>;
