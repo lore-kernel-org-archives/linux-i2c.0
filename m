@@ -1,64 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997057;
-	b=g31ilavK8l1hxgLszhUink8Nfch5Y1pu4fWYe8Ed0L8rXwz+xnffmCKA87GRLuQxVtwo
-	 Cec00i0M5ml0P7piT2Zfwt7XYPIs1d6r5lB09OY31p0QEn03u9Pl2m6emJiXE2xejfeLV
-	 Zy5GSjzdKOOCBxkgkufzZ3s53sr4Ug6GEFcFsDSMzc+90RmGU/CeyKx94hgglImyRKUBM
-	 bLM1Po/hKPCOca7fLHILkP6dYBdRKeN4Vb0YXYF5D+J4beFntqKHFgcOTnwr2K4a103ql
-	 pE70/kmEDxNK7+b/2DuJRHv9HD+q4+QJ0L08L2Z7r+1RzZrIex4aOAc2t4hULTWv9LA==
+	t=1796997574;
+	b=efM7FB5fAIYDnH/MbveuNyU6NrKl8qpQSh6iEZUozWTgTP+WltSfP6StzJCLRlZmFlhI
+	 Fxsh6L7JrAl+Ng4A40OI+Hle6KC2/l1ctXo6stoHOKPbMiODxvy19OpqO7WCl/5WBz6oK
+	 /FOML1+NX16vLfIOla2IyqN2/0UbNuBl7N7RFLECS3h/qQb/FPW1JPs3/kWZFR3lpDDdi
+	 dIkY9pgxZRiK5QpBZ5U7uHqTApUzjssjjauzPRCc89o+hbrGazKFiaMO45/yj37BFv5HS
+	 BSP+hgklM8w4MlFl5uhOvXn3irXMQpWd18yTgXTNDeVcP9NhkCJW2NSjHMVRb/8lJxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997574;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=w4oo8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=;
-	b=OsVbRucctL8+HFvCZGX0agSOKabSXjdk0eteZYwmcznjV5uqRp9+t7hXKUXSpNuyzZVR
-	 5nZaxgY0rM7qASWRR3f1IJBGbgyEcm+ihtsQXXjy4N+tL2Rev5FogoyxH543//Ot2Eq5Y
-	 ky/NKdxo3wNUWvWPD5yRBSVF9ed0hNDSrKkMSr8NmeZsnPlf4rkxfrQCh22wh9eicXB+B
-	 TvfQZJkbGUCdni6q8/0VGn21zjcChVyldrofIuLZ08d3Wg9bQETCRxaHtmddpddtpiJ0U
-	 MlzzlUrj9LuT+rARVZ4RmQ0Nx8wLHzd506f4qlVcivqu2SZ+hskTZikKOtQ42+0j9zw==
+	bh=3/VomKEKzkyCmxLBl+1dbtXsDvfyM0pKkyVkLAe6G7A=;
+	b=ULBUIia0ygBfS23p/urwnFG0gVu8rwkDC+T/s/CTgCcfXEYVwuithWr1AoGnSFHyuuEC
+	 82JSPoOx3NRktoRtwFTWrBt/EMZZs0qxhZioYzxVzrUaoPMQ6hg8JOpl5YvGZf4enCscW
+	 wMNGryRhkxYyYph0w+XxwozSbe7URuphY8DkaLqEoqNa2ogFzsrJYwOfwauLO30RcRwNM
+	 0tLwAGlHBU8IRtKD40cdnR9nnRp6qHBZ4rltJVpAqez1xYks4ctPK7pYyMGoHNntzx1UB
+	 GbFVwmfo/03Xo+oz5WvaI3XhQcNuHxm3X0sLyHAQyAfbBtwfSgtuwaYfmPUpb0psiJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=jI8TJt1E;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8690C606A31A
-	for <linux-i2c@vger.kernel.org>; Fri, 11 Dec 2026 13:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8690C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96897606A31A
+	for <linux-i2c@vger.kernel.org>; Fri, 11 Dec 2026 13:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96897606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=jI8TJt1E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=w4oo
-	8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=; b=CxtgTed1ionRg7BkwCvQ
-	ja+CLg/EWEZIZ+awkZiOEkpIr0U5N6qpazd03AbVIDb89s20QbLd9AqAw3Ajaqze
-	j3l3VmVOaYzj7qvCD8PstEVOzROEIgMrIS/VWGFOAmA/xlV5X8CWtkL5kVSVr3+y
-	nr7IUtJwYFPgk9vZ5uE3GOaNTuvEymPJzS53d7u2zxwLBxRGkpY3NSahtuBbMeEd
-	yPLikYFWbZtY09J0FG1sARLwB6j/Rso2l1znvHapEGx26Lj6OdVxtUBRRUktxWbc
-	1wL2+R9dlJxO2Y89rGVONN4qU7FcpEzuwEe6+kxFJnsx2zESWZ9Tlap/GXKbqBPc
-	CQ==
-Received: (qmail 1420122 invoked from network); 11 Dec 2026 14:50:44 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:50:44 +0100
-X-UD-Smtp-Session: l3s3148p1@XpSA+ltipJYujnvP
-Date: Fri, 11 Dec 2026 14:50:44 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=3/Vo
+	mKEKzkyCmxLBl+1dbtXsDvfyM0pKkyVkLAe6G7A=; b=jI8TJt1EwPRNBceNcvpR
+	0vLUw6vP6ILQ0oZ/pp8m84pAiliO6Af9IuYaRqHdysPpPs/kyIVyk+Pw3ATaL9d8
+	rCJO2h8itdEM7N77v4nYaD41dnjzv3IRWAFS/VS+Cf7Tb7AR2PS3+Fjss5KRDRFM
+	7UF5Su1NuWbgZMxiTFlJV2BdgH6Yl+xHFtp+A4S0BYsvmVtMc2BebjnlFg6q71FK
+	5Unb/cs415NDM0qT7lkhjk1GbAcY0IbAoZFIMAPhgM+0YLZeRynlvHqUjIVq/C4g
+	YhUSUEEFVt+HkuPqx5h7IeJqfuUhh2mKQhvSMw4bbvAoGS6cwovBSXF0T3m8UhFY
+	bw==
+Received: (qmail 1425901 invoked from network); 11 Dec 2026 14:59:30 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:59:30 +0100
+X-UD-Smtp-Session: l3s3148p1@g7/RGVxizp8ujnvP
+Date: Fri, 11 Dec 2026 14:59:29 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	"fangzhong.zhou" <myth5@myth5.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Dell.Client.Kernel@dell.com, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision
- 5560 and XPS 15 9510
-Message-ID: <axv_sJMZ0W0P_q9N@shikoro>
-References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
+To: Vladimir Zapolskiy <vz@kernel.org>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Robert Foss <rfoss@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: qcom-cci: Document SM8350
+ compatible
+Message-ID: <axwBwWIabpe0Tv2f@shikoro>
+References: <20261104230529.3040285-1-vz@kernel.org>
+ <20261104230529.3040285-2-vz@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -69,89 +72,43 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ssoq0aCfLA/BWz5k"
+	protocol="application/pgp-signature"; boundary="H+l9F8552T+6jwuF"
 Content-Disposition: inline
-In-Reply-To: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
+In-Reply-To: <20261104230529.3040285-2-vz@kernel.org>
 
---ssoq0aCfLA/BWz5k
-Content-Type: text/plain; charset=utf-8
+--H+l9F8552T+6jwuF
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
-> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
-> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
-> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
-> not identify a touchpad model. Dell uses it for touchpads from different
-> vendors:
+On Thu, Nov 05, 2026 at 01:05:27AM +0200, Vladimir Zapolskiy wrote:
+> Add Qualcomm SM8350 SoC compatible to the CCI device tree bindings,
+> SM8350 CCI is compatible with CCI v2 found on MSM8996.
 >=20
->     System                Touchpad
->     Dell Precision 5560   ELAN 04F3:311C
->     Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
->     Dell XPS 13 9310      Synaptics 06CB:CDE6
->=20
-> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
-> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
-> specifies 400 kHz, and Linux logs:
->=20
->     i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-=
-working I2C bus speed 400000, forcing it to 100000
->=20
-> The touchpad scans every 7.1 ms (scan time field in the input report), and
-> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
-> transfers for 30 seconds of moving a finger on the touchpad shows:
->=20
->                              100 kHz   400 kHz
->     read time (median)        7.3 ms    2.5 ms
->     bus busy                   87 %      36 %
->     reports per second          111       140
->     frames lost                18.6 %     0 %
->=20
-> At 100 kHz the host cannot keep up with the touchpad, and every fifth fra=
-me
-> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
->=20
-> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 95=
-10
-> by pointing the entry's driver_data to a DMI table, which can be used to
-> restrict other entries in the same way.
->=20
-> Tested on the Dell XPS 13 9310.
->=20
-> - The `[Firmware Bug] =E2=80=A6 forcing it to 100000` line is gone from d=
-mesg.
-> - Re-probed the touchpad=E2=80=99s I=C2=B2C controller with debug output =
-on, and it
->   reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
->   under hid-multitouch.
->=20
-> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D214597
-> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> Cc: Dell.Client.Kernel@dell.com
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
+> Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
 Applied to my for-andi branch, thanks!
 
 
---ssoq0aCfLA/BWz5k
+--H+l9F8552T+6jwuF
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsb/7AACgkQFA3kzBSg
-Kbb3CRAAmEysBmH0IXOxK6lVsa5NmhzOhrXb957+q696tBZT8rMcpr8KXm4xJI1y
-lRuwyDDtjsV4lEqG7sFZ9zu42rF1hARo7rKyvci0+hgpG/CLF7FcGTsIOgXuA41q
-w/eji7uZj/4QBnSwbDHUF11qEp8sCGorKPj5/gz4FMzGraL6hivDmaznTSqGfANZ
-3JdObYe8pspj1ga3bCM65LhcJ+4Bf2gVM3DWNU8ay9h7oPADsIgOHhaCAKjHFkdO
-EnfZmmLKai/t+LTnYtzSitSDJDVthThq122flTtyL04DnzA4pMNR9kUvNwwdN3Go
-ZpyvkrcTFj2a8sIoV0q+Xv/q9wgRWn8Ubb+EhKE16WV+hh2Baqjx62A5eDLLYuX+
-90f8ZZTr9zxcHE4LYvH4RDIkFdMpUUgdADeSjqj/GNoDmXx5TyPBNi6C1Uxu0/3Y
-VGDmpbI9ZbVAWTXVgpgd6QKmu/tlyWpAT2Z0MyoQRedUHazQt4udCkWeZrSkJ+rP
-mMTI0F8/B4XZV7ZwyRyGchkF6sZoDhmaT231oh6ILFf/WOOSGYvd7O5qMCvxoyFe
-0tft7umHxdGWb+nempKyHJE7d85VNlCQ7ptaciRjAc7MsFZgLzWpdPVq3LSW0H2o
-bCyFY75kq+1O3eE8tTdimPMpe5xhG5dxgxhJGgWUpCRewE74+Dw=
-=ATC7
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmscAcEACgkQFA3kzBSg
+Kbbltg/9F3RW/BaIpK3jwGrqyLSkuDMCa/j+9ilDU0JzHgmSDLDjOkTeJO496vuk
+/slSH6pEbWZGkdinpWfynw0noju9Bo9yWhWTgwzF8ULylbpv//s5iq5PsSqqwMYs
+tRwPt/rMbl8ElG2GGJ63TdNlrn+qXKlgwKLO92M0oXuAVG0CkZWOMgj2a6AdqMM4
+L359Yrz2tvONKUIz/dCDAYVad5Ug5xhmaY7vdq2Sx90jVzpsbYAT3ieqi2wUWbjo
+FhXqfjIesS3MgkDU/UFAdCMyElhemPLmqWcljUP0LzSnjqOwIi+ft1Z/c+bpgcCW
+mkW4V/FL6OanegusxOSGXGhTtq3rG5VqQYWnFnqPhmHqh3UxS8oweXff1EKkh3J8
+uA/OCqBC0+EatEn0XJd/DlIEng56Eiw/+PYsIvFkHkIk+JZJ5AOdadbSoZjRNDW8
+vQ/CLvPx2NVe943hJx7xjuxl7qxgEiwJDvELEzuzyHt5tLrZzyUs/B9+/sbytJpF
+fRQPlxjT1DXCyqU8tuTVTktAw+NpXABMdkTZ7LZ1SBYpsixPr50T4dSbFs/9Wa9D
+MVt5JH47oHYwooUfU0rl9DBNYtBbZsR25JcKFWMTzNgvOb7LKTnj1WrjaYEBeLv9
+ZZ9fym8zePrt8x4nX0nb3PtWcHlvkFySYWIn7wK52+IW54gEFRc=
+=avHz
 -----END PGP SIGNATURE-----
 
---ssoq0aCfLA/BWz5k--
+--H+l9F8552T+6jwuF--
