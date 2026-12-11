@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796959426;
-	b=gXAAIRwkgmwcJ22dPMU2srtQvlobN+arxia/BOEGCtkyp/YBPH2H+59xMgtiS3BQDYV6
-	 95A8p+NBDs9BbdxYik84C+GHxwDBfBbaW/JIX9v/cuHOPsjIrzXK1+NdsFLbCnFyiLar0
-	 EcOIZAvPcspUN1jdxhmHuZzZeE0FWU5HwwrFgHyb5Js95pM+KhAAKGBBknTOk9KOyU6Pd
-	 4f7pcvHhkIztWiHcJFxx0UJE7cyuHeC4oR3cWyyIkWE9vfmIKpQ2yXjQQn3JIv5JV/pjM
-	 jZi5FPd53ko4s8o2hC8N98rn92XwaO6Clc3y1ans1FUCSUo6Wmw2H7HO75Ji7InH7eQ==
+	t=1796959427;
+	b=KbPUOTIObVo8N7hHBdQp8n9CvoGg1avZp8K67kw5MNS1DQt5j2e4wssp+/0lDGcF+jM1
+	 60SZaegQYk1CW25xC0P1YLHxam3ysXib/bS9iMjsE49hb69rz7L3lHVu4A7jqbDoKyuop
+	 JB9eaaBSPb0U1MwhpBWHgJUqPytZl2wOHUCoI0wcdwVO2ARG8x6LFrJJ5WqpF7gSDne/F
+	 inzYlqq8r3K0WVuZMJSCoMdDIYHtyxDvbFXVlo6RuiHWQ8HCmUPwjiJGsczLDWGcACyzA
+	 K7fQXvigtAyPPZ2yBLPyPfh871qs2ljQsg2doF1lA7a1D7HDFsdq2Ok5SaupUcKirBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796959426;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796959427;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=pSQAJ6da7YVFe59rZXMf40k+Oal5YqjMvl7D9yAROfU=;
-	b=zrWvRybZ2eVj01G7DiQu156c2686whpRDlnKWAFL31Zax5rzrL+lrLV5yJKoH1r2+Y+K
-	 GGe+m12w/Aiz45DlEseQFp75o0Fk/TpDrT/PpczyynoK7jzQ+SvSfxqeHk+RezM93DWeM
-	 fUjsc5O7F1StRyRla5tO2zYLXDMuS87zz52UsZqjnF5saR/zxvW6g/rJsOxgNYCRazBcl
-	 sPhtn9hm7hEiHXOwGyjx13uhwxE5n9Qlw3v+tuoaBgOyqDVP1lPbh3mk6qXl9HopU//fe
-	 vgpzRdbuiJNFlFdH7k6YAfpU0/0PxVApCH7zunedVhrxhzH6JbZ0fiLv9eGsXkFoxyA==
+	bh=jXSnDktPoIgQnNqqOGwvCoSpW7j8Cz2W/u6AZm5otEA=;
+	b=w+DVJ2u0fAK+I+Tzwg1kWqvQCuwzL7iYj1sqwC/i+Q2bzVl4mVx2pSpjuv1Ft9A3M7sF
+	 tzzW0t+EMF6Zq2nhMs9eRtFKrw7QkBx57GBn9EadBqSUX21oIeqn3TN97daibb4iPD/zF
+	 kKVlOU/0vsv80IaXBuTQNucad0/ccQ9abFGz3nQehn9IG62pJnzCCfxaRbhEPElBbw0Zz
+	 zg1fdYgKA9aKVSltkkZQPD0cPUMoQD1FQdB1iL6dmqiAWxnMGdPkeysi/I0F3w5j0YuVE
+	 MQ+BdMyIFb3kFk9mohL0iShD+Uhn/QRhjR0nYTdm23cUecfJoi13z/BHZMU2/y5+viQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PQk/AEm/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhOCNuo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D02B606A31D;
-	Fri, 11 Dec 2026 03:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1FF606A33F;
+	Fri, 11 Dec 2026 03:23:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQk/AEm/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIhOCNuo
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796959425;
-	b=Z0lNh+/ThVaDNA+it9KIBEVQzT0wcdpyTBS+3jyO1FC2KQtEdcumYHFK6S4wtqt4fOqo
-	 onOVQTKOxzpeAVe5GcQ1UuXVQMFD8hqjDUTY+CaM10c2DnV9BSWMXPFgL0PTTytneAsOF
-	 uXxnlIPYFh7AsAM6z0v9uZIcSHTxkuf8C5ShwJsQqjI/n9eaoedK6JevWGW3PMnDWT74q
-	 dHhPsceIY50BdxsRBd7c8y1hLb4OB1KNu5yJz8OzUUAuYB8U6bvI/FfmobXFtB6AYwfQg
-	 cN6gURh33KfQfWYti/aSDhO6yPHHDh3G78w69aiaGMJmCbDMMIdDKbjDxSO8j3ZDMMA==
+	t=1796959427;
+	b=SVWxBGUHuBTQrGJ06hzC4pVWqY+rZoJGHn11uQ4PfwFBs+/4rY0nK4TyDa4CdnHbjbHj
+	 TtrECdUY8Zdm0zanZTB6e/oKEjFxmYjEc1j56RDZGLcqtu330Fovy3zrz0C8KPWxIMqXj
+	 lA4CCCXvWkgHlWQ+P/m/fGQwZqN8+UGe4KqP7xIKnL1SMqo9B6uCuquxeVDNcnzlF17Wb
+	 a3r2h/QZ4wr66di8wlYY4rx9cwcpgF3ci+6AFqtUb77LzWIyU9W7Z+Qh1fOBmEk4hOdTJ
+	 OPSDR/t60lmWUpx6zqEZT9hQG++C/NdT55FpwNyL7rrsWdSfFE6PHrxXi5HYoyh49TA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796959425;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1796959427;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=pSQAJ6da7YVFe59rZXMf40k+Oal5YqjMvl7D9yAROfU=;
-	b=l+s2osmeECLPrDoNWkuDFCGTcOtj0GNZplRQvM2+y/bvNpihU9gu3KnXmUoUJMwf6dlh
-	 oluXqaaBaS8oNBY8EyDxgYjpJRRDRs4fB8DwBqFi/E41QR2JYPcTU9FX2pJuhWt8bDmUc
-	 d+wOqrQNbOnS21UfTrwNN/r1vlaGiH5jFdEUKb/HqwWV7tYGG9Op26EH5MN9Z77hc2uhD
-	 Zu2MAgI+rZ/M/BA2jwHNLQo5PrJcMSsh/k9JyO7bSUn3yG1Ib93lhi+tSMIetD/YQxw1s
-	 WOgxYyzyfOy0og3AuZUjXMC+oDNK4O18LIAQuq9RhpIFDoz875p8m65aiWrf8UfDrbA==
+	bh=jXSnDktPoIgQnNqqOGwvCoSpW7j8Cz2W/u6AZm5otEA=;
+	b=qov/kyc+zpG/CJBxab8DVoffUn10GBf0eyQXHLFTyoRM6CcVMhx7bOLdfBvMGGXSKfcz
+	 2iTDT7rsM7+dzonYE8cVqhlW3KjewtHjmxa+Rm2YxdOtdoHhx440toLmt3WJa41J0hJun
+	 Yegk/Se4jfA9eqfpqQtu7D5oHtbRpufvycdJhAFqZazTzsMb+a1KbcEsqIjoYWHPLCfZS
+	 S7KRKqwqcoTLInYYlpuCPuOFqhotkqXsBKvv5R9nYlxG5Z1WS37TbLZCHjyQCdSi5LfGM
+	 HxwJ36mgH3Nj4WSUwACMAU36Bo1Kmf4qxO2IUQj/SLLNJTW4II69HoLUKyhewIFRXcQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D32951F0092B;
-	Fri, 11 Dec 2026 03:23:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4FB2B1F00A07;
+	Fri, 11 Dec 2026 03:23:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796959425;
-	bh=pSQAJ6da7YVFe59rZXMf40k+Oal5YqjMvl7D9yAROfU=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PQk/AEm//Ie4fiot5JiL+s5dzqi9WpgyKbReQ1UXhGLpRtvg6YLwCYy2+KjMHs0Gl
-	 HxxSCuC6HG6yx17PoyWPGSj8hIvT9N1ln0k6kCjbhcSfsHVlnL5IthUODGSuCGf0Dq
-	 1EI+8OkvnpdGJdcZn4p1xRT2gh6FzT1OI5QH95nSz0nHdOGeXFChclCY6gXTEMB6+a
-	 D9Ay8tJ2Ja3dmYe1wqIfQBFmutxM6jVcgMiXll/XMa27D3Z/JRHwkFtABjFMyh1zrw
-	 Yg0+YIkBb0821iF8LNcXRapZ3VHmYLMEDuxUYGp+PHzdt/Fc07ZDnyz85tQodyEEN2
-	 /Zw/x8IAbMyYw==
+	s=k20260515; t=1796959426;
+	bh=jXSnDktPoIgQnNqqOGwvCoSpW7j8Cz2W/u6AZm5otEA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dIhOCNuoLXotcp5kENV5GBZny+X/EpnxRQvSSkzHDxokuepU2VK0cQdOPimSeT6Gs
+	 AbNjSv3+gLkKZhRuKTncW21gU0RlFtNsbhpdKOjH05S+XkE60ltULrOAw5g8ETprmM
+	 Rmib73QIFjP+b0q6TYV50wx+gZaK/a9Z9FmassIrw9cRRFNPRi8R4Nby+2SEs3o4Rx
+	 Ze7f8zV4SYDpd9ItClCwU7MmcO4uwO4mZPxgIhK699V0PwyHKq/FHA2Z+BGuCdFQdj
+	 8LtlJJ7wAcvWtmLcggw3T2YrBsmzxJ6vQdav2DoieaebD8COLzxIgGMCM2sPkVcfIE
+	 9XR83pY+FKvaQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2E9A75247C;
+	by lkml.kernel.org (Postfix) with ESMTP id CB05D52480;
 	Fri, 11 Dec 2026 03:23:44 +0000 (UTC)
 From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Subject: [PATCH v14 0/2] i2c: Add driver support Amlogic A9 I2C
-Date: Fri, 11 Dec 2026 03:23:30 +0000
-Message-Id: <20261211-a9-i2c-v14-0-bcb1047581a3@amlogic.com>
+Date: Fri, 11 Dec 2026 03:23:32 +0000
+Subject: [PATCH v14 2/2] i2c: amlogic: Add Amlogic A9 I2C controller driver
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -85,14 +84,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALJsG2sC/3XSTW6DMBAF4KtErEvrmfFvV71H1YVtxglSAxVEK
- FWUu9eOUoIKXdrMx4PRu1QjDy2P1evuUg08tWPbd/kA8mlXxYPv9ly3Tb6oUKAWDqD2rm4x1ii
- lsYzI2lKVh4MfuQ6D7+KhjOeRlzLW8flUHn8NnNrzLej9I58P7Xjqh+9b7gTl9p6A8jdhglrUw
- frGBamT9PbNHz/7fRufY3+syksmnCEIxBlihlIxRU5gVEhrSEvoZkgZmkAixiiEIlpD+YBZzlB
- mqDxoh6CCZbeGaglphipDqxM2sQHjmo1/1Ev4WI4uy/Feg4GEOm1Asw1NgZRRUJR8kmtoFxDED
- G2GwK5BbTFZHdbQLaGZobtvlaJ1MrFfQxDbMqeLmoi985wio9igsKT2QUt7tPXExqUkaSsV/6G
- lPylaiooAgfUGXRQIUD9oaZBDnT/VYIzyT/Wu1+sPo9YTPHIDAAA=
-X-Change-ID: 20260911-a9-i2c-24478e22e683
+Message-Id: <20261211-a9-i2c-v14-2-bcb1047581a3@amlogic.com>
+References: <20261211-a9-i2c-v14-0-bcb1047581a3@amlogic.com>
+In-Reply-To: <20261211-a9-i2c-v14-0-bcb1047581a3@amlogic.com>
 To: Junyi Zhao <junyi.zhao@amlogic.com>, Andi Shyti <andi.shyti@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -100,14 +94,13 @@ To: Junyi Zhao <junyi.zhao@amlogic.com>, Andi Shyti <andi.shyti@kernel.org>,
 Cc: Junyi Zhao <junyi.zhaol@amlogic.com>, 
  Markus Elfring <Markus.Elfring@web.de>, linux-i2c@vger.kernel.org, 
  linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Conor Dooley <conor.dooley@microchip.com>
+ linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796959422; l=4232;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796959422; l=15049;
  i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=faihmZ8h6qMlSYDnd7bemQYeJe2jgl9AB/491RKXGTA=;
- b=rXGFptOTbDrLF34kPD4ZDeYdF11De6N3Znm2bqzECsUFE1akoMyWy1hUB1FVtjkujUFWoCitz
- vpX1ebGg9OvAsN1S/dXoYxXRPgQ06U+/EQO7hhnAOCJGD+v3EvZQ8/1
+ bh=QLLv8I3EHBqL/sQ4BksS2w+xpbgtqMeAWGUpMKnwq+I=;
+ b=+Axz5ZLiJdwdyF1hsurVlIvenhA/lgZvj19rjJ8vQc0w9vTyTMqQQCxU6gV9UWaBkDW0rpyow
+ gS7DYBDF5zBAyxyNJtq79BJ0BMZx5GTJxntC/sMVNTwffce+7HkkdRc
 X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
  pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
 X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
@@ -115,98 +108,515 @@ X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
 X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 Reply-To: xianwei.zhao@amlogic.com
 
-Add a device tree binding and driver for the I2C controller found on the
-Amlogic A9 SoC.
+From: Junyi Zhao <junyi.zhao@amlogic.com>
 
+Add support for the new I2C controller used by Amlogic A9 SoCs.
+
+Add a dedicated Kconfig option and Makefile entry for the A9 I2C
+controller driver. And add Amlogic I2C controller entry to MAINTAINERS
+to clarify the maintainers.
+
+Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
 Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
-Changes in v14:
-- Use i2c_update_timeout helper function to get timeout value.
-- Check for !i2c->frequency and return -EINVAL.
-- Link to v13: https://lore.kernel.org/r/20261126-a9-i2c-v13-0-926e2072cc4f@amlogic.com
+ MAINTAINERS                         |   9 +
+ drivers/i2c/busses/Kconfig          |   8 +
+ drivers/i2c/busses/Makefile         |   1 +
+ drivers/i2c/busses/i2c-amlogic-a9.c | 433 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 451 insertions(+)
 
-Changes in v13:
-- Fix commit message in the dt-bindings patch ("device tree" -> "Devicetree").
-- Clear pending IRQ status before configuring and starting a new I2C transfer.
-- Link to v12: https://lore.kernel.org/r/20261118-a9-i2c-v12-0-fc83c53121e6@amlogic.com
+diff --git a/MAINTAINERS b/MAINTAINERS
+index a2d702919ef3..a56bdfefabad 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1371,6 +1371,15 @@ F:	Documentation/devicetree/bindings/perf/amlogic,g12-ddr-pmu.yaml
+ F:	drivers/perf/amlogic/
+ F:	include/soc/amlogic/
+ 
++AMLOGIC I2C DRIVER
++M:	Junyi Zhao <junyi.zhao@amlogic.com>
++M:	Xianwei Zhao <xianwei.zhao@amlogic.com>
++L:	linux-i2c@vger.kernel.org
++L:	linux-amlogic@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/i2c/amlogic,a9-i2c.yaml
++F:	drivers/i2c/busses/i2c-amlogic-a9.c
++
+ AMLOGIC ISP DRIVER
+ M:	Keke Li <keke.li@amlogic.com>
+ L:	linux-media@vger.kernel.org
+diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
+index 275aaa7f3583..50e031d97ed3 100644
+--- a/drivers/i2c/busses/Kconfig
++++ b/drivers/i2c/busses/Kconfig
+@@ -885,6 +885,14 @@ config I2C_MESON
+ 	  If you say yes to this option, support will be included for the
+ 	  I2C interface on the Amlogic Meson family of SoCs.
+ 
++config I2C_AMLOGIC_A9
++	tristate "Amlogic new I2C controller"
++	depends on ARCH_MESON || COMPILE_TEST
++	depends on COMMON_CLK
++	help
++	  If you say yes to this option, support will be included for the
++	  I2C interface on the new Amlogic family of SoCs.
++
+ config I2C_MICROCHIP_CORE
+ 	tristate "Microchip FPGA I2C controller"
+ 	depends on ARCH_MICROCHIP_POLARFIRE || COMPILE_TEST
+diff --git a/drivers/i2c/busses/Makefile b/drivers/i2c/busses/Makefile
+index e5440de0fe14..343eec4b0889 100644
+--- a/drivers/i2c/busses/Makefile
++++ b/drivers/i2c/busses/Makefile
+@@ -82,6 +82,7 @@ obj-$(CONFIG_I2C_LPC2K)		+= i2c-lpc2k.o
+ obj-$(CONFIG_I2C_LS2X)		+= i2c-ls2x.o
+ obj-$(CONFIG_I2C_LS2X_V2)	+= i2c-ls2x-v2.o
+ obj-$(CONFIG_I2C_MESON)		+= i2c-meson.o
++obj-$(CONFIG_I2C_AMLOGIC_A9)	+= i2c-amlogic-a9.o
+ obj-$(CONFIG_I2C_MICROCHIP_CORE)	+= i2c-microchip-corei2c.o
+ obj-$(CONFIG_I2C_MPC)		+= i2c-mpc.o
+ obj-$(CONFIG_I2C_MT65XX)	+= i2c-mt65xx.o
+diff --git a/drivers/i2c/busses/i2c-amlogic-a9.c b/drivers/i2c/busses/i2c-amlogic-a9.c
+new file mode 100644
+index 000000000000..1ad865b396a8
+--- /dev/null
++++ b/drivers/i2c/busses/i2c-amlogic-a9.c
+@@ -0,0 +1,433 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
++/*
++ * Copyright (C) 2026 Amlogic, Inc. All rights reserved
++ */
++
++#include <linux/clk.h>
++#include <linux/completion.h>
++#include <linux/cleanup.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++
++/* Amlogic I2C register map */
++#define REG_CFG_RDY		0x00
++#define REG_CFG_I2C		0x04
++#define REG_CFG_START		0x08
++#define REG_CFG_BUS		0x0c
++#define REG_TX_RD_ADDR		0x10
++#define REG_TX_WR_ADDR		0x14
++#define REG_RX_RD_ADDR		0x18
++#define REG_RX_WR_ADDR		0x1c
++#define REG_CFG_TX		0x20
++#define REG_CFG_RX		0x24
++#define REG_CFG_IRQ_STATE	0x30
++#define REG_CFG_IRQ_ENABLE	0x34
++#define REG_SHAKE_BLK_CNT	0x38
++
++/* CFG RDY fields */
++#define RDY_TEE_ONLY		BIT(1)
++#define RDY_IF			BIT(0)
++
++/* CFG I2C fields */
++#define I2C_RX_THR		GENMASK(23, 16)
++#define I2C_TX_THR		GENMASK(15, 8)
++
++/* CFG BUS fields */
++#define BUS_NO_STOP		BIT(18)
++
++/* SCL = clk/b_ratio	if b_ratio<=8, SCL = clk/8 */
++#define BUS_RATIO_MASK		GENMASK(11, 0)
++
++/* CFG START fields */
++#define START_START		BIT(31)
++#define START_LEN		GENMASK(23, 12)
++#define START_LEN_SHIFT		12
++#define START_SLAVE_ADDR	GENMASK(10, 1)
++#define START_SADDR_SHIFT	1
++#define START_READ		BIT(0)
++
++/* CFG TX_RX fields */
++#define TX_RX_DATA		GENMASK(7, 0)
++
++/* CFG IRQ fields */
++#define IRQ_ALL_MASK		GENMASK(15, 0)
++#define A9_NCK_ERROR		BIT(0)
++#define A9_RX_THRESH_READ	BIT(5)
++#define A9_TX_THRESH_WRITE	BIT(6)
++#define A9_PHY_DONE		BIT(7)
++#define A9_TASK_DONE		BIT(8)
++#define A9_ALL_DONE		BIT(9)
++
++#define A9_TRANS_DONE		(A9_PHY_DONE | A9_NCK_ERROR)
++#define A9_TRANS_ERROR		(A9_NCK_ERROR)
++#define A9_ENABLE_IRQ_BIT	(A9_NCK_ERROR | A9_PHY_DONE)
++#define THRESH_MODE		(A9_RX_THRESH_READ | A9_TX_THRESH_WRITE)
++
++#define A9_I2C_FIFO_DEPTH	32
++#define A9_I2C_HALF_FIFO	(A9_I2C_FIFO_DEPTH >> 1)
++
++#define A9_I2C_MAX_XFER_SIZE	0xfff
++
++#define	I2C_TIMEOUT_SAFETY_COEFFICIENT	10
++#define	I2C_TIMEOUT_MIN_USEC		100000
++
++enum {
++	A9_STATE_IDLE,
++	A9_STATE_READ,
++	A9_STATE_WRITE,
++};
++
++enum fifo_fill_mode {
++	A9_FIFO_FILL_FULL,
++	A9_FIFO_FILL_HALF,
++};
++
++/**
++ * struct aml_i2c - Amlogic I2C device private data
++ *
++ * @adap:	I2C adapter instance
++ * @dev:	Pointer to device structure
++ * @regs:	Base address of the device memory mapped registers
++ * @clk:	Pointer to clock structure
++ * @msg:	Pointer to the current I2C message
++ * @state:	Current state in the driver state machine
++ * @pos:	Current position in the send/receive buffer
++ * @error:	Flag set when an error is received
++ * @lock:	To avoid race conditions between irq handler and xfer code
++ * @done:	Completion used to wait for transfer termination
++ * @clk_rate:	Clock source rate of I2C module
++ * @frequency:	Operating frequency of I2C bus clock
++ */
++struct aml_i2c {
++	struct i2c_adapter	adap;
++	struct device		*dev;
++	void __iomem		*regs;
++	struct clk		*clk;
++
++	struct i2c_msg		*msg;
++	int			state;
++	int			pos;
++	int			error;
++	/* protect reg access */
++	spinlock_t		lock;
++	struct completion	done;
++	unsigned long		clk_rate;
++	unsigned int		frequency;
++};
++
++static void aml_i2c_set_mask(struct aml_i2c *i2c, int reg, u32 mask, u32 val)
++{
++	u32 data;
++
++	data = readl(i2c->regs + reg);
++	data &= ~mask;
++	data |= val & mask;
++	writel(data, i2c->regs + reg);
++}
++
++/*
++ * SCL = clk/b_ratio. if b_ratio<=8, SCL = clk/8
++ */
++static int aml_i2c_set_clk_div(struct aml_i2c *i2c)
++{
++	unsigned long clk_rate = i2c->clk_rate;
++	unsigned int div;
++
++	div = DIV_ROUND_UP(clk_rate, i2c->frequency);
++
++	/* clock divider has 12 bits */
++	if (div >= (1 << 12)) {
++		dev_err(i2c->dev, "requested bus frequency too low\n");
++		return -EINVAL;
++	} else if (div < 8) {
++		dev_err(i2c->dev, "requested bus frequency too high\n");
++		return -EINVAL;
++	}
++	/* CFG_BUS reg:11 - 0 bits */
++	aml_i2c_set_mask(i2c, REG_CFG_BUS, BUS_RATIO_MASK, div);
++
++	return 0;
++}
++
++static void reset_fifo_pos(struct aml_i2c *i2c)
++{
++	writel(0x00, i2c->regs + REG_TX_RD_ADDR);
++	writel(0x00, i2c->regs + REG_TX_WR_ADDR);
++	writel(0x00, i2c->regs + REG_RX_WR_ADDR);
++	writel(0x00, i2c->regs + REG_RX_RD_ADDR);
++}
++
++static void clear_irq_status(struct aml_i2c *i2c, u32 irq_bits)
++{
++	writel(irq_bits, i2c->regs + REG_CFG_IRQ_STATE);
++}
++
++static int aml_i2c_init(struct aml_i2c *i2c)
++{
++	clear_irq_status(i2c, IRQ_ALL_MASK);
++	aml_i2c_set_mask(i2c, REG_CFG_BUS, BUS_NO_STOP, BUS_NO_STOP);
++	aml_i2c_set_mask(i2c, REG_CFG_I2C, I2C_RX_THR | I2C_TX_THR,
++			 (A9_I2C_FIFO_DEPTH << 16) | (A9_I2C_HALF_FIFO << 8));
++	reset_fifo_pos(i2c);
++
++	return aml_i2c_set_clk_div(i2c);
++}
++
++static void aml_i2c_prepare_xfer(struct aml_i2c *i2c, enum fifo_fill_mode mode)
++{
++	bool write = !(i2c->msg->flags & I2C_M_RD);
++	int i, count;
++
++	if (!write)
++		return;
++
++	count = min(i2c->msg->len - i2c->pos,
++		    mode == A9_FIFO_FILL_FULL ? A9_I2C_FIFO_DEPTH : A9_I2C_HALF_FIFO);
++
++	for (i = 0; i < count; i++)
++		writel(i2c->msg->buf[i2c->pos++], i2c->regs + REG_CFG_TX);
++}
++
++static irqreturn_t aml_i2c_irq(int irqno, void *dev_id)
++{
++	struct aml_i2c *i2c = dev_id;
++	u8 *buf = NULL;
++	u32 rd_len, i;
++	u32 rd_val;
++	u32 irq_state;
++
++	guard(spinlock)(&i2c->lock);
++	irq_state = readl(i2c->regs + REG_CFG_IRQ_STATE);
++	if (i2c->state == A9_STATE_IDLE) {
++		dev_warn(i2c->dev, "i2c irq triggered abnormally, irq_state:0x%x,irq_en:0x%x\n",
++			 irq_state, readl(i2c->regs + REG_CFG_IRQ_ENABLE));
++		goto irq_trans_out;
++	}
++
++	if (irq_state & A9_TRANS_ERROR) {
++		i2c->error = -ENXIO;
++		goto complete_irq_out;
++	}
++
++	switch (i2c->state) {
++	case A9_STATE_READ:
++		buf = i2c->msg->buf;
++		rd_len = min(i2c->msg->len - i2c->pos, A9_I2C_FIFO_DEPTH);
++		for (i = 0; i < rd_len; i++) {
++			rd_val = readl(i2c->regs + REG_CFG_RX);
++			buf[i2c->pos++] = rd_val & TX_RX_DATA;
++		}
++		/* Rx must clear thresh after read fifo */
++		clear_irq_status(i2c, A9_RX_THRESH_READ);
++		break;
++	case A9_STATE_WRITE:
++		aml_i2c_prepare_xfer(i2c, A9_FIFO_FILL_HALF);
++		if (i2c->pos == i2c->msg->len)
++			aml_i2c_set_mask(i2c, REG_CFG_IRQ_ENABLE, A9_TX_THRESH_WRITE, 0);
++		/* Tx must clear thresh after write fifo */
++		clear_irq_status(i2c, A9_TX_THRESH_WRITE);
++		break;
++	default:
++		break;
++	}
++
++	if (!(irq_state & A9_TRANS_DONE) ||
++	    (i2c->state == A9_STATE_READ && i2c->pos < i2c->msg->len))
++		return IRQ_HANDLED;
++
++complete_irq_out:
++	i2c->state = A9_STATE_IDLE;
++	reset_fifo_pos(i2c);
++	aml_i2c_set_mask(i2c, REG_CFG_IRQ_ENABLE, A9_RX_THRESH_READ | A9_TX_THRESH_WRITE, 0);
++	complete(&i2c->done);
++irq_trans_out:
++	clear_irq_status(i2c, IRQ_ALL_MASK);
++
++	return IRQ_HANDLED;
++}
++
++static void aml_i2c_do_start(struct aml_i2c *i2c, struct i2c_msg *msg)
++{
++	unsigned int reg_val;
++	unsigned int trans_len;
++
++	clear_irq_status(i2c, IRQ_ALL_MASK);
++	trans_len = msg->len;
++	reg_val = (unsigned int)(((msg->addr & 0x7f) << START_SADDR_SHIFT) |
++				((msg->flags & I2C_M_RD) ? START_READ : 0) |
++				((trans_len & 0xfff) << START_LEN_SHIFT) | START_START);
++	aml_i2c_set_mask(i2c, REG_CFG_START,
++			 START_START | START_SLAVE_ADDR | START_READ | START_LEN, reg_val);
++	/* enable thresh mode */
++	if (trans_len > A9_I2C_FIFO_DEPTH) {
++		reg_val = (msg->flags & I2C_M_RD) ? A9_RX_THRESH_READ : A9_TX_THRESH_WRITE;
++		aml_i2c_set_mask(i2c, REG_CFG_IRQ_ENABLE,
++				 A9_RX_THRESH_READ | A9_TX_THRESH_WRITE, reg_val);
++	}
++}
++
++static int aml_i2c_xfer_msg(struct aml_i2c *i2c, struct i2c_msg *msg, bool last)
++{
++	unsigned long time_left;
++
++	i2c->msg = msg;
++	i2c->pos = 0;
++	i2c->error = 0;
++
++	scoped_guard(spinlock_irqsave, &i2c->lock) {
++		i2c->state = (msg->flags & I2C_M_RD) ? A9_STATE_READ : A9_STATE_WRITE;
++		aml_i2c_prepare_xfer(i2c, A9_FIFO_FILL_FULL);
++		reinit_completion(&i2c->done);
++
++		aml_i2c_set_mask(i2c, REG_CFG_BUS, BUS_NO_STOP, (last ? 0 : BUS_NO_STOP));
++
++		/* Start the transfer */
++		aml_i2c_do_start(i2c, msg);
++	}
++
++	i2c_update_timeout(&i2c->adap, i2c->frequency, msg->len,
++			   I2C_TIMEOUT_SAFETY_COEFFICIENT,
++			   I2C_TIMEOUT_MIN_USEC);
++	time_left = wait_for_completion_timeout(&i2c->done, i2c->adap.timeout);
++
++	/*
++	 * Protect access to i2c struct and registers from interrupt
++	 * handlers triggered by a transfer terminated after the
++	 * timeout period
++	 */
++
++	if (!time_left) {
++		guard(spinlock_irqsave)(&i2c->lock);
++		i2c->state = A9_STATE_IDLE;
++		aml_i2c_set_mask(i2c, REG_CFG_IRQ_ENABLE,
++				 A9_RX_THRESH_READ | A9_TX_THRESH_WRITE, 0);
++		clear_irq_status(i2c, IRQ_ALL_MASK);
++		reset_fifo_pos(i2c);
++		return -ETIMEDOUT;
++	}
++
++	return i2c->error;
++}
++
++static int aml_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num)
++{
++	struct aml_i2c *i2c = adap->algo_data;
++	int i, ret;
++
++	for (i = 0; i < num; i++) {
++		ret = aml_i2c_xfer_msg(i2c, msgs + i, i == num - 1);
++		if (ret)
++			return ret;
++	}
++
++	return i;
++}
++
++static u32 aml_i2c_func(struct i2c_adapter *adap)
++{
++	return I2C_FUNC_I2C | (I2C_FUNC_SMBUS_EMUL & ~I2C_FUNC_SMBUS_QUICK);
++}
++
++static const struct i2c_adapter_quirks aml_i2c_quirks = {
++	.max_read_len = A9_I2C_MAX_XFER_SIZE,
++	.max_write_len = A9_I2C_MAX_XFER_SIZE,
++	.flags = I2C_AQ_NO_ZERO_LEN,
++};
++
++static const struct i2c_algorithm aml_i2c_algorithm = {
++	.xfer	= aml_i2c_xfer,
++	.functionality	= aml_i2c_func,
++};
++
++static int aml_i2c_probe(struct platform_device *pdev)
++{
++	struct device_node *np = pdev->dev.of_node;
++	struct aml_i2c *i2c;
++	struct i2c_timings timings;
++	int irq, ret;
++
++	i2c = devm_kzalloc(&pdev->dev, sizeof(struct aml_i2c), GFP_KERNEL);
++	if (!i2c)
++		return -ENOMEM;
++
++	i2c_parse_fw_timings(&pdev->dev, &timings, true);
++	i2c->frequency = timings.bus_freq_hz;
++	if (!i2c->frequency)
++		return dev_err_probe(&pdev->dev, -EINVAL, "can't get bus clock or zero\n");
++
++	i2c->dev = &pdev->dev;
++	platform_set_drvdata(pdev, i2c);
++
++	spin_lock_init(&i2c->lock);
++	init_completion(&i2c->done);
++
++	i2c->regs  = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(i2c->regs))
++		return PTR_ERR(i2c->regs);
++
++	i2c->clk = devm_clk_get_enabled(&pdev->dev, NULL);
++	if (IS_ERR(i2c->clk))
++		return dev_err_probe(&pdev->dev, PTR_ERR(i2c->clk), "can't get enable clock\n");
++
++	i2c->clk_rate = clk_get_rate(i2c->clk);
++	if (i2c->clk_rate == 0)
++		return dev_err_probe(&pdev->dev, -EINVAL, "failed to get clk rate\n");
++
++	ret = aml_i2c_init(i2c);
++	if (ret < 0)
++		return dev_err_probe(&pdev->dev, ret, "fail init i2c\n");
++
++	irq = platform_get_irq(pdev, 0);
++	if (irq < 0)
++		return dev_err_probe(&pdev->dev, irq, "can't find IRQ\n");
++
++	ret = devm_request_irq(&pdev->dev, irq, aml_i2c_irq, 0, dev_name(&pdev->dev), i2c);
++	if (ret < 0)
++		return dev_err_probe(&pdev->dev, ret, "can't request IRQ\n");
++	/* Enable error & done irq */
++	writel(A9_ENABLE_IRQ_BIT, i2c->regs + REG_CFG_IRQ_ENABLE);
++	strscpy(i2c->adap.name, "Amlogic I2C adapter",
++		sizeof(i2c->adap.name));
++	i2c->adap.owner = THIS_MODULE;
++	i2c->adap.algo = &aml_i2c_algorithm;
++	i2c->adap.quirks = &aml_i2c_quirks;
++	i2c->adap.dev.parent = &pdev->dev;
++	i2c->adap.dev.of_node = np;
++	i2c->adap.algo_data = i2c;
++
++	return i2c_add_adapter(&i2c->adap);
++}
++
++static void aml_i2c_remove(struct platform_device *pdev)
++{
++	struct aml_i2c *i2c = platform_get_drvdata(pdev);
++
++	i2c_del_adapter(&i2c->adap);
++}
++
++static const struct of_device_id aml_i2c_match[] = {
++	{	.compatible = "amlogic,a9-i2c",},
++	{ }
++};
++
++MODULE_DEVICE_TABLE(of, aml_i2c_match);
++
++static struct platform_driver aml_i2c_driver = {
++	.probe   = aml_i2c_probe,
++	.remove  = aml_i2c_remove,
++	.driver  = {
++		.name  = "amlogic-i2c",
++		.of_match_table = aml_i2c_match,
++	},
++};
++
++module_platform_driver(aml_i2c_driver);
++
++MODULE_DESCRIPTION("Amlogic I2C Bus driver");
++MODULE_AUTHOR("Junyi Zhao <junyi.zhao@amlogic.com>");
++MODULE_AUTHOR("Xianwei Zhao <xianwei.zhao@amlogic.com>");
++MODULE_LICENSE("GPL");
 
-Changes in v12:
-- Cancel the initialization of local variables "ret".
-- Link to v11: https://lore.kernel.org/r/20261118-a9-i2c-v11-0-68a3e79ff43a@amlogic.com
-
-Changes in v11:
-- Convert hand-rolled spin_lock_irqsave()/spin_unlock_irqrestore() pairs
-  to scoped_guard(), and drop the now unused  "flags" variable.
-- Link to v10: https://lore.kernel.org/r/20261117-a9-i2c-v10-0-33ea9aefce20@amlogic.com
-
-Changes in v10:
-- Convert hand-rolled spin_lock_irqsave()/spin_unlock_irqrestore() pairs
-  to guard().
-- Drop unneeded braces around the single-statement early return in the
-  IRQ handler.
-- Add MODULE_AUTHOR entry for Xianwei Zhao.
-- Fix commit message capitalization in the dt-bindings patch
-  ("Device Tree" -> "device tree").
-- Link to v9: https://lore.kernel.org/r/20261117-a9-i2c-v9-0-7b303c894fea@amlogic.com
-
-Changes in v9:
-- Use guard(spinlock) instead of spinlock according to Markus's suggestions, no logic change.
-- Link to v8: https://lore.kernel.org/r/20261110-a9-i2c-v8-0-1e9d2682f86b@amlogic.com
-
-Changes in v8:
-- Reserve complete(done) into lock, and adjust the code process in irq func.
-- Link to v7: https://lore.kernel.org/r/20261104-a9-i2c-v7-0-b31f2b53faf4@amlogic.com
-
-Changes in v7:
-- Move complete(done) out of lock, and when state = idle not complete(done) in irq func.
-- Link to v6: https://lore.kernel.org/r/20261104-a9-i2c-v6-0-baa6171f26f8@amlogic.com
-
-Changes in v6:
-- use xfer instead of master_xfer interface, and when div=8 remain valid.
-- Optimized the function.
-- Link to v5: https://lore.kernel.org/r/20261103-a9-i2c-v5-0-86f2dcd179d8@amlogic.com
-
-Changes in v5:
-- Mask out I2C_FUNC_SMBUS_QUICK and return I2C_FUNC_I2C | (I2C_FUNC_SMBUS_EMUL & ~I2C_FUNC_SMBUS_QUICK).
-- Link to v4: https://lore.kernel.org/r/20261102-a9-i2c-v4-0-5a169215b8e9@amlogic.com
-
-Changes in v4:
-- Repocess xfer len equal 0 use I2C_AQ_NO_ZERO_LEN, and Optimized the function.
-- Disable A9_RX_THRESH_READ/A9_TX_THRESH_WRITE enables of irq when xfer timeout.
-- Use guard(spinlock_irqsave) instead for direct call spinlock in xfer timeout process.
-- Link to v3: https://lore.kernel.org/r/20261029-a9-i2c-v3-0-7b30ccc00533@amlogic.com
-
-Changes in v3:
-- Based on the questions raised by the robot, the data flow was reorganized.
-- Some processing was optimized according to Andi's and Markus's suggestions.
-- Link to v2: https://lore.kernel.org/r/20261022-a9-i2c-v2-0-45e3cef175bf@amlogic.com
-
-Changes in v2:
-- dtbinding: make some minor modifications, suggestted by Conor and robot.
-- driver: Make some adjustments, including macro definitions, format adjustments,
-          adding quirks, process optimization, and so on. According to Andi and robot's suggestion
-- Give up MAINTAINERS file the separate submission, make it together with the driver.
-- Link to v1: https://lore.kernel.org/r/20260924-a9-i2c-v1-0-b8ad9b46f4a8@amlogic.com
-
----
-Junyi Zhao (1):
-      i2c: amlogic: Add Amlogic A9 I2C controller driver
-
-Xianwei Zhao (1):
-      dt-bindings: i2c: add Amlogic A9 I2C controller
-
- .../devicetree/bindings/i2c/amlogic,a9-i2c.yaml    |  56 +++
- MAINTAINERS                                        |   9 +
- drivers/i2c/busses/Kconfig                         |   8 +
- drivers/i2c/busses/Makefile                        |   1 +
- drivers/i2c/busses/i2c-amlogic-a9.c                | 433 +++++++++++++++++++++
- 5 files changed, 507 insertions(+)
----
-base-commit: 4cd099f240b0b74101fde32b6e3b15ea6e26714c
-change-id: 20260911-a9-i2c-24478e22e683
-
-Best regards,
 -- 
-Xianwei Zhao <xianwei.zhao@amlogic.com>
+2.52.0
 
 
