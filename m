@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985247;
-	b=yMKD9Q5ETCyE/pb5xfbS4HZ59kdqAOJcU6S3HWLFV8eZ1EvF4Z19D+i5fTILlGdVyLIp
-	 xvPHksrv1RwPq68t8+qQ8v40GUQHlXmAatHaDClEp8fK7e63XEEyYi2X4oeeZm9DmF7pG
-	 T9tfxWT8gZMMJxzK/KUyxBeBgtjewpvJTegvHz3HYprAOvEd8qnnqZ4hZuv9D+/kvWL4O
-	 Oud0cHvlEgnWD3b3zfjT7twfBa3+RZIcp0sSkPxfRsNkiwPCPFD84Hwddx6NrycOUq3Wd
-	 n/YAdBRoL+VnEdinMQNh6jYRW4Xsh42oXQcZvahs7qOJHpyRb9CqBp/F/TnubLwsE/g==
+	t=1796988215;
+	b=uTm1s+TCUEhxio3Hq29C6Qw4qqXFT8TRXGe53KjWAta7wFPeWrt2h7NyT3dR2igWUx1s
+	 esmhM14iQHwzclpASWkq/UubwiR6LM0yF31oMY/EJ9BujEQf/N62MSzv+h/lJtWtyL5to
+	 oBCLpwnkUy6eGzwAd/ElMQXfYLBbs7siIfeVTvPzRftjfisaP8AkDdPjexTxXMl/BA+D3
+	 HSHVnKegh7fCELbXD7p4HnkVwKAGWTh4fuzKHtZTrgb5GJ7j3W0cLrEgX1P2Fo2vzs0Cl
+	 YNNL6ssmayj+/Lz9lSJoSPYRNXqV1NmZialt3b/BTmkBZfWUNZfCgqy4qwI1hSpjcgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988215;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ulSuUEn5zN8Ql+AZ9Z2m8fhA1OIA12ziKB4xz/i4ymw=;
-	b=p9WYbXg84Du6HAvngKC06wvb3Opq8o55VGWNd8aCq6ymaXuxMQ0NHoVdimofBK/pw7BA
-	 4yFf7vxhK0rLXENgOuL3yp6otOrxtUMRfsu0vgrycou0tnmJNloVIZ/VGv9UPV4cQmTmh
-	 cXnjxgPPhtKpFWrbAnDI1TH41wOg2wozGdEdEp3MXjK7lavb3KnVRlVPgmiOIOKux1O7s
-	 yeb4+VKxL6E8UVxdBhrOt6Un9aZ6HhKr+st7UXtnWBcoJ2r/LmR08Oq/cpuEtWnOcUNqd
-	 jLNHoeyuWop6hcwjCb4FaeyDCKprKTXI5x3igXWHMXlQB9fpK30Yav1Qr4u6WFe92HA==
+	bh=IdgpLNZiyt88s71jdr7sLE+c4YN++xr9NSlxKC4Vq4k=;
+	b=qb+wEst6ujw7cq2PRA0+UlEeVOmMh2P7PagSOFKwXr1htwz13d3M+9biGr9+9aEuLgan
+	 5XhTjYiFenn0P8NxYO1l7rZ/TydZU7rBdMogGC6eU5SdJVrEpff/ZAz9sXws865xLV6h/
+	 5kDjSG2rqTZJ/eHwV2C0KIg++NEsvKR+khpP+a1dAB3RoiusK4SljCRZnn9fopnvi0xLX
+	 5mdTq5bP5rOSdQadacf79Rove9LTaZmHP6zU2tRiUG4/l0P7q2y1j7bqEUXyMKfB7dohp
+	 PmL9ykhAi2z3+TkeuNsijVlwmypC1pi1nk+mbuOsggAGddm0s6NfXJ7K5E9tUO7iTRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TITRno9V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lRBv7/t7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E244606A31A;
-	Fri, 11 Dec 2026 10:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FEE606A31D
+	for <linux-i2c@vger.kernel.org>; Fri, 11 Dec 2026 11:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TITRno9V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AB1D1F0093B;
-	Fri, 11 Dec 2026 10:34:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRBv7/t7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFDB21F00A07;
+	Fri, 11 Dec 2026 11:23:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985247;
-	bh=ulSuUEn5zN8Ql+AZ9Z2m8fhA1OIA12ziKB4xz/i4ymw=;
+	s=k20260515; t=1796988214;
+	bh=IdgpLNZiyt88s71jdr7sLE+c4YN++xr9NSlxKC4Vq4k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TITRno9V78MZN4/SQIXAy3bbkWthcMfE8Vu7Vz7kF+Pkg+Vwhw6amJfW0xlWJFPFY
-	 mzYLWCW/8JMhGa2P2Acue110YPgqIi7deKtpiQ7GCU5RhBqhA+yqsjFEQzJfiStSIH
-	 s/YWswcDAhob4TJJ4DyM0Z9gJjoX/j6nhuSwAr8a8Z5UUhL7Q8RqEZQ4Y4Tbvfw29S
-	 6ILdDUux0R/VIIRod9Ib5YmsqbQ7eN4vWQCD+oJXFp60isYxS7D377gQFfQj3/EGAq
-	 Sjda27tSBm/UZvXPDrFl7KiJyLvDBWrvGUsZGCvcMppGnd+ynY0Y6s12NFuDofEpO7
-	 +CvU+O29h+FCg==
-Date: Fri, 11 Dec 2026 11:34:02 +0100
+	b=lRBv7/t7VgvMbjF4iUZFWQ2NWD1ODag0umU7mZLp7HXjzQiM0pmaHi8o7n+WsRkal
+	 Y4Hvi7Eef0TMKb7NXpMfdelRR8pS6vugQHdrjRym0tEFT16SUgywXJ2vXs07Yz5gmu
+	 FIcvoxOJ2/z0VRIw/4TLyNCMLII2ZylBeb5VO+A4EXATfzshGr2/NjYvI2WxSwiH9z
+	 9TfLMkIH80sMw5hVBtEkfhXFB3dYcvQOW+AUP2JOrk2U1KK5lAKlg/jFSqI/DxRIVV
+	 eB0+P4yZSv3gtLkOQdsoqhjPRJkDAlUv7XRjgoQ1wqDH1h5ixXtgnzeF+esvlNTDTB
+	 7tweqIUybkyhA==
+Date: Fri, 11 Dec 2026 12:23:30 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: cs75xx: reject unsupported transfer flags before
- starting
-Message-ID: <axvRiYJkxDLSayOP@zenone.zhora.eu>
-References: <20261209-cs75xx-i2c-transfer-flags-7ddf9318deae-v1@gmail.com>
+To: Wolfram Sang <wsa@kernel.org>
+Cc: linux-i2c@vger.kernel.org
+Subject: Re: [PULL REQUEST] i2c-for-andi-fixes-7.4-rc7
+Message-ID: <axvb-0pjIZ8CWRPp@zenone.zhora.eu>
+References: <axqV07PY30jDWPCc@shikoro>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -58,24 +57,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209-cs75xx-i2c-transfer-flags-7ddf9318deae-v1@gmail.com>
+In-Reply-To: <axqV07PY30jDWPCc@shikoro>
 
-Hi Fil,
+Hi Wolfram,
 
-On Wed, Dec 09, 2026 at 09:53:56PM +0300, Fil Dunsky wrote:
-> The adapter implements seven-bit addressing and fixed-length messages.
-> The I2C core checks adapter length quirks but does not check all message
-> flags against the advertised capabilities. For example, a variable-length
-> SMBus block read is processed as a fixed-length read and is reported as a
-> successful transfer without receiving the advertised data.
+On Thu, Dec 10, 2026 at 01:06:43PM +0100, Wolfram Sang wrote:
+> The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 > 
-> Validate the complete message array before driving the bus so a bad
-> message cannot cause a truncated combined transfer. Continue to accept
-> the DMA-safe buffer hint for programmed I/O.
+>   Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 > 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> are available in the Git repository at:
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/wsa/linux.git tags/i2c-for-andi-fixes-7.4-rc7
+> 
+> for you to fetch changes up to e8cd356c55387d0713f613c906e535fe7fcdda5e:
+> 
+>   i2c: sh_mobile: Disable runtime PM on probe failure (2026-12-08 23:03:05 +0100)
 
-pushed to i2c/i2c.
+merged in i2c/i2c-fixes.
 
-Thanks,
+Thanks a lot!
 Andi
