@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984222;
-	b=l2722p7QDXnnjyIGuby0mgm2HytWcTpGPjsv5ok2DSqWLw8hIzwktP0PsfJGs1QrMNds
-	 1kYp1aKBlvHF1Hq01JmNpvPubhAs2KgLd1rKVHy+UdWCB7Um7RL2YElgf+idAZgiAt2+5
-	 FAFKX2qTeukEzDrnGmoevYOFCPkEnN61UdVuxLheNKAgqTU7+tHilzSfNoddi9ZldrCvU
-	 xTJl10l6CMGc5HKRExN8WnwuXGeNRg6QC7mzaQo1ZqJkL00C1rG5MPZRGpd4mEcAEo92t
-	 DVzkMD6V9LRVa1pcNxp8xBOXLLtd/YhRS5puYUoBDmd/tZr7Bi5XDOwYb7HLGqEY2+A==
+	t=1796984523;
+	b=eTKOtfmW3ncFjUw9jQ2lJgAJMTo6iUOE1H3ifpd/+kMfemMxXf72R/ra3ADnk+uVhVVq
+	 oOoI9DJU06QWtCpGfYYKFrdMVuSu/Ikze3N4jR+so+qfbf7/TEIiEf6TSSMrxYZeKmRNO
+	 DspntKv/EVAfgccWQcN4SaKw3hZQjIcZHTQudV8IhfFrfdKPPb6EnmqmjPJeOEoBoDAjy
+	 9ACJY9VUL4DyPPCgVFnF6CkELskBTbzLpEJeBi1MKRNO4nMZtPdfpvZ4lYo6TI9Tn2ey6
+	 u8V15x5r1EMQnLkEpOvtboDzU9a4TKu8tZWKJnSvrsi/iI1lPvP0nBWHnXGEEAagxjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984222;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XqYGpTcAzLRskH7VfRebTn0dleM/I1m4y577707i08I=;
-	b=n14GknxI6B6N8uSoW3gUbLaEHV/j6bfHDA4YzWkWB3noeMQHI3cKqQr5YviIAFxmufdX
-	 blVuUmv/HyQuxIQvCTUb1xH9naoMem8CehvArN0tNbgd3w9ZZDWIi+5VrHuzhR3VtnElD
-	 kFdZvJ/IvB9qMnWQcWmNtq98uKYJuFrNPY5gcacDkGsY9lePHnIIv8kVPTghERftUDvLH
-	 IJJY0toAteqwOkMErSFM8lF0rA2yUA5264CzGqfFGEcS0a8onelJGFUNHIh5G8Zy+tdjN
-	 4e05NObjhNKWrbeZOY2kLujxu3iuzzbZNkloJoXKRWjFBhg/3157jUDGXNR+wg2ZTBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984523;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9x1KEvyTr25o7CxKSSEqp+Lbm4cAevJuUOW7lMYLy4s=;
+	b=W8SDGBOKJbe7r9rrZugn71b6ko8DTKBLzzE3HYd7JhmblPwROV+R3QuHcoyFWX9K0uDF
+	 VBjs5Yo7BQAMZRSg76exRaABldsEYigW0/hPUg503VehafsPsB5E4erS8ehApfKkRsnAe
+	 hfnERQ2GswHZGjiMIMdkE6eHqnrXqqKjShfm+LmEJObEw5Ux4omACWX6rVdQaVwewvvYz
+	 J8vbmhW96mzaPaxMNGsSQPRnifWcSRNSVmVcHzn8XSJ+pGSUCJbkut1iuNm5VuR1kaahv
+	 3NBvqEmuB5xmf3S/K7WTKmtqmqZL04hYQhV4an00i/Vr48TdYtVnHFDZUNza+h8Q1ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aGu8olB0;
-	arc=none smtp.remote-ip=115.124.28.2
-Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehK4Aa3d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5BC606A31A;
-	Fri, 11 Dec 2026 10:17:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B82B606A336;
+	Fri, 11 Dec 2026 10:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aGu8olB0
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796984213; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=XqYGpTcAzLRskH7VfRebTn0dleM/I1m4y577707i08I=;
-	b=aGu8olB0Vxq/zsPQ1psgFE+i1ri01XGlQvMni2HBYLz9mfIo/2kcZT4dZLgsTgha6LcUjl/gk68ouivNIyw0XkRjrltyQJ5qv16KO/qfXg2wyUa3gNCoDHbE0etgGriXqQ0qPHeKjWi9OtPNVPdmkCls8JrdDKxjyWLlNClKkrE=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08161517|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00375825-0.000789389-0.995452;FP=12612729503290697430|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kLivaAc_1796984212;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLivaAc_1796984212 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 18:16:52 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: andi.shyti@kernel.org,
-	krzk@kernel.org
-Cc: guozh23@xiaopeng.com,
-	linux-i2c@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Liu Chao <liuc63@xiaopeng.com>,
-	stable@vger.kernel.org,
-	Guanglei Zhu <zhugl3@xiaopeng.com>
-Subject: [PATCH] i2c: exynos5: reject a zero clock frequency
-Date: Fri, 11 Dec 2026 18:16:51 +0800
-Message-ID: <20261211101651.1859804-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehK4Aa3d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D9C21F0093B;
+	Fri, 11 Dec 2026 10:22:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796984522;
+	bh=9x1KEvyTr25o7CxKSSEqp+Lbm4cAevJuUOW7lMYLy4s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ehK4Aa3dmFMtCirJX4fePj09r/vDf0RlTbYIBLPJ8+bIwWkm5xNt6bjZuEncDURdN
+	 Vzs5OwFWraIryo+phKl3a0Tr3c4EKk/tQ8LW76m/GbRXd5lezI+lrA+OKZksZDuSDy
+	 Xmfnbo1VT1ff4ut+TCdyzZ9BJe8IquzD3LgtI1lz/MPbJ9kBfkNRZs9FBbrswOzTg6
+	 UTnAx5V+e1/jzpmbjrz6JoVrV2QooA9FJVxws6HKesIg3lclKoZXcUrilEQlRO/+8C
+	 RislntZyN+45esINQYlaTUv1SXQZIJDbSGKv3WJTJ+rnPM2/8XOrc8lKZwnHBdBzV7
+	 yhO8TKPghuO3w==
+Date: Fri, 11 Dec 2026 11:21:59 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Robert Foss <rfoss@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Suresh Vankadara <svankada@qti.qualcomm.com>, 
+	Vikram Sharma <vikram.sharma@oss.qualcomm.com>, linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-media@vger.kernel.org, 
+	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH v6 0/3] Add Qualcomm Hawi I2C CCI and Hawi/Maili CSI-2
+ PHY support
+Message-ID: <axvOb62fyCDvyDDK@zenone.zhora.eu>
+References: <20261127-hawi-maili-camss-v6-0-0f4844eb63b3@oss.qualcomm.com>
+ <axsfJb5rWPxZR3gG@zenone.zhora.eu>
+ <4613a89a-82d1-4616-928c-018525536d68@oss.qualcomm.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -65,52 +67,32 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4613a89a-82d1-4616-928c-018525536d68@oss.qualcomm.com>
 
-From: Liu Chao <liuc63@xiaopeng.com>
+Hi Nihal,
 
-The bus frequency comes from the optional clock-frequency property, with
-the standard mode frequency as the fallback when the property is absent:
+On Fri, Dec 11, 2026 at 10:54:58AM +0530, Nihal Kumar Gupta wrote:
+> On 11-12-2026 03:23, Andi Shyti wrote:
+> >> Hangxiang Ma (2):
+> >>       dt-bindings: i2c: qcom,i2c-cci: Add Hawi compatible
+> >>       phy: qcom-mipi-csi2: Add Hawi support
+> >>
+> >> Nihal Kumar Gupta (1):
+> >>       dt-bindings: phy: qcom,x1e80100-csi2-phy: Add Hawi and Maili compatibles
+> > I'm sorry for the very late reply. May I please ask you to rebase
+> > this series on top of the latest i2c/i2c.
+> 
+> Patch 1: the I2C patch, applies cleanly on the latest i2c/i2c branch.
+> 
+> The other two PHY patches conflict because they were rebased on linux-next,
+> which includes the KNP PHY patches.
+> 
+> Would it be easier for you to pick patch 1 from the existing series, or
+> should I resend only patch 1 rebased on i2c/i2c?
 
-    if (of_property_read_u32(np, "clock-frequency", &i2c->op_clock))
-            i2c->op_clock = I2C_MAX_STANDARD_MODE_FREQ;
+please send everything together, so that we keep them grouped.
 
-A property that is present but zero is accepted as is. The value ends up
-in the timing calculation, which divides by it:
-
-    div = ((clkin / (16 * i2c->op_clock)) - 1);
-
-and the non ExynosAutoV9 path divides by the same value as well, so a
-zero frequency makes the driver divide by zero during probe.
-
-Treat an explicitly zero frequency as a configuration error.
-
-Fixes: b9d5b31a0dee47e3a1351589d361443e66f4f125 ("i2c: exynos5: simplify clock frequency handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- drivers/i2c/busses/i2c-exynos5.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-Verified by compiling an x86-64 allmodconfig kernel with this
-change applied (zero warnings).
-Requires the Exynos platform clock setup; not exercised at runtime.
-diff --git a/drivers/i2c/busses/i2c-exynos5.c b/drivers/i2c/busses/i2c-exynos5.c
-index 9c1c5f3c09f6..49d3428a559e 100644
---- a/drivers/i2c/busses/i2c-exynos5.c
-+++ b/drivers/i2c/busses/i2c-exynos5.c
-@@ -896,6 +896,10 @@ static int exynos5_i2c_probe(struct platform_device *pdev)
- 
- 	if (of_property_read_u32(np, "clock-frequency", &i2c->op_clock))
- 		i2c->op_clock = I2C_MAX_STANDARD_MODE_FREQ;
-+	else if (!i2c->op_clock) {
-+		dev_err(&pdev->dev, "invalid clock-frequency 0\n");
-+		return -EINVAL;
-+	}
- 
- 	strscpy(i2c->adap.name, "exynos5-i2c", sizeof(i2c->adap.name));
- 	i2c->adap.owner   = THIS_MODULE;
--- 
-2.50.1
-
+Thanks,
+Andi
