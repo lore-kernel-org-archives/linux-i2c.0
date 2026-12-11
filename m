@@ -1,67 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997574;
-	b=efM7FB5fAIYDnH/MbveuNyU6NrKl8qpQSh6iEZUozWTgTP+WltSfP6StzJCLRlZmFlhI
-	 Fxsh6L7JrAl+Ng4A40OI+Hle6KC2/l1ctXo6stoHOKPbMiODxvy19OpqO7WCl/5WBz6oK
-	 /FOML1+NX16vLfIOla2IyqN2/0UbNuBl7N7RFLECS3h/qQb/FPW1JPs3/kWZFR3lpDDdi
-	 dIkY9pgxZRiK5QpBZ5U7uHqTApUzjssjjauzPRCc89o+hbrGazKFiaMO45/yj37BFv5HS
-	 BSP+hgklM8w4MlFl5uhOvXn3irXMQpWd18yTgXTNDeVcP9NhkCJW2NSjHMVRb/8lJxw==
+	t=1796997630;
+	b=gbqcUwEqM5ZZ/XaU1oZqvh3ZltY6Qd0UluOzRJQ0G+iOzUqIH6oeAe7dFqTAB1SE5w2S
+	 PEyWvDQGcb4tNu9iZspDcDZ0BUYnNODA8kCHUkx4NXN6hyNKXL+/Tf6C+aFHxS3Yf2qZL
+	 cMSYgF5JstrsQzcNMUR+O7XcP5x/E3TPIPWB7hL7rAV6snx/6LcoHpZQOeEW6ZffNTQ+D
+	 GLGIQW3J6BsKasmS5HZw1Jl3w4gkhkYq2Gs/TxaTPX9gjfJw7eS2fLQrGfWrc4ytZz5L8
+	 wy3BnOhDPyYrFtLetv/+xBzD4Q5pdJ+mSESIT7Yx0sN+jcV4ImNgBKqIBmEmvdi1aDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997630;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=3/VomKEKzkyCmxLBl+1dbtXsDvfyM0pKkyVkLAe6G7A=;
-	b=ULBUIia0ygBfS23p/urwnFG0gVu8rwkDC+T/s/CTgCcfXEYVwuithWr1AoGnSFHyuuEC
-	 82JSPoOx3NRktoRtwFTWrBt/EMZZs0qxhZioYzxVzrUaoPMQ6hg8JOpl5YvGZf4enCscW
-	 wMNGryRhkxYyYph0w+XxwozSbe7URuphY8DkaLqEoqNa2ogFzsrJYwOfwauLO30RcRwNM
-	 0tLwAGlHBU8IRtKD40cdnR9nnRp6qHBZ4rltJVpAqez1xYks4ctPK7pYyMGoHNntzx1UB
-	 GbFVwmfo/03Xo+oz5WvaI3XhQcNuHxm3X0sLyHAQyAfbBtwfSgtuwaYfmPUpb0psiJA==
+	bh=/a2mmvJVxSy09YWWWDTqf3Jx/6c8vwGjPzYruo5bLsA=;
+	b=Cr6e4kXTI8IJyMzuOWXkHcaYPmbFiwXlMNrD8je0rINMZ+5NRTb2J+OolUDYW9oZkBcD
+	 7t1xcUaZ+rZIrF6rVAveAX8R/PM8OqhzZl0Apmhpuy3+3Ph2u5RidBbaSzN8dqmSjpwsp
+	 D7cVfXweUdPNWBIs+y+lxLZQZRB5u/CtFXqdef4A8ELHZww7nBPu/8BIvijlprHXYpQCY
+	 bTCBfC9BW2caHvPgn+sjHyyPxk4tjyBjp4+b0g8WvisKcW2IqF1avv+vaZf9bfw+/N+Mn
+	 DaGjt/d+yd8vXMNUtn2SsKj0yaKXwqnz4AUvORx6g3ggUT/qI5HC71Ppm8Ysbj01Z3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=jI8TJt1E;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=MWpqXoAr;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96897606A31A
-	for <linux-i2c@vger.kernel.org>; Fri, 11 Dec 2026 13:59:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96897606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDF4606A330
+	for <linux-i2c@vger.kernel.org>; Fri, 11 Dec 2026 14:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDF4606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=jI8TJt1E
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=MWpqXoAr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=3/Vo
-	mKEKzkyCmxLBl+1dbtXsDvfyM0pKkyVkLAe6G7A=; b=jI8TJt1EwPRNBceNcvpR
-	0vLUw6vP6ILQ0oZ/pp8m84pAiliO6Af9IuYaRqHdysPpPs/kyIVyk+Pw3ATaL9d8
-	rCJO2h8itdEM7N77v4nYaD41dnjzv3IRWAFS/VS+Cf7Tb7AR2PS3+Fjss5KRDRFM
-	7UF5Su1NuWbgZMxiTFlJV2BdgH6Yl+xHFtp+A4S0BYsvmVtMc2BebjnlFg6q71FK
-	5Unb/cs415NDM0qT7lkhjk1GbAcY0IbAoZFIMAPhgM+0YLZeRynlvHqUjIVq/C4g
-	YhUSUEEFVt+HkuPqx5h7IeJqfuUhh2mKQhvSMw4bbvAoGS6cwovBSXF0T3m8UhFY
-	bw==
-Received: (qmail 1425901 invoked from network); 11 Dec 2026 14:59:30 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:59:30 +0100
-X-UD-Smtp-Session: l3s3148p1@g7/RGVxizp8ujnvP
-Date: Fri, 11 Dec 2026 14:59:29 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=/a2m
+	mvJVxSy09YWWWDTqf3Jx/6c8vwGjPzYruo5bLsA=; b=MWpqXoArSEW3O7Oqub4/
+	GY136QcAWlRxSt02D6qXx1M71708/WvT1rRmWfuUjX46OuwVxGwd+uZwxtyg1Jo2
+	vITiCf6F1d5RkEQlIbik6dkJS9oL76drqxp8rPMejWTU9dkTs8Q68fooYO2vw9W7
+	aLCHZUE3Yacym65D6jxmX4CLBztBhJmeOM+IiPdWLcOIcwM2Z/ihYdsqFsRObQ1V
+	4aNnR9pO2+hFvQnkz0lE5SzEQ5W4xveONVRsGEBEpU6IADNcwv+DW2A10bq8sA6c
+	7JOD0BFDMcKOHoeAOKyobm4NHDHTApsFEybthoPnjmdXW4nzbxJh65cSVnzESjA2
+	+g==
+Received: (qmail 1426652 invoked from network); 11 Dec 2026 15:00:26 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 15:00:26 +0100
+X-UD-Smtp-Session: l3s3148p1@L9MvHVxiTtkujnvP
+Date: Fri, 11 Dec 2026 15:00:26 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Vladimir Zapolskiy <vz@kernel.org>
+To: mail@andrewgigena.dev
 Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Robert Foss <rfoss@kernel.org>, Rob Herring <robh@kernel.org>,
+	Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@linaro.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: i2c: qcom-cci: Document SM8350
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, linux-phy@lists.infradead.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 1/7] dt-bindings: i2c: qcom-cci: Document SM8150
  compatible
-Message-ID: <axwBwWIabpe0Tv2f@shikoro>
-References: <20261104230529.3040285-1-vz@kernel.org>
- <20261104230529.3040285-2-vz@kernel.org>
+Message-ID: <axwB-pBD4J7OCslM@shikoro>
+References: <20261106-sm8150-v7.4-rc1-camss-v3-0-0103e8a0bbcd@andrewgigena.dev>
+ <20261106-sm8150-v7.4-rc1-camss-v3-1-0103e8a0bbcd@andrewgigena.dev>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -71,44 +82,19 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="H+l9F8552T+6jwuF"
-Content-Disposition: inline
-In-Reply-To: <20261104230529.3040285-2-vz@kernel.org>
-
---H+l9F8552T+6jwuF
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261106-sm8150-v7.4-rc1-camss-v3-1-0103e8a0bbcd@andrewgigena.dev>
 
-On Thu, Nov 05, 2026 at 01:05:27AM +0200, Vladimir Zapolskiy wrote:
-> Add Qualcomm SM8350 SoC compatible to the CCI device tree bindings,
-> SM8350 CCI is compatible with CCI v2 found on MSM8996.
->=20
-> Signed-off-by: Vladimir Zapolskiy <vz@kernel.org>
-> Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+On Fri, Nov 06, 2026 at 06:35:33PM +0000, Andrew Gigena via B4 Relay wrote:
+> From: Andrew Gigena <mail@andrewgigena.dev>
+> 
+> Add qcom,sm8150-cci as a CCI v2 compatible, with qcom,msm8996-cci as
+> the fallback.
+> 
+> Signed-off-by: Andrew Gigena <mail@andrewgigena.dev>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
 Applied to my for-andi branch, thanks!
 
-
---H+l9F8552T+6jwuF
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmscAcEACgkQFA3kzBSg
-Kbbltg/9F3RW/BaIpK3jwGrqyLSkuDMCa/j+9ilDU0JzHgmSDLDjOkTeJO496vuk
-/slSH6pEbWZGkdinpWfynw0noju9Bo9yWhWTgwzF8ULylbpv//s5iq5PsSqqwMYs
-tRwPt/rMbl8ElG2GGJ63TdNlrn+qXKlgwKLO92M0oXuAVG0CkZWOMgj2a6AdqMM4
-L359Yrz2tvONKUIz/dCDAYVad5Ug5xhmaY7vdq2Sx90jVzpsbYAT3ieqi2wUWbjo
-FhXqfjIesS3MgkDU/UFAdCMyElhemPLmqWcljUP0LzSnjqOwIi+ft1Z/c+bpgcCW
-mkW4V/FL6OanegusxOSGXGhTtq3rG5VqQYWnFnqPhmHqh3UxS8oweXff1EKkh3J8
-uA/OCqBC0+EatEn0XJd/DlIEng56Eiw/+PYsIvFkHkIk+JZJ5AOdadbSoZjRNDW8
-vQ/CLvPx2NVe943hJx7xjuxl7qxgEiwJDvELEzuzyHt5tLrZzyUs/B9+/sbytJpF
-fRQPlxjT1DXCyqU8tuTVTktAw+NpXABMdkTZ7LZ1SBYpsixPr50T4dSbFs/9Wa9D
-MVt5JH47oHYwooUfU0rl9DBNYtBbZsR25JcKFWMTzNgvOb7LKTnj1WrjaYEBeLv9
-ZZ9fym8zePrt8x4nX0nb3PtWcHlvkFySYWIn7wK52+IW54gEFRc=
-=avHz
------END PGP SIGNATURE-----
-
---H+l9F8552T+6jwuF--
