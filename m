@@ -1,51 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995730;
-	b=5d/vBA5cQQAkSMHUMrzZ6Eiwq2PWmvtw5qr9N/bP4jgEEvswjzNZKgq72srw5kH7PVsm
-	 52mRdvSoo/BgZRAVmboVFCaWwHBPDBufDA9iKr0beztzMLL26HWHr50kgr9fkvJ1RGVn2
-	 r2NP9/Sqc7+veZJynEkRgx19lZh03Qe4Z9baVHglQZ7sX/sJka5jEBJDcYYeNqMG1Z2yB
-	 QQ3i3sUdi34axqxM82AmTBYBluA0wZDSN8Aq8Tcdpui3jNSeRbLIhcDTJlGXtj65zfe5f
-	 Kfn72/ufBfH3siy/+PWR9iqFDEebs+oEb3d5WiotMkyCLEIf+WtLvWWHZVX8boNi+1w==
+	t=1796997057;
+	b=g31ilavK8l1hxgLszhUink8Nfch5Y1pu4fWYe8Ed0L8rXwz+xnffmCKA87GRLuQxVtwo
+	 Cec00i0M5ml0P7piT2Zfwt7XYPIs1d6r5lB09OY31p0QEn03u9Pl2m6emJiXE2xejfeLV
+	 Zy5GSjzdKOOCBxkgkufzZ3s53sr4Ug6GEFcFsDSMzc+90RmGU/CeyKx94hgglImyRKUBM
+	 bLM1Po/hKPCOca7fLHILkP6dYBdRKeN4Vb0YXYF5D+J4beFntqKHFgcOTnwr2K4a103ql
+	 pE70/kmEDxNK7+b/2DuJRHv9HD+q4+QJ0L08L2Z7r+1RzZrIex4aOAc2t4hULTWv9LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995730;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=gHh8vJuSIiBuCRN1aR90OzSy+RiA0XAzlMX2gY+89nc=;
-	b=dUtdJzom8hy5K6SZos6rtj4oh2h+FZ6lh2Ffn/KVC0a7k/tI/MwJ2JVCmCBEu+6B9MNK
-	 USKTr6ARBzT3z4BSRro+8oomw8DIRtNurd1+ZN22JuES/Pf/bq71hTknlay5e8lEefh/p
-	 tn12kq6/Xn0NtU+Me+Dy2qfKkIaF16q7KSgeQcqolnITyuzPVh1T4gAxlFhDrEEnYSqRk
-	 vQjnn02yONeyRtOrfc9JtC+/LGVnbvdche0aGIvy2CxR8ponUQ8moJEUuNVU06z/ey+x7
-	 kfOa7w8wmBnAttbwI5o8vAgUwCOXmiAxdnsePUt83nrypc711qs4zK1VP5RWbjhJUvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997057;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=w4oo8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=;
+	b=OsVbRucctL8+HFvCZGX0agSOKabSXjdk0eteZYwmcznjV5uqRp9+t7hXKUXSpNuyzZVR
+	 5nZaxgY0rM7qASWRR3f1IJBGbgyEcm+ihtsQXXjy4N+tL2Rev5FogoyxH543//Ot2Eq5Y
+	 ky/NKdxo3wNUWvWPD5yRBSVF9ed0hNDSrKkMSr8NmeZsnPlf4rkxfrQCh22wh9eicXB+B
+	 TvfQZJkbGUCdni6q8/0VGn21zjcChVyldrofIuLZ08d3Wg9bQETCRxaHtmddpddtpiJ0U
+	 MlzzlUrj9LuT+rARVZ4RmQ0Nx8wLHzd506f4qlVcivqu2SZ+hskTZikKOtQ42+0j9zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GUDVDx78;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BF0606A31A;
-	Fri, 11 Dec 2026 13:28:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8690C606A31A
+	for <linux-i2c@vger.kernel.org>; Fri, 11 Dec 2026 13:50:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8690C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GUDVDx78
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709d0651d;
-	Fri, 11 Dec 2026 21:28:43 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] i2c: sh_mobile: initialize the controller state before requesting IRQs
-Date: Fri, 11 Dec 2026 21:28:40 +0800
-Message-ID: <20261211132841.1383274-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=w4oo
+	8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=; b=CxtgTed1ionRg7BkwCvQ
+	ja+CLg/EWEZIZ+awkZiOEkpIr0U5N6qpazd03AbVIDb89s20QbLd9AqAw3Ajaqze
+	j3l3VmVOaYzj7qvCD8PstEVOzROEIgMrIS/VWGFOAmA/xlV5X8CWtkL5kVSVr3+y
+	nr7IUtJwYFPgk9vZ5uE3GOaNTuvEymPJzS53d7u2zxwLBxRGkpY3NSahtuBbMeEd
+	yPLikYFWbZtY09J0FG1sARLwB6j/Rso2l1znvHapEGx26Lj6OdVxtUBRRUktxWbc
+	1wL2+R9dlJxO2Y89rGVONN4qU7FcpEzuwEe6+kxFJnsx2zESWZ9Tlap/GXKbqBPc
+	CQ==
+Received: (qmail 1420122 invoked from network); 11 Dec 2026 14:50:44 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:50:44 +0100
+X-UD-Smtp-Session: l3s3148p1@XpSA+ltipJYujnvP
+Date: Fri, 11 Dec 2026 14:50:44 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	"fangzhong.zhou" <myth5@myth5.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Dell.Client.Kernel@dell.com, linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision
+ 5560 and XPS 15 9510
+Message-ID: <axv_sJMZ0W0P_q9N@shikoro>
+References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -55,102 +68,90 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2654ab11603a1kunm92aa8fdbdefda
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkxMVkIdThgaGUNOTB1LSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=GUDVDx78QGYjv2WVmlj4ZW4b3dzfTvvDxwG0qX1lW8nkHEVPMTMtRE2Ni1QSJidRXmz+A9zlsYoawnNGLH3qXXjpOFdYphU6np1Cc5kZhWAVpQy+qEfGaxJw9fic7TlEZKdU8gwlX5laoGqUSWS4IvvSk/ff44iUSIMNI+P56ZQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=gHh8vJuSIiBuCRN1aR90OzSy+RiA0XAzlMX2gY+89nc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ssoq0aCfLA/BWz5k"
+Content-Disposition: inline
+In-Reply-To: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
 
-sh_mobile_i2c_probe() requests the managed IRQ handlers before it
-initializes the transfer wait queue and the spinlock, and before it masks
-the controller's interrupt sources. The interrupt line is enabled as soon
-as devm_request_irq() returns, so an interrupt that is already asserted
-(a level left enabled by the bootloader or by a previous bind;
-sh_mobile_xfer() never clears ICIC) runs sh_mobile_i2c_isr() with
-pd->msg == NULL and pd->wait/pd->lock still zero. The handler has no
-state guard and dereferences pd->msg->flags, which oopses.
+--ssoq0aCfLA/BWz5k
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-A short trace from the instrumented run:
+On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
+> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
+> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
+> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
+> not identify a touchpad model. Dell uses it for touchpads from different
+> vendors:
+>=20
+>     System                Touchpad
+>     Dell Precision 5560   ELAN 04F3:311C
+>     Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
+>     Dell XPS 13 9310      Synaptics 06CB:CDE6
+>=20
+> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
+> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
+> specifies 400 kHz, and Linux logs:
+>=20
+>     i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-=
+working I2C bus speed 400000, forcing it to 100000
+>=20
+> The touchpad scans every 7.1 ms (scan time field in the input report), and
+> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
+> transfers for 30 seconds of moving a finger on the touchpad shows:
+>=20
+>                              100 kHz   400 kHz
+>     read time (median)        7.3 ms    2.5 ms
+>     bus busy                   87 %      36 %
+>     reports per second          111       140
+>     frames lost                18.6 %     0 %
+>=20
+> At 100 kHz the host cannot keep up with the touchpad, and every fifth fra=
+me
+> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
+>=20
+> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 95=
+10
+> by pointing the entry's driver_data to a DMI table, which can be used to
+> restrict other entries in the same way.
+>=20
+> Tested on the Dell XPS 13 9310.
+>=20
+> - The `[Firmware Bug] =E2=80=A6 forcing it to 100000` line is gone from d=
+mesg.
+> - Re-probed the touchpad=E2=80=99s I=C2=B2C controller with debug output =
+on, and it
+>   reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
+>   under hid-multitouch.
+>=20
+> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D214597
+> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
+> Cc: Dell.Client.Kernel@dell.com
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
- BUG: KASAN: null-ptr-deref in sh_mobile_i2c_isr+0xa2/0x8c0 [i2c_sh_mobile]
- Read of size 2 at addr 0000000000000002 by task repro/83
- Call Trace:
-  <IRQ>
-  sh_mobile_i2c_isr+0xa2/0x8c0 [i2c_sh_mobile]
-  __handle_irq_event_percpu
-  handle_irq_event
-  handle_simple_irq
-  irq_sim_handle_irq
-  irq_work_single
-  irq_work_run
-  sysvec_irq_work
-  </IRQ>
+Applied to my for-andi branch, thanks!
 
-Initialize the lock and the wait queue, clear the interrupt enables in
-ICIC while the clocks are on, and only then request the IRQs.
 
-Fixes: 7fe8a9993337 ("i2c: sh_mobile: devm conversion, irq setup")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/i2c/busses/i2c-sh_mobile.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+--ssoq0aCfLA/BWz5k
+Content-Type: application/pgp-signature; name=signature.asc
 
-Tested on v7.3 (x86_64, KASAN + lockdep + DEBUG_SPINLOCK): the unmodified
-module oopses in sh_mobile_i2c_isr() when an interrupt is injected while the
-probe is held between sh_mobile_i2c_init() and i2c_add_numbered_adapter();
-with this change the interrupt sources are masked before the IRQs are
-requested and the same injection does not reach the handler (3/3 before,
-1/1 after). Builds with default options and with W=1: no new warnings;
-checkpatch --strict is clean. On master only git am and checkpatch were run.
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 1aefa1bb54ce..a322222b10db 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -887,10 +887,6 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	if (IS_ERR(pd->reg))
- 		return PTR_ERR(pd->reg);
- 
--	ret = sh_mobile_i2c_hook_irqs(dev, pd);
--	if (ret)
--		return ret;
--
- 	ret = of_property_read_u32(dev->dev.of_node, "clock-frequency", &bus_speed);
- 	pd->bus_speed = (ret || !bus_speed) ? I2C_MAX_STANDARD_MODE_FREQ : bus_speed;
- 	pd->clks_per_count = 1;
-@@ -910,6 +906,15 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 		ret = sh_mobile_i2c_init(pd);
- 	}
- 
-+	if (!ret) {
-+		spin_lock_init(&pd->lock);
-+		init_waitqueue_head(&pd->wait);
-+
-+		iic_wr(pd, ICIC, 0);
-+
-+		ret = sh_mobile_i2c_hook_irqs(dev, pd);
-+	}
-+
- 	pm_runtime_put_sync(&dev->dev);
- 	if (ret)
- 		return ret;
-@@ -933,9 +938,6 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 
- 	strscpy(adap->name, dev->name, sizeof(adap->name));
- 
--	spin_lock_init(&pd->lock);
--	init_waitqueue_head(&pd->wait);
--
- 	ret = i2c_add_numbered_adapter(adap);
- 	if (ret < 0) {
- 		sh_mobile_i2c_release_dma(pd);
--- 
-2.43.0
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsb/7AACgkQFA3kzBSg
+Kbb3CRAAmEysBmH0IXOxK6lVsa5NmhzOhrXb957+q696tBZT8rMcpr8KXm4xJI1y
+lRuwyDDtjsV4lEqG7sFZ9zu42rF1hARo7rKyvci0+hgpG/CLF7FcGTsIOgXuA41q
+w/eji7uZj/4QBnSwbDHUF11qEp8sCGorKPj5/gz4FMzGraL6hivDmaznTSqGfANZ
+3JdObYe8pspj1ga3bCM65LhcJ+4Bf2gVM3DWNU8ay9h7oPADsIgOHhaCAKjHFkdO
+EnfZmmLKai/t+LTnYtzSitSDJDVthThq122flTtyL04DnzA4pMNR9kUvNwwdN3Go
+ZpyvkrcTFj2a8sIoV0q+Xv/q9wgRWn8Ubb+EhKE16WV+hh2Baqjx62A5eDLLYuX+
+90f8ZZTr9zxcHE4LYvH4RDIkFdMpUUgdADeSjqj/GNoDmXx5TyPBNi6C1Uxu0/3Y
+VGDmpbI9ZbVAWTXVgpgd6QKmu/tlyWpAT2Z0MyoQRedUHazQt4udCkWeZrSkJ+rP
+mMTI0F8/B4XZV7ZwyRyGchkF6sZoDhmaT231oh6ILFf/WOOSGYvd7O5qMCvxoyFe
+0tft7umHxdGWb+nempKyHJE7d85VNlCQ7ptaciRjAc7MsFZgLzWpdPVq3LSW0H2o
+bCyFY75kq+1O3eE8tTdimPMpe5xhG5dxgxhJGgWUpCRewE74+Dw=
+=ATC7
+-----END PGP SIGNATURE-----
 
+--ssoq0aCfLA/BWz5k--
