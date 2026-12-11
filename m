@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988392;
-	b=wG6IMCJLWODrDkVkU9yeAvGZ6pOyarIdWL3WyX+hhKs7WDUCSoeVR2RrkvQgsAlKE7Le
-	 KQE9DuVQv6wpn+FngY8nza+4vNw3p90ObkxtVfogimxHxTl/l1arPxLlT+PnyYAJEZBJ4
-	 Q47rKzKNsEZbjcJMEE2E/qkS0waw5n4FPDMp1btZIiJsyb8Ee5J+c8a8nL1vdsaLFmRAU
-	 ZYnr3lgntB1poBU5r+SjKvkC+1Gj6xinpHMvijLOe1O0MLlrVfQcKDOOvHAbUb0Rs1iZj
-	 VLmv7p7ftJ+esR5OENzIkc3uI7EJyyrvfYVCYLbwgkFN49oBEVJNYscEuoJd0XoocwQ==
+	t=1796988694;
+	b=wPr/93n6vZAFPGNXQCudJ2MSeARj9dbbc+wl7qa+0GyvYgi/0GMvAe6FphXOosG5hF9K
+	 uSVaPBfCqrOLMvrNdEAiW3wQWgFKsmqDXTnLQM0TXz4xUdvsh/YiG9a3mvi6D0BO0r+8P
+	 ivJHdp7v8F0Qz8SbSiL95VRCVsop4YGzvOt/qWtcg5JaMH1RuapUzHQAAnYPxPlx9Gv9s
+	 04bFHRrihHIdKfkYdPEdrCN9g1zR6Ru7Qb8MRyTXvsoXZ1gI9UlNiCWIzcI6y/4pGbfAY
+	 ImBvRE3TcpUorLCko9dP7lVN11g3ePkVTwZ7HsimXGDlESkYMEZ6xMHXsvHLweFKSyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988694;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eChnzh9AggaZWMbeFaKcDAfGUMuX7JL0FKsKyXm/y90=;
-	b=LfHZ++J+I0ATJbRlmN1G1NqhIN93iPxQyq2MmweGHZMf+U8aNI5oGNQtZ5iiJepO2OvO
-	 MbGnIjLHNQexctOBlOEC9WzEzbz83D+Q1QzIbnihFrgCAtqpNynK+w2x8w0TBH/ghcAsG
-	 YrwG4nvgXq7uMA6/CkhXVKEGZfVHbcFVh1diQPAEnrDIRZZGW1VpVhaJhjGnKScc2fugP
-	 qPs5EEJ2HSnpvzxWpiueL1IIDqWLHZONlqrWPjSfDZ+xV9qVX5fR3LRv9s+TWqPYNgspI
-	 0NgzduV8KmbShVNHDn/PDCw3RgM0PBtEsB+ei84JmtqZzVvatBl0f62ztCuNcpnD0gQ==
+	bh=P+vFFvoP0FhOAy+fERCwokK2ikTC1ex0WE2hZH2x1l8=;
+	b=BvbOmNSYagYbxK1kw51L532MPaIVjlrOvCCV78f5TlxtWTfBEqlBAH4fAzzuTaznNxna
+	 NUaMRuUcGutXLkCqWG8TO/EKEfh9lKMyXpaZL2P0K6vLFLB+pZIZO5Kd+wMaedBPawH+A
+	 1Z3Lo0hisTUOlcmOOtr4j0T9bDS8hRaUDkuJHR/LrDkRpdXRKVRDKONDeOSf08BrWJuvQ
+	 OcNtarEUkmqKTLfZPnBewe6/na75V/YYo+S5kyaLw4oZxZ/q6D2hyxK2QluSeH1GhzQzZ
+	 isvd33qloMeLecMA2UrXfuO9NAqyyWI+VuRs90a/UdEFwNP6/ck3bJZnaThaEeaY06w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT6kDzUY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am3KfY+k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAC8606A31D;
-	Fri, 11 Dec 2026 11:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7FC606A31A;
+	Fri, 11 Dec 2026 11:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT6kDzUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7B251F0092B;
-	Fri, 11 Dec 2026 11:26:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am3KfY+k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6421F0092B;
+	Fri, 11 Dec 2026 11:31:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796988392;
-	bh=eChnzh9AggaZWMbeFaKcDAfGUMuX7JL0FKsKyXm/y90=;
+	s=k20260515; t=1796988693;
+	bh=P+vFFvoP0FhOAy+fERCwokK2ikTC1ex0WE2hZH2x1l8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kT6kDzUYqicKx+PozIA8d4AE6jTxUmlhzIUwsaGpFQqtN8dJBMptK1SXNEsLBv0VO
-	 fzuno+5OFqIs36V08bpIjIACWC+SjLtEVTy6aT1IswpM9y53TglQZgD19T4GiKScxl
-	 VrntXFpBd38KCzD4oQfTfXCIARnPQieR02zx8CnzOKS/mJNedWEnhOQiTdmNWjHsNY
-	 QpqbquiGQu6zubSusYFfTFRVUNdAbu0hqTG5p17YqYXohxoCTR/nyWyyb/ofT3lqUG
-	 au2QgVlYSNLhQ+GnJeLmeJTO4uavtuocykZphSsD8gBItTFPA2Zn2SyCFGuQwD0Mfk
-	 6pxqqnRmBHKDA==
-Date: Fri, 11 Dec 2026 12:26:29 +0100
+	b=Am3KfY+kOJzBQhd5EoXKl9YKMFkODyfAN4icqZk4ULCVWJhxX2ujHpKlUNzP7kVfe
+	 nTeE65GB8CQavaMutbipbLGZaPeViM6jR2HgFqluRvnStBQfC91OVp7uWHWHQ1Ts1d
+	 Iwq7fZaEoQvtX5/6ZI8Ul8QY9B/Nh0AbZLT/9yiKEx/+lExWg3LtcQyQumYXWO8sMT
+	 oX2OXgsSPrD9cxPS6svnCfCQ/f02Y+XjnnnGrv5vCBsrMyLpdioiHHmhgAnAh/r23E
+	 KWK0yKTTWqXOQEAgK8tZXMGX3jg+WnXBy+6vLsZT9w6S7KF7OhiqKt81gZr+NxKABA
+	 0F7eXhwnEmQMA==
+Date: Fri, 11 Dec 2026 12:31:30 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Robert Ijtsma <robertijtsma@gmail.com>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Robert Foss <rfoss@kernel.org>, Rob Herring <robh@kernel.org>, 
+To: Yadu M G <yadu.mg@oss.qualcomm.com>
+Cc: Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] arm64: dts: qcom: sc8180x: add Camera Control
- Interface (CCI) support
-Message-ID: <axvd0a409rqyfY8i@zenone.zhora.eu>
-References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+	Praveen Talari <praveen.talari@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
+Subject: Re: [PATCH v3] dt-bindings: i2c: qcom,sa8255p-geni-i2c: Add
+ compatible for Seca SA8787P
+Message-ID: <axvfAeTi8Whq5VsF@zenone.zhora.eu>
+References: <4d9ff3459f7a72730278bf299177dba558014a9d.1796843191.git.yadu.mg@oss.qualcomm.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,27 +61,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+In-Reply-To: <4d9ff3459f7a72730278bf299177dba558014a9d.1796843191.git.yadu.mg@oss.qualcomm.com>
 
-Hi Robert,
+Hi Yadu,
 
-On Mon, Dec 07, 2026 at 02:18:29PM +0100, Robert Ijtsma wrote:
-> Document the qcom,sc8180x-cci compatible under the CCI v2 Devicetree
-> schema and add the two disabled CCI I2C controllers (cci0 at 0x0ac4a000
-> and cci1 at 0x0ac4b000) along with their TLMM pin states to
-> sc8180x.dtsi.
+On Thu, Dec 10, 2026 at 12:36:32AM +0530, Yadu M G wrote:
+> Document the QUP GENI I2C controller on the Qualcomm Seca SA8787P SoC,
+> where it is managed by firmware over SCMI and is compatible with the
+> SA8255P controller.
 > 
-> camcc-sc8180x is already present in mainline sc8180x.dtsi and wires the
-> internal RCG parent clocks in the clock controller driver, so the CCI
-> nodes consume the three leaf branch clocks (camnoc_axi, cpas_ahb, and
-> cci).
-> 
-> Verified on a Microsoft Surface Pro X SQ2 (SC8180X), where CCI0 bus 0
-> and bus 1 connect the rear OV13858, front IR OV7251, and front RGB
-> OV5693 camera sensors.
-> 
-> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
 
 pushed to i2c/i2c.
 
+Thanks,
 Andi
