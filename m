@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084260;
-	b=CEroYd3vzRbEv3ksJ0tfEW8VdJv28ncAC7DzGqvyLQa9DcUBl+2R70Dl0cWEj+W5BEjA
-	 3I/9mqAFWsAtzUNtBsKalEZmjg1e2HwbUMG3DxufPdvm21qacXVdikl6hi47YncOCXlAR
-	 o0pXzyGFQ3DcFVTJ55LwLmmS9TOBAJTuNYInhgpHpVFQLg03iAiIgiprHASk4jjcnG6q5
-	 8Pg652GAIuhTcBbBS+OUZXFlU5/E69tz5m3YXIdKn/Ba03EipnpNpB3p5RT9jTe2EZ/dt
-	 BfZAAz1V1g5/aUZpivqsLQh9/YGzUCvAXf2xFobAFjp3JLB8VdC50iRIjJ975rBLfBw==
+	t=1797097166;
+	b=L5szwFXybMobcElJ99KsTD3pDRlQiUlvL+YpZbb73rpIe7ZtKwm3Fqed1JtBY5USUJ+e
+	 sIvVK2qEU18kY2UXwKq5wd8O9aMelpkXfWBB6/kxcjzsF2/SVaaVlOUNSPYE6b4xX5raY
+	 mOUe4/zb8CkEVSIClyeiNfOLC0ab3crWssAQJj5B1cbWrZOAkoHLdvHaWOEpKNpDaFOb5
+	 q/Csh1DCo88titd67uzF++RyqO7momVxisth/6f8DYURzYX8WCxf7H6x+jI6BxL6hAiLv
+	 eTclK7JfUSh9tb/C6iAwPcHmkmc4x4gwQqk8mMkrjoimhqgxhdpObuebT/uBM2kG4PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084260;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=yMcZOz4dDSWevj5pX32VbFuqaKl4jEMA5p65C5Izqnk=;
-	b=l3sSEWbLp9aEZPdoWs/aBaWm4HnUMJbJKpDYflQpTqAa+R1p9LCAkJXmySV2yYF2rda2
-	 Gx0MAQ+biBQN5sON9EeqA+EBhhxx7CDI99Zjrzq1Ozmb3a7nqpCaqEeJ7J4vGsOrCq1Cw
-	 S2uSlDhMu3Mf3Xx22FjQVlW1jbUrTePwp8JkE39m4Qz9oO+y2CW6fy4bnRTCZm2qExwqk
-	 gDbCHNoJuPbai/xWNt6drqJiNlOCsibo6Y1AztMg8mTdgwEgk+++KA2dsukQaKEzkEv9N
-	 wbOrawGSvx4vUjKplhb9LkZD2y9PXV0+mG0aNUG8CYXSGYzhTnrSBy4IEVrUJUkJxBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097166;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=WzAQfZQeM/wGRYrexqwePRNyQY/3W0kstM2qpP26h1E=;
+	b=0Xli2kvuqsjjAayxQqM7Wf3BUkF0cIWJ7pjWIPr8PUrAfsPD2RY7v6unT8QB2a9LCdvb
+	 5i4lWCO1X6H9MnVwEwBzn3oEKw6YP9pECAk7QUHBuzTES5W0K38XxJJY9UlBRVs4Md2UE
+	 +nAlXj+vr2T9/09zrqMp4oGjSLHJdJWlccd6sEGKcG9GfGIOENrGSfJL3sYRTN0QbA0PF
+	 bOoBMBYF6oBezFx8Du8oOFKGYDAgItYYs2WSmHp+7994rF+PK0fCdI6PMUMuuDcMJOKF4
+	 SUzFwygjpYRLfBqpzTfL9UvsQXrR89xBiWtIKFacnm+ushOmEQRqDwOfhn9VBtnxupA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ZyMJ+Ycv;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=Z61EwFbH;
+	arc=none smtp.remote-ip=91.218.175.34
+Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FE9606A31A;
-	Sat, 12 Dec 2026 14:04:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FE9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7D6606A327
+	for <linux-i2c@vger.kernel.org>; Sat, 12 Dec 2026 17:39:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7D6606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=ZyMJ+Ycv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=yMcZOz4dDSWevj5pX32VbFuqaKl4jEMA5p65C5Izqnk=; b=ZyMJ+YcvyDi5ugvdJ/NxvQDl44
-	VD5VSpkcttCDoy7rP68Jzj2zurs7jW9d/bKt2APIJmbLpF8lVG5v9Js7EB/91rqUYeEmUutYF21+s
-	mFtHZ742M9XiyIVWhihFFwndPgdgIon0CQjOIlwlcc3vdMmXRilGObh56B8Y6Q+GyeXU6wpVQyIQ0
-	mFyfPCOnPmWVJYcrqHk1JROYqPPHsSRAAxihTewLprPwLVzxyFBWX07LKKD+OTOVzAuCrWa/AxEhq
-	+W1hEUFpU6gp6eJYHNNhrFELFOwRFnkMm5v4/9Xs6d/2v25Y52As2UVn+oKkOeh/zY73f8jnYDrAq
-	v88MmLMA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>,
- Jensen Huang <jensenhuang@friendlyarm.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-i2c@vger.kernel.org, kernel@collabora.com, stable@vger.kernel.org,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
-Date: Sat, 12 Dec 2026 15:04:03 +0100
-Message-ID: <aZYiAefEQvKtD_JOlM14bQ@sntech.de>
-In-Reply-To:
- <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
-References:
- <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=Z61EwFbH
+X-Envelope-To: linux-i2c@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ebDlV1WMLQ3IXJpqSz34w2+HknPGlI6cM+Ccy79TgPM=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797097163; v=1; x=1797701963;
+ b=Z61EwFbHQGQzhMsWtl4DDotjhjf2+YB7KnFPJ4qVD62ZOn+fO41dbLqfz3kxYci/do5SBC2C
+ PYv3obvaWKxA0l54vgsFcsdjhRIWimqKrr0uGggpJJnwNHNAzp4PKw3sEqae9W2Ij1AYRZnj53U
+ +zKRg5bIw7qnXfafmJtzkEjKV8Y7r+xS4SEHOJaTjKmOtk1OBcB24llh4hw++Mb5r5RK669KxWA
+ lL+R2Aeq9pXzil7jYkGXREhCxhQLJ4t/vF+Uq+2QuZTW86b8ydrAOeULtehRQAEhYdo6toi+bkx
+ R8pcOTfXim4hDTfXNhl9XlgNv9iYK1O5G7KCE/fv8yjuw==
+X-Envelope-To: linux-i2c@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8cd0ee8095d7d528;
+	Sat, 12 Dec 2026 17:39:23 +0000
+X-Mizu-Trace-ID: 8cd0ee8095d7d528
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,17 +57,27 @@ List-Subscribe: <mailto:linux-i2c+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 12 Dec 2026 18:39:10 +0100
+Message-Id: <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
+ <kernel@collabora.com>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Sebastian Reichel" <sebastian.reichel@collabora.com>, "Heiko Stuebner"
+ <heiko@sntech.de>, "Andi Shyti" <andi.shyti@kernel.org>, "Wolfram Sang"
+ <wsa@kernel.org>, "Jensen Huang" <jensenhuang@friendlyarm.com>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+In-Reply-To: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
 
-Hi i2c maintainers,
-
-Am Freitag, 27. November 2026, 13:33:05 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Sebastian Reichel:
+On Fri Nov 27, 2026 at 1:33 PM CET, Sebastian Reichel wrote:
 > On the RK3576 Sige5 during shutdown the following trace appears on
 > kernels with multi-core support and lockdep enabled:
->=20
+>
 > [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
 > ...
 > [  167.963902] Hardware name: ArmSoM Sige5 (DT)
@@ -94,24 +97,55 @@ chrieb Sebastian Reichel:
 > [  167.976325]  regmap_update_bits_base+0x5c/0x90
 > [  167.976720]  rk808_power_off+0x70/0x110
 > ...
->=20
+>
 > Avoid waiting for a handler from another CPU to finish to fix the
 > problem. At shutdown time this won't happen as the other CPUs are
 > already stopped. Apart from that disable_irq_nosync() still prevents new
 > invocations of the handler, which is what avoids the spinlock recursion.
 > A handler already running on another CPU is serialized against the poll
 > loop via i2c->lock.
->=20
+>
 > Cc: stable@vger.kernel.org
 > Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll=
 ")
 > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-could we get this merged, please as it fixes a somewhat serious issue?
-Especially as such a sleep might actually affect shuting down a device?
+In an entirely different context (I think) I tested this patch:
+https://lore.kernel.org/linux-rockchip/DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-tec=
+h.com/
 
+So this patch seems to fix a poweroff issue I had on 7.4 on my NanoPi-R5S,
+so feel free to include:
 
-Thanks a lot
-Heiko
+Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
 
+Cheers,
+  Diederik
 
+> ---
+>  drivers/i2c/busses/i2c-rk3x.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.=
+c
+> index 9ec3beced9f9..a07c60ab07b4 100644
+> --- a/drivers/i2c/busses/i2c-rk3x.c
+> +++ b/drivers/i2c/busses/i2c-rk3x.c
+> @@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i2c_adapter =
+*adap,
+>  			time_left =3D wait_event_timeout(i2c->wait, !i2c->busy,
+>  						       msecs_to_jiffies(WAIT_TIMEOUT));
+>  		} else {
+> -			disable_irq(i2c->irq);
+> +			disable_irq_nosync(i2c->irq);
+>  			rk3x_i2c_start(i2c);
+> =20
+>  			time_left =3D rk3x_i2c_wait_xfer_poll(i2c);
+>
+> ---
+> base-commit: eeb63983deb23d68ddc47e5d1944a7d64acdaf22
+> change-id: 20261127-rk3x-atomic-transfer-fix-23f2d43c38b6
+>
+> Best regards,
+> -- =20
+> Sebastian Reichel <sebastian.reichel@collabora.com>
