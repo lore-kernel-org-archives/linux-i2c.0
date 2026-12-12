@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797112978;
-	b=xhls6loShgNdJof8ERJrtionHh4sMFTcDknTY5uZiYg5yVXEW3T3jSmX64ZjgZLfxIGl
-	 wlYtSSvtd/Q26l2+IPFAtfV/GMXKEG6sVmJC7ewr9J4PegmniEOJHexQSANsoGy/EEK10
-	 uHGyTgdvHO4ZfZmWVJH3hib36d8V6c53LSCVp1zNLK0WsjdADubCPFEPAaaVmHiuFHVlU
-	 a9mMtKWjGZxGE9crR6az6+NQWPmNytf1XPTK2a3YKxi99k1hXo5iFKScYzGtKHreYKlWS
-	 VdmZxVgIOWq1YGORG2DKs9XZ89vPIwEWVJiX4cH29XoQgM5CcxQd70YAMi07+EIs3lA==
+	b=cexM2HWWO7+7RHTHV/9By9KDkkpjRmT7Bz0ytJ4NSD9FaxruUcilloWyaFjcqLrUPi14
+	 lXwTAIZxdA1L3GxdEq8OVI59IK8WArQqMN/Bz+6jkO2CF3dpRihU29nuhUBbkgUeF2YG3
+	 sEdsQHqk67HaeIEA9uUnf4eg4V6oJ6ftSI1nbpueBYfNn4U0qnqeHTN9F8FpmQB4S3r+n
+	 Z7IoJl7BIXeBsylwQ0Qro/hSodqPjCjU8k3b6DEEEsMEAjIu14PkFiNtjewqtKtu/gfeT
+	 2dHLfYQoecgmsv+SuXhyVzj8vl0t3K+/BEBvK55ifKFtp/+ocTidoq1OspJ40uxr1+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797112978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wlqRqqiFHhT4FZuPC2BHCVTmMHrN7SHOvxG3zcJAaz0=;
-	b=2aO4gdjKewr0zwlbXGBl+u/Ntb1bQnXvWWllieGuOYZJLV511SYFxOej/IbyHEFObMmN
-	 ljsLjVHjyY0fdM1k1LkncIHBGL2479OeLeGG0ivDYyqAPaF2UUr+YkpPpwrG0Z0PNt1wu
-	 sRTzKHDxb80LWHO2pN2d/JNDeHkB/KUw4TVJUFo4zzaqdQww3eJwUD5+qlkm0GEh81b02
-	 5IH0b9/ozWfT3Dd6lIi5tiOWVKv3xqjmpk6+Doqq/9cqy9QcRH9CasTgJHfiMtWBw0uUu
-	 0PocXCAT1WPcdxB9SYXBP4zx5JRQ9516l8mPE46LqDiBoZPzgeskBUUrhmNWNgBipyw==
+	bh=XmYJs9VaGyUPr63ClYrEYz0Qkrr7995HZIJGA85fBfE=;
+	b=xcoSL6sNCv9U6KRnXB1vz1URLbhW5XB5QB3LZKlooleN4vGMOZNiEWebChrirsEFLThA
+	 y8HVrXAZDguRTIXzIWGNOkFMxZmxySKjRiTPpX2HevhPvmjAWEOwy8cKhqzg0kC8b9D4E
+	 GNEUzbcGyzoJQsX1Ay0lSvIr+5nVJApYMWlubqq8zVN1Fzyej2HAE+7RpYCNJS6kcjSHu
+	 JIWU7LxsT49Risyoypzbq9Olqdtrtm2wBHgNQsKJSWFgkmiWFGiJfPf4CAb2K0SDxLQ/S
+	 0BuA/2KXeIXbDdyKF1RkgIv6N9oRyp4p5yLZZsdF+IiZfqrhzjpNh9p/lqQTgSyWj8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT9So94T;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0ejEXZa;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BFA60A2623
-	for <linux-i2c@vger.kernel.org>; Sat, 12 Dec 2026 22:02:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BFA60A2623
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4741160A2622
+	for <linux-i2c@vger.kernel.org>; Sat, 12 Dec 2026 22:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4741160A2622
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT9So94T
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a32576da88so1206993f8f.3
-        for <linux-i2c@vger.kernel.org>; Sat, 12 Dec 2026 14:02:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0ejEXZa
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so1241019f8f.0
+        for <linux-i2c@vger.kernel.org>; Sat, 12 Dec 2026 14:02:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797112975; x=1797717775; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797112977; x=1797717777; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wlqRqqiFHhT4FZuPC2BHCVTmMHrN7SHOvxG3zcJAaz0=;
-        b=bT9So94TAuXAT013ueoiYMHahcJTnUTJ/0Zcza99BB+hNyBYgNfMwz9ZuzNozbXkQv
-         vpwtT0GUOgAWqIPbk5W+8n2ceW6GzkF9s6X6nowC1S0ZHXx3/+uUVsrnXCfTSLo5IRgf
-         PHVd3fSycTKv3nmzajHN+pZAHcgj7s9Gb5VK9uqkNfsYT+TSKD0Bg6V41Pfd0cHgMyYo
-         CMgBuUViHMBXmCiA6mRcPQt0PVDPuO4SZ2MN2gCQ8CuOipb9El73D/QjGxLEjf9+tubs
-         WtPi9V3M5k+6sKQxEHqmFLr2Uf01/5II8VpiEiEXkueh6XchmxtfRm9znYonUV+RHmF/
-         ErLw==
+        bh=XmYJs9VaGyUPr63ClYrEYz0Qkrr7995HZIJGA85fBfE=;
+        b=c0ejEXZagHVlRA/J2hl4hzwh+hIP0vNqytJKqpQhu32JTjAjMu0ErcrMs4DDs2OdyG
+         rhaFiwYxA3zJFzrGyu/F1dVRQnOIuV/n5i66vhWWTx/s1wua3mQbRAFtciRrC3pdJcpL
+         ss3/SV08jk9WXVvI4fX7iVnUZHn6fr2+G4RG49sUMeHl+9WIqHCh2uzLhahsqKM3bdA8
+         +VbZ5WZH9vQb8ixmx+kiB8lzdcBxrspaLyWlHqcGmun0H02XF7zZfLHt3noYUkgiPNOs
+         msfju73aJcdYq5awls4MIntTdOrA63NynQshuEm4wOHmyaSEjaMLo0BvsPfdj/dgQbPo
+         YWUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797112975; x=1797717775;
+        d=1e100.net; s=20260707; t=1797112977; x=1797717777;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wlqRqqiFHhT4FZuPC2BHCVTmMHrN7SHOvxG3zcJAaz0=;
-        b=pxtvGxbmGss64Hr0DGkTTutyZnbzAhw0YhfyYDzBVica7wtBB6DF9zSaUCYzi91z26
-         1dSIlrv619WxESB5ilN3Eg4ga5xKSkiMkNNADccayJfKMxyNlIktUmZJ+nLRiGPdOrsA
-         Ir+512m01FS9lqE0usBvjd3tN9m6lIMNa0Dq2/HaIAqxctQEQ37R1vYFzp8eB6GoLHXv
-         O3oDVkpXxT6JzI+UBjJNLsHc/AKFMi6LvGsSxy8yJ06ByueeXbquNnpTwp6l5fgShzAk
-         NEzHop82Z3vTNXdyr+RNjzQWPXPoAj+pnBX+ojmcENGKEhZCsZXg42wD+w6KQVv9Bqny
-         ++tw==
-X-Forwarded-Encrypted: i=1; AL+hErERR4iaJVqz/mORscrhotUDqI52+j65tU3j6XbXK+W2VTLc7sxFfAGSd21GBVRU1nw85kP70+e+iXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0ZmBEWNZaUz5C61+yPdK+Ey6UAUeRZ/tbHT7tJp2rb/FfinBT
-	pZpIbKy2pmWDibwkrqtYldYoSlOM93K+A6eUX+BgIt2UzcvUXpPes6Ck
-X-Gm-Gg: AZFdTZcKbb8mVlCpIZG7k3V92U0h1vGBWF0+y/d/JJv8wZTEhm58P2aYz/XpsAUTo6J
-	n/Oe0Iw48GM8b33gpFwfnNs7Y2sUb1RecVjI1GZXHuVdCR+s+CbE4nm6FpbaDtEwRWfOFIP8Kaf
-	MzrbBrZMD5abJHQeBAcH60pZqm17E1AYeH94bGIpQjdVD2mwa9w559EmY2sITnPppGiOZN4jnC2
-	nXLggiL00WYfAZTNqttVGuOONaBkyQSw6jtR63PRgIEf3h6BneBd2+yEL8ca/ce+wfppQLZniYN
-	5mExu81bogGv+2KEF08BZL4/gg8XcgOBUWbf1YXkMz43zcD6dQMXMiqQMaXp7KqgTXuhDzFoSu0
-	duqhcRVGjBTpKrJNF1xwXR5K2fViGhNlFtPVc16MF9HidSFb92KZZwcexv2uZfo4EaO9VYshzs0
-	mzjxc/E0M/5ldfVxakqtddSKo6iVGyrf9mHS9zvSS4ufA+9V2riICI5DfkwTouEMx7rtG83ns5j
-	5ciJu/QC2oztY+j5yZCaY9S68cjE7k83S458NukWu6I0sieYfrzqUfqEdvcsp+eBjJLnvwN+CA6
-	dCL3MwRfCEOCRsqIT3dhF3JcBq4PPKaZ3AkD795LlHVglHxadw==
-X-Received: by 2002:a5d:5f89:0:b0:4b8:75e5:301d with SMTP id ffacd0b85a97d-4e5543b95c3mr3525123f8f.0.1797112974563;
-        Sat, 12 Dec 2026 14:02:54 -0800 (PST)
+        bh=XmYJs9VaGyUPr63ClYrEYz0Qkrr7995HZIJGA85fBfE=;
+        b=wEaFhv/tsE2geOzPqDIxLvkdtH7Xm3MeVdJOXjHbyY3HcdYrufywMdWNC7pFVQV7Xs
+         BR3Jg9RH92xunI2dCHiahjWHaZBj9I7MXQNwsuIDoJk+3YHlnU/yMJtpyC3osUmOkqua
+         baY04frH2szOULZYlE523fB8g7/somgz81BT4nhq/2D5VQz1MFUyKix1ovdFlT2Hv3ov
+         QC9FiW9K6x9/ASLtVWdpLdYbh6rgB+vr5neYzkpYDVQ/nfnlRPGOEqfWfqT3cplsbBOw
+         Ax4N+xvv6koc5mIE2CIwMiv8qbmmNT/hO1fQrGUlsVQDegnkZ7VV7VK2EjcNI/M16wm8
+         YJ/w==
+X-Forwarded-Encrypted: i=1; AL+hErGr/4WFlgKicFOcA3+fj1oM/shIqgo8brdmmDC1iEc90BBnprrJLK2sBWcO8GaHpC1Ha+QjXyoIeIU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtFte1NWX6ScO/yCC2NAHpqICiRVhAr64aH1u1SoXOzCXG/BOY
+	/+lYRIczQB8EO7HFEV3zaVfHOWPNk303YRoPCDN2Rk/mcGIN64XT2f87
+X-Gm-Gg: AZFdTZcMy5OWNSSgJoz/+z5tVaS1GgHKaVIh+lJ5jVevvDVbgRDnyyFNrgsQCEjF2tw
+	YkLGc0aXMduuXK3MLeM57an8f8LqDyPWGp2v5LlbR9dbHN0qdQlx2KEKC8U30vgQ82dsnHwgVHw
+	xHGlL4hCZQKNW8JQ0x9XpnzBP3aD2SO7ZdIJTx4HaA8tzVUGFWwXzxOjAZNvz612oR6YJ9YlsYT
+	cBtJ4E+UqhA+lSERM0tCe2Bg/No1lhXFkh7p4IcqKPq5zTdbBoRA/T/bsorn9AQ+1HlKHiRk4tW
+	j63KuIC9gAipfOUlfr8gQxC1wa55QCFnrkKDDQ25C/KH4fKex0YPIW6ibbZ5x/c0648EkAJD9df
+	UIKOS+J00kE1021Vb8Zlm2U9eDkVX+/5ivYAldCFCx/tHp1YkLUZrabYvgIr3oflHaBnj5TuXTP
+	EVMBpBXjgZiMRqXbQb4TGTuONvXJ2koI7qd+vt/pfUVKw8DR5c0aVzmuUivXtFMCp259qr02h3F
+	Z7FNhtE5W2Zzs8XMyzTVZMQWH+Yz7SEwB/oM5CFf5tJtAwa+ZUZ80UUsgiQcQ3BZZyT+lUaNqK+
+	sHXQNxGWAVmDvT1vxSK9rqRjFUbjv1M+VrsBgt5c4JqD+ULrvQ==
+X-Received: by 2002:a05:6000:2407:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4e4e25a8dd2mr6097637f8f.5.1797112976567;
+        Sat, 12 Dec 2026 14:02:56 -0800 (PST)
 Received: from m2.. ([37.142.157.219])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.52
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e64c6d92a3sm32466f8f.21.2026.12.12.14.02.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 14:02:54 -0800 (PST)
+        Sat, 12 Dec 2026 14:02:56 -0800 (PST)
 From: Michael Zaidman <michael.zaidman@gmail.com>
 To: Jiri Kosina <jikos@kernel.org>,
 	Benjamin Tissoires <bentiss@kernel.org>
@@ -95,11 +95,10 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Michael Zaidman <michael.zaidman@gmail.com>,
-	Andreas Boose <Andreas.Boose@almex.de>
-Subject: [PATCH v5 11/16] HID: ft260: workaround for TN_189 errata endpoint STALL after enumeration
-Date: Sun, 13 Dec 2026 00:02:17 +0200
-Message-ID: <20261212220222.26874-12-michael.zaidman@gmail.com>
+	Michael Zaidman <michael.zaidman@gmail.com>
+Subject: [PATCH v5 12/16] HID: ft260: i2c: abort in-flight transfers with STOP before reset
+Date: Sun, 13 Dec 2026 00:02:18 +0200
+Message-ID: <20261212220222.26874-13-michael.zaidman@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212220222.26874-1-michael.zaidman@gmail.com>
 References: <20261212220222.26874-1-michael.zaidman@gmail.com>
@@ -114,645 +113,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-FTDI errata TN_189 (Section 2.1) documents a silicon bug where the
-FT260's USB interrupt endpoints are occasionally halted right after
-enumeration. When this happens, Clear-Feature ENDPOINT_HALT does not
-recover the endpoint and the only known recovery is a USB device reset.
+A transfer that ends without STOP leaves the FT260 I2C controller
+with BUS_BUSY set. I2C reset (AN_394 section 4.4.15) restarts the
+master but, with the driver still bound, status stays 0x60
+(CTRL_IDLE | BUS_BUSY) even when SCL and SDA are pulled up. The
+next START then fails with 0x72 (arbitration lost + error) and
+further resets do not recover; only a USB replug did.
 
-Implement a workaround:
+Add ft260_i2c_abort(): a STOP-only write (flag 0x04, zero payload)
+then FT260_SET_I2C_RESET. Use it wherever the host tears down an
+open transaction:
 
-  1. ft260_check_intr_ep_health() observes the STALL by attempting an
-     actual interrupt IN transfer. The FT260 does not honestly report
-     its halt state via USB_REQ_GET_STATUS (returns 0 even when
-     STALLed; confirmed separately by FTDI engineering [1] with a
-     USB analyzer trace), so we cannot rely on it; instead we let the
-     host controller return -EPIPE when it sees the STALL handshake.
+  - read wait timeout
+  - read status check failure after the HID report arrived
+  - write status poll failure after the report was sent
+  - SMBus block read with an invalid count (count phase has no STOP)
 
-  2. ft260_check_dev_responsive() catches the broader broken state
-     where the interrupt endpoint may look healthy but the device
-     still fails to respond to control transfers. A USB_REQ_GET_STATUS
-     to the device with a short 500 ms timeout fails fast on a broken
-     device, preventing later probe stages from hanging on usbhid's
-     default 10 s timeouts and starving the usb_hub_wq workqueue.
+Leave ft260_i2c_reset() alone for HID output failure (the request
+may never have reached the controller), sysfs i2c_reset, and probe.
 
-  3. When either check fails, probe schedules a deferred work item
-     and returns -ENODEV so that hub_event releases the device lock
-     quickly. Both interfaces of a stalled chip fail their probe, so
-     they share a per-chip struct ft260_chip, and only the first
-     failing probe queues the work. The work item waits until no
-     probe of the chip runs, retries usb_lock_device_for_reset() up
-     to 10 times (~10 s; each attempt already polls for up to one
-     second) before giving up, then unbinds all USB interfaces,
-     calls usb_reset_device() and binds
-     them again, to force usbhid to recreate the HID devices and
-     trigger a fresh ft260_probe(). The unbind+rebind step is needed
-     because usbhid's pre_reset and post_reset both return 0, so
-     usb_reset_device() alone keeps usbhid bound to stale HID device
-     state. The work clears the pending flag after the unbind, so a
-     probe that fails after the reset can queue the next one.
+Tested on a UMFT260EV1A with a 24LC512 at 0x51. Five 1 ms read
+timeouts each followed by STOP+reset left bus_status 0x20; raising
+the timeout to 25 ms on the same loaded module then read 16 bytes
+successfully.
 
-An earlier version of this workaround, which reset the chip once per
-interface, was tested by FTDI engineering [1] on a Raspberry Pi 4
-Model B Rev 1.5 running Linux 6.12.62-v8+ on an xhci_hcd host, with the
-FT260 connected at full-speed through a downstream USB 2.0 hub. Across
-28,684 re-enumeration cycles, 350 cycles triggered the recovery path.
-Two of those required two consecutive USB resets before the device
-returned. All 28,684 cycles recovered to a fully functional state with
-I2C and UART working end-to-end. This version, with the fixes below,
-was tested on an Intel 9 Series xHCI host running Linux 7.3 with KASAN,
-the FT260 in mode 3 at full speed behind a USB 2.0 hub, reset by its
-RESETN pin. 180 of 14,601 cycles triggered the recovery path. In 178 of
-them the chip was reset once. In the other two the endpoint halted
-again after the reset, and a second reset recovered the chip. All
-cycles recovered with I2C and UART working, and KASAN reported nothing.
+This matters more with the 25/75 ms completion timeout from
+"HID: ft260: i2c: reduce driver module loading time", which makes
+read timeouts more likely than mainline's 5000 ms wait.
 
-Queue the work on a driver-owned ordered workqueue flushed on module
-exit. Do not treat a GFP failure, in the driver or in usb_control_msg(),
-as a TN_189 stall. Queue one reset per chip: a reset queued by the
-second interface would tear down the chip that the first reset has
-recovered, and a chip that never recovers would add two work items per
-cycle. Do not cap the resets: a chip that stalls again after a reset
-gets the next one. Before the unbind, wait for the probes of the chip
-that are running. A probe that starts while a reset is pending fails
-with -ENODEV before it uses the device; the rebind after the reset
-probes the interface again. On insmod or on a sysfs bind,
-ft260_probe() holds only the HID device lock. Without the wait, the
-work can unbind the USB interface while ft260_probe() of that
-interface runs, and the probe registers its tty, I2C adapter or
-gpiochip on an interface that is being unbound.
-
-Reported-by: Andreas Boose <Andreas.Boose@almex.de>
-Closes: https://github.com/MichaelZaidman/hid-ft260/issues/40 [1]
-Link: https://ftdichip.com/wp-content/uploads/2026/05/TN_189-FT260-Errata-Technical-Note.pdf
 Signed-off-by: Michael Zaidman <michael.zaidman@gmail.com>
-
 ---
-v2:
-Fixes for the issues reported by Sashiko:
-- Reset work queued on a driver-owned workqueue that is flushed on
-  module exit, so the work does not run after the module is unloaded.
-- No USB reset on -ENOMEM, so an allocation failure in probe is not
-  taken as a TN_189 stall.
-
-Left as is, reported by Sashiko:
-- The number of resets in a row is not capped, because a chip that
-  stalls again after a reset needs the next one; in the FTDI test,
-  two of the 350 recoveries needed two resets in a row.
-
-v3:
-Fixes for the issues reported by Sashiko:
-- One reset per chip: struct ft260_chip, shared by the two interfaces,
-  is added here, so a reset queued by the second interface does not
-  tear down the chip that the first reset has recovered.
-- Interfaces unbound before the USB reset, not after, so the reset
-  does not run while a failing probe stops usbhid and frees its URBs.
-- -ENOMEM from usb_control_msg() returned as it is, not turned into
-  -ENODEV and a reset.
-
-v5:
-Fixes for the issues reported by Sashiko:
-- The reset work waits for the running probes of the chip before it
-  unbinds the interfaces, and a probe that starts while a reset is
-  pending fails with -ENODEV. On insmod or on a sysfs bind, the work
-  could unbind an interface while its probe ran, and the probe then
-  registered its subdevices on an interface that was being unbound.
----
- drivers/hid/hid-ft260.c | 416 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 412 insertions(+), 4 deletions(-)
+ drivers/hid/hid-ft260.c | 43 ++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/hid/hid-ft260.c b/drivers/hid/hid-ft260.c
-index 6a16221c0b4a..8a623efee649 100644
+index 8a623efee649..597ab6fe21a5 100644
 --- a/drivers/hid/hid-ft260.c
 +++ b/drivers/hid/hid-ft260.c
-@@ -19,6 +19,8 @@
- #include <linux/i2c.h>
- #include <linux/jiffies.h>
- #include <linux/kfifo.h>
-+#include <linux/kref.h>
-+#include <linux/list.h>
- #include <linux/math.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-@@ -36,6 +38,7 @@
- #include <linux/tty_port.h>
- #include <linux/unaligned.h>
- #include <linux/usb.h>
-+#include <linux/wait.h>
- #include <linux/workqueue.h>
- #include <linux/xarray.h>
- 
-@@ -470,8 +473,71 @@ struct ft260_device {
- 	u16 gpio_en;
- 	struct gpio_chip gc;
- 	u16 gpio_uart_mode[FT260_GPIO_UART_MODES];
-+	struct ft260_chip *chip;
- };
- 
-+/*
-+ * The I2C and the UART interface of one chip are two HID devices, each
-+ * with its own ft260_device. They share one ft260_chip, so that only
-+ * one of them queues the TN_189 reset.
-+ */
-+struct ft260_chip {
-+	struct list_head list;
-+	struct kref kref;
-+	struct usb_device *udev;
-+	/* A TN_189 reset is queued; protected by ft260_chip_list_lock */
-+	bool reset_pending;
-+	/* ft260_probe() calls that passed the reset_pending check */
-+	atomic_t probes;
-+	wait_queue_head_t probe_wq;
-+};
-+
-+static LIST_HEAD(ft260_chip_list);
-+static DEFINE_MUTEX(ft260_chip_list_lock);
-+
-+static struct ft260_chip *ft260_chip_get(struct usb_device *udev)
-+{
-+	struct ft260_chip *chip;
-+
-+	mutex_lock(&ft260_chip_list_lock);
-+	list_for_each_entry(chip, &ft260_chip_list, list) {
-+		if (chip->udev == udev) {
-+			kref_get(&chip->kref);
-+			goto out;
-+		}
-+	}
-+
-+	chip = kzalloc_obj(*chip, GFP_KERNEL);
-+	if (chip) {
-+		kref_init(&chip->kref);
-+		chip->udev = usb_get_dev(udev);
-+		init_waitqueue_head(&chip->probe_wq);
-+		list_add_tail(&chip->list, &ft260_chip_list);
-+	}
-+out:
-+	mutex_unlock(&ft260_chip_list_lock);
-+	return chip;
-+}
-+
-+static void ft260_chip_release(struct kref *kref)
-+{
-+	struct ft260_chip *chip = container_of(kref, struct ft260_chip, kref);
-+
-+	list_del(&chip->list);
-+	usb_put_dev(chip->udev);
-+	kfree(chip);
-+}
-+
-+static void ft260_chip_put(struct ft260_chip *chip)
-+{
-+	if (!chip)
-+		return;
-+
-+	mutex_lock(&ft260_chip_list_lock);
-+	kref_put(&chip->kref, ft260_chip_release);
-+	mutex_unlock(&ft260_chip_list_lock);
-+}
-+
- static int ft260_hid_feature_report_get(struct hid_device *hdev,
- 					u8 report_id, u8 *data, size_t len)
- {
-@@ -2260,6 +2326,7 @@ static void ft260_uart_port_destroy(struct tty_port *tport)
- 		mutex_unlock(&ft260_uart_ports_lock);
- 	}
- 
-+	ft260_chip_put(port->chip);
- 	kfree(port);
- }
- 
-@@ -2418,15 +2485,307 @@ static int ft260_uart_probe(struct ft260_device *dev,
+@@ -593,6 +593,33 @@ static int ft260_i2c_reset(struct hid_device *hdev)
  	return ret;
  }
  
-+/*
-+ * FT260 errata TN_189 Section 2.1: the USB interrupt endpoints are
-+ * occasionally halted right after enumeration. When this happens:
-+ *  - Standard Clear-Feature ENDPOINT_HALT does not recover the endpoint
-+ *  - Subsequent communication with the device is dead
-+ *  - The only known recovery is a USB device reset
-+ *
-+ * A separate finding from FTDI engineering (confirmed by USB analyzer
-+ * trace while testing this workaround) is that the FT260 does NOT
-+ * honestly report the halt state via USB_REQ_GET_STATUS: it returns 0
-+ * even when the endpoint is STALLed. Detection must therefore observe
-+ * the STALL handshake at the host controller level rather than ask
-+ * the device.
-+ *
-+ * Recovery is performed by a deferred work item that unbinds all
-+ * interfaces, resets the USB device and binds the interfaces again to
-+ * force usbhid to destroy stale HID devices and create fresh ones,
-+ * which triggers a new ft260_probe() that succeeds.
-+ *
-+ * https://ftdichip.com/wp-content/uploads/2026/05/TN_189-FT260-Errata-Technical-Note.pdf
-+ */
-+struct ft260_reset_work {
-+	struct work_struct work;
-+	struct usb_interface *usbif;
-+	struct ft260_chip *chip;
-+};
-+
-+static struct workqueue_struct *ft260_reset_wq;
-+
-+static void ft260_chip_reset_done(struct ft260_chip *chip)
-+{
-+	mutex_lock(&ft260_chip_list_lock);
-+	chip->reset_pending = false;
-+	mutex_unlock(&ft260_chip_list_lock);
-+}
++static int ft260_hid_output_report(struct hid_device *hdev, u8 *data,
++				   size_t len);
 +
 +/*
-+ * On insmod or on a sysfs bind, ft260_probe() holds only the HID
-+ * device lock. ft260_reset_and_rebind() can then unbind the USB
-+ * interface while ft260_probe() of that interface runs, and the probe
-+ * registers its tty, I2C adapter or gpiochip on an interface that is
-+ * being unbound.
-+ *
-+ * To prevent this, ft260_probe() counts itself in chip->probes, and
-+ * fails when a reset is already pending. ft260_reset_and_rebind()
-+ * waits until chip->probes is 0 before it unbinds the interfaces.
++ * STOP with no START and no payload. Used by ft260_i2c_abort() when
++ * tearing down an in-flight transfer: I2C reset alone can leave
++ * BUS_BUSY set even when SCL/SDA are idle, and the next START then
++ * fails with arbitration lost.
 + */
-+static bool ft260_chip_probe_begin(struct ft260_chip *chip)
++static int ft260_i2c_stop(struct hid_device *hdev, u8 addr)
 +{
-+	bool pending;
++	u8 buf[4] = {
++		FT260_I2C_REPORT_MIN,
++		addr,
++		FT260_FLAG_STOP,
++		0,
++	};
 +
-+	mutex_lock(&ft260_chip_list_lock);
-+	pending = chip->reset_pending;
-+	if (!pending)
-+		atomic_inc(&chip->probes);
-+	mutex_unlock(&ft260_chip_list_lock);
-+	return !pending;
++	return ft260_hid_output_report(hdev, buf, sizeof(buf));
 +}
 +
-+static void ft260_chip_probe_end(struct ft260_chip *chip)
++static int ft260_i2c_abort(struct hid_device *hdev, u8 addr)
 +{
-+	if (atomic_dec_and_test(&chip->probes))
-+		wake_up(&chip->probe_wq);
++	ft260_i2c_stop(hdev, addr);
++	return ft260_i2c_reset(hdev);
 +}
 +
-+static void ft260_reset_and_rebind(struct work_struct *ws)
-+{
-+	struct ft260_reset_work *rw =
-+		container_of(ws, struct ft260_reset_work, work);
-+	struct usb_interface *usbif = rw->usbif;
-+	struct usb_device *usbdev = interface_to_usbdev(usbif);
-+	struct usb_host_config *actconfig;
-+	int ret, i, attempt;
-+
-+	wait_event(rw->chip->probe_wq, !atomic_read(&rw->chip->probes));
-+
-+	/*
-+	 * Retry the device lock for up to ~10 seconds. The lock is held
-+	 * by hub_event for the duration of device enumeration; with the
-+	 * fast-fail responsiveness check in probe, both interfaces should
-+	 * abort within ~1-2 seconds, after which the lock becomes free.
-+	 * Each usb_lock_device_for_reset() attempt already polls for up to
-+	 * one second internally.
-+	 */
-+	for (attempt = 0; attempt < 10; attempt++) {
-+		ret = usb_lock_device_for_reset(usbdev, NULL);
-+		if (ret >= 0)
-+			break;
-+		if (ret == -ENODEV || ret == -EHOSTUNREACH) {
-+			dev_dbg(&usbif->dev,
-+				"device gone before reset (%d), abort\n", ret);
-+			ft260_chip_reset_done(rw->chip);
-+			goto out;
-+		}
-+		/* -EBUSY: someone else holds the lock; retry. */
-+	}
-+	if (ret < 0) {
-+		dev_err(&usbif->dev,
-+			"failed to acquire USB device lock for reset after %d attempts: %d\n",
-+			attempt, ret);
-+		ft260_chip_reset_done(rw->chip);
-+		goto out;
-+	}
-+
-+	/*
-+	 * usb_reset_device() keeps usbhid bound (its pre_reset/post_reset
-+	 * both return 0) and does not re-trigger HID-level driver probing.
-+	 * Unbind all USB interfaces, reset, and bind them again to force
-+	 * usbhid to destroy stale HID devices and create new ones, which
-+	 * triggers fresh ft260_probe() calls. After the wait at the top of
-+	 * this function, no ft260_probe() of this chip runs past
-+	 * ft260_chip_probe_begin() during the unbind.
-+	 */
-+	actconfig = usbdev->actconfig;
-+	for (i = 0; actconfig && i < actconfig->desc.bNumInterfaces; i++) {
-+		struct usb_interface *intf = actconfig->interface[i];
-+
-+		if (intf && intf->dev.driver)
-+			device_release_driver(&intf->dev);
-+	}
-+
-+	/*
-+	 * No probe of the old enumeration runs now. A probe that fails
-+	 * after this reset may queue the next one.
-+	 */
-+	ft260_chip_reset_done(rw->chip);
-+
-+	ret = usb_reset_device(usbdev);
-+	if (ret < 0) {
-+		dev_err(&usbif->dev, "USB reset failed: %d\n", ret);
-+		usb_unlock_device(usbdev);
-+		goto out;
-+	}
-+
-+	actconfig = usbdev->actconfig;
-+	for (i = 0; actconfig && i < actconfig->desc.bNumInterfaces; i++) {
-+		struct usb_interface *intf = actconfig->interface[i];
-+
-+		if (!intf)
-+			continue;
-+		ret = device_attach(&intf->dev);
-+		if (ret < 0)
-+			dev_err(&intf->dev,
-+				"failed to rebind USB interface: %d\n", ret);
-+	}
-+
-+	usb_unlock_device(usbdev);
-+out:
-+	ft260_chip_put(rw->chip);
-+	usb_put_intf(usbif);
-+	kfree(rw);
-+}
-+
-+/*
-+ * Both interfaces of a stalled chip fail their probe. Queue one reset
-+ * per chip: a second one would tear down the chip that the first one
-+ * has recovered.
-+ */
-+static int ft260_schedule_reset(struct usb_interface *usbif)
-+{
-+	struct ft260_reset_work *rw;
-+	struct ft260_chip *chip;
-+	bool pending;
-+
-+	rw = kmalloc_obj(*rw, GFP_KERNEL);
-+	if (!rw)
-+		return -ENOMEM;
-+
-+	chip = ft260_chip_get(interface_to_usbdev(usbif));
-+	if (!chip) {
-+		kfree(rw);
-+		return -ENOMEM;
-+	}
-+
-+	mutex_lock(&ft260_chip_list_lock);
-+	pending = chip->reset_pending;
-+	chip->reset_pending = true;
-+	mutex_unlock(&ft260_chip_list_lock);
-+	if (pending) {
-+		ft260_chip_put(chip);
-+		kfree(rw);
-+		return 0;
-+	}
-+
-+	usb_get_intf(usbif);
-+	rw->usbif = usbif;
-+	rw->chip = chip;
-+	INIT_WORK(&rw->work, ft260_reset_and_rebind);
-+	queue_work(ft260_reset_wq, &rw->work);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Detect whether the device's interrupt IN endpoint is in the STALL
-+ * state described by TN_189. GET_STATUS is unreliable on the FT260
-+ * (returns 0 even when halted, confirmed by FTDI with a USB analyzer
-+ * trace), so observe the STALL handshake by attempting an actual
-+ * interrupt IN transfer. The host controller returns -EPIPE when it
-+ * receives a STALL handshake.
-+ *
-+ * Must be called before hid_hw_open() so it does not race against
-+ * usbhid's own interrupt IN URB.
-+ */
-+static int ft260_check_intr_ep_health(struct hid_device *hdev)
-+{
-+	struct usb_interface *usbif = to_usb_interface(hdev->dev.parent);
-+	struct usb_device *usbdev = interface_to_usbdev(usbif);
-+	struct usb_host_interface *iface_desc = usbif->cur_altsetting;
-+	struct usb_endpoint_descriptor *ep = NULL;
-+	unsigned int pipe;
-+	u8 *buf;
-+	int ret, actual_length, i;
-+
-+	for (i = 0; i < iface_desc->desc.bNumEndpoints; i++) {
-+		if (usb_endpoint_is_int_in(&iface_desc->endpoint[i].desc)) {
-+			ep = &iface_desc->endpoint[i].desc;
-+			break;
-+		}
-+	}
-+	if (!ep)
-+		return 0;
-+
-+	buf = kmalloc(FT260_REPORT_MAX_LEN, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	pipe = usb_rcvintpipe(usbdev, ep->bEndpointAddress);
-+	ret = usb_interrupt_msg(usbdev, pipe, buf, FT260_REPORT_MAX_LEN,
-+				&actual_length, 100);
-+	kfree(buf);
-+
-+	if (ret == -EPIPE) {
-+		hid_warn(hdev,
-+			 "interrupt IN ep %#x halted (TN_189 errata), scheduling USB reset and rebind\n",
-+			 ep->bEndpointAddress);
-+		return -ENODEV;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Quick check that the device responds to a standard control transfer.
-+ * When the FT260 is in the buggy post-enumeration state, control
-+ * transfers initiated by later probe stages (chip version retrieval,
-+ * UART/I2C configuration, etc.) can hang for very long periods,
-+ * starving the usb_hub_wq workqueue and preventing the reset work
-+ * from acquiring the device lock.
-+ *
-+ * Issue USB_REQ_GET_STATUS to the device (any compliant USB device
-+ * must answer immediately) with a short explicit timeout. If it
-+ * fails, treat the device as broken and bail out before reaching
-+ * anything that can block.
-+ *
-+ * The interrupt-endpoint health check above only catches STALLs on
-+ * the interrupt IN path; this check catches the broader broken state
-+ * that affects the other interface even when its interrupt endpoint
-+ * happens to look healthy.
-+ */
-+static int ft260_check_dev_responsive(struct hid_device *hdev)
-+{
-+	struct usb_interface *usbif = to_usb_interface(hdev->dev.parent);
-+	struct usb_device *usbdev = interface_to_usbdev(usbif);
-+	__le16 *status;
-+	int ret;
-+
-+	status = kmalloc_obj(*status, GFP_KERNEL);
-+	if (!status)
-+		return -ENOMEM;
-+
-+	ret = usb_control_msg(usbdev, usb_rcvctrlpipe(usbdev, 0),
-+			      USB_REQ_GET_STATUS,
-+			      USB_DIR_IN | USB_RECIP_DEVICE,
-+			      0, 0, status, sizeof(*status), 500);
-+	kfree(status);
-+	if (ret == -ENOMEM)
-+		return ret;
-+
-+	if (ret < 0) {
-+		hid_warn(hdev,
-+			 "device unresponsive to GET_STATUS (%d), suspected TN_189 errata, scheduling USB reset and rebind\n",
-+			 ret);
-+		return -ENODEV;
-+	}
-+
-+	return 0;
-+}
-+
- static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ static int ft260_xfer_status(struct ft260_device *dev, u8 bus_busy)
  {
- 	struct ft260_device *dev;
-+	struct usb_interface *usbif;
- 	struct ft260_get_chip_version_report version;
- 	struct ft260_get_system_status_report cfg;
- 	int ret;
- 
- 	if (!hid_is_usb(hdev))
- 		return -EINVAL;
-+
-+	usbif = to_usb_interface(hdev->dev.parent);
- 	/*
- 	 * We cannot use devm_kzalloc here because the port has to survive
- 	 * until destroy function call.
-@@ -2442,18 +2801,51 @@ static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	spin_lock_init(&dev->read_lock);
- 	init_completion(&dev->wait);
- 
-+	dev->chip = ft260_chip_get(interface_to_usbdev(usbif));
-+	if (!dev->chip) {
-+		ret = -ENOMEM;
-+		goto hid_fail;
-+	}
-+
-+	if (!ft260_chip_probe_begin(dev->chip)) {
-+		hid_dbg(hdev, "TN_189 reset pending, wait for the rebind\n");
-+		ret = -ENODEV;
-+		goto hid_fail;
-+	}
-+
- 	ret = hid_parse(hdev);
- 	if (ret) {
- 		hid_err(hdev, "failed to parse HID\n");
--		goto hid_fail;
-+		goto err_probe_end;
- 	}
- 
- 	ret = hid_hw_start(hdev, 0);
- 	if (ret) {
- 		hid_err(hdev, "failed to start HID HW\n");
--		goto hid_fail;
-+		goto err_probe_end;
- 	}
- 
-+	/*
-+	 * TN_189 errata workaround: bail out fast on a broken device so
-+	 * that hub_event releases the device lock quickly, allowing the
-+	 * scheduled reset work to acquire it and recover the device.
-+	 */
-+	ret = ft260_check_intr_ep_health(hdev);
-+	if (ret == -ENODEV) {
-+		ft260_schedule_reset(usbif);
-+		goto err_hid_stop;
-+	}
-+	if (ret)
-+		goto err_hid_stop;
-+
-+	ret = ft260_check_dev_responsive(hdev);
-+	if (ret == -ENODEV) {
-+		ft260_schedule_reset(usbif);
-+		goto err_hid_stop;
-+	}
-+	if (ret)
-+		goto err_hid_stop;
-+
- 	ret = hid_hw_open(hdev);
- 	if (ret) {
- 		hid_err(hdev, "failed to open HID HW\n");
-@@ -2486,11 +2878,13 @@ static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 			goto err_uart;
- 	}
- 
-+	ft260_chip_probe_end(dev->chip);
- 	return 0;
- 
- err_uart:
- 	hid_hw_close(hdev);
- 	hid_hw_stop(hdev);
-+	ft260_chip_probe_end(dev->chip);
- 	tty_port_put(&dev->port);
- 	return ret;
- 
-@@ -2498,7 +2892,10 @@ static int ft260_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	hid_hw_close(hdev);
- err_hid_stop:
- 	hid_hw_stop(hdev);
-+err_probe_end:
-+	ft260_chip_probe_end(dev->chip);
- hid_fail:
-+	ft260_chip_put(dev->chip);
- 	kfree(dev);
- alloc_fail:
- 	return ret;
-@@ -2537,10 +2934,12 @@ static void ft260_remove(struct hid_device *hdev)
- 	hid_hw_close(hdev);
- 	hid_hw_stop(hdev);
- 
--	if (dev->iface_type == FT260_IFACE_UART)
-+	if (dev->iface_type == FT260_IFACE_UART) {
- 		ft260_uart_port_put(dev);
--	else
-+	} else {
-+		ft260_chip_put(dev->chip);
- 		kfree(dev);
-+	}
+ 	struct hid_device *hdev = dev->hdev;
+@@ -662,7 +689,8 @@ static int ft260_hid_output_report(struct hid_device *hdev, u8 *data,
  }
  
- static int ft260_raw_event(struct hid_device *hdev, struct hid_report *report,
-@@ -2645,6 +3044,12 @@ static int __init ft260_driver_init(void)
- 		goto err_reg_driver;
- 	}
- 
-+	ft260_reset_wq = alloc_ordered_workqueue("hid-ft260-reset", 0);
-+	if (!ft260_reset_wq) {
-+		ret = -ENOMEM;
-+		goto err_reg_driver_unreg;
-+	}
-+
- 	ret = hid_register_driver(&ft260_driver);
- 	if (ret) {
- 		pr_err("hid_register_driver failed: %d\n", ret);
-@@ -2654,6 +3059,8 @@ static int __init ft260_driver_init(void)
- 	return 0;
- 
- err_reg_hid:
-+	destroy_workqueue(ft260_reset_wq);
-+err_reg_driver_unreg:
- 	tty_unregister_driver(ft260_tty_driver);
- err_reg_driver:
- 	tty_driver_kref_put(ft260_tty_driver);
-@@ -2664,6 +3071,7 @@ static int __init ft260_driver_init(void)
- static void __exit ft260_driver_exit(void)
+ static int ft260_hid_output_report_check_status(struct ft260_device *dev,
+-						u8 *data, int len, u8 bus_busy)
++						u8 *data, int len, u8 addr,
++						u8 bus_busy)
  {
- 	hid_unregister_driver(&ft260_driver);
-+	destroy_workqueue(ft260_reset_wq);
- 	tty_unregister_driver(ft260_tty_driver);
- 	tty_driver_kref_put(ft260_tty_driver);
- 	xa_destroy(&ft260_uart_ports);
+ 	int ret, usec, try = 100;
+ 	struct hid_device *hdev = dev->hdev;
+@@ -691,7 +719,7 @@ static int ft260_hid_output_report_check_status(struct ft260_device *dev,
+ 	if (ret == 0)
+ 		return 0;
+ 
+-	ft260_i2c_reset(hdev);
++	ft260_i2c_abort(hdev, addr);
+ 	return -EIO;
+ }
+ 
+@@ -730,7 +758,8 @@ static int ft260_i2c_write(struct ft260_device *dev, u8 addr, u8 *data,
+ 			  rep->flag, data[0]);
+ 
+ 		ret = ft260_hid_output_report_check_status(dev, (u8 *)rep,
+-							   wr_len + 4, bus_busy);
++							   wr_len + 4, addr,
++							   bus_busy);
+ 		if (ret < 0) {
+ 			ft260_dbg("failed with %d\n", ret);
+ 			return ret;
+@@ -771,7 +800,7 @@ static int ft260_smbus_write(struct ft260_device *dev, u8 addr, u8 cmd,
+ 	ft260_dbg("rep %#02x addr %#02x cmd %#02x datlen %d replen %d\n",
+ 		  rep->report, addr, cmd, rep->length, len);
+ 
+-	ret = ft260_hid_output_report_check_status(dev, (u8 *)rep, len,
++	ret = ft260_hid_output_report_check_status(dev, (u8 *)rep, len, addr,
+ 						   (flag & FT260_FLAG_STOP) ?
+ 						   FT260_I2C_STATUS_BUS_BUSY : 0);
+ 	if (ret < 0)
+@@ -839,7 +868,7 @@ static int ft260_i2c_read(struct ft260_device *dev, u8 addr, u8 *data,
+ 		timeout_jiffies = msecs_to_jiffies(timeout);
+ 		if (!wait_for_completion_timeout(&dev->wait, timeout_jiffies)) {
+ 			ret = -ETIMEDOUT;
+-			ft260_i2c_reset(hdev);
++			ft260_i2c_abort(hdev, addr);
+ 			goto ft260_i2c_read_exit;
+ 		}
+ 
+@@ -853,7 +882,7 @@ static int ft260_i2c_read(struct ft260_device *dev, u8 addr, u8 *data,
+ 		ret = ft260_xfer_status(dev, bus_busy);
+ 		if (ret < 0) {
+ 			ret = -EIO;
+-			ft260_i2c_reset(hdev);
++			ft260_i2c_abort(hdev, addr);
+ 			goto ft260_i2c_read_exit;
+ 		}
+ 
+@@ -1037,7 +1066,7 @@ static int ft260_smbus_xfer(struct i2c_adapter *adapter, u16 addr, u16 flags,
+ 				hid_warn(hdev,
+ 					 "smbus block read: invalid count %u from slave 0x%02x\n",
+ 					 count, addr);
+-				ft260_i2c_reset(hdev);
++				ft260_i2c_abort(hdev, addr);
+ 				ret = -EPROTO;
+ 				goto smbus_exit;
+ 			}
 -- 
 2.43.0
 
