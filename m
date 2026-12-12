@@ -1,77 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059592;
-	b=gaMOLEj/ywZSh4Uq97v24DXH+EQXq8hb17r+Z0CNP1jBg/R9sgNPrySL94J8LsGb0DPu
-	 +LG6tgq+shpkmRVk0/C1Ovj8d3fqZY+bpL52ENgg0Qt2pawuF4PQx70FqrQtE71hyXVQU
-	 0yManIMRaMT2KPWTORPAHU/YYQckmxs0t2XfooA2WkNCY7d+/AJNVTJTmyw4a9ecHMtMY
-	 jx34plj7hyCGcRQsvArBwb9XpWeUX6ysaPRTPFMmp2pQnXEE2uGvjFetSHW84BtFgRnm4
-	 PVnAR31DZJgPWKFqpxnDhphtZvN/riVlhlOwJkDV322YM73TRQRAU2fpghQmcWzagzQ==
+	t=1797061435;
+	b=oi5S0Z+dn/78c2bJkG+SdUQSnaBu7iEJYEHyrEYjlp3SlzeBbjoITUNTsauuigYBRPnA
+	 KR83VMc1VRce+yo6odttGUwRNFe4obQnVfdXnDYZKi7qwlrp/EiGNTvg9mxeuE43NqhAs
+	 kD/HuSFn+cycJ6f2wVGZl+z8VgY5f5Gl0qrTN//oS3ia8n8vMYQzimNwRiutdBUFZ8fmk
+	 3PV4jYmu4e9jwu5YWOLLmUEvqGAW72yGYhv2Fm9vxlZON7TmdZx4ekoNd1I6J++Mt0RMy
+	 DCILzYEEy4Q+PMvgUs8jlmWOTi7AZjgH+XMByEKP1XIyQSGMBJv5vmuWPoiO4Cr0huQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059592;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+VBJrLIRasSHVHI0J1UumoSwOdwFtd48TU/i45wu0RE=;
-	b=e6EuAfePQAUn7XDrNLkVLVrB0/RNIQUKnZWct3zDszWCTahu4bZjMI4qjgikeKWHrSCX
-	 BitIjmJoHHO1A2DQ4UTNYluhpKEyxR9LWGvkdjBgAM2qSxHkc2Xct0x2Ufud9Iuzng+J3
-	 KVGDC+SWCYFBspcJ8ip+Mxb3YW6ExT5WZV8YSN8roIuJp7b1IUvaNbtwXHfsEI+Umxaoe
-	 pIx2X838ojOd3/U6/N+T80lNeZfWnY0+nUcAS5WZebyt4itjGGua+PWa/nePNKGejBt9J
-	 GhYaxq2CRA8DAxrp1x+uv5hTCJ4dF0D2PXZrNO0RJAYIHaDm7qx3veZ0qsKs5KK1xXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061435;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=u5ZSLKGl6ub0nXszZF9VUiW0f2PVRWiCd+QV64uD+5A=;
+	b=jaGd3zxcdhlghKil/maWzRwfMAlkCPhEUXMEzsrM+rdB49yXGnr8c3mMLcWwlyJ69KGw
+	 hlwlARKrBZTKfobWqD3LX87pvbG1kgiQ5zony0W91/C2DICToeX6QloFJHXYEGnnRAfSH
+	 Wo8ObmIvPlubKtfJJn73qP2FaECG/OT9bo/GIFIKVqEnr41SpUhocDJoPM1zEIwcO5qjk
+	 1eYSNQv81U9rH79FCEE26jA8OZofMTss1s6cGWRtQzlG91/tMkY3fe8XWNwecCIDr+q44
+	 hyRxEJ6GqIPe6lqCLIA7zFEuGO1xoD3cPemw2jW/NI57iys/51kM3wrR7gmUryQHiOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ID82JeBc;
-	arc=none smtp.remote-ip=162.62.58.216
-Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ex0I6kBQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0AF606A325;
-	Sat, 12 Dec 2026 07:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0AF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D728606A31A;
+	Sat, 12 Dec 2026 07:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ID82JeBc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797059578;
-	bh=+VBJrLIRasSHVHI0J1UumoSwOdwFtd48TU/i45wu0RE=;
-	h=From:To:Cc:Subject:Date;
-	b=ID82JeBc7BoB8YU3ZXgtkErsCg3xoQCv4kv9p8PvuS4heZItTNi86co2bOkameG/w
-	 T86xDttgSesVoRnId26SaDWlxhigUUX9JrsIGhPQmvp6D13erK1iSw7AtMXnKimOur
-	 SQE/IgHROIvqu+FEJ9vZJ4FOcLxjLVfgGIGlueD8=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 33783EC2; Sat, 12 Dec 2026 15:12:55 +0800
-X-QQ-mid: xmsmtpt1797059575ty9p8zhpb
-Message-ID: <tencent_D7773C06715D3F78903D601C3A4EA200D808@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5TUWv5YYR5pFwN6a0o5YpOACA6Csuv+otczXj4ajjeGMCUWbfpp
-	 udAdpXVcgszYghCYnsdyEavu2oC1G4btFRjvNqkNCf4Ei0gVDjJNA/6KCT4/E3ZssoP9h0KIDmr/
-	 Wio09j+EWN8km99ORCUQskTtTJcTrG/th5Gp65v8cA5NzkaJ/r5cCfDoB6pcb3TluFD+BnHUQAv9
-	 hvdWG5H+rUgi55YFluiGrC+qM81KJaXqaUvvG/azxeOuKwC+3SfI+vbAkHXLFOwqFviYoYeuABYu
-	 ErlcujLuD9XsJn5hUaIYJRzDrIIh+FKj4dcFdxyzF0JYbofWQiGlxIMeN2QEhXDr4ehm0Uxw8D+k
-	 dtPYEOuPJ0EAKuJ7QO+1DsJ7hOwqlG5oJwhHtPNYea5cldF4TAIeo1aNKLYoRaLPOTfTSiIHwYwa
-	 lGzx5ro+8fT/p/CwNQ0ZRMaPSwygIz12HFXb4Dk46Kpy1iFFHaIfrAvfCn7ARg/HmrtzgusyYpsL
-	 4HD9La4J8ZOUAtKeEwCZS4RybvDvzQta+NEjCRbr5NmlNqgIraPl10Uylan6cTxbTV0x/V1VApnL
-	 cUWStPw4URn+iqKhD7wB6c5AesB/DGYmfl75u3IRnF/0kp0IorPkl6g3Swcp/Wm4Gp2caH+oaq6F
-	 JEuqBPkh+Nw5B0F2eh8TZnVDVqIYDI4SPEzYBj9wpMPSadf+yePfiNp9XPzjaj9l3Aoib0VRzKLE
-	 4VOkXb9GI9kOKPoZcef+6mMshWRX0Bg+mJEnh5wY+liT3E9OVgNxtu4VNab7jC7A1wzLmu8sJE6w
-	 znm+SxrGcCrgYZmd902IAbFUKNgAe81s8ntUbUbkMPHI6iXuN4AAM0PcMCdxOfo5IFW7D3oUylp+
-	 LILRpMCwQyv31Vvvji6eWCmtLxkiXJPJXCbKShyJHubr8eGnGkO6pwcjIPFtIRRXwukv+MxG8Eui
-	 jfEa16AJ0wv2ZsFVou7yUUXMI87lCbpzUjGofoxZmJL6sE3NnTmbVuXlrF+RTv2WSuQnQY4khwCC
-	 tg7Xd9XZ0M04JiFMGTrlr/viJhzqT2E5iNTlkQm1Bt0FKf3DN4aNZJ+uTRvCmmcixQDEQVRqkuZH
-	 boFDC5
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Peter Rosin <peda@lysator.liu.se>,
-	linux-i2c@vger.kernel.org
-Cc: Phil Reid <preid@electromag.com.au>,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] i2c: muxes: pca954x: Free the parent IRQ before removing the IRQ domain
-Date: Sat, 12 Dec 2026 07:12:14 +0000
-X-OQ-MSGID: <20261212071214.541403-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ex0I6kBQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEBCE1F00936;
+	Sat, 12 Dec 2026 07:43:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797061434;
+	bh=u5ZSLKGl6ub0nXszZF9VUiW0f2PVRWiCd+QV64uD+5A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ex0I6kBQn3MxoRzXnrKvgFA1SefBk/E6Y4ArsMf7usSMEofEcl1i6pZrRPjo46bRX
+	 KBRz/DUJJdLvdEbkYorvnMNa7vIEeoqieaMRBcCuwnAqPW5qzIBFv6NqHFMwjj4BZY
+	 JiD4U63l8P9ulNPdhGvPY/U5ZONwvVAZfYVjtykqo4v49ivBVHsoVz03QobB90oc7m
+	 yKS5oOcThCDj3eeYIPVvvpwy25LfkhilROgk1B8NKWGtjxOqHVg8x2pOJX/UUt+oW/
+	 DmAYVrWMkqE0VMcIfTxoDhcf+y6VGKkbdZ6Cz1q3o1K1B5JWn9jysUwT9KFXWDwO7J
+	 RpfSHm7+HbLOA==
+Message-ID: <130ee037-73cd-4b40-9948-47bd65c5cdda@kernel.org>
+Date: Sat, 12 Dec 2026 08:43:49 +0100
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -81,49 +51,158 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: cpm: request the IRQ after mapping the registers
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, Jochen Friedrich
+ <jochen@scram.de>, Andi Shyti <andi.shyti@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, linux-i2c@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261212034723.2882734-1-yuanfuxie@stu.pku.edu.cn>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261212034723.2882734-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-pca954x_cleanup() removes the IRQ domain before the managed parent IRQ is
-freed. A concurrent pca954x_irq_handler() can therefore resolve a mapping
-through a freed irq_domain.
 
-Free and synchronize the parent IRQ at the start of pca954x_remove(), before
-pca954x_cleanup() removes the domain. Test the domain pointer so chips
-without an IRQ controller do not call devm_free_irq() for an IRQ that was
-never requested.
 
-Fixes: f2114795f721 ("i2c: mux: pca954x: Add interrupt controller support")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with KASAN and
-CONFIG_DEBUG_TEST_DRIVER_REMOVE enabled. With synthetic IRQ injection,
-the unmodified driver triggered a KASAN slab-use-after-free in
-__irq_resolve_mapping() during probe-time removal in all three runs.
+Le 12/12/2026 à 04:47, Yuanfu Xie a écrit :
+> [Vous ne recevez pas souvent de courriers de yuanfuxie@stu.pku.edu.cn. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> cpm_i2c_setup() calls request_irq() at drivers/i2c/busses/i2c-cpm.c:442
+> before cpm->i2c_reg is assigned at :486, while the handler dereferences
+> it: cpm_i2c_interrupt() loads cpm->i2c_reg at :125 and reads
+> in_8(&i2c_reg->i2cer) at :128, an access to offset 0x10.
+> 
+> The line is not left masked by request_irq().  __setup_irq() runs
+> irq_startup() at kernel/irq/manage.c:1773 unless IRQF_NO_AUTOEN is set,
+> which on the CPM1 PIC ends in cpm_unmask_irq() setting the vector's
+> mask bit back (arch/powerpc/platforms/8xx/cpm1-ic.c:26-32), and installs
+> the action at :1796 before returning.  cpm comes from kzalloc_obj(), so
+> cpm->i2c_reg is NULL throughout the window between :442 and :486.  An
+> I2C interrupt that is pending or arrives inside that window reaches
+> cpm_i2c_interrupt(), which has no NULL check on the pointer, and the
+> read at NULL + 0x10 faults in interrupt context.
+> 
+> Request the interrupt at the end of cpm_i2c_setup(), after the parameter
+> RAM setup, the register mapping and the writes that clear i2cmr and
+> i2cer.  Everything request_irq() needs is already set up at that point:
+> cpm->irq, cpm->adap and cpm->i2c_wait are ready earlier in the function.
+> As the request is now the last step, the two failure paths above it have
+> no interrupt to release and return directly, a failed request goes to
+> out_muram so the mURAM/DPRAM buffer allocated before it is released, and
+> the out_irq label is removed.
+> 
+> With the unmodified driver, the fault reads:
+> 
+>    BUG: kernel NULL pointer dereference, address: 0000000000000010
+>    #PF: supervisor read access in kernel mode
+>    Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+>    CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>    RIP: 0010:cpm_i2c_interrupt+0x38/0x70 [i2c_cpm_driver]
+>    RAX: 0000000000000010 RBX: ffff88800bce8000 RCX: ffffffffc001006d
+>    CR2: 0000000000000010
+>    Call Trace:
+>     <IRQ>
+>     __handle_irq_event_percpu+0x115/0x430
+>     handle_irq_event+0x59/0xc0
+>     handle_level_irq+0x120/0x250
+>     </IRQ>
+> 
+> RAX holds the NULL pointer plus 0x10, the offset of i2cer in struct
+> i2c_reg, and CR2 matches it.
+> 
+> Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-With this patch, the pca9542 test completed without the KASAN report
-or a devm_free_irq() warning. The pca9540 test also completed without
-that warning, even with an IRQ specified for a chip that has no
-interrupt controller.
+Not sure it is worth giving line numbers in the commit message, I think 
+giving the name of functions is good enough, line numbers reduce the 
+readability of the message.
 
-A reproducer is available privately on request.
+Nevertheless,
 
- drivers/i2c/muxes/i2c-mux-pca954x.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
-diff --git a/drivers/i2c/muxes/i2c-mux-pca954x.c b/drivers/i2c/muxes/i2c-mux-pca954x.c
---- a/drivers/i2c/muxes/i2c-mux-pca954x.c
-+++ b/drivers/i2c/muxes/i2c-mux-pca954x.c
-@@ -677,6 +677,10 @@
- static void pca954x_remove(struct i2c_client *client)
- {
- 	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+	struct pca954x *data = i2c_mux_priv(muxc);
-+
-+	if (data->irq)
-+		devm_free_irq(&client->dev, client->irq, data);
- 
- 	device_remove_file(&client->dev, &dev_attr_idle_state);
- 
+> ---
+>   drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
+>   1 file changed, 9 insertions(+), 14 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep.  The
+> driver was built from an unmodified v7.3 source file; on x86_64 the
+> PowerPC MMIO accessors were mapped to the generic raw helpers, and the
+> device came from a synthetic "fsl,cpm1-i2c" node with a fake IRQ
+> domain.  A kretprobe held request_irq() for 3 s and a test module
+> injected the I2C interrupt in that window: the unmodified driver
+> reported the oops above in 5 of 5 runs.  With this patch applied the
+> same test gave no report in 3 of 3 runs and the probe completed.
+> checkpatch --strict is clean, and the patch applies to master
+> b3b75d4f18c4.
+> 
+> A reproducer is available privately on request.
+> 
+> diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
+> index 2cb6a233d313..4ccc5dd79ef2 100644
+> --- a/drivers/i2c/busses/i2c-cpm.c
+> +++ b/drivers/i2c/busses/i2c-cpm.c
+> @@ -438,18 +438,10 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+>          if (!cpm->irq)
+>                  return -EINVAL;
+> 
+> -       /* Install interrupt handler. */
+> -       ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
+> -                         &cpm->adap);
+> -       if (ret)
+> -               return ret;
+> -
+>          /* I2C parameter RAM */
+>          i2c_base = of_iomap(ofdev->dev.of_node, 1);
+> -       if (i2c_base == NULL) {
+> -               ret = -EINVAL;
+> -               goto out_irq;
+> -       }
+> +       if (!i2c_base)
+> +               return -EINVAL;
+> 
+>          if (of_device_is_compatible(ofdev->dev.of_node, "fsl,cpm1-i2c")) {
+> 
+> @@ -478,8 +470,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+> 
+>          } else {
+>                  iounmap(i2c_base);
+> -               ret = -EINVAL;
+> -               goto out_irq;
+> +               return -EINVAL;
+>          }
+> 
+>          /* I2C control/status registers */
+> @@ -576,6 +567,12 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+>          out_8(&cpm->i2c_reg->i2cmr, 0);
+>          out_8(&cpm->i2c_reg->i2cer, 0xff);
+> 
+> +       /* Install interrupt handler. */
+> +       ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
+> +                         &cpm->adap);
+
+This could probably fit on a single line.
+
+> +       if (ret)
+> +               goto out_muram;
+> +
+>          return 0;
+> 
+>   out_muram:
+> @@ -595,8 +592,6 @@ out_ram:
+>                  iounmap(cpm->i2c_ram);
+>          if (cpm->version == 2)
+>                  cpm_muram_free(cpm->i2c_addr);
+> -out_irq:
+> -       free_irq(cpm->irq, &cpm->adap);
+>          return ret;
+>   }
+> 
+> --
+> 2.43.0
+> 
+> 
 
