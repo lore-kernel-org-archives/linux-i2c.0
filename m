@@ -1,80 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797131849;
-	b=5b/t3IRvbZfZYwEY/h65C9dgCHXtLAZANzcEcTLqFOffQ0toy82kdTFBEh2C3Xt+pE08
-	 BzSsMWfiyBfuhMxPwbtTpGVK+xJOoWhdV8pOFF+KVYDwcpwsyaTk7DvaVH4MmaH373nJ5
-	 6/JxRya1VnkfvhTWD/Wgbkl3MZvzisIn8Dj0gfc1LuGT5TIVG0kC4QDW8zM4vU5HyzC8E
-	 2JMMnF7gaZfFOEeC0LrvqNi38QlPfXR/LqYFs/f3IKMNDhjg4eDqGx/jSsnObsbcyw92o
-	 uzPPaJybC3O2+hKOgivNsRNNeWsFtD96YZQxn1qroQO11am6Ph7Y8dReMRPORCylFtA==
+	t=1797148202;
+	b=mxyvh9ulA1IAFf9EKdfIBt7NYWkE99dgBgwZcaP/MdxY0xVCRXSsHa8SDs3W9sDYFYCG
+	 u2b414rbwtH/tZKl7AeDmaZr1CQSW6ZMR8GUJvPa15/wVQ/hbhoayJX8YusQA6TH719m9
+	 Snbz2rl20r1awBCJz4a0roBMVdBzTOtaLcWhIl/H9YbWy0vaR7hjs/FbwVMUl2j55or+X
+	 h0cVXrhwwqisTKC8x0IFAhyixdye4FkkL7y79etuTHAdcGhKVQuNii/Xj3dum28XTbrAl
+	 gB8UsVSDzXmiFY4xJmQmRBVfb7cZ3UEHEmDYaxug9wEuJ60x8wmh35qux105fXsSijg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797131849;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GCgjVeJTcu1SPp4HSsheEWWQV9n6kZqh6WXhT3BABFc=;
-	b=B8sGO7ITV8ln4ZZqm86IIJr68oQF5uk7xggO29NVLocCVjn9JEblQrZfaMq+q3ZKx4CV
-	 RRjnT1hkvFU2uWPQztb9pHuJeEK3vNScb9du3qhqImzc/MVJ+3cfK4jEltR/NkscFoKmN
-	 i1u7XvV500ttUflBVaLRI4xrwkyFWb/ntMQDg9fFw2OIz0t3EqgqNSFKwJ6nmwBcnCjRB
-	 n4WRwpgyY9VsHDBmhL98+fsL/sxxY3zk24R5WrVCtcvGE1C0v4/a2aT1ZNUc9kFR9jla+
-	 v2+Ah1JnVURp3gTj8wrFAFpe7husTrJqCPY00aE5M6XFuLcI6jDMPTgXirH/LafRneQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797148202;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=Nc8CzO5z/yjXfLXy6Vz5UBQaXkwuojD/WVDhUe36wso=;
+	b=NBBd3BLnHcQjawiEoQbluxtTxNt3WpIAGTZ/cg6fNFIBdyVurpOaVJIyFZRazbqcypE1
+	 x2baQ2mEsBWQZYzSA3EDZs9yhTzzMFIxn+6aL6A6VUIaSaw/zD5R2sjeIdTtOtKxkMo+a
+	 RDFWvsqOy82D2XKKKF0/gSBV92GeQfN30r7Zu3yIn1qwRNBXwY1F7MOFc9n+VrZj0pnzM
+	 j7xmRTOk4A5a3bpoSewwU4zA+WcYLvi7J61yavKn7BAq0qrCr1VxrkUQwgl0c0krd8NzR
+	 KPXLMFgLJDxzIPQO2d/R0VjGn0V9SIfn0KwDLVmkSFWrhy28Jt54tWEvyZz6VFmA0CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=jVRiszsh;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAXTPHOt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF63606A31D;
-	Sun, 13 Dec 2026 03:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF63606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
+	Sun, 13 Dec 2026 07:50:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=jVRiszsh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797131845;
-	bh=GCgjVeJTcu1SPp4HSsheEWWQV9n6kZqh6WXhT3BABFc=;
-	h=From:To:Cc:Subject:Date;
-	b=jVRiszsh7ULGR8TlZ9SWtMbQUPDL8CfAYRlTmczYXs/rczzAWUtTyeHzzTyXajc4j
-	 NxdINLiy8h+M461hD0CZgT6PoKJvHhk2plVFwmaLLyR2d4ZBT2QYOQVhkI+OZzwsZP
-	 msG5i3+NAjV1lfpZ9Xh+QrUqckQx7YMPc7lyF1J4=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 456A8C1C; Sun, 13 Dec 2026 11:17:22 +0800
-X-QQ-mid: xmsmtpt1797131842tsnsviurh
-Message-ID: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
-X-QQ-XMAILINFO: OPDQNGCUQ3qL6TfbgP+a2GeiLhi3USQAMb2qZSlCv0DzfhsB/AH/sMvxosV+OQ
-	 V+/fKH0d3JNomNiShwx8JxVIUNQzDkj+s1BGNCHlXyObwetSSMH9H0gaEOI38UY+mybDxMX//ceC
-	 mIWYWS9yMf/RDr/5dxZv/VbOD6p+gl8azZPFPYiYtmwpV2n9NVq9K25FQXwhcJEh141sHZ4yAukh
-	 sJDLM/brSp8qLp7Gqn135gV6A8uUwJ7ySj9OMtLud0NyZNhHqr2Ql9vR2MKzKMpwK5edc1UHWWda
-	 UVBLjRUPzvZ2aYIQM5WECFbj5MyShXDh1yHunr4Zr3NBE8SDoaGT4V/klOqS+tEq7v62aKWQ9Z7D
-	 emjIJjNqn4epG+cjNF3QFxEp768yo4a8739G5i1Wv+DLvBqGNBRYzhrwIYlGGSxcBbjMD3Ws9+fS
-	 csgkjkrSuqvq+wE3040KjNsOWi4QjR2XywRvRsGKO6hlkEZ1PQB9lCNlq/ulQex0V8MfdeAWda7S
-	 imPxJWPJq0hJWTgJb3/XcFCDKAP1UjJUB9+JSmPhkQfM9WCD4oeImdbaCdiuZhc5yGuWlugnwtE3
-	 pp/GveAaF3pGEmkpYs4vGVSV6Y8aFoCGGxawtKo6H+A9ohrM+uylg2r0aWBDl3ba9oYwwxYHH6iB
-	 +drWqkLWN1de/ME8pnLOAQkTZrLjZ//ZBZs0uwW+rKoKqZL87yuubRKRhNYpBamDeElqXuhURVGB
-	 u//vQSXMnTyg5EiWIEfMIft+yKFCT0pz4+gaUB1vcBsIGiCmLhM0+vf2m1KPge4e+cOpK6xu5XUe
-	 0l5ptCRH3tLUHe70Ebwg8TgYK+IWsooUbS2wVNV9TcF4vSwYxgLE4gOYsO68dlqsJpfJTb/Yuv1u
-	 WGneASv9+SdD9VfLUieVou7hLyhSURJ3Ng26Wmj5/i2QisdpxClFT+9ih3vVcru4iwZVBkIZYJ1J
-	 uwDtb3LbliiQurpFe1uxoYhhWjBXQoE4QD9CUzi3/3k0dEYAwCyLIvhJOggWkxM3ufw5x+hm59oX
-	 XsyIeZXmcK5uKxczBTVFSJBGeJBqlvrVI1oCXP24NIuCk0Q2XEhuXfuKuJpwjmwGkeHNceDavXUZ
-	 jIJPZSfCr/XnMHGiQ4UBIFIgI5mg==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>
-Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
-Date: Sun, 13 Dec 2026 03:16:59 +0000
-X-OQ-MSGID: <20261213031659.3757756-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAXTPHOt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025261F00936;
+	Sun, 13 Dec 2026 07:50:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797148202;
+	bh=Nc8CzO5z/yjXfLXy6Vz5UBQaXkwuojD/WVDhUe36wso=;
+	h=Date:From:To:Cc:Subject;
+	b=dAXTPHOt5OZviMa7rH+7CpJSeJDgRBFa4/7co2IrizUuNp3jsVCGlvsYONfdbrLaj
+	 sVNX98nx2argzdJKFkEPzPCFPGa8eSj48gw65vaay0vyH3qQ/6AF4ioWPN6kkGs1xo
+	 wDgBxXY0HynsCn29/IZ7wSCC00gfeqTqr+WtS4n9GCksEdsXlL9tnG0wvpppfmty0j
+	 5Ikix3gwx2AYv2lcX5vpEkXV5LT84XgTZonMGikieAcnlL0c7p47t8fe52FBH4zRoG
+	 Xkb7XbQ0w7SWByVpObK+odSik9XIVy+0KOB5KWeOQWW243CfrEnsq+Nrv43H1qWGPC
+	 zFlCFz1GLoQ1Q==
+Date: Sun, 13 Dec 2026 08:49:58 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: lkml <linux-kernel@vger.kernel.org>, 
+	linux-i2c <linux-i2c@vger.kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [GIT PULL] i2c-fixes for v7.4-rc7
+Message-ID: <ax5M--DMjTQ-s9KK@zenone.zhora.eu>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,65 +56,79 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-rcar_i2c_remove() unregisters the adapter and releases the DMA channels
-while the managed IRQ is still registered. If an interrupt handler has
-already fetched a channel pointer in rcar_i2c_dma(), it may use that
-pointer after the DMA provider has freed the channel's resources.
+Hi Linus,
 
-The following KASAN report was obtained with a synthetic R-Car Gen2
-device and DMA provider, with the in-flight transfer state
-reconstructed after rcar_i2c_remove() returned:
+here is the I2C fixes pull request for v7.4-rc7.
 
-BUG: KASAN: slab-use-after-free in provider_prep_slave_sg
-Read of size 4
-Call Trace:
- provider_prep_slave_sg
- rcar_i2c_dma
- rcar_i2c_irq.isra.0
- rcar_i2c_gen2_irq
+This time we have a few fixes for transfer error handling,
+including two potential DMA buffer double frees and an infinite
+loop in the clock divisor calculation in octeon.
 
-Allocated by:
- provider_alloc_chan_resources
- dma_chan_get
- find_candidate
- __dma_request_channel
+Wolfram helped me out with a few patches this round. I've merged
+his pull request with two fixes for bus recovery in riic and a
+runtime PM cleanup in sh_mobile.
 
-Freed by:
- provider_free_chan_resources
- dma_chan_put
- dma_release_channel
- rcar_i2c_remove
+Thanks,
+Andi
 
-Call devm_free_irq() before rcar_i2c_release_dma() to ensure that
-any in-flight interrupt handler has completed before the DMA
-channels are released.
+The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
 
-Fixes: 73e8b0528346 ("i2c: rcar: add DMA support")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
+  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
 
-Built i2c-rcar.ko and tested it on Linux 7.4-rc6 with KASAN. All three runs
-with the unmodified driver produced the report above. In all three runs with
-the patched module, the KASAN report did not recur.
+are available in the Git repository at:
 
-A reproducer is available privately on request.
+  git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-fixes-7.4-rc7
 
- drivers/i2c/busses/i2c-rcar.c | 1 +
- 1 file changed, 1 insertion(+)
+for you to fetch changes up to 05095bfe7562ed171e2b1154139dd70f3f63117f:
 
-diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
---- a/drivers/i2c/busses/i2c-rcar.c
-+++ b/drivers/i2c/busses/i2c-rcar.c
-@@ -1257,6 +1257,7 @@
- 	if (priv->host_notify_client)
- 		i2c_free_slave_host_notify_device(priv->host_notify_client);
- 	i2c_del_adapter(&priv->adap);
-+	devm_free_irq(dev, priv->irq, priv);
- 	rcar_i2c_release_dma(priv);
- 	if (priv->flags & ID_P_PM_BLOCKED)
- 		pm_runtime_put(dev);
+  Merge tag 'i2c-for-andi-fixes-7.4-rc7' into i2c/i2c-fixes (2026-12-11 11:49:41 +0100)
 
+----------------------------------------------------------------
+i2c-fixes for v7.4-rc7
+
+Fixes mainly around transfer error handling, DMA buffer cleanup
+and bus recovery, including three patches from Wolfram's pull
+request.
+
+- cgbc: properly check transfer status and propagate errors
+
+- imx-lpi2c, qcom-geni: clear DMA buffer pointers after freeing
+
+- octeon: fix infinite loop when calculating clock divisors
+
+- riic: fix bus busy timeout and bus recovery handling
+
+- sh_mobile: balance runtime PM on probe failure
+
+----------------------------------------------------------------
+Andi Shyti (1):
+      Merge tag 'i2c-for-andi-fixes-7.4-rc7' into i2c/i2c-fixes
+
+Lee Jones (3):
+      i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
+      i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+      i2c: cgbc: Propagate hardware errors when polling read status
+
+Markus Haberlander (1):
+      i2c: cgbc: Fetch the status of a write transfer
+
+Ramesh Shanmugasundaram (2):
+      i2c: riic: Fix the bus busy poll timeout units
+      i2c: riic: Wait for bus free after bus recovery
+
+Suyuan Wang (1):
+      i2c: sh_mobile: Disable runtime PM on probe failure
+
+Tanmay Jagdale (1):
+      i2c: octeon: Fix infinite loop in clock divisor calculation
+
+ drivers/i2c/busses/i2c-cgbc.c        | 43 +++++++++++++++++++++++++++++++++++++------
+ drivers/i2c/busses/i2c-imx-lpi2c.c   |  4 +++-
+ drivers/i2c/busses/i2c-octeon-core.c |  4 ++--
+ drivers/i2c/busses/i2c-qcom-geni.c   |  2 ++
+ drivers/i2c/busses/i2c-riic.c        | 36 ++++++++++++++++++++++++++++++------
+ drivers/i2c/busses/i2c-sh_mobile.c   |  5 ++++-
+ 6 files changed, 78 insertions(+), 16 deletions(-)
