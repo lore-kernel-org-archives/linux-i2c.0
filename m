@@ -1,52 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797148202;
-	b=mxyvh9ulA1IAFf9EKdfIBt7NYWkE99dgBgwZcaP/MdxY0xVCRXSsHa8SDs3W9sDYFYCG
-	 u2b414rbwtH/tZKl7AeDmaZr1CQSW6ZMR8GUJvPa15/wVQ/hbhoayJX8YusQA6TH719m9
-	 Snbz2rl20r1awBCJz4a0roBMVdBzTOtaLcWhIl/H9YbWy0vaR7hjs/FbwVMUl2j55or+X
-	 h0cVXrhwwqisTKC8x0IFAhyixdye4FkkL7y79etuTHAdcGhKVQuNii/Xj3dum28XTbrAl
-	 gB8UsVSDzXmiFY4xJmQmRBVfb7cZ3UEHEmDYaxug9wEuJ60x8wmh35qux105fXsSijg==
+	t=1797150090;
+	b=kIMijzR26exRCpubYabVGui07JFghrQWm4mFWyVWmohFFaam+Fn753EKIqgYvOpuDSUG
+	 f/dJvYLZ5Ugvuye92q6MaR2xIQFSPbSplIBIcpETgY00RfV6aZGyZNKC1kdRIVhZSTo5s
+	 kSQgx+2mkIaiyYm29iXI8UgcbsCUksxZJp3xX7xDROBBqMwPWqObu8CfWn9AIJSiQYaHZ
+	 QoJ3Z+BfMnPJlJtSxRBL2eBDcgenR8tgI/Zmeg1GkKIGnk87r3ZQeJSBAj/Rmw5SeML2/
+	 p8egHMaQA5n8yDmjGJ7xhHb+jCBtQrX2TUcHbkeP8cjYKD9ug/XK/t7lid7rOYgS53w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797148202;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=Nc8CzO5z/yjXfLXy6Vz5UBQaXkwuojD/WVDhUe36wso=;
-	b=NBBd3BLnHcQjawiEoQbluxtTxNt3WpIAGTZ/cg6fNFIBdyVurpOaVJIyFZRazbqcypE1
-	 x2baQ2mEsBWQZYzSA3EDZs9yhTzzMFIxn+6aL6A6VUIaSaw/zD5R2sjeIdTtOtKxkMo+a
-	 RDFWvsqOy82D2XKKKF0/gSBV92GeQfN30r7Zu3yIn1qwRNBXwY1F7MOFc9n+VrZj0pnzM
-	 j7xmRTOk4A5a3bpoSewwU4zA+WcYLvi7J61yavKn7BAq0qrCr1VxrkUQwgl0c0krd8NzR
-	 KPXLMFgLJDxzIPQO2d/R0VjGn0V9SIfn0KwDLVmkSFWrhy28Jt54tWEvyZz6VFmA0CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150090;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=3vPLyZyhuXjXFu44j4P7n9DsPBri4L2cBSzrbfSZeC8=;
+	b=3HCvr0r7oORT3ivEDGg52zVopiqgq5iCdOooOKHDuEIbQvGB+yEX7uRXHJt6eHmcxW0g
+	 QC0DCIT3JiLAgDrCLIsOxThfs6PqlTtL7I3nUzFXF0Px88pow2O+HnP6opwxPcNL3FJ0d
+	 IbuCI1ZGLHFUTBD/a1t4HAmOcPLwrtw9v8Oy4cq39DIPpfqfJ0ItB1IsUQu0bAfEobW4J
+	 KrzSpA04DLGsGbkX95WmYn8Fxh+FAH1Y8fxisugoVzDr8zY4bUmHnij96dgYO3cYw0iFc
+	 naSKTBybe8234CKA2ArgMTvpLn7UqshSzz+DLV0A2/J7D3qZUaim5gaExYWydSfbuDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAXTPHOt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="H4MkI6/J";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC568606A31D;
-	Sun, 13 Dec 2026 07:50:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158DB606A33C;
+	Sun, 13 Dec 2026 08:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158DB606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAXTPHOt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025261F00936;
-	Sun, 13 Dec 2026 07:50:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797148202;
-	bh=Nc8CzO5z/yjXfLXy6Vz5UBQaXkwuojD/WVDhUe36wso=;
-	h=Date:From:To:Cc:Subject;
-	b=dAXTPHOt5OZviMa7rH+7CpJSeJDgRBFa4/7co2IrizUuNp3jsVCGlvsYONfdbrLaj
-	 sVNX98nx2argzdJKFkEPzPCFPGa8eSj48gw65vaay0vyH3qQ/6AF4ioWPN6kkGs1xo
-	 wDgBxXY0HynsCn29/IZ7wSCC00gfeqTqr+WtS4n9GCksEdsXlL9tnG0wvpppfmty0j
-	 5Ikix3gwx2AYv2lcX5vpEkXV5LT84XgTZonMGikieAcnlL0c7p47t8fe52FBH4zRoG
-	 Xkb7XbQ0w7SWByVpObK+odSik9XIVy+0KOB5KWeOQWW243CfrEnsq+Nrv43H1qWGPC
-	 zFlCFz1GLoQ1Q==
-Date: Sun, 13 Dec 2026 08:49:58 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: lkml <linux-kernel@vger.kernel.org>, 
-	linux-i2c <linux-i2c@vger.kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: [GIT PULL] i2c-fixes for v7.4-rc7
-Message-ID: <ax5M--DMjTQ-s9KK@zenone.zhora.eu>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=H4MkI6/J
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b842b57;
+	Sun, 13 Dec 2026 16:21:25 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sun, 13 Dec 2026 16:21:25 +0800
+Subject: [PATCH v2] i2c: cpm: request the IRQ after mapping the registers
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -56,79 +48,104 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-b182-v2-v2-1-3567d531b3d9@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAIRVHmsC/z3MQQqDMBCF4avIrJvgTKTarnqP4iLVsQ6FKIkRR
+ XL3pi66/B+P74DAXjjAvTjA8ypBJpeDLgV0o3VvVtLnBirpioSkXtiQWknxcOtrtIyGLOT37Hm
+ Q7ZSebe5RwjL5/YRX/K1/ozRVTUZT01BtKoVqj9YNcRN+hCXq+RM191F3DtqU0hcT5DoZowAAA
+ A==
+To: Jochen Friedrich <jochen@scram.de>, Andi Shyti <andi.shyti@kernel.org>, 
+ linuxppc-dev@lists.ozlabs.org, linux-i2c@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26e7e10b303a1kunm32395bba14afe6
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ08fVkIdSENOGRhJSUwYT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=H4MkI6/J34pgq7DKwQ+dwEL1LUvZ4svSDTKTg0wrIgRXm6jw2tqOC4xl9/5ifjYqnRjtjZk8vfl7V1d3vwa4f5b+mCiWH6dS9LAjOQaaPOyoyNprqEVfZoDBV9WGCofIkORlokFAYx7fNAgTTaIZ+ZLeggYZLjAzyECpZ2HiqGE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=3vPLyZyhuXjXFu44j4P7n9DsPBri4L2cBSzrbfSZeC8=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Linus,
+cpm_i2c_setup() enables the interrupt before cpm->i2c_reg is assigned,
+and the handler dereferences that pointer.  Move request_irq() after
+the register setup.
 
-here is the I2C fixes pull request for v7.4-rc7.
+Fixes: 61045dbe9d8d ("i2c: Add support for I2C bus on Freescale CPM1/CPM2 controllers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Request the I2C interrupt after the register mappings are initialized.
+---
+ drivers/i2c/busses/i2c-cpm.c | 23 +++++++++--------------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
-This time we have a few fixes for transfer error handling,
-including two potential DMA buffer double frees and an infinite
-loop in the clock divisor calculation in octeon.
+diff --git a/drivers/i2c/busses/i2c-cpm.c b/drivers/i2c/busses/i2c-cpm.c
+index 2cb6a233d313..4ccc5dd79ef2 100644
+--- a/drivers/i2c/busses/i2c-cpm.c
++++ b/drivers/i2c/busses/i2c-cpm.c
+@@ -438,18 +438,10 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 	if (!cpm->irq)
+ 		return -EINVAL;
+ 
+-	/* Install interrupt handler. */
+-	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
+-			  &cpm->adap);
+-	if (ret)
+-		return ret;
+-
+ 	/* I2C parameter RAM */
+ 	i2c_base = of_iomap(ofdev->dev.of_node, 1);
+-	if (i2c_base == NULL) {
+-		ret = -EINVAL;
+-		goto out_irq;
+-	}
++	if (!i2c_base)
++		return -EINVAL;
+ 
+ 	if (of_device_is_compatible(ofdev->dev.of_node, "fsl,cpm1-i2c")) {
+ 
+@@ -478,8 +470,7 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 
+ 	} else {
+ 		iounmap(i2c_base);
+-		ret = -EINVAL;
+-		goto out_irq;
++		return -EINVAL;
+ 	}
+ 
+ 	/* I2C control/status registers */
+@@ -576,6 +567,12 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 	out_8(&cpm->i2c_reg->i2cmr, 0);
+ 	out_8(&cpm->i2c_reg->i2cer, 0xff);
+ 
++	/* Install interrupt handler. */
++	ret = request_irq(cpm->irq, cpm_i2c_interrupt, 0, "cpm_i2c",
++			  &cpm->adap);
++	if (ret)
++		goto out_muram;
++
+ 	return 0;
+ 
+ out_muram:
+@@ -595,8 +592,6 @@ static int cpm_i2c_setup(struct cpm_i2c *cpm)
+ 		iounmap(cpm->i2c_ram);
+ 	if (cpm->version == 2)
+ 		cpm_muram_free(cpm->i2c_addr);
+-out_irq:
+-	free_irq(cpm->irq, &cpm->adap);
+ 	return ret;
+ }
+ 
 
-Wolfram helped me out with a few patches this round. I've merged
-his pull request with two fixes for bus recovery in riic and a
-runtime PM cleanup in sh_mobile.
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261212-b182-v2-ef9d71ae132a
 
-Thanks,
-Andi
+Best regards,
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
-
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-fixes-7.4-rc7
-
-for you to fetch changes up to 05095bfe7562ed171e2b1154139dd70f3f63117f:
-
-  Merge tag 'i2c-for-andi-fixes-7.4-rc7' into i2c/i2c-fixes (2026-12-11 11:49:41 +0100)
-
-----------------------------------------------------------------
-i2c-fixes for v7.4-rc7
-
-Fixes mainly around transfer error handling, DMA buffer cleanup
-and bus recovery, including three patches from Wolfram's pull
-request.
-
-- cgbc: properly check transfer status and propagate errors
-
-- imx-lpi2c, qcom-geni: clear DMA buffer pointers after freeing
-
-- octeon: fix infinite loop when calculating clock divisors
-
-- riic: fix bus busy timeout and bus recovery handling
-
-- sh_mobile: balance runtime PM on probe failure
-
-----------------------------------------------------------------
-Andi Shyti (1):
-      Merge tag 'i2c-for-andi-fixes-7.4-rc7' into i2c/i2c-fixes
-
-Lee Jones (3):
-      i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
-      i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
-      i2c: cgbc: Propagate hardware errors when polling read status
-
-Markus Haberlander (1):
-      i2c: cgbc: Fetch the status of a write transfer
-
-Ramesh Shanmugasundaram (2):
-      i2c: riic: Fix the bus busy poll timeout units
-      i2c: riic: Wait for bus free after bus recovery
-
-Suyuan Wang (1):
-      i2c: sh_mobile: Disable runtime PM on probe failure
-
-Tanmay Jagdale (1):
-      i2c: octeon: Fix infinite loop in clock divisor calculation
-
- drivers/i2c/busses/i2c-cgbc.c        | 43 +++++++++++++++++++++++++++++++++++++------
- drivers/i2c/busses/i2c-imx-lpi2c.c   |  4 +++-
- drivers/i2c/busses/i2c-octeon-core.c |  4 ++--
- drivers/i2c/busses/i2c-qcom-geni.c   |  2 ++
- drivers/i2c/busses/i2c-riic.c        | 36 ++++++++++++++++++++++++++++++------
- drivers/i2c/busses/i2c-sh_mobile.c   |  5 ++++-
- 6 files changed, 78 insertions(+), 16 deletions(-)
