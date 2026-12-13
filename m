@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797120150;
-	b=u4YowWnm/FVtXmSsDkta/SVNbqHQSn/31DOTEKCpjl1BFt8SA0/e6OTHH5ZbZNrqhlJJ
-	 mwTobL1ODuhPnhMYc0ZP0Uvul1GZ9Zn008GMu28U0yrxRCbSMqz/dmmXjJrTuIKHP4Msr
-	 jJZTfeGYwZqlWXSoPBl560DcxIa+4/90Qj1aaJPTkr8d2ZSwI/ONasAsczHHLdGv2qD0Z
-	 KdIp45M5sGO2Z24De2RiquuN7gJ2wAz2WrPUnIhaz5yufH9EeTuDLxcrrPzLabtv7Fv/c
-	 R7U9nAOJmeQuwlLeQ/jUGs2Loo1LmCK8IXLRmnNqVri/Etam1BcnD9qK8JpkTOnQa7w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C+7prq3EmKgrWdC4NZaWs6PL/UqWPtqjl4f4lEX4S+o=;
-	b=cCFUtYrkDhbCtk3GLXJUXL8Ux7SIO4IdrKhiKqbiA/X/UFWv0/B46vI+jKyv4ebP+vnU
-	 6nYPE5N7hbixASVNY3ADN+zMJ953LQOStFyurQsYimvPCO7kDEFUDJSXAIQV4fU4bvE/t
-	 MhgxFwkZ0cjrNPCjQapGRULZgaEaWHkPFnLtMayfod7/jputUHl6bQJV8W461uPkX5z+9
-	 mUVeJLX+19DHfLkHqetGivvWtK2BbDTZ3crYgAht/4irrhKa1TNsNmkTr6zB29bFSYCSL
-	 2aHBH2oU5e7KoCGcAfuBpy29ehVeqKl8DKdpUgexLpBX12LX3kX+4MXnMw6LzCzP/WQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ouUiJAq9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.172
-Received: from mail-vk1-f172.google.com (mail-vk1-f172.google.com [209.85.221.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797131849;
+	b=5b/t3IRvbZfZYwEY/h65C9dgCHXtLAZANzcEcTLqFOffQ0toy82kdTFBEh2C3Xt+pE08
+	 BzSsMWfiyBfuhMxPwbtTpGVK+xJOoWhdV8pOFF+KVYDwcpwsyaTk7DvaVH4MmaH373nJ5
+	 6/JxRya1VnkfvhTWD/Wgbkl3MZvzisIn8Dj0gfc1LuGT5TIVG0kC4QDW8zM4vU5HyzC8E
+	 2JMMnF7gaZfFOEeC0LrvqNi38QlPfXR/LqYFs/f3IKMNDhjg4eDqGx/jSsnObsbcyw92o
+	 uzPPaJybC3O2+hKOgivNsRNNeWsFtD96YZQxn1qroQO11am6Ph7Y8dReMRPORCylFtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797131849;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GCgjVeJTcu1SPp4HSsheEWWQV9n6kZqh6WXhT3BABFc=;
+	b=B8sGO7ITV8ln4ZZqm86IIJr68oQF5uk7xggO29NVLocCVjn9JEblQrZfaMq+q3ZKx4CV
+	 RRjnT1hkvFU2uWPQztb9pHuJeEK3vNScb9du3qhqImzc/MVJ+3cfK4jEltR/NkscFoKmN
+	 i1u7XvV500ttUflBVaLRI4xrwkyFWb/ntMQDg9fFw2OIz0t3EqgqNSFKwJ6nmwBcnCjRB
+	 n4WRwpgyY9VsHDBmhL98+fsL/sxxY3zk24R5WrVCtcvGE1C0v4/a2aT1ZNUc9kFR9jla+
+	 v2+Ah1JnVURp3gTj8wrFAFpe7husTrJqCPY00aE5M6XFuLcI6jDMPTgXirH/LafRneQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=jVRiszsh;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4CE606A31A
-	for <linux-i2c@vger.kernel.org>; Sun, 13 Dec 2026 00:02:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4CE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF63606A31D;
+	Sun, 13 Dec 2026 03:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ouUiJAq9
-Received: by mail-vk1-f172.google.com with SMTP id 71dfb90a1353d-5ecd9a400cbso1492657e0c.0
-        for <linux-i2c@vger.kernel.org>; Sat, 12 Dec 2026 16:02:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797120149; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D0UMSKuFhAl4R3B03/nURxRDvETWdv1piR6pu3hGyL897VLVEI9Y2/dx8+sao5zioU
-         R/ZpK2fP85ugn8UdN/gj/P1zFUmAIRlyJOn+2mi5jxEmeTaVmsO13/HEHiNc5R/UUhpV
-         1f0lzGuJSNW69+6T+MejGXeYcxFSd+4d1/NWC1MZ87KW2g6uQGwTihrCZbsOZEHjit4r
-         n5Q3t0pP9NSv70DQGrdBNEQCGhyxcTdxAAzVhw9X3EuEGEgJLPGl0Kaj+KaDY48FX6qL
-         MMHbpn6jqUyry7qFbelmfeGiOcV3Fu1kB2mS9enf9mWuubU2Vrxk2vkreadOZeh3T4qi
-         UJeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=C+7prq3EmKgrWdC4NZaWs6PL/UqWPtqjl4f4lEX4S+o=;
-        fh=7RCDoAo3uZAe8F3MBmbC/d1cw2xPu06bOMnvHKb+UOc=;
-        b=mA+W1A6ZzJvcRlms1zn2gzlcrsrYxJqi/yzCzNTDDmMrbSY8twJXcBcbqbpRtWp+3O
-         2poAOz6XsWEixsGKCttt+kPcrZNVia6gBczSJzGFKj87ZjxjCkykub54nKO14c3EKVek
-         yUchBwW/WpU9y/cP+DPz5lknrS20xWPGsiPALosps6CHf8ZJxdX8xhQbK2GZbmUza0z2
-         jQ/ErAWHC3ph1EWeUiixegVYc1BJIe5go2+qgdAoD1gEC73qbNuNLCM6aSLDEYxBWU+K
-         cMfxsg489SF4RD3pXC7nvLbgwxrA4YpF/8r6k0RzyhuqOkYItMh4f0bpgr6nKiuJm0En
-         qayg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797120149; x=1797724949; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C+7prq3EmKgrWdC4NZaWs6PL/UqWPtqjl4f4lEX4S+o=;
-        b=ouUiJAq9dEpncsgskzFMk94cKDB2JEqZElDru19ERNuNIS0tyuiVnfsKExCUGRxZPx
-         PjBsaQadgduSgD37XUKvamts3665KcGj8PoTcwSEsrslMRnZsg8dRZ3cIVBab4H9UWaj
-         tu5sQZK/V1RgorbJsqjrKzmulqdY/aq1iW3ByzwOfRUYqu6q5W6sSsNsk+Hw7nIa+ybu
-         q10AN24/PKlTodbn8OzgWULd9OVdH65Jnsr7d9qeGFNhL/zpN5kvpXkLd/lgDK7DUbI8
-         6n/KVeQ8+5viepHSBL5+V9YTLYyFUYOVQyk73urkW54Gq7JZr+asF/j0mkn8wtXrb7Bq
-         fEWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120149; x=1797724949;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C+7prq3EmKgrWdC4NZaWs6PL/UqWPtqjl4f4lEX4S+o=;
-        b=kT7sW+RHdLAEshTKnsU9Ny6SLYO7d57Ww8OJfhyKlsDcnpdDuksoMz9gXOjYmdNChf
-         KtzTqGESr2zFLMizcdY/dbdCjdSkt8ZhDC9oABzav4YxgDQ5hfu6T6sBOJqxi0rpXSqp
-         Nb4srfPUX0lRDFzhJ6QHBDpGqsCpuaUMhFEf0RDv2nAH5Iru2N5+JjqpnkYs2na9E29C
-         8V5GueWlsaRFFW0NaUzzrijC7fcSQ5dT4u2DPq5kd3xduBNAcPrab6ZWdvjY8bEIlC1E
-         0CX/uaF6Sb438cugT+GfO/8oEpUMIcItBUGanCemZi1wgVu4H24vKXnmQbzuWZLyEacw
-         fbCw==
-X-Gm-Message-State: AB4q+uE4sfPB3//Xqk39JoFo8CujTG/IGvCbe1sFbAwKgdoECjKRWa2k
-	Mm6op5X9LQLFi/Ve/xVLWxQKdPCxCF6n5eWQebkKdiOyhnOZVl/vEfJpKfSSLyS/uySBqXl8uEM
-	OGVpE3j15Zd7sXKUCJMnCria+Dbo9/WBHGk7PPlw=
-X-Gm-Gg: AZFdTZdJ3/gj85ZrFTD4RHnuSvTpn6RjX1HTBfaglpKy6JITv4VeLQKnQ3/y6MwcRRy
-	t001U/LgGo1vWY8s7mOIvm34OyBEJrRg6MS2XMhUoZ+gEtSlY9cNT3VEhDM75iNVnp2W0/LK8SP
-	AtsD/U8mlNfOJGO4WIDrarr6zlTnoVYLHZZ8G5Nlg/rrGbRyP0FKqLGYSQo4tfvaZHl473eE9oE
-	y5zrln1tywYMUYPg88wskPtu6/M8ddrA8GIeH59tNb6moj1OkoDJweF3tT5hcpB1fWjxCRc73Uw
-	afPjLALbsXpyyWVxXqs8KTLkPEIIexalCR1PUBujyS9SOp9v+quEv7xG8MqqgYRFIrHFTzB7aNw
-	+dWGXAWrgLNfJX+O4R6HSdzi4ps5fI3Hk
-X-Received: by 2002:a05:6122:e445:b0:5f0:433b:6ee4 with SMTP id
- 71dfb90a1353d-5f18021e03fmr1569630e0c.12.1797120148664; Sat, 12 Dec 2026
- 16:02:28 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=jVRiszsh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797131845;
+	bh=GCgjVeJTcu1SPp4HSsheEWWQV9n6kZqh6WXhT3BABFc=;
+	h=From:To:Cc:Subject:Date;
+	b=jVRiszsh7ULGR8TlZ9SWtMbQUPDL8CfAYRlTmczYXs/rczzAWUtTyeHzzTyXajc4j
+	 NxdINLiy8h+M461hD0CZgT6PoKJvHhk2plVFwmaLLyR2d4ZBT2QYOQVhkI+OZzwsZP
+	 msG5i3+NAjV1lfpZ9Xh+QrUqckQx7YMPc7lyF1J4=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 456A8C1C; Sun, 13 Dec 2026 11:17:22 +0800
+X-QQ-mid: xmsmtpt1797131842tsnsviurh
+Message-ID: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
+X-QQ-XMAILINFO: OPDQNGCUQ3qL6TfbgP+a2GeiLhi3USQAMb2qZSlCv0DzfhsB/AH/sMvxosV+OQ
+	 V+/fKH0d3JNomNiShwx8JxVIUNQzDkj+s1BGNCHlXyObwetSSMH9H0gaEOI38UY+mybDxMX//ceC
+	 mIWYWS9yMf/RDr/5dxZv/VbOD6p+gl8azZPFPYiYtmwpV2n9NVq9K25FQXwhcJEh141sHZ4yAukh
+	 sJDLM/brSp8qLp7Gqn135gV6A8uUwJ7ySj9OMtLud0NyZNhHqr2Ql9vR2MKzKMpwK5edc1UHWWda
+	 UVBLjRUPzvZ2aYIQM5WECFbj5MyShXDh1yHunr4Zr3NBE8SDoaGT4V/klOqS+tEq7v62aKWQ9Z7D
+	 emjIJjNqn4epG+cjNF3QFxEp768yo4a8739G5i1Wv+DLvBqGNBRYzhrwIYlGGSxcBbjMD3Ws9+fS
+	 csgkjkrSuqvq+wE3040KjNsOWi4QjR2XywRvRsGKO6hlkEZ1PQB9lCNlq/ulQex0V8MfdeAWda7S
+	 imPxJWPJq0hJWTgJb3/XcFCDKAP1UjJUB9+JSmPhkQfM9WCD4oeImdbaCdiuZhc5yGuWlugnwtE3
+	 pp/GveAaF3pGEmkpYs4vGVSV6Y8aFoCGGxawtKo6H+A9ohrM+uylg2r0aWBDl3ba9oYwwxYHH6iB
+	 +drWqkLWN1de/ME8pnLOAQkTZrLjZ//ZBZs0uwW+rKoKqZL87yuubRKRhNYpBamDeElqXuhURVGB
+	 u//vQSXMnTyg5EiWIEfMIft+yKFCT0pz4+gaUB1vcBsIGiCmLhM0+vf2m1KPge4e+cOpK6xu5XUe
+	 0l5ptCRH3tLUHe70Ebwg8TgYK+IWsooUbS2wVNV9TcF4vSwYxgLE4gOYsO68dlqsJpfJTb/Yuv1u
+	 WGneASv9+SdD9VfLUieVou7hLyhSURJ3Ng26Wmj5/i2QisdpxClFT+9ih3vVcru4iwZVBkIZYJ1J
+	 uwDtb3LbliiQurpFe1uxoYhhWjBXQoE4QD9CUzi3/3k0dEYAwCyLIvhJOggWkxM3ufw5x+hm59oX
+	 XsyIeZXmcK5uKxczBTVFSJBGeJBqlvrVI1oCXP24NIuCk0Q2XEhuXfuKuJpwjmwGkeHNceDavXUZ
+	 jIJPZSfCr/XnMHGiQ4UBIFIgI5mg==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>
+Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+Date: Sun, 13 Dec 2026 03:16:59 +0000
+X-OQ-MSGID: <20261213031659.3757756-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -102,64 +84,65 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Maik Pfumfel <pfumfelmaik2@gmail.com>
-Date: Sun, 13 Dec 2026 01:01:53 +0100
-X-Gm-Features: Aa3M54oRha_nniKIWF7i_HbFGYQeea_ZZqeRyVOvv1E_Gw1ZZdk82Ql-sRwsvK4
-Message-ID: <CABX6o=wjV1f9Ww85_OHDqbwviq=SBKb1+t+GEO5dOqnxtG0i2g@mail.gmail.com>
-Subject: [RFC] AMD FCH SMBus ACPI resource conflict on Gigabyte B650 GAMING X
- AX V2
-To: linux-i2c@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hello,
+rcar_i2c_remove() unregisters the adapter and releases the DMA channels
+while the managed IRQ is still registered. If an interrupt handler has
+already fetched a channel pointer in rcar_i2c_dma(), it may use that
+pointer after the DMA provider has freed the channel's resources.
 
-I am investigating an ACPI resource conflict preventing the i2c-piix4
-driver from binding on the following system:
+The following KASAN report was obtained with a synthetic R-Car Gen2
+device and DMA provider, with the in-flight transfer state
+reconstructed after rcar_i2c_remove() returned:
 
-- Motherboard: Gigabyte B650 GAMING X AX V2
-- BIOS: F42
-- CPU: AMD Ryzen 7 7700X
-- SMBus PCI ID: 1022:790b, revision 71
-- PCI subsystem: 1458:5001
-- Distribution: CachyOS
-- Kernel: 7.3.8-1-cachyos
+BUG: KASAN: slab-use-after-free in provider_prep_slave_sg
+Read of size 4
+Call Trace:
+ provider_prep_slave_sg
+ rcar_i2c_dma
+ rcar_i2c_irq.isra.0
+ rcar_i2c_gen2_irq
 
-The firmware declares two SMBus OperationRegions:
+Allocated by:
+ provider_alloc_chan_resources
+ dma_chan_get
+ find_candidate
+ __dma_request_channel
 
-- \GSA1.SMBI: 0x0B00=E2=80=930x0B0F
-- \GSA1.SMG0: 0x0B20=E2=80=930x0B3F
+Freed by:
+ provider_free_chan_resources
+ dma_chan_put
+ dma_release_channel
+ rcar_i2c_remove
 
-The corresponding AML mutexes are SME0 and SME3.
+Call devm_free_irq() before rcar_i2c_release_dma() to ensure that
+any in-flight interrupt handler has completed before the DMA
+channels are released.
 
-With normal ACPI resource enforcement, the driver cannot bind. A
-temporary boot with acpi_enforce_resources=3Dlax demonstrated functional
-SMBus access and successful RGB control of four Kingston DDR5 modules.
+Fixes: 73e8b0528346 ("i2c: rcar: add DMA support")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
 
-However, permanently relaxing ACPI resource enforcement is not an
-acceptable solution.
+Built i2c-rcar.ko and tested it on Linux 7.4-rc6 with KASAN. All three runs
+with the unmodified driver produced the report above. In all three runs with
+the patched module, the KASAN report did not recur.
 
-I have investigated a board-specific driver implementation using
-ACPICA mutex synchronization while preserving the original native
-transaction handling.
+A reproducer is available privately on request.
 
-The remaining questions are:
+ drivers/i2c/busses/i2c-rcar.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-1. Is there a supported mechanism for safely sharing these
-ACPI-reserved SMBus resources?
-2. Can ACPICA mutex synchronization be sufficient for this platform,
-or is additional firmware/SMM arbitration required?
-3. Would a board-specific synchronization mechanism be acceptable upstream?
-4. Is a firmware correction required before safe native driver binding
-can be supported?
+diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
+--- a/drivers/i2c/busses/i2c-rcar.c
++++ b/drivers/i2c/busses/i2c-rcar.c
+@@ -1257,6 +1257,7 @@
+ 	if (priv->host_notify_client)
+ 		i2c_free_slave_host_notify_device(priv->host_notify_client);
+ 	i2c_del_adapter(&priv->adap);
++	devm_free_irq(dev, priv->irq, priv);
+ 	rcar_i2c_release_dma(priv);
+ 	if (priv->flags & ID_P_PM_BLOCKED)
+ 		pm_runtime_put(dev);
 
-The original kernel drivers remain unchanged. Experimental driver
-candidates have been compiled and tested offline but have not been
-activated.
-
-A firmware support request has also been submitted to Gigabyte.
-
-I can provide relevant ACPI tables, source patches, resource
-inventories and diagnostic results.
-
-Thank you for your assistance.
