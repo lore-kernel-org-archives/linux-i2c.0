@@ -1,111 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245453;
-	b=0OAHQwIb2466jzKvOS+6xHxtq7ZvSfcOqHkhDXQXy2mGu8OkBK0YRc4nLhqfTQRDWF8P
-	 uaGPHmh+m869hW+VkOwY6EOKJ8RILTsrcbKB98a/55QkYAKI/EaC0KbQOmcHQe/Kdg7b1
-	 Im3pqJqOgKtn4Oxm5A5FSQBWRavgW4tqWy/C9Z+wUU4C/1hw7bsGGGnelDTHV8eub4VoH
-	 l8R9iYQUk7XmiIz1VBqBk+QOSRNBdmxrJD8LJmTLsTPFbTirycwLE/anvmzw93oLFZVmS
-	 9E0IgUjK/K3RLRRMg0Vd2K3BxwG5XXkn8KlGhTUSGjEuS+qmM0x7BZkum+qPALpJMsQ==
+	t=1797245767;
+	b=m961TI7gRXWczoHOOUPqcNhXfsURxyHrIzk4oyyhZNhV/eMJP2iALoFiN8fsmhMaPfTY
+	 kOaLE615jaOQT4y9C3cxkwvMgNinH9If1/LsQ+wLfvhxinw/ut6QQELFOSxg40PpTUoBx
+	 esu+uJU0oiT5UhVoiksEg2M5sf/7+IHuBTnxwiZ9hQzAzjsEXtyg/5s4roCHFXJzgLlZH
+	 /yBI3cw59x8S5nWrHJVh2pTAHyO5TArk2UT7ePRVo0GDyCZWEKRvaEQBQkqSMpG2GzS4E
+	 oe97Frm+s0o/rOCYDnJ+5MYegln+3tsUSrgW/Gpm4k7xzgMne+KlSP2vszxU5bqQHCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245453;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Viy+p+SugPa+AGSwRZLV7RMDazndsBAqg8eUmmr7a2U=;
-	b=cItCBydvvjOU0Ka9tnwxYcuAnBJB6QlSaJMvEKy3/eoiz3r1038w9i57jRri/VbJmM9P
-	 y87P5LH2yQfE4mgJj0Nhe2wVSZImL4o9aNyHSYcjIbSeBlAHyf1Wm+CINyFMGIHjdtd6x
-	 6BQWeNPEiBR4DwmXD9fjk2utItEsMtn7YbXeQ3I5GCKZI0dDQNAnmaEZ8udZ+Np56RmcS
-	 VZSotv9qnoc36wNPHh8szf6IJjSuCCn4H4MFqHL7fE78cq86rN+EIkC4mBtt5Ul9Oje5X
-	 e6MnAG5e7rSojCEIQWR/jobX39y2Xkc7HklJ5ihdTYK1o7Fomhq0oB9hS3tepB8U6WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245767;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=s0fxLl3d9TMfWwb+WgRKEWD/edQXz4uQejVjTJsiKFI=;
+	b=Pokdh6xI3nrdXnZOsD5kJiLxwf4IEQPkcg0pP2i5FiJeySYqyhTL20QTNBkh/DnMLhzH
+	 4Vfe+f8d0Re7NPE3b343Vn4W3koy7WEYaTADP/HftGPB8FlVtxJ+5AV+uJLQDF7l3Lpt5
+	 ptFCSEnPW4y+/lTp6DqEnrezvTv2qxWhCu4+BBILZGUOnEonxvkdAfZ4wWUZBFZYXskZX
+	 GteTP3lBBVbKOB3U0pP/wSo8LDa8sQKIRJEF2JRQ/MI72VO1sHp7n3wAXc7csHbgD1ZYA
+	 C3XZhuQ/30FTvtVA5ZdpqdjZc+HW2T5kVpgN0uH5fs4KDze4Y5Z8bGL8K73oECS5F/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VXKp5ziA;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NHFn1aBJ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=gDm6KWfH;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFCE606A682
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 10:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFCE606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B290606A31D;
+	Mon, 14 Dec 2026 10:56:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B290606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VXKp5ziA;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NHFn1aBJ
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEAhJIR1890148
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 10:50:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Viy+p+SugPa+AGSwRZLV7RMDazndsBAqg8eUmmr7a2U=; b=VXKp5ziADVQBhT0A
-	53Hb2kipAy9jboa/fQFN66zeZuwcsDxr4X6lSHz5P5Tof0Qqg0222GDYinAaJvEe
-	EcrrqJshAmjB/SwR1dxddcQknhAihgUzVMCK8P2ocRSWexZIdofDZdT4HRjalpe0
-	6ttdKqhJxOfYrAmnPOxSXsCRp1IzJ/M6dR8IAODOSWH0j88elJu0F6nJdQiN7M6t
-	qD3RlMER4SkltpxwgXIn3BXRCcztYaTrbJ1GZWdnnVjRiriSXsJ08LlKzosO93Gp
-	ZPVsHBYMW8eGCduNZ9XeGQVkcdcUDBnJaYsSjGutm70KTFUyP/K3K/8pI+uZum62
-	AWJ3Nw==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdnu8bwa-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 10:50:48 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55ea8072fc6so8062791cf.2
-        for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 02:50:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797245448; x=1797850248; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Viy+p+SugPa+AGSwRZLV7RMDazndsBAqg8eUmmr7a2U=;
-        b=NHFn1aBJYoTTkF81Iwn6+V8zYY7SonZuu19RddsQB7y/cI7dhZZvAn/pU90NAs3HkD
-         4q33xUfe/ripRnYU+FnvjfjW1k9JoFc9u6jZGlBZhDPIvrFesg5Y2KsmN/3KWZHXaTPz
-         d2t7hALEwjVNAZMhQJomiqD+dBliTAOQaVAecV56nlQ6fkNesYY2mUVy4AIe9b9y+v74
-         p25hU+lEtNhxII5tPOhA+3hIy5FB4IQj6l6mrc2zQKT1O95/Gp4a0lrdIvbV2AFTws4q
-         LRVMgGM1LfYPdguNnJqZGoPZGLz3mrcCcHibswi2aCBcfCT5pzFRXgXWMeOuQxDmvarz
-         h+lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797245448; x=1797850248;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Viy+p+SugPa+AGSwRZLV7RMDazndsBAqg8eUmmr7a2U=;
-        b=trPjgSQyf7v3RG4cj48ywMOmIJLQriklMH5AYg8r1dXtrweOjnYI5Ja4ONXNjvWP3a
-         9PJNgwnJM+NzRz3MKpgtQfMRNLpFrn9s05Rt0QhQbrufr9KW8+FiZ6tBPfgjQ9qHEnbM
-         emRukbQJZWtbMnRx1BJg8WdwK51WEybBwr7fV+Wi6VC/IaQC+QtNnFTrpirSuYRN9H3K
-         0IrVCGd7zSBXhcCGmGaNGWZ+ob3xaSpmaW9X9knG4zBfzptflJpS9of9y9CkggdQwM5l
-         A0UliT7x3Z/vfzZZ2RVIWjqcLTq/sVsLGKrlxaq1WxdDB9Y1qV1OhjEObGvr4Hzk6ki5
-         fWow==
-X-Forwarded-Encrypted: i=1; AL+hErGLzcKncLH4y4qyR6CIRdhDpL2FwglR8V/EU9z+ptgW8tbid1g5L7Ewckv2oAHYXhoKEjtuXOTuz0E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//HUDMn9zBJYMoRCJrJt8OAhNJ8W9QfFXM3ikvMdoJlPnN9YCb
-	feSXyi0hzOuAYpthVUuD9KcmHIAptbUci2tMz9U2azyd9CU0zrAqRhKiYZPPeUO1hpRQ9wxbOXT
-	JOgMRKK0eVOmbdrSPkaWohU2oW906CgAoDaL3/5QMcdICxNBkc+gWTtxke1oEBtk=
-X-Gm-Gg: AZFdTZd80UaAycOUL/vBRS22U2KKnDvbuGTNyWC3iJUYjC1G7tpFjFYQ7VDGspFpq/e
-	+CI6HY9Q1UwLT4mHsdSeT3mDHq7Z9pf3lCadIkbb7ebdOZ1eGY2irfYswLhT/olnUGnCTMnXu5t
-	l9ExlwzJXq4qYu8feRq9m0qgPzkTq0Xb0iJ2W+ds+6rdoBDDbWxfd9iJ/inqIXG3OXIPdSd9dFv
-	4wLo7Aq9CNsUycZOLbnhFZZ0NJdT2YxLBFdNHZLnzmX+kbhhRTSDZJTw6N4qc3uojZgKESX6JbM
-	wCsOaLLuymKEWnf418np2Vx66Zabl1k+51K1AAAan4BEY+9fO/RzKrQN+NDj3TD6Gg0/xoUvFWn
-	i4BiWzv0f80swubtYqvJqAKfb1WP2wbvVGwombjm6ye7UJwvt3teerQpYab3x27guuhrUzi4=
-X-Received: by 2002:a05:622a:a982:20b0:55c:c4:1f20 with SMTP id d75a77b69052e-55e9fd0e90bmr168843301cf.4.1797245447960;
-        Mon, 14 Dec 2026 02:50:47 -0800 (PST)
-X-Received: by 2002:a05:622a:a982:20b0:55c:c4:1f20 with SMTP id d75a77b69052e-55e9fd0e90bmr168842781cf.4.1797245447272;
-        Mon, 14 Dec 2026 02:50:47 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56016814absm161793366b.7.2026.12.14.02.50.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 02:50:46 -0800 (PST)
-Message-ID: <f4ef29eb-bce4-4d03-b3b1-b0a93a9b41eb@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 11:50:44 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=gDm6KWfH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797245762;
+	bh=s0fxLl3d9TMfWwb+WgRKEWD/edQXz4uQejVjTJsiKFI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gDm6KWfHsaau/vHPOrpVIko48EP/TPEL8L5CZH0J52VJKK/1G9BzIJELwhWr9vQZW
+	 LYlUvwqHypc7hOjh278JDS2s4KGi+cqdChKIel7E/V69TSNQ8NKuVrv7YfljcdYefz
+	 nJFQ3DETxOzGPOd9xv8Ykqlqt12dlHGN256K4y+A=
+Received: from [198.18.0.1] ([2001:da8:283:c003:dddf:8b3b:d962:d1f9])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id E0003C2D; Mon, 14 Dec 2026 18:56:00 +0800
+X-QQ-mid: xmsmtpt1797245760t4bo2nlm3
+Message-ID: <tencent_626DE9288ABA609BF3E4C5B1FDC440CA820A@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJMFaQu8zNDBgxNpoQt9fodtZYtsG5CyLKwVRykujej+HNYbdYOO
+	 apDmPAScC08kngcpQIP/CXnGlsi6IRizgFbZyDH/ztZ1b4AJi5yqA2zSCwOY1ElBGUFpsBl/wP0X
+	 Y/1JfFpLF44ao9EBm0t2A+w/HxqVUr5zT8HS51tUa/cYwlao/96/FQcxHhXBOiq0qbweZL8nHe4v
+	 72cES+SufQMZ4S2lyaeFO1dcz0CbZIvIigv49adYtyEjKNXR7edsM0s9ycdJoBx9gjalNnbk+GqH
+	 xvdTuw3u/XCMKH0BIgLwA9ZdLCQQ/CdyyXk8Da9zoOf21JlhDKR4epEL7yLtZLrOAG+E0D+eHZo3
+	 lq4jBHkbIAJTnk1jkwzhLdSRlzzoqOJdgWv7gzh8Vgd4VMhKODbqMFdWNlNC/FWfRL3/aNPe42rN
+	 9LnhqTp9rki4x51Buq/jLnYJuk4zuxt267DUnlyxzoXasrzOanxMMkm9Ct7isg33Y5qkQMgGQ4w5
+	 i8ccqH+5YPXbgBEpv+l8OhmN71kMMnY63W4qLgqTj/7ti/UZTp0h/g0DbyioksGAOj5PYAy+IS0F
+	 lCHRmVJJ7OTb7nC3PjJN+k4+OeKssQkjhGW3JwA3VgbNGZtJZ6vE+Dk8YD2lE6HvmgtuZsEjVJO6
+	 T/vbH4HZX+W4shsMnbxgwEkdN8oByRS9XLnVTqt6b8fJ9Q9KxSpkIykayqRPQyDdOjHgcwO+CijV
+	 Uv8fhAp80satrylSELP7d9SgviBN/vU0DAVQmfyZfc4y3JNoXvBpmSqQ/bwpxqZzmOrzpJh7Us09
+	 9GrhLHVvq4gUQTafi0/UB9ReK6KuC0U0AbDCz+di84yH/2S4sy/sah1NA8hFE0VfYb9zG2RMNu4A
+	 ShXIkEdLGqHEGek98sgrxON5GbAO6ahu0jLANe5t56tURiaD1RXOHk3MWxHdDaT9yz9unGs27rKJ
+	 b2XEWdD0Pjg9xauim+3m4c/lHwR/JDqNHBcXHZNHVCnxTBO0zn7eeIdlezboKJ9rR7AzlLpQ0Jji
+	 gt6EEjydNO7VGuK0j4E+7c58GJEBF7CFg+pDWiCBxhnsnqb384n9v6c2QvF/qOrA6mrexc1ZmsXp
+	 EPuQichJHaO+Vquh2hwbCFwzIzPS6Pke984B2z
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-OQ-MSGID: <73d37d4f-b04f-42b5-baed-aeeef152cfd7@foxmail.com>
+Date: Mon, 14 Dec 2026 18:55:58 +0800
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -116,66 +74,127 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] i2c: qup: Release DMA channels if interconnect lookup
- fails
-To: Yige Jiang <yigejiang86@gmail.com>, linux-i2c@vger.kernel.org
-Cc: Andi Shyti <andi.shyti@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Stephan Gerhold <stephan@gerhold.net>
-References: <rc-review-20261106-v2-vc48-group-8e29ee9ee1f6@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <rc-review-20261106-v2-vc48-group-8e29ee9ee1f6@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfXwJfx7ABYmKmh
- aAZmheAv/oIOW6qHWpDgW5k66w5n0gso6tHYdDVLjexobaef2Qn5faUeCyPwwsawb2cS0xfnRg4
- e1P5L7+2p5FMErAOygeN04bXzwgLM9r3LpUo9Y+ZTVZwCLrO/UtnP9jWKB/mm9jlxgcHj5zVFyP
- P7Xf9+yxEYJ8FSgp5c+31/Wx7H1Mod7JPOOOPIiB3FO/Ncc9h8X7MyXJXDJ9wi43QSfHIO4VpFQ
- A5GmzYlvS+75AQ15eXyqrjU0FwgolRcMNpYqT420U6dzRpoxO8FptBUTjCquVAYF3vba0aWzDse
- pPLO2wesU+YfDf1oRDHISBWf6mZcBAUWeV69Ac74rm0a18QKQz+dCRU2BCEOxFA6CWzypon8040
- nYfPUg69nPPw0na2JDn15wWsEl6mLhCughKP1cgnsOBaGotJDl0S9WRFFwc5HutaWR5/e/Ky+kF
- kLTaLQ1xXBCCbdoD9Nw==
-X-Authority-Analysis: v=2.4 cv=KqzYSmWN c=1 sm=1 tr=0 ts=6b1fca08 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=pGLkceISAAAA:8 a=5nepoHteBdITfgiwhNsA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-ORIG-GUID: sx7ZnHaJGduzI20Y2XDQNxXplnC1iCUR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX/ZNSDS1Ge6ss
- 4rIld/Wxz8jtULDxvXduN8+UN7sWJin2MVs9DHFA2qTghWqiDFbGIrkJc//GNDQ7HBdJZZvqww7
- vAX/qrD/mRttLO/ZqbsdmKvIPHGkwjo=
-X-Proofpoint-GUID: sx7ZnHaJGduzI20Y2XDQNxXplnC1iCUR
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 phishscore=0 impostorscore=0 priorityscore=1501
- bulkscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140043
+Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+To: Biju Das <biju.das.jz@bp.renesas.com>,
+ wsa+renesas <wsa+renesas@sang-engineering.com>,
+ Andi Shyti <andi.shyti@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ "magnus.damm" <magnus.damm@gmail.com>
+Cc: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+References: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
+ <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+ <tencent_0B2EF6E70DD20E0C42475DB414DB81673F05@qq.com>
+ <TYYPR01MB66033A7B04534933C7C1878C86502@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+ <tencent_6D7E6620BBC07E744045EFB08D793CE2BC09@qq.com>
+ <TYYPR01MB6603A9BAE197C9D5D095A9A686502@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+From: Cheng Lingfei <chenglingfei@foxmail.com>
+In-Reply-To: <TYYPR01MB6603A9BAE197C9D5D095A9A686502@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 11/6/26 8:03 AM, Yige Jiang wrote:
-> qup_i2c_probe() acquires both BAM DMA channels before getting its
-> interconnect path. If devm_of_icc_get() fails, the direct return skips
-> the DMA cleanup and leaks both channels, including when probe is
-> deferred. A later probe can no longer acquire those channels.
+On 12/14/2026 6:19 PM, Biju Das wrote:
 > 
-> Use devm_dma_request_chan() so probe failure automatically releases the
-> channels. Group the two requests so a failed RX request also releases
-> TX immediately before probe falls back to PIO. Keep reusing the acquired
-> pair when the transfer path calls qup_i2c_req_dma() again.
 > 
-> Close the successful group so it can be released explicitly at the
-> existing probe unwind and remove sites without releasing later device
-> resources. Release the group directly in remove, preserving the channel
-> pointer state there. The direct interconnect error return is covered by
-> the automatic devres cleanup.
+>> -----Original Message-----
+>> From: Cheng Lingfei <chenglingfei@foxmail.com>
+>> Sent: 14 December 2026 09:33
+>> To: Biju Das <biju.das.jz@bp.renesas.com>; wsa+renesas <wsa+renesas@sang-engineering.com>; Andi
+>> Shyti <andi.shyti@kernel.org>; Geert Uytterhoeven <geert+renesas@glider.be>; magnus.damm
+>> <magnus.damm@gmail.com>
+>> Cc: linux-renesas-soc@vger.kernel.org; linux-i2c@vger.kernel.org; Niklas Söderlund
+>> <niklas.soderlund+renesas@ragnatech.se>; Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+>> Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+>>
+>>
+>> On 12/14/2026 4:58 PM, Biju Das wrote:
+>>>
+>>>
+>>>> -----Original Message-----
+>>>> From: Cheng Lingfei <chenglingfei@foxmail.com>
+>>>> Sent: 14 December 2026 06:02
+>>>> To: Biju Das <biju.das.jz@bp.renesas.com>; wsa+renesas
+>>>> <wsa+renesas@sang-engineering.com>; Andi Shyti
+>>>> <andi.shyti@kernel.org>; Geert Uytterhoeven
+>>>> <geert+renesas@glider.be>; magnus.damm <magnus.damm@gmail.com>
+>>>> Cc: linux-renesas-soc@vger.kernel.org; linux-i2c@vger.kernel.org;
+>>>> Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>; Yuanfu Xie
+>>>> <yuanfuxie@stu.pku.edu.cn>
+>>>> Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA
+>>>> channels
+>>>>
+>>>> Hi Biju,
+>>>>
+>>>> On 12/13/2026 4:23 PM, Biju Das wrote:
+>>>>> Hi Lingfei Cheng,
+>>>>>
+>>>>>> -----Original Message-----
+>>>>>> From: Lingfei Cheng <chenglingfei@foxmail.com>
+>>>>>> Sent: 13 December 2026 03:17
+>>>>>
+>>>>>
+>>>>>> Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA
+>>>>>> channels
+>>>>>>
+>>>>>> [You don't often get email from chenglingfei@foxmail.com. Learn why
+>>>>>> this is important at https://aka.ms/LearnAboutSenderIdentification
+>>>>>> ]
+>>>>>>
+>>>>>> rcar_i2c_remove() unregisters the adapter and releases the DMA
+>>>>>> channels while the managed IRQ is still registered. If an interrupt
+>>>>>> handler has already fetched a channel pointer in rcar_i2c_dma(), it
+>>>>>> may use that pointer after
+>>>> the DMA provider has freed the channel's resources.
+>>>>>
+>>>>> Maybe stop DMA in rcar_i2c_remove() so that there won't be any
+>>>>> further interrupt triggering at
+>>>> all??
+>>>>>
+>>>>
+>>>> Thanks for the suggestion.
+>>>>
+>>>> Stopping DMA would not stop the interrupts in question. The handler
+>>>> reaches rcar_i2c_dma() from
+>>>
+>>> Then can we configure some register that stop Generating IRQ in
+>>> question? Probably disabling interrupt Sources??
+>>>
+>>
+>> Yes, ICMIER (and ICSIER in target mode) can stop the controller from raising new interrupts, but
+>> a register write provides no
+>> synchronization: a handler that has already sampled ICMSR and ICMIER in
+>> rcar_i2c_gen2_irq() can still be in rcar_i2c_dma() while
+>> rcar_i2c_remove() goes on to release the DMA channels.
+>>
+>> Synchronization is what disable_irq() provides, and the driver already uses it where it needs it:
 > 
-> Fixes: d4f35233a634 ("i2c: qup: Vote for interconnect bandwidth to DRAM")
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-> ---
+> This is disabling line interrupt. What I meant is disable source interrupts from IP.
+> So that there is no way it can trigger interrupt.
+> 
+I agree masking the interrupt sources inside the IP (ICMIER, and ICSIER 
+in target mode) is what stops the controller from raising new requests, 
+and clearing ICMSR drops the pending status bits.
 
-I think this looks good now, can someone else take a look?
+The remaining race case is a handler that has already sampled those 
+registers:
 
-Konrad
+   CPU0: rcar_i2c_gen2_irq() has sampled ICMSR/ICMIER and entered
+         rcar_i2c_dma(), copying priv->dma_tx into its local chan.
+   CPU1 (rcar_i2c_remove()): disables the interrupt sources (ICMIER = 0),
+         clears ICMSR and releases the DMA channel resources.
+   CPU0: calls dmaengine_prep_slave_sg() with that chan.
+
+Masking the source and clearing the status do not wait for CPU0 to
+finish. devm_free_irq() removes the IRQ action and waits for any 
+executing handler to complete before returning. This provides the 
+synchronization needed before rcar_i2c_release_dma().
+
+If you prefer to also mask ICMIER in rcar_i2c_remove(), I can send a v2 
+that adds it on top of the synchronization.
+
+-- 
+Best regards,
+Lingfei Cheng
+
