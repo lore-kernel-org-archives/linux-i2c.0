@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797275417;
-	b=3/3mPv431hV8k9TtP7UBcK1jXN3VLB/V7fR/E5S75IOIqqn+g24aMrDML+7i4iQlYILF
-	 F2mgzAoqlcbdbasBjvRyGyO88SoZagrZFugjG9jLotI+PfMMZTGUn2BEq6gEmnruN1F0v
-	 LlJbTKcjsekVR2pRlO2lcb3yd/b7OK7q5a869HxixBJsDLVcvpzTfMFkMg6IuAroZEoaF
-	 3oki6htXhXaERylEdnJZ0g+B4YDXDjjqdyXQiZcz4GVHc8VPlxlgpQjV7cQt44L4RBWhH
-	 kfLEBlguCF8SwLk1F1iosolU6agojAw1M82v5t+RhZbss/82f7tWGEpyFJPupSAqGYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275417;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PSKmE8N+2SD4PBAGFHNu3nLhoLLB8hSAF6UznjeXxlY=;
-	b=vaPLyQEZ2mAd9c037PO5KT95qRuv8azQTlmBCTBi6a+gz9PimymRTA8c8Q/brO9XYVYl
-	 J13CuEZH7pDyvl0DprCTK2G83wXCy3xTA9serWnhu6gQQ1HQy1SR20eeYt1qc5XFRTTct
-	 /59l0M1LdxA6ZHMHXxhOpT1UUkHRFDzKVEUi4ilAJGLbXKjz8v62ATm9KeJALjfwkSj5y
-	 xYsGignMvGsoOZvgi4iSezMaiw8Lr2Rxa06HXyLI/t0jkjU4zilXYOBdTM2B9d0tZkes6
-	 IZncgv6hZptmLqcuy5c+CozpZ4OolJrf3nMC4jPmTkUfLi+6kRI261JO6Lnbv4DHrNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=G2c4w8TI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.19
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010019.outbound.protection.outlook.com [52.101.84.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797277059;
+	b=xZF4s8TIrZdKLenIUhB6hn+/WPcTm/h+m4ti0H+awWZc3InRRZSL/yA0/YJnzbVWqfcI
+	 SB1Om69svqzgdNsiWv4Fd5fOxv3sB2sy1zeFX/urjWR8u5B8Bc8S09Dyr5MVwR1TV3Kj3
+	 TFhwQ7Cpg1rcZ7SODSAyQU8GgVeB/sr02kfLkq5ene2zQ3IkWJKcdhC4/94Z487do1Oz6
+	 kqKSVAqaeqOKOEofVup+GuMJ/7fkmcessESKfs4eXRpdZ7HXyBvRtNJfd98J+bfkqQzAT
+	 ak9vr4/QzGkGgdhkEeavDaARd4jvScRxTHqVGWHONOMm6ra/e8vJY7XjSrw2NZ58mig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277059;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=ecfEd10IhXL7j6j5pKjBLNPqp0WsvG6g3qsKDgNOcW8=;
+	b=mFyBIjRdOkXeVYgtsX1R0CgwQwgbl4Jce2HXfMAtPHMbEhhu/LoDnCJEpqCuLKGnRBuy
+	 LfpXGgGgE5cdoLjj8qJbQ125EwYUXxCapTIGyKdQVoPRcSaesEkTQmP4Faoz7lJnwWopI
+	 7jPT7+6gsyZAb5oHT6Ln39U9tq5aLQ7gCftda1DGFBhHJ7AFqDU+9+8uYdjnqmJIH/SwQ
+	 24BG8RT1qbGuozVEvNIR/4IJU9Z2RgrUzXVK0fXW7+KSACYX+CzVQ353y/BcH/7HiETOI
+	 W0IcoOD7T/Bzr+qLbLJxpqnVhJ3IkGpy4zDrWCxiSpv/w8zRmz4N0bGcWZj9k5UOHXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=FyyeYV1N;
+	arc=none smtp.remote-ip=95.215.58.155
+Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B83D606A31D;
-	Mon, 14 Dec 2026 19:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B83D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85EF606A31D
+	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 19:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E85EF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=G2c4w8TI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=d8fz2PRKnFc7ohQ7ko/M1RuoDVZkYZEqORLQ2IsYjdOig3A7H2y3MBXYzKFSPjI5yhJnatCf/NiKvvZZEdhlrWciJno+FxF0ukTsgqIk4/zZZiyLY/1byxRbTs/eTuBKIXpEACAq3CVDX3FHPcPTxqph2+Bwr11HqlNzQQa+1yJoEtLZMTvfd/52EKGhGz7SNXdR617TaX8Y/GyPb7+GclzXHjqlSOlGU8mm1AEGm3dje7PByt8FSwZYCzZpPQQYSxB4iML6DGgav8uGYHph06bn+3BeGkeIkR8PfNrMBCL2fNKRHJ1LtifaHqvImmPQLbVN8nHP+UfU7qSVkcrzrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PSKmE8N+2SD4PBAGFHNu3nLhoLLB8hSAF6UznjeXxlY=;
- b=uW/yZu2hWaIDthCdR0yOD3iwtDzK7KItt9pjQazJD+N8BUsP+COpKnC6ADqLAKiUO6iZIpp3oIxCEcJ2darrDBB6d4sqY5YN7dQXWb62XxxZihMRcozUNkK3vwLUjWemF+ewCiKroVvqWSkHxMc8fT1Uky3I59B3Lp1IJJO8H4e0BmWgVQhhdPfkbWeswRjureotGtPYKuWhdfhsV1S8O6q0OFXBORHk+6wG+jUPkBKWcCYREyalDwZ6e2OF9e+Fb6raEqlmA0aTa/J95T4ceGjajXsB+HgEIjCRwRiVs4rI0SbwS/JB8rgXrjkxbYml+EKPSaHN/r3j8crTzaIYTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PSKmE8N+2SD4PBAGFHNu3nLhoLLB8hSAF6UznjeXxlY=;
- b=G2c4w8TI3F3BYEpk1jtcQMbI8PLRl80vbLVbKgKQ5LdHXtE90JgO3PRKZ3GpdiwczWyWm8TvhwfDxrka7fHmw54Zt1i0IK9vHY1jioI5YnBP4xKKUvkl+jr9bsI4SPIa9JichQvndLQM2GsjLG8+cqOREdJFGtPtT6AJC2mi42tM8Mp2Ok+PaiAlETMj/E1+vYFt4UcJ8oSyaOWhYJzopQPX7qy3JO8ka4qAURFjJR6+A68C13PrPgupDhDrhIWjUX7+K6BotsEbIR9v8IjuePQZHjF1G5o/YHAAwlHb96WTOFt9MsMnP7w5H+/nEJ2uJ/LlJOZ/uyHysN3ebtxgKw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA4PR04MB9486.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 19:10:11 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 19:10:02 +0000
-Date: Mon, 14 Dec 2026 13:09:52 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Qii Wang <qii.wang@mediatek.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Marek Vasut <marex@denx.de>,
-	Wolfram Sang <wsa@kernel.org>,
-	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 2/4] i2c: mxs: terminate and unmap DMA before releasing
- bounce buffer
-Message-ID: <ayA_ADcg9f40BdiI@SMW015318>
-References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
- <20261212004418.25588-3-gianfranco.mariotti94@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212004418.25588-3-gianfranco.mariotti94@gmail.com>
-X-ClientProxiedBy: PH7PR03CA0011.namprd03.prod.outlook.com
- (2603:10b6:510:339::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=FyyeYV1N
+X-Envelope-To: linux-i2c@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MGRH2hItojPFfBogn14gjyWc70pSUhaeMo8pBuLi4ZE=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797277055; v=1; x=1797881855;
+ b=FyyeYV1N2saz8ynSlduKYU+gZ0cqkA97SPJBjJjK5Q9czivxxxaq2jo/FfpXNVQgD+O2XPAG
+ W8Sx7XBYeGs4T9QeaR4gLFMUvPU2e94snUZDgDlj7BYwxnC6hb8ftpXQSOCciPW82yqeREmd7kk
+ JgcJaxZ/s/DbTUzuBywAE5VtqDRD441Ve/8nEVVwDWxbvUhmwkpPxheltnQLLRLYY5KFf4Pxlhs
+ G7RL6FTMzqXgcRhMPsQRRaX4ATG59zZmKbd+pE/h+QlhHAT4ZBcVi7DznWVQZzlVIWRTQQG5QZh
+ v0he2Dk0+968o7owz6Uf4O2Ouni6W1cLAzDuWrjA0U3zA==
+X-Envelope-To: linux-i2c@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ec08098184bcd29a;
+	Mon, 14 Dec 2026 19:37:35 +0000
+X-Mizu-Trace-ID: ec08098184bcd29a
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -103,134 +57,107 @@ List-Subscribe: <mailto:linux-i2c+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA4PR04MB9486:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 078a8300-d0e5-4558-8763-ff097d96b9e8
-request-id: b89f88f9-2559-48f1-7ee9-08df5a15daab
-X-MS-Office365-Filtering-Correlation-Id: b89f88f9-2559-48f1-7ee9-08df5a15daab
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|19092799006|376014|1800799024|23010399003|366016|56012099006|11063799006|4143699003|261009221227099003|261009223027099003|22082099003|18002099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	rvhq+HZPDAyMaejkd90DPJRzu3d2xyPaVEZfEGLy+dmMBNyPqTu019t7OTqS5cqRyT+oBTXq5RcNb4wRoOhh9xAu6cDhzLfX7QUBcNIlNL/X2s4+oEYnVScRnVIsAaglG05wCiwnGBhc/xYj9+J9omVk4R44DSY+x0TA4vI67Tw2k31BQY5TpeMH1bNwWkeNdekXQLciWO3jpg/wknYW9MWPtMdhgW3xyl0v05fsfdVNVDSChRdGBfdNwTcPUvEnlNuTev5Rm5ivVbCxu/LEo7CUygAVGR+S+VtQUzjT2NcbRMgp6PGoqYvYd2cAu0WdaiFDPTyN7+GnrZatTiEA/oK7iT142L881cJZ0eGN4lNUr3WBYMZdAZvZs5FB7c56dQMh3dZImwzPppYb7AwkaPtvsBLZRjxAJhtPjNg1H4TRlwiJo9sMS4N2sIYd1FZDRrBMtUY52rRyo5kLzb0DhEJ/PcNyoRDt9xQYC+/FH7IsuxJsElKQsUssgJzLeryN9bpXmKCK9hq9DElYdtzg88536PXgGGXedHc4p5ZKGYL/Czor6SpznDyxO6bsiVsDNiCDPFxLpr8cr9yBgeB+0pAnIkM6eZ7H155F9l52JO8SL1Pn3ujPkJUnj2YtSZD2sw9KvY5+1WKDgqa185VqGvWj/fcAwgYizXBjomAX5l4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(19092799006)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?6jLcWyUYteBSndMwGUvVmIKu4zCyoY8k/xozRObZiGaVmAX2+zgp1gbAYO/5?=
- =?us-ascii?Q?rtRjMC/j0qrRuFWFK/fpgttaB2DkWadQ1ncMH7KVO58QuudYZ05dpc21Kk5l?=
- =?us-ascii?Q?7btZ/YuOv3lxwIZtuamGNWFyl5iUiV2O8P2UF1MqdCy0gbeHJskWi+4Q1tQw?=
- =?us-ascii?Q?OFJT8pZBTvJFAFMad0FtmZBVKNSJgbsZdb9I/mk2KCB/NYUjkTEEDqLxqA5C?=
- =?us-ascii?Q?vO0qsgTYQzjtB9dZcYuFExit4gKtMpDBxpZTg6HC9FiNwMNkZ48V5s/QoQJ7?=
- =?us-ascii?Q?LZyeBHO28kHdky6tgR1pU21zUj47/RqXgiNz7dd6Kh18pGpGqmHC3YBqulWe?=
- =?us-ascii?Q?mmMR5p70mefSedeNjtPzg+hKeuQo8XkW07b+JQkdpcJMf/UrwnDBHSdnfXt8?=
- =?us-ascii?Q?ekrX5mOjZ65KtQELn6dcTjhNnVFLi+r68kqbQzdKQtT4z2tq8j5AxjKe1uxY?=
- =?us-ascii?Q?YrSymnQ3zKQAzB5dwukDRGFX5BysohruRlGnT4t9gJStkYMtPAlF7ZKxb5zm?=
- =?us-ascii?Q?9RC2W2Z6iU1JhovOFE3XasX6YNqP/qzkuX9sNhF4umynlhJeJfXJQLSQmaqP?=
- =?us-ascii?Q?gHGg35rdZ9yAbgKFpgue2Tb71HXvlOXQ8Zt6pG0R2r9BJFarjwAjsLy+iayV?=
- =?us-ascii?Q?L0x5UJN4Pv7bbTX6SP+UyzMCygzszvk2JG6yZwTQDmbOovkPMq1SRzaBcxJj?=
- =?us-ascii?Q?LDvYVi3peSY2NlKvr+9/xcMtAekRF7hH4JKQuIzY9PGSJgLATRLtzolrLIjO?=
- =?us-ascii?Q?RoFPREzgN3RkkPEHcWrAdye/ye4qPV/hKl61S6Ioz9QigrsKhcAsXwJSxIfb?=
- =?us-ascii?Q?1dtJVEgnfNtqNh3Hr57GSFByrOrwkL/DUaeviMU7GZnxRAUVw0TU1wSLFR9R?=
- =?us-ascii?Q?p23jtRwr/W/XTFu6+Bt4nJ5k3O5dA5PBdLOy6GAKGzV7zMIbGmgr2DmZgjni?=
- =?us-ascii?Q?D9AqDDK+e68WnL1rACVhYpJ56xuhV7i3L0Wx+yzAfzqt20PtLs9UhdeUK2Mi?=
- =?us-ascii?Q?AAf+9pe5PNzglg91ZAD4Fhw+DSmF3WISw6rZfQK1bFtWDtoqsObxK4/WRrmS?=
- =?us-ascii?Q?YvRMMsktpus8R1x/rttJXLgl+Y1+EWUjnS8PTGDRceKlRqGEVKOiLRhnPrU9?=
- =?us-ascii?Q?UNZfe4/Al6mYN5zhnG9BJyjs6hNagsUN1oX905NbFXGi4WAAESzbGhT6INoc?=
- =?us-ascii?Q?9c9HTy8Igi2TjLwv+KCOfMFgDZK3UmnyYcuNOSxKzdL41QtqQUlOMLLK+sKI?=
- =?us-ascii?Q?WgwoiZFMl3d9bWALK2EiSyfral1/HbBiPCOSb1sSKD9zmWCWdCZb2MJxINo4?=
- =?us-ascii?Q?F7TF14G0b9XVljlfQBaufQPOZzlkKs6yWr3QV8Ale3m3ilS8VUJq2zU+jgUB?=
- =?us-ascii?Q?Qtcr+Q4P2U6EZwO6LrGQ9x62WvFovc9PNnR0A7ZonjZuoA1bs4HoSFUpGn4I?=
- =?us-ascii?Q?SeT+nwFPUeqxDXsvTfbPm761+VVJreixouNVt+rpIq5foe1BVqK2uApX5OEq?=
- =?us-ascii?Q?GvVSeQxGJoT1Md1K3coKzzcOGos6lhRSTQOH6DHl2htx7uYIOK5kYCVEbhE0?=
- =?us-ascii?Q?rkMd8siQGOIADplC1dHOoYX3/t8UMWwvjXDIv7d1hA7OOSbPfqdagtYLXJ3P?=
- =?us-ascii?Q?fgrv1NsthdrQftgzuQI/EUIo50AEg1H6T9ObGSVNvYg8XTA1nwZWqCrLKnuj?=
- =?us-ascii?Q?QDCOqf//EsFDsby8lEpw80ws5NzGmP0bGcO+zNUX1cTxQ3PjOz8fLWxf+GWM?=
- =?us-ascii?Q?OPVyZlz3IrPZlOS+95BCE+J1v/8RuUvgODUhCIyPAIrJQNLU/13b?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b89f88f9-2559-48f1-7ee9-08df5a15daab
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 19:10:02.1778
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: PpGCaSH8OpHZRus8BRDM3FtP+3nFKuEWcsKtBn1k4u8MhES8CmlD7aZZcGSbIXAHUAweVg+SDcfraIeVRtuGbHgIr919DJ+6lucygM3zS8dJdPKttmpLNMawg9mKP89Y
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9486
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 20:37:30 +0100
+Message-Id: <DNKPJIU2W7IB.188WHHJWDJE88@cknow-tech.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
+ <kernel@collabora.com>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sebastian Reichel"
+ <sebastian.reichel@collabora.com>, "Heiko Stuebner" <heiko@sntech.de>,
+ "Andi Shyti" <andi.shyti@kernel.org>, "Wolfram Sang" <wsa@kernel.org>,
+ "Jensen Huang" <jensenhuang@friendlyarm.com>
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com> <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com> <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
+In-Reply-To: <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
 
-On Sat, Dec 12, 2026 at 01:44:14AM +0100, Gianfranco Mariotti wrote:
-> [You don't often get email from gianfranco.mariotti94@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+On Sat Dec 12, 2026 at 8:45 PM CET, Diederik de Haas wrote:
+> On Sat Dec 12, 2026 at 6:39 PM CET, Diederik de Haas wrote:
+>> On Fri Nov 27, 2026 at 1:33 PM CET, Sebastian Reichel wrote:
+>>> On the RK3576 Sige5 during shutdown the following trace appears on
+>>> kernels with multi-core support and lockdep enabled:
+>>>
+>>> ...
+>>>
+>>> Cc: stable@vger.kernel.org
+>>> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on po=
+ll")
+>>> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+>>
+>> In an entirely different context (I think) I tested this patch:
+>> https://lore.kernel.org/linux-rockchip/DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-=
+tech.com/
+>>
+>> So this patch seems to fix a poweroff issue I had on 7.4 on my NanoPi-R5=
+S,
+>> so feel free to include:
+>>
+>> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
 >
-> Fix three DMA buffer lifetime issues in mxs_i2c_xfer_msg() and
-> mxs_i2c_dma_irq_callback():
->
-> 1. On transfer timeout, i2c_put_dma_safe_msg_buf() freed dma_buf before
->    the timeout path unmapped sg_io or stopped the DMA channel, causing a
->    use-after-free during DMA teardown/unmap.
-> 2. mxs_i2c_dma_irq_callback() called complete() before
->    mxs_i2c_dma_finish(), racing dma_unmap_sg() against
->    i2c_put_dma_safe_msg_buf() on SMP and risking a double unmap if the
->    callback raced with wait_for_completion_timeout().
-> 3. i2c_put_dma_safe_msg_buf() was unconditionally passed xferred = true,
->    overwriting msg->buf on timeout or controller error.
->
-> Leave only complete() in mxs_i2c_dma_irq_callback(), terminate the DMA
-> channel with dmaengine_terminate_sync() on timeout, unmap sg_io in
-> mxs_i2c_xfer_msg() before calling i2c_put_dma_safe_msg_buf(), and only
-> sync back to msg->buf when the transfer succeeded.
->
-> Fixes: 62885f59a261 ("MXS: Implement DMA support into mxs-i2c")
-> Fixes: 5190417bdf72 ("i2c: mxs: ensure that DMA buffers are safe for DMA")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-> ---
+> I just replied to my above linked mail: I did similar tests on NanoPC-T6 =
+Plus
+> and either reverting 128115b520c6 or applying this patch also resolved th=
+e
+> poweroff issue I had with my NanoPC-T6 Plus.
+> So AFAIC, you can add that to the Tested-by device list.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+I'm retracting my Tested-by tag for both devices.
 
->  drivers/i2c/busses/i2c-mxs.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
-> index 0e634c23919b3..4bfd90e4383d2 100644
-> --- a/drivers/i2c/busses/i2c-mxs.c
-> +++ b/drivers/i2c/busses/i2c-mxs.c
-> @@ -174,7 +174,6 @@ static void mxs_i2c_dma_irq_callback(void *param)
->         struct mxs_i2c_dev *i2c = param;
->
->         complete(&i2c->cmd_complete);
-> -       mxs_i2c_dma_finish(i2c);
->  }
->
->  static int mxs_i2c_dma_setup_xfer(struct i2c_adapter *adap,
-> @@ -609,11 +608,14 @@ static int mxs_i2c_xfer_msg(struct i2c_adapter *adap, struct i2c_msg *msg,
->
->                 time_left = wait_for_completion_timeout(&i2c->cmd_complete,
->                                                 msecs_to_jiffies(1000));
-> -               i2c_put_dma_safe_msg_buf(dma_buf, msg, true);
->                 if (!time_left)
-> -                       goto timeout;
-> +                       dmaengine_terminate_sync(i2c->dmach);
->
-> +               mxs_i2c_dma_finish(i2c);
->                 ret = i2c->cmd_err;
-> +               i2c_put_dma_safe_msg_buf(dma_buf, msg, time_left && !ret);
-> +               if (!time_left)
-> +                       goto timeout;
->         }
->
->         if (ret == -ENXIO) {
-> @@ -645,7 +647,6 @@ static int mxs_i2c_xfer_msg(struct i2c_adapter *adap, struct i2c_msg *msg,
->
->  timeout:
->         dev_dbg(i2c->dev, "Timeout!\n");
-> -       mxs_i2c_dma_finish(i2c);
->         ret = mxs_i2c_reset(i2c);
->         if (ret)
->                 return ret;
-> --
-> 2.25.1
->
->
+I build a 7.4-rc7 kernel *with* this patch and poweroff does NOT power off
+either my NanoPC-T6 Plus nor my NanoPi-R5S.
+In the REGRESSION thread, I explicitly mentioned that I did NOT have UEFI
+enabled on my NanoPi-R5S. On IRC I posted the following:
+
+  On my NanoPi-R5S I see in dmesg ``efi: UEFI not found.`` and ``EFI servic=
+es
+  will not be available.``. But on my NanoPC-T6 Plus dmesg has these: ``efi=
+:
+  EFI v2.11 by Das U-Boot``, ``efi: RTPROP=3D0xecb99040 SMBIOS 3.0=3D0xedf6=
+9000
+  INITRD=3D0xecb6c040 RNG=3D0xecb6b040 MEMRESERVE=3D0xecb6a040``, ``Remappi=
+ng and
+  enabling EFI services.`` and ``efivars: Registered efivars operations``
+
+But when I just tested that 7.4-rc7 kernel on my NanoPi-R5S, poweroff did
+NOT work ... and now I do have EFI services enabled ?!?
+I did NOT change my bootloader, so it's a mystery to me how this can happen=
+.
+
+In any case, this makes my testing unreliable and this patch alone is NOT
+sufficient to fix the poweroff problem since commit 128115b520c6.=20
+
+Sorry for the noise.
+
+>>> ---
+>>>  drivers/i2c/busses/i2c-rk3x.c | 2 +-
+>>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>>
+>>> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3=
+x.c
+>>> index 9ec3beced9f9..a07c60ab07b4 100644
+>>> --- a/drivers/i2c/busses/i2c-rk3x.c
+>>> +++ b/drivers/i2c/busses/i2c-rk3x.c
+>>> @@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i2c_adapte=
+r *adap,
+>>>  			time_left =3D wait_event_timeout(i2c->wait, !i2c->busy,
+>>>  						       msecs_to_jiffies(WAIT_TIMEOUT));
+>>>  		} else {
+>>> -			disable_irq(i2c->irq);
+>>> +			disable_irq_nosync(i2c->irq);
+>>>  			rk3x_i2c_start(i2c);
+>>> =20
+>>>  			time_left =3D rk3x_i2c_wait_xfer_poll(i2c);
+>>>
+>>> ---
+>>> base-commit: eeb63983deb23d68ddc47e5d1944a7d64acdaf22
+>>> change-id: 20261127-rk3x-atomic-transfer-fix-23f2d43c38b6
+>>>
+>>> Best regards,
+>>> -- =20
+>>> Sebastian Reichel <sebastian.reichel@collabora.com>
+
+
