@@ -1,112 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272436;
-	b=JvqYx76Eb+hxfVRl1zrD0WvmnA16mMpI5zguPBCxBtTgtoa9g9fKR0KP7GL7N3lx95xV
-	 tTALxD9HAGqbiHUHrf0XyYNRPdfUvt+C6OP5khtYWQz197CTVUwaqAqTRp8aH+2CcY5bm
-	 ITwq4F428UD9SlFZFJ+ulEmCTRVivghP9wi08MCL4kAhs2aiJ1u1EqX6CCXgSLG7B9HM4
-	 hLoSP3YRAJ5CM6IFgy81CTx27eOUagzstiVFcgvzk5P1KZBiODuP/mXfb/eRL8uaVN6rN
-	 o/pxPLV2g4peZaMhGfpGJ/vnXkvas35K1+w1HPGR1qG/QkuNvE8LZDdtHMbutTAUc0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272436;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=aqG0UFCIKAfcwem/dkmDosHQrEM9zyz307K6+V74YVk=;
-	b=fZ4qCQtoPRt70cvdqTHeaSrQLmSuUSaMb/+O1aUi6C307h3vL+ZjnEre8WXIDaDPtGSE
-	 TUTElMx5wNx70141XCy36/RMeMA7hLrm+ST03lFQjW1KH4eCVQdRqxuj1RCwHXgpixYbb
-	 psF1lHI2C4G+s8N4rtIIAuVecH6SfEOgrlc3CfQ7NhBvoo6fRLTSFQFb3wQYLCWK3+XeK
-	 qCGm8q6JuDl6CJEpzzQ8uqjROhADvgwR6bpIrDX+if2z5ehEn/KWwpykerZdW7EZZPofD
-	 bb8JHBktqvXi16D6w/d0lbfEFFaEDvVqTfeEyFrU7XFAezcJa0GyYuFgCmUAHptx30A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D7elxexY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZUMx7h0;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797275112;
+	b=Tkd/Fs1smBc84V9tcPHujpq5BWjIakDaRSJ1Na1N3S1H7tVZ2yfvBJzpH3mwltTTvb20
+	 msuCsDdckeJ4z1XigISggsD0bBBgct83CIZUa4uo3PSm5CxPDzht+QrBtbj9JR3J/J2Sj
+	 mIvmFGf3nEwVeRnMN0v4it7KKogNklkbm7Y3jfCmtwWGlkY5SIM3qKY6GVPtjJrZDX2LD
+	 rmK2YviFrBmhwHCNRa0SVmYa1WpcFxRnWazEE9oLEzPkl09xWeVk+1HDkvG1urIiBrZV8
+	 fmMtZ+b7Rn4jDzgLwW81SWSOMCd51b+hCJHtFTudiXv5caWLC4obPHDKJDnlEJwq76w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275112;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xUkFPkZ/l/beub1J5lqst9Wr4BjVaDAXVptRWftgIiw=;
+	b=SNjCL//fPp7J76nD2RPygna29EeEQcQhdaPR6YIB32kcWkiLGb/FexZt3WherbBGF2HX
+	 zo9NZ/OSrE9UAiPU1jucS9ls54ipE7IefuBDDV71ERJSGNGqaKE14PBJHoEd0Pkd5i90n
+	 ggGar/B5jeSlKTxwYREL+ajd1Ke0IoEzG9xyeo6Oq5hxeiuJxHQanuccJVXzoUU5sW8tZ
+	 tgCoiH9U1M61sJ1Ahhxr+cDymELSAw92XqxFCPJlKid097E+f9J2QfufGbrHKrLrOqsod
+	 1623bh9GpMhPQuc2Sg8c7h3MCw2JGM4VC8ZD37uZ4nB1A36Bd/hyRY0x0vR0+MMmohw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CnZqZaSp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.45
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013045.outbound.protection.outlook.com [40.107.159.45])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E91606A31F
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 18:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6E91606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB2C606A31F;
+	Mon, 14 Dec 2026 19:05:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB2C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D7elxexY;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jZUMx7h0
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAxob1745112
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 18:20:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aqG0UFCIKAfcwem/dkmDosHQrEM9zyz307K6+V74YVk=; b=D7elxexYW0dwLBdR
-	h722ecVuhoaFi5X/oSgx2jsxsU1HnWYkf6DZVsKyK1Lc0cEuJoM0GA0SsVC+zlMl
-	OI42cRYrSnQsBOyOPKdO1ai+5gAhSYDOOg0Wgk/3tu9PgMrDXOM2LUgvsPhycVCo
-	+F59+S0PEX8HlQ4ymak5p/TssUA/YQ+sk1QAYGtSEGOTJoUNEKo7Br8yDLPsBDwv
-	/xjLlZ8xVBKglTjhUvloTnzeyhInc/qpl2cwvyrQvJzU5agSHyEbkCxjouPYVQLU
-	CD1J7sfmC7CXWorCA2VQaKr4WLmFUPQu2KmXY4HxipdKeJN8zFUyqpMU8UifgQx8
-	9qKxPw==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8gsr4f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 18:20:34 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b620482f57so2711125c88.1
-        for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 10:20:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797272434; x=1797877234; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aqG0UFCIKAfcwem/dkmDosHQrEM9zyz307K6+V74YVk=;
-        b=jZUMx7h00HZKLrMeX0LWdzB5f8u/MK8MPwvu4vUUP2Z8GGTaYDEP7QKCiebrbfzHru
-         NSDvZ8KloRjMkUMOjE30fVg/vSATQj/f/FQgX6dONKt1hzjZqrNUOkO1YNCW0jTxKbYo
-         esceFJUDYtzygOeqMglhlHpI0iZE+YsMCK2ltzSe6mSw9XGwy65/7Uhg3S2vL7Xbbm5C
-         JM+CMdDZkMZfHHagJv0R0O4oEiY/tMfujJ2IP6O0XW3h/9MMWB2LMqKEoYHjMb6/tR5K
-         ObiFVpEOeIKfdt6eIAP6SOe7J3Lu0m9txz3O5/lTNzXmOD9TmZkV56vxf1tlyv3DrTSD
-         rNgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272434; x=1797877234;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aqG0UFCIKAfcwem/dkmDosHQrEM9zyz307K6+V74YVk=;
-        b=Hz1VNBu91LUlxsTEbvseUiPXrHpbSTGcV6PJse9kLi2CSqvTe7KHh/8GMPhRd1YGZt
-         hK8OWGNw5/rj26Ocwb42wBVd3ZFHbaw9+Fz3wittBQd97UXIGUlBbS+yti70IEffXmcn
-         l8RJXHemsr91YAQ2EmXuQnm39tyn9GR9AtM3JTfRvwoiRHe2XBl92RZ/LOAzlggntPBT
-         l48tt7OxjYeBv59rslkm6+pb2EIBnjAtebnRaxkwflDWXvxxxkucxabr3xbFs8jV64MQ
-         Stk9qVCtgAa4gkO4a9Xg95FJqWvp/PZPD15PUvKbea9Z/qv+edUx/E0RY3vUQ3ZtpzV7
-         Aigw==
-X-Forwarded-Encrypted: i=1; AL+hErFzzewkM3wYpMgbrDf6b1yOF2JNaTwE79UXBMi8w3QYTWkibgq8wz9GcD5Ec7aTTk9irVF4qGXzPV0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSaQJLfY5WIrBcxCge179s83BzsFaK75Zif3ohUwpLyrqCOd71
-	ammU80BWDrQAOBekXJTvfRTMB+kIMc3+0Fx9aLpkXw3N3HAF/sxhPQyN+z7NbLK1v9ud687nmOn
-	yG2+gjYLPjpMcw19W6gR2abG15K8KsXUpSZ0znFk3exW+GRQdfiQtFO16Duw6RVCoRgBQAbU=
-X-Gm-Gg: AZFdTZfLauWUluhwogogK4jA1CzgRu1wmeHfrqPkBZW/K8OSdibuXMNXatlyfeOitKx
-	xHdfeGqFnyW5noxA9eAV782naeUO+9m3G/NwWgeV/ifutH5nkvehJ67vdVboFvhMw2gp4gMRvnP
-	hG3hEQIG0yg66vmO50+IAkMiPCg1ZCzaPmRbyEM+KN2dOF59Xq/pYfT6370KR5jBgfm17155zdW
-	fMvnYXey47qo1k7sAKp1FvXrzmHU/bfk/Uke3hetIqv1Um8FvVRV+YXIqLrg6WwekrC0MI0LyVH
-	D4LhB14njzQYRcGTCM0+jduMDzHGHEJV36x/JC03gqX4bS52+AWZcLhiIX8Y8jVKNeyWrrG2avP
-	mzfn6XHLyKj+MIjNFqASnJg6Krr9kkVUu80Gsygp3o6OKv1r0OqHqbeo1SuISbeQinspQY0IZum
-	8vAxo1rzxIUZY21hruU/z8zCMU940q
-X-Received: by 2002:a05:693c:3942:b0:389:abd8:9f87 with SMTP id 5a478bee46e88-389fc956fc1mr8663052eec.29.1797272433800;
-        Mon, 14 Dec 2026 10:20:33 -0800 (PST)
-X-Received: by 2002:a05:693c:3942:b0:389:abd8:9f87 with SMTP id 5a478bee46e88-389fc956fc1mr8662987eec.29.1797272432994;
-        Mon, 14 Dec 2026 10:20:32 -0800 (PST)
-Received: from [10.62.37.63] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7736b59sm28915401eec.29.2026.12.14.10.20.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 10:20:32 -0800 (PST)
-Message-ID: <0857c91d-6145-4feb-8df8-b9d87e9fdbac@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 10:20:32 -0800
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CnZqZaSp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LBbJgAl0mBtJZQMSgbJhC6e0gen0/KNDPMPtiN3dqYnBZ+/9ezIxvCXDCRkKYQ2qWtGNXOiaoSs3K/2Z2RiwCU3hkY6jq4CYExHWUk2+pl0osAbELVxM1GA8bEPTvuRWo8SdPUH+/PT3Udv2cMgj+s52xIj+npdVQOhpp0Pj3xW8pNYibsur7rke18Sa+yeJGrEzat67dKTaG8J1LTsXqPYyNozWyltkWrd1vYODo4nus3fAG2S5nhMO+5p6VEc4WvXNvS6OC3/rbPkiT2cftUn0LWOtd+NOT7faLH+T66uzAOEdhWBEA00WBt2F2Qdh536XWUHRWPqANTTVzcNiWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xUkFPkZ/l/beub1J5lqst9Wr4BjVaDAXVptRWftgIiw=;
+ b=Ew/md/628cH9txYhx/SWLQNmkhRW1gQaBFkw8IRk2Zux2FpeuuZuRRS/rRgd/nqOPJNU1LvORAmgGVzCjzXPA/cVxj6BXmflE6cqQIuRwEcAWcQLdSzt4WT5p4ghqGjb29diZngQ0z1hJbSYc+wZsZEeOk7XULzGuUhOTUi/NqwQ7+75Nn1iT+vjmKLXIRUPM3Wq8Q2iXgKlQGNHkmVLUGDPB981uZBHwHQvuboSIekwbL5b3G4avpvts4hYtmH2F0FMdhk7lTPrdrKvKfZgb6KUL+bScNiHs0UUp/7bNYdybV9ZeOLlQ4sxlCzaH+KqqVKz1UQcK/qQ5l+bMKp8tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xUkFPkZ/l/beub1J5lqst9Wr4BjVaDAXVptRWftgIiw=;
+ b=CnZqZaSpDErtlXjmJvPUxXm07Ye5mHXfSEDRx5CuSyFUiLlxaDrEW+v9cNgEHT1m8WyeW7j/8o9MILFhXtZ1RX80nk1fc3a8d6F9H2+uWIVPyTq/PoTZioB/2HaI5kzztR+LdlIRS1sAyyvfB/BY2VST1oB0wceqde9r+4/EcqFNogOv8o6md+rhLyu8aQcc00JpvPIKIOmNHTI1XbNZZj0yRVdJR3uR0o3d409dGcnu4bYRKcig4E+Hbgd8S/dEK1smuKkrak2ihprufP/aIRGI2ywcGmANNZDdzIyIAxa1ldU4O7JbKp6DLZYAMMFCWFoy+hBXmbzyCgolvG6ENQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PAXPR04MB8142.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 19:05:07 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 19:05:07 +0000
+Date: Mon, 14 Dec 2026 13:05:00 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Qii Wang <qii.wang@mediatek.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Yao Yuan <yao.yuan@freescale.com>, Wolfram Sang <wsa@kernel.org>,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 4/4] i2c: imx: unmap DMA buffer on transfer timeout
+Message-ID: <ayA93BDC35JUmUa8@SMW015318>
+References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
+ <20261212004418.25588-5-gianfranco.mariotti94@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212004418.25588-5-gianfranco.mariotti94@gmail.com>
+X-ClientProxiedBy: CPH1EPF0000054C.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::657) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -116,134 +102,134 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] i2c: qcom-cci: Hold a runtime PM reference while
- halting in remove()
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Todor Tomov <todor.too@gmail.com>, Vinod Koul <vkoul@kernel.org>,
-        Wolfram Sang <wsa@kernel.org>,
-        Guangshuo Li <lgs201920130244@gmail.com>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        stable@vger.kernel.org
-References: <20261211-cci-rpm-fixes-v2-0-e8a9a20df636@oss.qualcomm.com>
- <20261211-cci-rpm-fixes-v2-1-e8a9a20df636@oss.qualcomm.com>
- <867b195c-81f4-4abd-b8c0-ab33704f77d1@oss.qualcomm.com>
- <CAFEp6-0sj6W-vgyTL4jJ-1FPe+D-kzFhYgCR_=fUr_KEBJvFTg@mail.gmail.com>
-Content-Language: en-US
-From: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>
-In-Reply-To: <CAFEp6-0sj6W-vgyTL4jJ-1FPe+D-kzFhYgCR_=fUr_KEBJvFTg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfXzRXannt5g4Lq
- hWSNvGMWXSqSpFVYiEWcr8o78qq0raq2q1/DXnbNCNKm6NBBu1eHE2atvePOA9HOSIefynnr/4H
- Gl86lOPi+QAbfyRiEcx+je+XrKJKCvGaTyTxyb3NQuRwPmSq/MZSG6v9GJAQ1w+jiwGbjZqXL94
- DSJnC0Hxl6BXWwps1wvkftyHSCIbbBSaChNi7pxCyaq2PlUn2ugfWW066MT24v7nCqI9jfRLF7+
- lN5jrJJFrYqPrRlCZa9gpit/XXsz7bkcm4aLHBKewVObHLscFghhNY41Xg43o/pUTw5GYhcsyNa
- obSUirSGQpCxWlvl50heuYvj1hnbKSLRDjVT3u1bP4/ASULcGiOqv7fAVNLNuF9Fe5HuGJ4zF4d
- dXeFEwlwWS7/RCe3gY1E0onNQL4mPwf2qNiNOIkm2mgvXHpI0dBBhhBKmrpzd0rbeAj8JP498m5
- OpO3ew++YWCD/bSLEPQ==
-X-Proofpoint-GUID: 93tAaTGFDNTJPhpT1e_RBUqN7ogX6g5Y
-X-Proofpoint-ORIG-GUID: 93tAaTGFDNTJPhpT1e_RBUqN7ogX6g5Y
-X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b203372 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=d1TnXSn1CYf8arEYB08A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3MiBTYWx0ZWRfX0lx+l6fO9adT
- xEiCYBtTMD7MzUnLlIzuPX1DrSlh0Rpq0AM1VyoCQEYZ3zWNQEvYEhavirQHWK3X1mkcciq8Qpk
- ueHxeCYHrNPeucpGuIC3csJ54wrhBF4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140072
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8142:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b5ca731d-a5ea-4371-93b2-662fddcccfee
+request-id: 71fc60ff-1276-4c42-b159-08df5a152b22
+X-MS-Office365-Filtering-Correlation-Id: 71fc60ff-1276-4c42-b159-08df5a152b22
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|18002099003|22082099003|10067099003|261021121427099003|261022105027099003|261026140227099003|261021123027099003|261026121527099003|261028144727099003|261102123227099003|261009223027099003|11063799006|4143699003|56012099006|261009221227099003;
+X-Microsoft-Antispam-Message-Info:
+	DNDTVSvL3dLUyRpw3t7RVWmqtnGVHTn8QHgZXuEc2t1BRDZlgp0IYODgosVL0OxgERdQP6XIdZEWwFhfcxLjB2m7DqfSQaIkK/j7TYYs7zpxEmMexa1/F5W3raygYrgisUEUcAraDF6hUZECkKM1+AVbYa4KU+hJKlBXOGeEevAI2WxjgptUB+20Iji2JMRU4BM2fk5u1P4flg5QNPnr23XWWZohzYkTl+OrWy14HhwkxHdcIuMU08WeLIWsVzo9a2Nqd5EPjNVzdmCI+pE6Ngjirm+E/VkzgznVMUA6o/yehffuZJ7G/uvvFV95i/914y8CySCiLk38hOWgZO7Qy6pBOQy0S9bTsAAZOICWmvWz/Y979UaZ4/WB/g3iDCH/tY6QCS6atGMj95pbjR/FrdgihQr7M4rOck40cYN0XMEU3JlLbXPoA29T7cOnr0L+KIkR/Rl2KoJY6t6o2bFaJlefyTcXeBgq2UieOb1xRqnklN+Pa2AikfS3W7xJ1FAjZyHx/UTXU833rbdi2vcKy8UvDcXunRpy4SKZGhYLM/zI5blexZ/IF6fPNA8ZzaxcsypQS2ZKgn24bxmJ/qbG/2Ohr82DbiC6a/ta010WDjEyv5DlHXAYkEhkXf75ybg9TnXEVaknOvNymo0aCsMNNEvp82/uLheBHrYFHXUCy5I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022105027099003)(261026140227099003)(261021123027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(56012099006)(261009221227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?rVZCUrqJjqilj16iuF/WIy2CDNhJL6Uz0aVDAG6JSV1CtH16IRdFBgbMv8cM?=
+ =?us-ascii?Q?k7CFVqQSnXNSPL0W8+tOmuFA/j8H09vRHakh3HBYCKCHKauoQI5FgLv77qh2?=
+ =?us-ascii?Q?XJcXxWfZkBrKoJ3US/5BNbrK01f7+mHR2CUsxtJLxa5j4Bjz2ZtkLEwp0TO6?=
+ =?us-ascii?Q?Wom4G2TsUkWj/rKCn+l5p7ffeh/eSQgZP48oJVJ2KTgsOn7T7TJ5j2Qdmgsc?=
+ =?us-ascii?Q?PqhoZmdkYfOYUv7G6GPxEN4jFVUyNbsq6W4cTS0F7mhisQaytREF9EMeYZen?=
+ =?us-ascii?Q?4QyPpvSut2xbiuhWCaPXxjhV9vWPLmi3l1UgEonLDO16asjmL4vyk9NRpdNN?=
+ =?us-ascii?Q?2UeCRAI2ETvqVm1HvGoWspXp0Xhewn9XobR4mZlKwP42qqcXtgx7iJLEcv3I?=
+ =?us-ascii?Q?NxeC1Xu4rrjOCdjB3OuuEO7pzPDcf8PT0cVbInMau/CgkKdh5LCTkoHpJwwM?=
+ =?us-ascii?Q?vNGFjlY1Q1lVmZ6u900ENEfsyrXlAdUwnoEZK4J+2JH5lZVZFfTl8OqXqh3j?=
+ =?us-ascii?Q?WwsXGl/EDw61zMIO2nZYJIurLKkR0l8lodI9MRjI8L9As4gy4lbaNdS5WWcw?=
+ =?us-ascii?Q?L2ZvBd5wl9zV7zG4Kd8FT02y0rIVY+6et9/Xqthx43+WF4osje5V5vYubO5r?=
+ =?us-ascii?Q?GpvYdtGSqNF3aweJ45J+MrJJ570wxnYwSoGf2I7Iz219n+7ij0AtSmA0Qmu2?=
+ =?us-ascii?Q?u1UGb8euMhtmxeQZt6QLpj7FBt9v2Tgg35c8R4Re4Ot0xxVbarP7gvoMsHYu?=
+ =?us-ascii?Q?3U55VmiwBBQ58ywdAvgo3xBTD0Qu+At75B2StvKX1+gaEbueOz+8eh3ocCpu?=
+ =?us-ascii?Q?WKzEiRHzzLqGgZnLucUFG0fuawjGpsp4l+hUDOqAjIbGXUquWJ0CpRNWdyip?=
+ =?us-ascii?Q?Cf/DnkIjt42SF6K15fZgcSOJeL6vu9UA0rmr6hDfkTdFAogI+LHRcoQCzb1V?=
+ =?us-ascii?Q?xt5pyq2c55MsYwTja147H1AsfMUx5tZYz+g/NxbrMec7Y/gGEFTe9+1KaQra?=
+ =?us-ascii?Q?tJnfIMCSNUS0ykyrc9GWlbv4GjEGpYXKiJ3YgoaX6/F4uwYbaLohqlrusCRC?=
+ =?us-ascii?Q?eTn17HoQxZbMIs7uRxTa5gVoypxtobbJJjYNQvy1+RwvC6bLpZgN4mSIVlLT?=
+ =?us-ascii?Q?hjbYyz+Haelg2cCUiQBKtohLhB4iEJ73dK9LWJtQkAhBVEGxoJtoNQuZrFa0?=
+ =?us-ascii?Q?a+3owVpbzv+1x7oX/wOsA2EUeZu8hl8IKZqZdrtwCH8z+RYk15X5q6OKP5t1?=
+ =?us-ascii?Q?V1TTCV7wR8ecfzPiewzU7K5cUFA9X89sp89NI4pKoRxal6+3oo9p4/ItiySF?=
+ =?us-ascii?Q?sqr4bdrnOi3q4V2CnKsk9EjCByanKN6zS9u7cmy0zFG8Xtio5YoiW2lo0gYb?=
+ =?us-ascii?Q?ZtXCpXpo/MJIUux1e+gU4XwjUSUL7xdRlOY0tIedMRsKseolTdL2KrOZy1fY?=
+ =?us-ascii?Q?Yi45crSXgPZ0kvsBzvapijLJEuaRhk+udvlg1SE2FCdcrCb0GbgvoRZANI/T?=
+ =?us-ascii?Q?Nb9Tvu6chU9CNHV+07BoXciPrgqECFaPWpfnJBFkJEheq+YkYuqsfVgf/e42?=
+ =?us-ascii?Q?lKXqnvynRomnQPPtiEBoF6bSkIGebdwTxQo1CaHCI9vji8TrIvmeCW2hxZcb?=
+ =?us-ascii?Q?U5zdXfUq95euV4A7WxXHzYr98kdgAMPBH6RLiNyLpuib4To7SCHfgMcmsB0N?=
+ =?us-ascii?Q?bRiNhaIx8B/kHzKg89g3iSWfSMHnlKsqlhg9cYFC8U8P2ntzqOiTzOK7ykqO?=
+ =?us-ascii?Q?JawZQMfhe1U7wMO7CHbocMvm5sQuJ+Qgds7mBgiRdX5ChdpFDun3?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 71fc60ff-1276-4c42-b159-08df5a152b22
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 19:05:07.6651
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: M+6cyMtdb/+LEYxMXbTuVguYBucv9P464gAZ8UEGq16KDzYNxKz8TkuBZshsE6CvR2dIQ6g5+QI5nm0v41ZXDn8uu5IWCws1e46d2Z3TZMbp9vwJFLZ2Zn8udo0WnrPP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8142
 
-Hi Loic,
+On Sat, Dec 12, 2026 at 01:44:16AM +0100, Gianfranco Mariotti wrote:
+> [You don't often get email from gianfranco.mariotti94@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> When wait_for_completion_timeout() times out in i2c_imx_dma_write() or
+> i2c_imx_dma_read(), dmaengine_terminate_sync() cancels the pending
+> descriptor without invoking i2c_imx_dma_callback(), leaking the
+> dma_map_single() mapping (and any SWIOTLB bounce slot).
+>
+> Move dma_unmap_single() out of i2c_imx_dma_callback() into
+> i2c_imx_dma_write() and i2c_imx_dma_read() after
+> wait_for_completion_timeout() (and after dmaengine_terminate_sync() on
+> timeout) so the mapping is always released exactly once.
+>
+> Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+> ---
 
-On 12/14/2026 7:07 AM, Loic Poulain wrote:
-> Hi Vijay,
-> 
-> On Mon, Dec 14, 2026 at 2:52 PM Vijay Kumar Tumati
-> <vijay.tumati@oss.qualcomm.com> wrote:
->>
->> Hi Loic,
->>
->> On 12/11/2026 6:16 AM, Loic Poulain wrote:
->>> __device_release_driver() drops the runtime PM reference it holds for the
->>> device before calling into the driver's remove() callback, so by the time
->>> cci_remove() runs the controller may already be runtime suspended with
->>> the CCI clocks gated. cci_halt() then does an unclocked write to
->>> CCI_HALT_REQ and waits for an acknowledge interrupt that cannot arrive.
->>>
->>> Resume the device for the teardown and drop the reference once it is
->>> done, skipping the halt altogether if the device cannot be resumed.
->>>
->>> Fixes: e517526195de ("i2c: Add Qualcomm CCI I2C driver")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
->>> ---
->>>    drivers/i2c/busses/i2c-qcom-cci.c | 10 ++++++++--
->>>    1 file changed, 8 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
->>> index 476526b099c3504243fb5c9ee2031a68b8acc02c..9f6d5c3a28e59df6d206d599a71b9c60f678c2a6 100644
->>> --- a/drivers/i2c/busses/i2c-qcom-cci.c
->>> +++ b/drivers/i2c/busses/i2c-qcom-cci.c
->>> @@ -814,14 +814,20 @@ static int cci_probe(struct platform_device *pdev)
->>>    static void cci_remove(struct platform_device *pdev)
->>>    {
->>>        struct cci *cci = platform_get_drvdata(pdev);
->>> -     int i;
->>> +     int i, ret;
->>> +
->>> +     /* Ensure the device is clocked before issuing the halt requests */
->>> +     ret = pm_runtime_get_sync(cci->dev);
->> Just to understand the history here, was this path never functional, or
->> were we simply relying on the autosuspend delay keeping the controller
->> powered until cci_halt() wrote CCI_HALT_REQ?
->>
->> The commit message describes the outcome as a halt timeout, but on some
->> Qualcomm SoCs an unclocked register access raises a NoC error rather
->> than being silently dropped, which can bring the system down. Did you
->> observe only the "CCI halt timeout" message on unbind, or also a NOC
->> error/crash?
-> 
-> It's because of autosuspend, if you set the delay to 0 you'll hit the
-> issue. If you look at generic __device_release_driver() function
-> you'll see that there is some runtime-pm toggling/logic happening
-> before device removal, with large enough autosuspend, this means that
-> the device is still non-suspended during cci_remove.
-> 
-> And correct, it causes a platform hang, and watchdog timeout for me.
-> 
-Thank you for the clarification. Is it worth updating the commit
-message to mention the possible platform hang? It currently reads
-like a harmless timeout. Feel free to ignore if you think it's not
-needed.
->>>
->>>        for (i = 0; i < cci->data->num_masters; i++) {
->>>                if (cci->master[i].cci) {
->>>                        i2c_del_adapter(&cci->master[i].adap);
->>> -                     cci_halt(cci, i);
->>> +                     if (ret >= 0)
->>> +                             cci_halt(cci, i);
->>>                }
->>>        }
->>> +
->>> +     pm_runtime_put_sync(cci->dev);
->>>    }
->>>
->>>    static const struct cci_data cci_v1_data = {
->>>
->> Thanks,
->> Vijay.
-Thanks,
-Vijay.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
+>  drivers/i2c/busses/i2c-imx.c | 18 ++++++++++++------
+>  1 file changed, 12 insertions(+), 6 deletions(-)
+>
+> diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+> index 89f2b764bbc49..45c6b200ceba4 100644
+> --- a/drivers/i2c/busses/i2c-imx.c
+> +++ b/drivers/i2c/busses/i2c-imx.c
+> @@ -469,8 +469,6 @@ static void i2c_imx_dma_callback(void *arg)
+>         struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
+>         struct imx_i2c_dma *dma = i2c_imx->dma;
+>
+> -       dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
+> -                       dma->dma_len, dma->dma_data_dir);
+>         complete(&dma->cmd_complete);
+>  }
+>
+> @@ -1220,10 +1218,14 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+>         time_left = wait_for_completion_timeout(
+>                                 &i2c_imx->dma->cmd_complete,
+>                                 msecs_to_jiffies(DMA_TIMEOUT));
+> -       if (time_left == 0) {
+> +       if (time_left == 0)
+>                 dmaengine_terminate_sync(dma->chan_using);
+> +
+> +       dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
+> +                        dma->dma_len, dma->dma_data_dir);
+> +
+> +       if (time_left == 0)
+>                 return -ETIMEDOUT;
+> -       }
+>
+>         /* Waiting for transfer complete. */
+>         while (1) {
+> @@ -1324,10 +1326,14 @@ static int i2c_imx_dma_read(struct imx_i2c_struct *i2c_imx,
+>         time_left = wait_for_completion_timeout(
+>                                 &i2c_imx->dma->cmd_complete,
+>                                 msecs_to_jiffies(DMA_TIMEOUT));
+> -       if (time_left == 0) {
+> +       if (time_left == 0)
+>                 dmaengine_terminate_sync(dma->chan_using);
+> +
+> +       dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
+> +                        dma->dma_len, dma->dma_data_dir);
+> +
+> +       if (time_left == 0)
+>                 return -ETIMEDOUT;
+> -       }
+>
+>         /* waiting for transfer complete. */
+>         while (1) {
+> --
+> 2.25.1
+>
+>
