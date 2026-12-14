@@ -1,100 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797280704;
-	b=JQJqNYzeuBk6LG5PpoS0uWA/AvKbUUxTc76M5A1wHKutKGl+W3yzQvSRdz2xjTlu2Vri
-	 IrqJEu8CfpnROMu20a5ux640i5/C5x8h8WbRU0WYmxSdZ4ShK/JMPzcohomz9q5r0rHCk
-	 9y3YhshJuusgG/TW2pBV7f0AvKVV8/uPeTcJbhDPrHA7e5AHM9Sg79wG1ll08leJnpbav
-	 aw3N1pTMMELh2Vdmt8QuNX7KRggg8MuczEwNXiSFtbdVADy5UCwxwbs6m7YWRMkXhmwCx
-	 A0G3ZDkb/ZL/KDOqXTY0SPbEpKLpCrajRU12g2uOASAPng+mAcJXArfvein6S1auTQw==
+	t=1797284111;
+	b=uD4v6Pdhy/MEEkSVFwhaAcHLBKtjqSM8YZ7wcIHbjQy+DOhLCeOCaLjGnKgnxsbIdEmN
+	 Nu0r1UYiUiLayC82/LBt3JbhGAyt7ZA1r4qHSzC0loYp4rQgwGxb+HdOsB7Kve38oeR7p
+	 9GRQLalgJvj7MWpgU8k298BZZ1ZgU7RsDTmGyF7IO3DXRgAHsjSCRONCJ5jiyUiJFO43w
+	 vR2Hf/f/tC+gcV9PLQrAQHVklIJD5HTbvKNglKwyP7VBPWwaDafFkOZ7EVRPwccGCM/SD
+	 RxnXkMqIHkeFL4KWjk19KOkXUwEpVeZRtUbQeP1FK5p2YWV5v7mIuD6o7vTEA7paagQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cl3ohFWsJYR4O0ij+L1P7EYjy98qvIdWDLSllNJwntE=;
-	b=tZbWxxy78qonDcTuf4ec6CMdY9l5pF4dXla3jlaArz1mV93gXmabwdK/QF/AsZD2EesZ
-	 zTD5Or1mEh5UqN05dDdckhi4F3qV5Ypu3ogKj3e+R32K6bUAwvBi4JTps8EItkBXUMXIM
-	 ChD3ewMJ8YfclllRzkU/RKFTkb8MO9W9yGe5pG9FSGjXdAHtGb++v6HLpx4GNP/0q0sE4
-	 8V9hmScVQI6ra/jrt/1yTvlcO65cpJBF0SE1PfZ0mYtgxtlQtLz+e5xVPaarsrIU2Uc3V
-	 SxLVRRIgx6D9Np1FTZ5x28/b5ZQuKjInl94mr9KZYkwNjGD56N2MEz7W9E99fgEwzcA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+	b=3hWCAWjfrkIuSoq0nu5wyNz45GMa4hzyc+mPgGj3PivObopkCOlXAOSGWsln2sHKNxnV
+	 CCa1cWDlov6cYV2bSiadUHt2mjyBWaj95cHEpcRH5zc2fCZhWDHnRnhW0dReKcR5jfQY7
+	 Ceku7eRCajONkzsRuuMuYwpLVTdKIV9E7JWhkg5xBhRgS+ltbGfRhMAsszC/GSkVFiQJr
+	 sG5nZYO07SkA7yyEvK9RCVpDsmk0+nxUXS08JNboea0IqmyJk6aR7L29m9DjO1thrHgJn
+	 HMVvezd2EMXbBEfsiPfKjhWVzP9hqAoWw5oIQGtVaWXpOvMiptExT7kkRFoUb75pw3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsara.com;
-	spf=pass smtp.mailfrom=samsara.com;
-	dkim=pass header.d=samsara.com header.i=@samsara.com header.a=rsa-sha256 header.s=google header.b=d3L2qYEB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvPJDFQW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7DA606A321
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 20:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7DA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=samsara.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsara.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD637606A6AA
+	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 21:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD637606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=samsara.com header.i=@samsara.com header.a=rsa-sha256 header.s=google header.b=d3L2qYEB
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-716c0217635so72737eaf.0
-        for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 12:38:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797280703; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvPJDFQW
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso947461fa.3
+        for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 13:35:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797284109; cv=none;
         d=google.com; s=arc-20260327;
-        b=MSShQUTMDX1iVp/CKuaux1MQWtLigRzCZ9ksaxi7E551egwFUDY/v11kAX5jdECuQd
-         EDvofk1CDE2mSB/Ipif9ZtiCTaIULCUCwwdI7sEB0DNRG4AlxDSvH6FX58LqQJyaEieD
-         HYqB7wdci2B5nbyCF00zZp4Wx8bdBBKwGis0ueTd8ilTN2ZBzAcaVDIPM7h1P9gIv44M
-         TJddfZM0+0BiTAdQj2T7a5MkQgckeUE5Ia0+PKp1w7OyrJlaQRAZraxg+DNkRt7kkjoL
-         teN4av6rk0F8UFvLkzuCVdyAj0/iz6k7HhGp/gCeaIJPeaSVqByRD1Z0f6GJXcssZDiC
-         97eQ==
+        b=eDtMvF1/6wNOg8TAs5omvfYHn0nzzF+A/Iaq2Jo21jKaK/4gQK6cY4ODCzydEStuUh
+         BWV/EWtu/SAEa+e6SBp3VnTm2iHrvTJ2pf/OKndjJSTCYom9L04ZpMhagicA5d/yyxPk
+         bLOSmtEkmmb/0oxQeCKNl0Sx+CMhcDW5kirE7fA5nujhksFtYQ1hsssRVR2WpAHwvsJ9
+         rmdXJ1RsgI0R4Q7fnhcy6pSkex1SQ0+3FBC31Qii55VJpWgEBGH1RhASpXq8tK4/k9Ne
+         1VIRl/1VvTzmtP8EXmMcnJ42HwPxifAFihZefTPXIgkRM2S9R8XeL23+BnglV2aGvT0r
+         K14w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cl3ohFWsJYR4O0ij+L1P7EYjy98qvIdWDLSllNJwntE=;
-        fh=mMZWHrvqu8cnJ8fdVftt/PHj/IgSruqIAT3fcHcDpMY=;
-        b=SEFq2MYfXuWtxLuMADZG2xhHmqeeO6P0q2Aw5wGgu584LlbrzZq98wzzjHIaNdtAsr
-         oBA77jR/TnNVuEat4ApEBmu3XJhyGhPk0sWggthGW6LJhXGUsjBhrwKGAO/xKqIZ79gj
-         mov5krh03dk9yZByxbAWva8/35p56U6DLHIQ9aON57QApTEUN9Wz07E+O0SBBo6NcfMs
-         AqpXDI0Qo/N2sqJhzec1t4I5fKVwuHTvq1eRCJbEDd4Q5Z/7ElCJcH+FENIfMozczzcx
-         KoOYtoW7TPvpK55Wd2m+CHBVZnPVfzeoekRY+b283c4SkiQFFBznq+6s1X2CLEM9am4u
-         U4bg==;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+        fh=M1iquIgNW40p+fCz2+omUCp7UGl1adT2U6YkwsZExVs=;
+        b=Zq6DHE1MqTPOoW+9wkU352lKW+1gOYEPRN5yjiKtF7Kh51R0arPvwVV8GJ+yr/kr8p
+         DDIunQwPW/j7/mBsrH4FMscStAqghFKrWcU09PZ1PJAPlPvrPAfZ0ZfMl8Nsy4t0AFUs
+         eLT2HNeiOesqjCnNByYt0MQ6c6OV2LgSjrS5pYu0sIzQGHJUCWLkKxTvsXtIJlN0pLF+
+         ipRMHSo9aqo2ACyNNEfvaBLDToA9cpCN84SXoRzswIdeX+vFSnYnC7+7hI/E7jfY7/3/
+         eoyZy438axcFPeLll+PSlLmxcLZaDZL/Zzvd/Mje5c2Eyr2gG+QqGoPYs597/AS22lmG
+         aNIA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=samsara.com; s=google; t=1797280703; x=1797885503; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cl3ohFWsJYR4O0ij+L1P7EYjy98qvIdWDLSllNJwntE=;
-        b=d3L2qYEB+/9nbk5US01lPBSEmM6266lzkFRhmbMpf3voR6nDawEF3hDicMODQUNZP7
-         Dsbq/OyTjMNn5BFZvwow0P6aiz/MUwspQPpe5NxtYWzPbiuHPIu27Kowt1fZ7FHqkkYO
-         oMmg/Ce8HaxOSea4fHryI8otjrTP3xNQHcwmn+Ux66gA8Q1HYaXrGDks5fEiOx/mmJZu
-         nsgNYCcy4izdh3v5mj+ZtlmnE6FbINEcxjpu71QUcaOTkBMdlKDjLB6zM4bMw1m0RMfY
-         04nzlihv0L5rqdtQ+PNRfSrhnudnzDqDDatY0h03LjYn/nUE7PtksYBz64u2m5UG+gH9
-         tswg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797280703; x=1797885503;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797284109; x=1797888909; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cl3ohFWsJYR4O0ij+L1P7EYjy98qvIdWDLSllNJwntE=;
-        b=aOxKlP6lJ3yuRkXAjqFAxF2zfuPiP0OkMPj8c9wcXvCS9NDDjFRQzXhxUQzCRqtYlN
-         cM9oZ46BHEisg1P5EboRaFexicI57rTu+5jkVKYJXGQ5+nZvOjBXFWzweu90AvzpwEVA
-         HD18FuXbw1fktydqRtmyIFJ8uRyMbOzvfESmr0o9xmboEPjMGlBWv7/A7fok+gJ+uvhD
-         7RvfC4x1UasBOmr23Fzo4iV7VcztTGaN4470RcmY+EcXtCm7VPOLeZoZPuF6XHnNDMGI
-         nFKgTLvHM+I83G4oMpObwgdKkTr3WtW32qCLwufC/pHw3vphNkaanyk2a7P61L4AmY6N
-         4gug==
-X-Forwarded-Encrypted: i=1; AL+hErF6mBOVXKeRYoqETf2av7N4/PT1QKoSByFy6yVKht+s6y4MveL2wOVTTvJdd7H89f0rQVNOiRMWxFY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8b1gqh2buGursDBT6AOasvXF6T8zKVrhcAndE7AA6brwoGcU6r
-	/DnEnBeNaA5aoaHoMp3rlzR5X6K+60BCLjEqRVXaKn5b3917mZPOKmFI8+B6Bv8q6HPxIDVzFFs
-	222JOL8zp1rg1Tuu0/N/oXlxhK0kfRBu26EkNrqYEVdvfL2k/3zHOIBYc
-X-Gm-Gg: AZFdTZfIBtOIfbui04yhiVn0dbnIJfLJXPpDe8VNEl0CL3kixjwChdgGXDYd49pTGN6
-	HGK5BiHNHljh4Y4r6S2BqIkd9xgF/ZAva00XXhBVfQjO/6HhpsZnqpZV3gnwU7/tETHZ8tUS3qx
-	utoBMcQuF3sW+GsoUZu5tqsKOReqUdzuGA5UhgCX0WYMHaqv92JLCo3d5vpVKQhB63+UfoEayPn
-	ed0YeF6B7ZuE2+L56jPzc4HLXtNy4+4aMFATgxpcJYqRo/56ezB7v5y++eTmzLhUiorIGSIOGkl
-	29wjtHJtt1w05j/1BSyAuEB7dee/xu82LSvA4KvD1OthEbVaRxZCQEYyq/WBn4xeUzOjyrstvqW
-	b7KEki4JxOCq+H4PdvvTXNwnTuV62Ocma1Asl/+un4gZ79nIfz61pDoXoxpU0ZvwAWPKc
-X-Received: by 2002:a05:6820:1ca2:b0:71b:d841:8ff with SMTP id
- 006d021491bc7-71dbae641b5mr169306eaf.49.1797280702843; Mon, 14 Dec 2026
- 12:38:22 -0800 (PST)
+        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+        b=JvPJDFQWF3iqRks30N0mTJdqnt2cU/Vo2nJuHkbXeyg2BpzE16Ac5jxc2M+VhdcBIN
+         i1C8IPVXLJv6RCinoGLgqHJ0KBGx3n9V2+jyTSyyp6xWedpPuon8GhKhiGnfVS6erdXC
+         0+HCGO+30x5zETYXCEnhXHcNt9WoLwGeVgL4KDFihWsrCjSTmZJf5lAlkNU3xBUA8ypR
+         2he5dUV8e0nqSzE79uk8KXHnZ4AcaMv6mGLUI4neGiy5YtQLwzAHww7FlpWOjNjuJOzh
+         3gYpnnp6pHeuVtzV901PUKo5oHjCCbJ7O4KSPl2h0466iHDEcDM/8PUYcbGBB8Gz7T0z
+         st1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797284109; x=1797888909;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5YcsQtNP7ha87L9BA1brLc2r8w701GN9DFXJzDMtw7Q=;
+        b=1EcJct/z7wzeg+L0+TCICweWNUKjirtWQS7f7oCmcys+FuOGPMB7mB/yGDs+RPJtFx
+         LvRVNGS28PFSDORFpgJnEAIZ8q9kLdHzERRA8GSnMRXxpC/DdQ5hjqRfauB3ibcL+djl
+         VE4Lof1YXl1vZBZH3dgTmtlPwrwpUxGJVmUaaNYDRFYz2HHPe0smv5Ka34tAnlHdkLkz
+         L4VdG52H0z2Mblckxxwu49eks+s5Xl2xN3iDSeqRL6DKvMAHXQVX7hD3mdEGxxX/1Hc4
+         LjjqJsqNR6/P35dXnPUpF9WX2PuJanjNgtrlGy5tsy/CZHeID2pLYGYJBTtG1f/XSpPn
+         c7xQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQJzEz9TQdKayi+iq7gcyyJaVpllhAEtVDoZgBbBH4hhnWgDOsBffmI2xlBY+rb44xgHl8Z/C9mrs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdoYdEd8J/6hU35phoROmsfMxG095AwX8I279YKQE16AnJtVpN
+	U4gvsOeEVw0b3IK4ukfrFCLfLPlCyI7MuJpzQryVAVqZgmjxE4FMZwJBueEakOCw5shGqaSF+YT
+	qPoPfwA6Wx+7bCTHTxN02yG9+t+fLwK0=
+X-Gm-Gg: AZFdTZdJ2mcOuUE/zWFHKBzjHGPrz3g3AA8VIsFXJB5TDYKE/bAsO2Y6D0xnVLHe5hx
+	nUnmhq7iWktedmTlf4JmeOg0CM1UZXTLQdv3iKB8QJRbnABdRwPQcGxiAUM1X1XdXOxZuigUL3u
+	P6bQJprmbxacwbSO8iIuahd3b8/SMfbwpWmOKzP2eWsfPBbMFN/IQCKhkniGPZhbTFZ/b3g0LN4
+	7tmg6An+SgQk4fnMH0W/q6nHT7387vApzqNySZ0/PkQc21XGYwC2LA303XGs2wf5K5Qs3AGU/Xe
+	+GM7PxQSw6/9F3ZAHZS7eOmfhvV8aTusIE/gxWSy7dC6pB2QGc+mHFeNUccJ+MFZ9WG8WpWl3uv
+	tghDoffjAe1Mc1YOS/zPjFrvCjli5gcRMoaTbTKCWoVu3y7Xrq9HoSGysjI/0HZtKlxG9AtJJVs
+	gcvL7Ml4yHTcaHascVcmngFhEbUDKSJ5rnZezq06g=
+X-Received: by 2002:a05:651c:a334:b0:3b0:2ea:3cf4 with SMTP id
+ 38308e7fff4ca-3b4c1ab98f3mr21024441fa.8.1797284108813; Mon, 14 Dec 2026
+ 13:35:08 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 14 Dec 2026 16:35:08 -0500
+In-Reply-To: <c3909780-4c24-47fc-922f-a542e3b1d151@oss.qualcomm.com>
+References: <20261207-sc8180x-cci-v2-0-8f9cb9e33cba@gmail.com>
+ <20261207-sc8180x-cci-v2-2-8f9cb9e33cba@gmail.com> <c3909780-4c24-47fc-922f-a542e3b1d151@oss.qualcomm.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -104,159 +109,44 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <DM6PR17MB3946A8A6E1893A4AB8FCB141C7512@DM6PR17MB3946.namprd17.prod.outlook.com>
- <ax-BjoG3RstEuS0x@vireshk-B250M-D3H>
-In-Reply-To: <ax-BjoG3RstEuS0x@vireshk-B250M-D3H>
-From: Gavin Li <gavin.li@samsara.com>
-Date: Mon, 14 Dec 2026 15:38:11 -0500
-X-Gm-Features: Aa3M54rUclt9V6tzd9RcM-VcIxml3NzHKa1XfaXVjAsPpUmyIrwjRsG8GXIS8X8
-Message-ID: <CAKvMnUVBFpCbDf5sp1G_N41QRcXgOooL1c+KJ4Hhjw3Q8KaaDg@mail.gmail.com>
-Subject: Re: i2c: virtio: buffers freed while device owns them after signal
-To: Viresh Kumar <viresh.kumar@linaro.org>
-Cc: "Cohen, Arad" <arcohen@akamai.com>, "andi.shyti@kernel.org" <andi.shyti@kernel.org>, 
-	"security@kernel.org" <security@kernel.org>, "Morag, Shahak" <smorag@akamai.com>, linux-i2c@vger.kernel.org
+From: Robert IJtsma <robertijtsma@gmail.com>
+Date: Mon, 14 Dec 2026 16:35:08 -0500
+X-Gm-Features: Aa3M54p4-zmYIVXdAawFnigwYG4fD3oPzdKDMRUA172jyxgLo3PqSg0u2uXYOOY
+Message-ID: <CAPcTEm8BeLLXMx-svT-Sb0UE0Z8C2r1oBfh5JfEv6gChnLb6mA@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: add CCI nodes
+To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>, robertijtsma@gmail.com, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>, 
+	Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, linux-i2c@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Viresh,
+On Tue, Dec 08, 2026 at 06:50:27PM -0800, Vijay Kumar Tumati wrote:
+> > +			clocks = <&camcc CAM_CC_CAMNOC_AXI_CLK>,
+> Does CCI require CAMNOC AXI clock on this target for any specific reason?
+> > +				 <&camcc CAM_CC_CPAS_AHB_CLK>,
+> > +				 <&camcc CAM_CC_CCI_0_CLK>;
 
-I ended up putting into production my patch that simply replaces
-wait_for_completion_interruptible with wait_for_completion. This sufficient=
-ly
-addresses my issue of preemption via SIGURG when using i2c via Go.
+Hi Vijay,
 
-This seems like something that should be addressed by the host virtio
-implementation rather than the driver. Adding a timeout here hurts actual
-use cases where a slave device emulates clock stretching for a long finite
-amount of time.
+Unlike downstream (where a separate cam-cpas driver manages
+TITAN_TOP_GDSC and cam_cc_camnoc_axi_clk on behalf of CCI), upstream
+i2c-qcom-cci attaches TITAN_TOP_GDSC directly and enables its own
+clocks during standalone I2C transfers (such as sensor probe while
+qcom-camss is unbound or runtime-suspended). I followed the existing
+3-clock Titan entries in qcom,i2c-cci.yaml (sm6150, sa8775p, sm8550,
+sm8650, x1e80100, and similarly sdm845/sm8250/sc8280xp), which include
+camnoc_axi alongside cpas_ahb and cci while TITAN_TOP_GDSC is active.
 
-Best,
-Gavin
+That said, I noticed newer entries (sm8750, kaanapali, glymur) only
+take cpas_ahb and cci. Since Andi has already queued v2 in i2c/i2c, if
+Titan 175 does not actually need CAM_CC_CAMNOC_AXI_CLK running for
+standalone CCI transactions or clean TITAN_TOP_GDSC collapse, please
+let me know and I will gladly test dropping it on Surface Pro X SQ2.
 
-
-On Mon, Dec 14, 2026 at 12:41=E2=80=AFAM Viresh Kumar <viresh.kumar@linaro.=
-org> wrote:
->
-> On 13-12-26, 09:44, Cohen, Arad wrote:
-> > Hello Viresh, Andi,
-> > Since a663b3c47ab1 ("i2c: virtio: Avoid hang by using interruptible
-> > completion wait"), a signal during a virtio-i2c transfer makes
-> > virtio_i2c_complete_reqs() stop waiting, but it still releases the
-> > DMA-safe bounce buffers, and virtio_i2c_xfer() then kfree()s reqs[].
->
-> This has been pending since long now, I think we need to get something me=
-rged
-> first.
->
-> This was the last discussion we had around this.
->
-> https://lore.kernel.org/all/yaeiwzxxh42y3oxiro5uxaxbvralwqxweb6cx4vzwx4y7=
-nards@cysus3gbvple/
->
-> Either we implement this (timeout) or just revert the commit.
->
-> Gavin / Andi, are you guys still willing to fix this ?
->
-> --
-> Viresh
->
-> > All of these are still queued on the virtqueue. When the device later
-> > completes the requests it writes into the freed buffers, and
-> > virtio_i2c_msg_done() calls complete() on the freed
-> > reqs[i].completion. This is the same buffer-ownership problem that
-> > 84e1d0bf1d71 ("i2c: virtio: disable timeout handling") addressed for
-> > the timeout case.
-> > The same happens without a signal when a message of a multi-message
-> > transfer fails (e.g. NACK): since a663b3c47ab1 the later requests are
-> > no longer waited for either. I found this by reading the code; I did
-> > not reproduce it.
-> > This was found with AI-assisted code review. I am reporting it
-> > privately: the proposed fix is attached
-> > (0001-i2c-virtio-keep-requests-alive-until-the-device-retu.patch)
-> > and has not been posted publicly. I can send it to the public list
-> > whenever you prefer.
-> > The reproducer is attached as well.
-> > Affected versions
-> > Tested on mainline b83b037f934e (v7.4-rc6). Introduced by
-> > a663b3c47ab1 (v6.16, tagged for stable v5.16+).
-> >
-> > Location
-> > drivers/i2c/busses/i2c-virtio.c: virtio_i2c_complete_reqs()
-> > (wait_for_completion_interruptible(), then i2c_put_dma_safe_msg_buf()
-> > for all requests), virtio_i2c_xfer() (kfree(reqs)),
-> > virtio_i2c_msg_done() (complete() on the returned token).
-> >
-> > Conditions
-> >
-> >      *
-> > A guest with a virtio-i2c device (CONFIG_I2C_VIRTIO).
-> >      *
-> > A task doing a transfer on that adapter receives a signal while
-> > the backend still holds the request. Via i2c-dev this needs access
-> > to /dev/i2c-N, which is root-only by default.
-> >      *
-> > The backend completes the request after the guest gave up.
-> >
-> > What I observed (unmodified b83b037f934e + KASAN, QEMU 8.2.2 TCG,
-> > vhost-user-i2c-pci, backend completing each request after 3 s)
-> > [] round 0: I2C_RDWR returned 0 (errno=3D0 -)
-> > [vhost-i2c] completed head=3D0 (used_idx=3D1) after 3.0s
-> > [vhost-i2c] completed head=3D1 (used_idx=3D2) after 3.0s
-> > BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x38/0x60
-> > Read of size 1 at addr ffff8880107c3020 by task swapper/0/0
-> > Call Trace:
-> > <IRQ>
-> > _raw_spin_lock_irqsave+0x38/0x60
-> > complete+0x1d/0x200
-> > virtio_i2c_msg_done+0x66/0xb0
-> > vring_interrupt+0x268/0x560
-> > vp_vring_interrupt+0x82/0xf0
-> > vp_interrupt+0x5b/0x140
-> > ...
-> > Allocated by task 113:
-> > __kmalloc_noprof+0x299/0x6d0
-> > virtio_i2c_xfer+0x92/0x1c0
-> > __i2c_transfer+0x4e5/0x1c80
-> > i2c_transfer+0x174/0x300
-> > i2cdev_ioctl_rdwr+0x2e7/0x5b0
-> > Freed by task 113:
-> > kfree+0x301/0x570
-> > virtio_i2c_xfer+0xc4/0x1c0
-> > __i2c_transfer+0x4e5/0x1c80
-> > i2c_transfer+0x174/0x300
-> > i2cdev_ioctl_rdwr+0x2e7/0x5b0
-> > The buggy address belongs to the object at ffff8880107c3000
-> > which belongs to the cache kmalloc-1k of size 1024
-> > This needed kasan.fault=3Dpanic: with kasan.fault=3Dreport the CPU keep=
-s
-> > spinning on the freed lock with interrupts disabled after the report,
-> > and the report never reaches the serial console.
-> > Reproducer (attached, throwaway VM only)
-> > slow-vhost-user-i2c.py is a minimal, well-behaved vhost-user i2c
-> > backend that answers every request after 3 seconds (like a slow or
-> > clock-stretching bus). poc.c sends one I2C_RDWR with two 512-byte
-> > reads on the virtio adapter and interrupts it with SIGALRM after
-> > 300 ms (no SA_RESTART), then sleeps until the device completes.
-> > run.sh builds the initramfs and boots the guest:
-> > ./run.sh /path/to/bzImage
-> > Guest config: defconfig + kvm_guest.config + KASAN + I2C_CHARDEV=3Dy
-> >
-> >      *
-> > I2C_VIRTIO=3Dy. Build: gcc -static -O2 -o poc poc.c
-> >
-> > Fix (attached: 0001-i2c-virtio-keep-requests-alive-until-the-device-ret=
-u.patch)
-> > "i2c: virtio: keep requests alive until the device returns them".
-> > The requests and (now always used) bounce buffers are refcounted,
-> > and every request the device still holds keeps a reference. So an
-> > interrupted or failed transfer no longer frees memory the device
-> > still owns, and the wait stays interruptible. Tested in QEMU on a
-> > KASAN kernel with the reproducer: the device completes the abandoned
-> > requests without any KASAN report or hang (3 runs).
-> >
-> > Mitigation
-> > Do not give untrusted users access to /dev/i2c-N of a virtio-i2c
-> > Adapter.
-> >
-> > Thanks,
-> > Arad Cohen And Shahak Morag
+Thanks,
+Robert
