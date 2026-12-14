@@ -1,52 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239281;
-	b=pNaK9l+zjp/Z3K53qslat12Oh02NoSGwFDovUYk44vCKr8hj+GR740Wj/sT9bSglgu4U
-	 IqBD+gYT4wHXUQHVnbRs96KI+V46BEImy1OjExSxPwAWbgDKYDPqrrN7rUdWmH3V1KcKA
-	 4N7AJZfFmGY3FCpSQWWqEwIqcSQQaZmiISkjTbZPU7LsQv+51h2FPASehrt64XeWczXKq
-	 XmwNYas75+ZaIFUfaLBU4upcj07PZcjBxpofg9IZ+00jZUVsNldXPwTVWskb+kewriBok
-	 pFifesAODdZ5+ny+5ElCD6g0ECEl4M8Vt0aqIVMRJW26lzOOCa8gSPkMb1eB2nYbTRw==
+	t=1797240809;
+	b=mgqk9GJ3rrunk/sNdpKLTJldLjCFCrXLAHMJaYg7nSsrJGRShugKZ98irAtFU71egHtb
+	 OKVxmVmMaHx+vqcFllrzurAACWFAvBo+scT8lm0RsP0/n6MZn79kY2YE2tsYfwc4XGcTC
+	 B2abqdLoZD7R05GsY47vgAIhqwuB3mkfojWop1nIzMABLv5B9NTmuHxYjceE9tLAef9ht
+	 TzQZegW3dyYoeo8exkYkXMcORTtQn1agwGCOjRIRmA6BSWKFpGTVUmYOfw9OhLiMGHtUl
+	 XSB+wKA3EzX5/gx8yhoNWVOCW029/FQ1JbmvPj42wiU8FqoZ4ha9HP6GP80TvQStYsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239281;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zoD79dB1vHhfWMj7MYEpa6KiDDuyP1tE2KtFMSPuIjY=;
-	b=VTEAg6N6WMGR8RQfKFDkXb3PUBPZ62rmf5lnL9J/YnqcWwkKykgQ1oCWAcK5NATmDygx
-	 pe6WInGDdcpZSZkrAjk792B9OW04SrWMzgvHTkxfjJ6nkbgFIufliB4VgUYyGBK8YBj8e
-	 o9zijdOqE1I2Zyff+skq7TGMNM9Tmf1LJqgDNMC8gFDy6O6lnCLx4UI5S8ZzXzP9hlKT5
-	 2bYqa6obhDgK51dfDz8eKhEFyErWHhF5wqLMxN+NP3gT7AtaVHsAVla1WK+pMrb1TwpRV
-	 JAqBjAXUD8ZX7gpNyIGUThIXKsyM8RqJbhqWT3g+Ze+2uZUDF/m5SMnINzc/ojEHbUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240809;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ibYGYXp1LaA2J+aCfGvXKFVbn3wTH8lbmO0Wi4M54aE=;
+	b=jvRG7RpDxOcgqAqKYusyf4JfC/mjCV1WvY9xzSHiE+/b8rffP7JRqWrxZD9YCb+7M7nP
+	 hjmXU9hKe5nzI4O6FAoZHiug+UjNJF9Y32Xs07QCoYivKRIhqdBSkI5XiRsgooUYqN5u+
+	 MPThTcUKI32Z7b9UijkaW6R2A9GL9BomOqAaKMcIP+b7O89FfWI2JQerZRDeBw7I6b3To
+	 /N/50pyzpa6LVNtgmSxngo/nauQhGyJx8IZudaRhvGITVp5BeeXNLpYkDWTJsti8VWqHr
+	 EcmgtwrdOyIW9a18xXPeegGNjeQM8i4PKln+7Phv19AEW/PeyFnLlmcnJfv3lG0ZhcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EorGtpLi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=oBqaZTP8;
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AE5607043B;
-	Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A573606A327;
+	Mon, 14 Dec 2026 09:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A573606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EorGtpLi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF67B1F0180E;
-	Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239281;
-	bh=zoD79dB1vHhfWMj7MYEpa6KiDDuyP1tE2KtFMSPuIjY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EorGtpLil7LVQiYmQR4sxwuea4YOEx/S3xcaSDmOc+4nNOXQ+YGyZR/ejbXSVS1fX
-	 DA21XqwsYPdpZEUPHcW6oYRIsQtK4a566IY4KDYt4UQ+fLdI1sXBS4dkjgdicvK4ra
-	 wstqjRV1sWgUKApKRKNCFnNA/+teVFHrSL0737hJOHOxsRDSeESbP+w+bKb+P/cowJ
-	 gKkTnsqZ6Mm10A0N28Zub8VlwO1+IMFLjAmj6m9Ds+i29yGper0s28BY67ZDylUIPx
-	 sxIrBEZae4lPmy0VkFSUNOrx5P7E2mYIp236+WM8imZLVrxsuqnNZogvY0npYQw7lL
-	 WnUg5XBLk9SeQ==
-Date: Mon, 14 Dec 2026 10:07:58 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, 
-	Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH] i2c: iop3xx: free the IRQ before unmapping
-Message-ID: <20261214-daffy-stylish-wolverine-c45c57@quoll>
-References: <20261212093033.2754100-1-haojiang@stu.pku.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=oBqaZTP8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797240791;
+	bh=ibYGYXp1LaA2J+aCfGvXKFVbn3wTH8lbmO0Wi4M54aE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oBqaZTP8ipYW7BklsX4ZLfXofkth/NX2cR5/lYQCn/ye8GVUi/MQz1EzCg8lG015n
+	 0HsxRSpR9PfU2wjDmDsgOUXDUIWhe+FsxxLZH3dubtH7/cI57zkzlRoYGp4GRe6SVK
+	 kzzYuz4FP8ThwSWX9cTIMXheu9P9vI7EHNpiVtoI=
+Received: from [198.18.0.1] ([58.206.201.31])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 848B907B; Mon, 14 Dec 2026 17:33:08 +0800
+X-QQ-mid: xmsmtpt1797240788tflfqox5y
+Message-ID: <tencent_6D7E6620BBC07E744045EFB08D793CE2BC09@qq.com>
+X-QQ-XMAILINFO: NC4p7XQIBeahVz9lHo38JnPsdfGaXS+CTzSPxecwXGkPT4v5XEabPzsMnhyESP
+	 BoYuzcdGY/Trf98kzOlM6JWBH3r9QDnRhB+m1TbWR6tQNckeA5VVr3AH9R5HCM6xe/k2v31SbwmZ
+	 rAUua2Vo8QzwTQmziu8rE2+mL9Ihu5wa0xIjMFn8A75kp6RPdm8ZBvEOWxYmOj1ohiON0dVBiqQu
+	 6/AiDJJIUvXQ13EXpSWpi+2OYgHnYDm6TMLz0TqYsYff1UirbATJ2mxRKrXaUYHL9NSJGpxSyHBu
+	 nGhME5Nx0YDujD1Z6nYGqhS68bSY1+Vybn9vwbKyMgWphoP8TJoPcqpM2RRbx5rvOi4qtUtD+1is
+	 hXGMrswkT4EMacwRjuI4+H402jLlDPiyTnRDudp07fJLOYj8QOneoyHYBe5Iz6daWtg9Tckf74ZE
+	 Ys8A9iyeklMzKXmIrPkJ4Zg+jHoiw84+qQ5FeghK2ecYp/pMcPvQvNalTI4jDWQGgnUhkMVawBBk
+	 oRFI8/TMW1YHakR2zRTpjJ7E1PtfRhjMzi1jZWeLpsjYTjJN9L1u6eg72VMMUHiveAAd8MJOQy/r
+	 yuaEPnZF+Koz0Clmm2/i21VUBn/+6Q26s1/4PqTOXIEl7MHSGSqGhUUr2KxdazwUDtbL7BJ4OqgF
+	 r6zpfz9cpMSBeMz/FHu2z9+07FVBHtQb67xx5stFPFqkylHxBjc5j36UhmldyflICDbjS3GvTBg0
+	 6Pi2JBa39GBOPRErRQH78p40vuMDtWjo+GIuK81nDYYHYdjhhILJjOEtJYJUTY/OZlA2lick0Ppw
+	 6mnuAyWjiLIY4pbkz1oOii7ytVijdx9hEQnkgnvyXdRzwI1pXNwyyyFs1kvtOFrEjordt1c3Y7b8
+	 PCZVCqjmObZtoyLG/2g9iZ3nxeMOy4NZDsm5KsJrGG/09sZfxha6lo2Goh5FXZh80ynmpsGmBhT2
+	 n7OfuytU+wzf8/9+AGPTe7zXrehdz35Cz7z/SC9HSJsdbR5ZVT8F4l0oQOY0NTiRmySf9UzyvxfT
+	 O5P2TlCIMuWKScs/CAbuhu8Qsa/YnJPxnKcbUNQyHuI1Az9nBUimKy48gz8QPtABJZeMoei/bmDT
+	 oK+XdOvcQQeXPQpsOFbETH+b+N1R8XaMwDu4s+
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-OQ-MSGID: <6a6b81a3-84ba-4a21-8174-94162a9fe98e@foxmail.com>
+Date: Mon, 14 Dec 2026 17:33:08 +0800
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -56,110 +73,88 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212093033.2754100-1-haojiang@stu.pku.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+To: Biju Das <biju.das.jz@bp.renesas.com>,
+ wsa+renesas <wsa+renesas@sang-engineering.com>,
+ Andi Shyti <andi.shyti@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ "magnus.damm" <magnus.damm@gmail.com>
+Cc: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+References: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
+ <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+ <tencent_0B2EF6E70DD20E0C42475DB414DB81673F05@qq.com>
+ <TYYPR01MB66033A7B04534933C7C1878C86502@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+From: Cheng Lingfei <chenglingfei@foxmail.com>
+In-Reply-To: <TYYPR01MB66033A7B04534933C7C1878C86502@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
-On Sat, 12 Dec 2026 17:30:33 +0800, Hao Jiang wrote:
-> iop3xx_i2c_remove() unmaps adapter_data->ioaddr and then frees
-> adapter_data and the i2c_adapter, but it never calls free_irq() or
-> i2c_del_adapter().  The interrupt handler is registered by
-> iop3xx_i2c_probe() with request_irq(irq, iop3xx_i2c_irq_handler, 0,
-> pdev->name, adapter_data), and the adapter is published with
-> i2c_add_numbered_adapter(), so both remain live while the driver tears
-> their backing store down.
+On 12/14/2026 4:58 PM, Biju Das wrote:
 > 
-> An interrupt delivered in that window runs iop3xx_i2c_irq_handler(),
-> which reads __raw_readl(iop3xx_adap->ioaddr + SR_OFFSET) after ioaddr
-> has been unmapped, and the read faults on the vmalloc address.  The
-> same window also leaves a freed struct i2c_adapter registered in the
-> i2c core, which later shows up as a use-after-free in kobject_get()
-> from device_shutdown().
 > 
-> The fault was reproduced on Linux 7.4-rc6 (292ac9b693fa) with the
-> unmodified i2c-iop3xx module and an interrupt injected while the
-> remove() window was widened; the fault address is ioaddr + SR_OFFSET
-> and the faulting instruction is the readl() inlined into
-> iop3xx_i2c_irq_handler() at +0x1a.  An excerpt is included below.  The
-> same fault reproduces on current mainline (07aa4b02beee).
+>> -----Original Message-----
+>> From: Cheng Lingfei <chenglingfei@foxmail.com>
+>> Sent: 14 December 2026 06:02
+>> To: Biju Das <biju.das.jz@bp.renesas.com>; wsa+renesas <wsa+renesas@sang-engineering.com>; Andi
+>> Shyti <andi.shyti@kernel.org>; Geert Uytterhoeven <geert+renesas@glider.be>; magnus.damm
+>> <magnus.damm@gmail.com>
+>> Cc: linux-renesas-soc@vger.kernel.org; linux-i2c@vger.kernel.org; Niklas Söderlund
+>> <niklas.soderlund+renesas@ragnatech.se>; Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+>> Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+>>
+>> Hi Biju,
+>>
+>> On 12/13/2026 4:23 PM, Biju Das wrote:
+>>> Hi Lingfei Cheng,
+>>>
+>>>> -----Original Message-----
+>>>> From: Lingfei Cheng <chenglingfei@foxmail.com>
+>>>> Sent: 13 December 2026 03:17
+>>>
+>>>
+>>>> Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA
+>>>> channels
+>>>>
+>>>> [You don't often get email from chenglingfei@foxmail.com. Learn why
+>>>> this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>>>>
+>>>> rcar_i2c_remove() unregisters the adapter and releases the DMA
+>>>> channels while the managed IRQ is still registered. If an interrupt
+>>>> handler has already fetched a channel pointer in rcar_i2c_dma(), it may use that pointer after
+>> the DMA provider has freed the channel's resources.
+>>>
+>>> Maybe stop DMA in rcar_i2c_remove() so that there won't be any further interrupt triggering at
+>> all??
+>>>
+>>
+>> Thanks for the suggestion.
+>>
+>> Stopping DMA would not stop the interrupts in question. The handler reaches rcar_i2c_dma() from
 > 
-> Free the IRQ and delete the adapter before the mapping and the objects
-> are released.  free_irq() drops the action from the IRQ descriptor and
-> waits for an in-flight handler to finish, so the handler cannot run
-> after iounmap(); the irq and dev_id arguments match what probe()
-> registered (platform_get_irq(pdev, 0) and adapter_data).
-> i2c_del_adapter() unregisters the adapter before kfree(padapter),
-> which closes the kobject_get() path at shutdown.  The probe() error
-> paths only reach iounmap() before request_irq() succeeds, so the IRQ
-> is never registered there.
+> Then can we configure some register that stop Generating IRQ in question? Probably disabling interrupt
+> Sources??
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
-> ---
-> Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
-> (07aa4b02beee), with CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y.  Without
-> the patch the unmodified module reports the fault below in 3 of 3 runs
-> on 7.4-rc6 and in 2 of 2 runs on mainline; with the patch applied it
-> does not appear in 1 of 1 run using the same test setup and interrupt
-> timing.
-> A reproducer is available privately on request.
-> 
-> Frames marked [test_env] in the reports below are from the test helper
-> module that models the missing hardware; they are not part of the driver
-> under test.
-> 
-> [   10.916624] BUG: unable to handle page fault for address: ffffc90000045004
-> [   10.917739] #PF: supervisor read access in kernel mode
-> [   10.918564] #PF: error_code(0x0000) - not-present page
-> [   10.919393] PGD 10001067 P4D 10001067 PUD 101dd067 PMD 101f2067 PTE 0
-> [   10.920495] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> [   10.926146] RIP: 0010:iop3xx_i2c_irq_handler+0x1a/0x80 [i2c_iop3xx]
-> [   10.931575] RAX: ffffc90000045000 RBX: ffff88800b530900 RCX: ffffffffc000f123
-> [   10.934497] R10: ffffffff84d0519f R11: 0000000000000000 R12: ffffc90000045004
-> [   10.938340] CR2: ffffc90000045004 CR3: 000000000428e003 CR4: 0000000000370ef0
-> [   10.939318] Call Trace:
-> [   10.940006]  ? __pfx_iop3xx_i2c_irq_handler+0x10/0x10 [i2c_iop3xx]
-> [   10.940572]  __handle_irq_event_percpu+0x110/0x430
-> [   10.941515]  handle_irq_event+0x54/0xc0
-> [   10.941883]  handle_simple_irq+0xda/0x100
-> [   10.942259]  handle_irq_desc+0x5b/0x70
-> [   10.942618]  generic_handle_irq_safe+0x47/0x60
-> [   10.943035]  inject_kthread+0x42/0x90 [test_env]
-> [   10.943466]  kthread+0x1d7/0x220
-> [   10.946309]  </TASK>
-> 
->  drivers/i2c/busses/i2c-iop3xx.c | 2 ++
->  1 file changed, 2 insertions(+)
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
+Yes, ICMIER (and ICSIER in target mode) can stop the controller from 
+raising new interrupts, but a register write provides no 
+synchronization: a handler that has already sampled ICMSR and ICMIER in 
+rcar_i2c_gen2_irq() can still be in rcar_i2c_dma() while 
+rcar_i2c_remove() goes on to release the DMA channels.
 
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
+Synchronization is what disable_irq() provides, and the driver already 
+uses it where it needs it: rcar_unreg_slave() wraps the register reset 
+in disable_irq()/enable_irq(). devm_free_irq() gives the same guarantee 
+for teardown, because __free_irq() runs irq_shutdown() and then
+__synchronize_irq(); it needs no register access at all. Therefore, I 
+think the current patch is the minimal fix, and clearing ICMIER on top 
+would not change anything for this race.
 
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
+-- 
 Best regards,
-Krzysztof
-
-
-
+Lingfei Cheng
 
