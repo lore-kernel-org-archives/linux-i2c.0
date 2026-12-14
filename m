@@ -1,93 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797226898;
-	b=HJ1egVMbzyNIkkzdAQd5dncMVKYc5YQ1/m2Qw6BuL1woQhJjyKzOO3twmeXteR6RA5r+
-	 AErasu0iMaWXOKDUUX5KM0ipQeaBUcyL333LY1wqRYAFqPyJfmaRzb/mxGMFWPTf5q8WK
-	 AvdVUrTW76vYQfmWiAqmx7RLxEVZFexDcWaCWrojYA0ZUB10sUuNF9Bvty556wggj0kZm
-	 BdRGJSiSCtb0IM67U48P4ybFzHIZ+wGGLj7VeVMqn5c8MwuKfv1RbNm8xCnGpUqCzhAtZ
-	 kRE2cNAqlV+R6ScS/vdZN+dFaA3P53aRGc6Z+O/ByIVaspp4h6d44dbDz/f4KKBNaUA==
+	t=1797228154;
+	b=Fal6hq+AQkuAubBLeUDDbNcnuM3fj2A970XTh1rzumMPqejLjcmBW4/8rDtdYX/3a1Nt
+	 Zn+L4ocLmTLtcod8NT+i89mh1+TFdIi//enUzvH+gUOp2EZl5HpC8ISZXzkT4opV7SNeQ
+	 xGmMGFykYY+Chp8jwqdBQwQf5GRk9ZUkD/2UC2CqjWbD+vHgvhwRGpj0ve3nWIx48NPSt
+	 GR3eSahOnh4GdVZvRdjNnPCDhD5Ztpt/FI5/MzQ8QBuJQY2/tw2DDFvzaCbZEKP3vz6jH
+	 uK6Iskh2iyoOmnYbI6KWhoVml+A6bkTUnrDjZToMDBKko88E8QQqHj5pSlR5c8XinAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797226898;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=geQ/wm7oNcjQKwkRSVSxZLjabuOV4Lw0DvobrFIOfwY=;
-	b=xuD+3PzwKExpA9n+T6FA8dqT7x5MirY88ofsNhj4KSwo8Kl3XZ07oJEZe+QidEgPRMlA
-	 4chio8098IKxPjlsufex2BK1AYUAmSK1FeScJpd/4mOtxVuoo4uoTYVQ+hQ5Ou9Qr4pk/
-	 yqT+UM/gUz5NY0SbR7I31pdyGxMHHPVHPNeLu0D2LTZM2uNR1Qgc+Qs0PpMyF58YPYc8i
-	 OEdVpYzjbaAdoT/7eTjN7sVH3mL/6erASDPAjEy/gEBeP2KVytuvUew9+JQpmIxS8wX0V
-	 6jdDqVr/LyILMkWhTl9rhOfazY/FL2YY/hfbnEedHg2uECqMv6aeVcGVQUHl/FmZtSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228154;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FrvIkdrfrxjeFcHdnk/PQ8BWSvYWLc6jBxmOQiwrImk=;
+	b=PpxxzAmZovh1wA2TGrVdBUZQLqLfaqCYUFoC2QjuPZWWN9gveGNXMCIxzKU3/sm/83Go
+	 mT8pLBvoT2Rt62WdU7VxwTmiJXF4Xz5RP/nfxlsOVEmYCXuIaGYm41cPZrhMTyDXQZpBU
+	 O0Aq+NLoYrV04GPAIHEfT9O6ccoQEBRQTnsOLzvn3hqZQudy4kuv4Xr4/9o1wUqGlJ7lb
+	 Dy9SDdBQU959MXuIX+VwCsco1U+ZKNHOxtF+gAC/t47sh+zeVYkg0IGvVGDZ+T/uSAdvb
+	 qZSNc6WH2aB0XVnw0DPmY0WUHLuXqAH/rhoKadBF66tSYhfxmWf9GmcWQCL4GMvGh7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=K7MkZFs9;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WIj6QObs;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365BB606A33C
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 05:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 365BB606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0D4606A31D;
+	Mon, 14 Dec 2026 06:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=K7MkZFs9
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so1231580a91.2
-        for <linux-i2c@vger.kernel.org>; Sun, 13 Dec 2026 21:41:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797226897; x=1797831697; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=geQ/wm7oNcjQKwkRSVSxZLjabuOV4Lw0DvobrFIOfwY=;
-        b=K7MkZFs9Upp7fqUg9QBEcfisZ2ACXdiiGmN9DlwRJkR+Nsynt1vc9mWG11X9ETBbhO
-         ekHdDEF4nFG5mf1ppIHvq758tGDFp00pJ9oNsuN5Jp1l8vkOE7x/K0Psse7ya8mOAqB6
-         2vI4pl7ZD2oplYeZhhr4lxGw2Z8ckV5RCkekZSigpqJaHfrYzk+CtL72Iwnvjscvaiwk
-         b7kBUEPzkzBZ4ep8utAknsfba2k378Wfa5UGTRTsD0AnU0gUyhssjU1H774CteQ3j1LO
-         ku6Sv8Zcph+qvw6tu8tJO4vAhlovS6rJoqv9UgYNMBKrSVbnkg4Nq9zhM65m3bf0snvG
-         7OkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797226897; x=1797831697;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=geQ/wm7oNcjQKwkRSVSxZLjabuOV4Lw0DvobrFIOfwY=;
-        b=1SDUd9IbNCV7lu/sVMAOePaXhj0fazxDMJMpvRrZXovmdv75AnDGFMiQ6augDf5Ebp
-         rMsO8JmJKe7rlA6mZ4qAlQfLbftE+WdDTsULtvBCCYVv6InffaJxp1oADsAvtRntMAJ2
-         Y0fMRNTD0/LDznWFK7riEHB1VEwtVPswx+pN+8Be+vTNDa4rcYwFNp3kkpKVy3gu/p5k
-         BrCwam/TkIyQhBRiWY8e1fEp5MaBku/YamPK1A/I9AuKucxAIuaMMAwyrJaYFgn/vcuL
-         q9knfsV4rH3XeDCNy/ea9jdQW+TO9MuYVBeZ3LT2+6RCFc3kGZ0OgvTQznKyP6rb64tD
-         tiTA==
-X-Forwarded-Encrypted: i=1; AL+hErEjjCx4oBhB6eoMeoOuakowNv9q5oXelKXYbVScByVYQthcsmJQgzqStuFThU8pkt97LtIXwJ+wEqA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLI5/opa0lMjnADj3EUiC1xs9n2PWIHCTWMPIRCG9FHmXvEbtU
-	EJHlE+1SWiFj22emjnwLNVnU1h680yenxyd2d8lufrctBRzOFCnUd4zE7qCAZNuSsww=
-X-Gm-Gg: AZFdTZfIJ58UDGIJjSVtSHTxVTMyz7/OWuKqrV0fImpbjWkKly3Rdqjxdf3kqvP5EW3
-	eF7Mu8F2d9hxm+geg6MNn92oLKQbVipG+ZuOE6GE5i9TLQB8STnajJxZaBQz8J0Dam59M0HDZ0H
-	xO9EVWgRgRqZV3YFwFbZJbQzPJBKrAnc3FuInkgtQ0vILFmCzggrNMPE1LbfOK7IFzPob3dlw0Y
-	gTaTansfSiwU1aC2dDeuTGA7ubeonHJjVu3O3wkVknGN7Q6SQPxG4z5TfshMm09sYYu90b6nQAG
-	qyztRzckPke9Mc5ehy9qZER9bKfzBWszmCAzRb0tsRs5H0pu+oHllrclIoaGfeTKRE4pBYVjsbH
-	3jX0wFEnpXe/Byrm9bOVDkWQRqUiHbdFNDxrGyxMzg79chiwvYMp9Gx/fbyWhrGfl6IUVF99xyN
-	CzQEHUdpLKcjY4oEeQpi8es771mnivmWebdiEpDCHteIUaBJVA3EvYrKXdF9XotjSg3KAHQaitI
-	Nurc49Q7g/zGGOzCj/dmhdMbQu262/IrfiUgfY1P+XVA9NKY/RdLJLTGdyBtB59yVR33HepIz6S
-	eSwe96upFisS9iCKiH3aOZzWWOLgSg==
-X-Received: by 2002:a17:90a:d605:b0:3b3:fc1f:a5c1 with SMTP id 98e67ed59e1d1-3b8e9fd4070mr3314360a91.28.1797226897300;
-        Sun, 13 Dec 2026 21:41:37 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b907039a38sm3695204a91.4.2026.12.13.21.41.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 21:41:36 -0800 (PST)
-Date: Mon, 14 Dec 2026 11:11:34 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: "Cohen, Arad" <arcohen@akamai.com>, Gavin Li <gavin.li@samsara.com>,
-	"andi.shyti@kernel.org" <andi.shyti@kernel.org>
-Cc: "security@kernel.org" <security@kernel.org>,
-	"Morag, Shahak" <smorag@akamai.com>, linux-i2c@vger.kernel.org
-Subject: Re: i2c: virtio: buffers freed while device owns them after signal
-Message-ID: <ax-BjoG3RstEuS0x@vireshk-B250M-D3H>
-References: <DM6PR17MB3946A8A6E1893A4AB8FCB141C7512@DM6PR17MB3946.namprd17.prod.outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WIj6QObs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797228148;
+	bh=FrvIkdrfrxjeFcHdnk/PQ8BWSvYWLc6jBxmOQiwrImk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WIj6QObsaQSthBHxlUIeUBd9dqbqvGknhTJDNCEveE1PQzG5337zOzeMpQ+xU0xSB
+	 W/cV353xc+jznywwNU5fBElVIMM992zoNsHigRuk/AD56IkvfpLdQbHxs5iWoWEqy+
+	 wjPBvSpAvuwMXepZJaT0w7CwAFWG4ROWCPD1TKfg=
+Received: from [198.18.0.1] ([58.206.201.31])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 998FC28; Mon, 14 Dec 2026 14:02:25 +0800
+X-QQ-mid: xmsmtpt1797228145t59m2swk4
+Message-ID: <tencent_0B2EF6E70DD20E0C42475DB414DB81673F05@qq.com>
+X-QQ-XMAILINFO: MJf32pulH481IQcSlMVUr1e/9BbpGaj74v1WJnTUS9F3cFqq3hgmizmA0GiD6u
+	 dIOI1guAiJN4KbfPkPEC5FkKBhuVmkRSVSbYwrNJVFRU8o7hJpoLH+WHix3lBzKuil4WkdtiB3Nx
+	 0rM6WdV4zblFYjWpQMoZHzaUKekNfkUr0gCYPwjXTLYcldFEVc6JOgtaGbdwwUAqkgdhcgVVphkF
+	 Tw17D0rwiUkk38lguX0vqb+rahxdOGCHiwlVD2OMWGr4Jz2JCNDcBpXF/MU1KF+c8RwnqhpipEVF
+	 hP5fbobq263sPUr+n3UvL7Em9Kl+Po/ys4ZAOWa0uWMhrTopSrVWlNt7Ey1sEtdEnrQIZ+L2STxN
+	 nkerXvsnWsq3b7bFs8OKUtuk6YuFHwaX4ibkKbZsgDL1nliPTrmB6ZPD+RF9w/hzHljJhaRvrp2C
+	 ikQpdfFik22OiCDCV1rlIy/cC2mnwd+CMINjgvojkWhNvWq9A31kunGv2OF1192Oc6naDU0M4TaB
+	 g42Fso20SA6ZBkyMMkisusilY4DY5GwXsLaMwgrgwCoksu1re+sTTC34ok5olSNeXnhN6PmIB09O
+	 +LRbiEt6c/f07jUng1NFodMx5wCM1MV0PRt9nau7Llt5QC8tmHcTxBg4aKuGbRX4+pIn/AbSE3up
+	 i2C9QJPSOtgGA7W/zKDwl5fAdnHiJY//O4avSf7R0ApTlJosfGYkrXtzysO2W6YGZa3oOG07c1k3
+	 dQaxWls3XYoTFA3iNIx0bZwjN1fuTTZmCHKBi8PT459n86FQXPD+ytV0QgrPuG8tgyT0CsNyUcwH
+	 bwJknCDjthOGCLA401KlgsiKA+FvNuvEQW/aH2MJ/TII5bMaM0qIV9fn6Sn1e51HTI7FSxue0vOE
+	 UIvdaozuESwyadI/3/TVjSi2j+ED+gtM3fM9zezgwuK+uml5wF2gpu136ipHd53LGZ3vV5uWh3R+
+	 iuVR+EdDG/tVOSrUtOHoWW8Qss6ZRM/0VU8XPSJgMGJ4OpdSO7mXmGWmjUmWIOydQBN/amzOucZD
+	 fWuqRYWaAFOLcRw2M2hWxQp9QltGgxWG51JgpItcf0a36o5NlfmySTSwkxocY=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-OQ-MSGID: <24cf2833-4374-4e2b-a8c6-6d59f729a06b@foxmail.com>
+Date: Mon, 14 Dec 2026 14:02:24 +0800
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -97,126 +72,65 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DM6PR17MB3946A8A6E1893A4AB8FCB141C7512@DM6PR17MB3946.namprd17.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+To: Biju Das <biju.das.jz@bp.renesas.com>,
+ wsa+renesas <wsa+renesas@sang-engineering.com>,
+ Andi Shyti <andi.shyti@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ "magnus.damm" <magnus.damm@gmail.com>
+Cc: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+References: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
+ <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+From: Cheng Lingfei <chenglingfei@foxmail.com>
+In-Reply-To: <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 13-12-26, 09:44, Cohen, Arad wrote:
-> Hello Viresh, Andi,
-> Since a663b3c47ab1 ("i2c: virtio: Avoid hang by using interruptible
-> completion wait"), a signal during a virtio-i2c transfer makes
-> virtio_i2c_complete_reqs() stop waiting, but it still releases the
-> DMA-safe bounce buffers, and virtio_i2c_xfer() then kfree()s reqs[].
+Hi Biju,
 
-This has been pending since long now, I think we need to get something merged
-first.
+On 12/13/2026 4:23 PM, Biju Das wrote:
+> Hi Lingfei Cheng,
+> 
+>> -----Original Message-----
+>> From: Lingfei Cheng <chenglingfei@foxmail.com>
+>> Sent: 13 December 2026 03:17
+> 
+> 
+>> Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+>>
+>> [You don't often get email from chenglingfei@foxmail.com. Learn why this is important at
+>> https://aka.ms/LearnAboutSenderIdentification ]
+>>
+>> rcar_i2c_remove() unregisters the adapter and releases the DMA channels while the managed IRQ is
+>> still registered. If an interrupt handler has already fetched a channel pointer in
+>> rcar_i2c_dma(), it may use that pointer after the DMA provider has freed the channel's resources.
+> 
+> Maybe stop DMA in rcar_i2c_remove() so that there won't be any further interrupt triggering at all??
+> 
 
-This was the last discussion we had around this.
+Thanks for the suggestion.
 
-https://lore.kernel.org/all/yaeiwzxxh42y3oxiro5uxaxbvralwqxweb6cx4vzwx4y7nards@cysus3gbvple/
+Stopping DMA would not stop the interrupts in question. The handler 
+reaches rcar_i2c_dma() from an I2C transfer interrupt, not from a DMA 
+completion interrupt. rcar_i2c_cleanup_dma() only stops the DMA side: it 
+terminates the channel and clears ICDMAER, while the transfer interrupt 
+enable in ICMIER stays set until ID_DONE. The driver expects interrupts 
+to continue after ICDMAER is cleared: the DMA completion path calls
+rcar_i2c_cleanup_dma(priv, false) and then finishes the transfer with PIO.
 
-Either we implement this (timeout) or just revert the commit.
+The handler has already copied priv->dma_tx/rx into a local variable 
+when it calls into the DMA provider, and dmaengine_terminate_sync() 
+waits for the DMA engine, not for the I2C interrupt handler, so it 
+cannot stop that call. devm_free_irq() ends in __free_irq(), which 
+removes the action, shuts the line down and then runs 
+__synchronize_irq(); that is what makes it safe to release
+the channels afterwards.
 
-Gavin / Andi, are you guys still willing to fix this ?
+-- 
+Best regards,
+Lingfei Cheng
 
---
-Viresh
-
-> All of these are still queued on the virtqueue. When the device later
-> completes the requests it writes into the freed buffers, and
-> virtio_i2c_msg_done() calls complete() on the freed
-> reqs[i].completion. This is the same buffer-ownership problem that
-> 84e1d0bf1d71 ("i2c: virtio: disable timeout handling") addressed for
-> the timeout case.
-> The same happens without a signal when a message of a multi-message
-> transfer fails (e.g. NACK): since a663b3c47ab1 the later requests are
-> no longer waited for either. I found this by reading the code; I did
-> not reproduce it.
-> This was found with AI-assisted code review. I am reporting it
-> privately: the proposed fix is attached
-> (0001-i2c-virtio-keep-requests-alive-until-the-device-retu.patch)
-> and has not been posted publicly. I can send it to the public list
-> whenever you prefer.
-> The reproducer is attached as well.
-> Affected versions
-> Tested on mainline b83b037f934e (v7.4-rc6). Introduced by
-> a663b3c47ab1 (v6.16, tagged for stable v5.16+).
-> 
-> Location
-> drivers/i2c/busses/i2c-virtio.c: virtio_i2c_complete_reqs()
-> (wait_for_completion_interruptible(), then i2c_put_dma_safe_msg_buf()
-> for all requests), virtio_i2c_xfer() (kfree(reqs)),
-> virtio_i2c_msg_done() (complete() on the returned token).
-> 
-> Conditions
-> 
->      *
-> A guest with a virtio-i2c device (CONFIG_I2C_VIRTIO).
->      *
-> A task doing a transfer on that adapter receives a signal while
-> the backend still holds the request. Via i2c-dev this needs access
-> to /dev/i2c-N, which is root-only by default.
->      *
-> The backend completes the request after the guest gave up.
-> 
-> What I observed (unmodified b83b037f934e + KASAN, QEMU 8.2.2 TCG,
-> vhost-user-i2c-pci, backend completing each request after 3 s)
-> [] round 0: I2C_RDWR returned 0 (errno=0 -)
-> [vhost-i2c] completed head=0 (used_idx=1) after 3.0s
-> [vhost-i2c] completed head=1 (used_idx=2) after 3.0s
-> BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x38/0x60
-> Read of size 1 at addr ffff8880107c3020 by task swapper/0/0
-> Call Trace:
-> <IRQ>
-> _raw_spin_lock_irqsave+0x38/0x60
-> complete+0x1d/0x200
-> virtio_i2c_msg_done+0x66/0xb0
-> vring_interrupt+0x268/0x560
-> vp_vring_interrupt+0x82/0xf0
-> vp_interrupt+0x5b/0x140
-> ...
-> Allocated by task 113:
-> __kmalloc_noprof+0x299/0x6d0
-> virtio_i2c_xfer+0x92/0x1c0
-> __i2c_transfer+0x4e5/0x1c80
-> i2c_transfer+0x174/0x300
-> i2cdev_ioctl_rdwr+0x2e7/0x5b0
-> Freed by task 113:
-> kfree+0x301/0x570
-> virtio_i2c_xfer+0xc4/0x1c0
-> __i2c_transfer+0x4e5/0x1c80
-> i2c_transfer+0x174/0x300
-> i2cdev_ioctl_rdwr+0x2e7/0x5b0
-> The buggy address belongs to the object at ffff8880107c3000
-> which belongs to the cache kmalloc-1k of size 1024
-> This needed kasan.fault=panic: with kasan.fault=report the CPU keeps
-> spinning on the freed lock with interrupts disabled after the report,
-> and the report never reaches the serial console.
-> Reproducer (attached, throwaway VM only)
-> slow-vhost-user-i2c.py is a minimal, well-behaved vhost-user i2c
-> backend that answers every request after 3 seconds (like a slow or
-> clock-stretching bus). poc.c sends one I2C_RDWR with two 512-byte
-> reads on the virtio adapter and interrupts it with SIGALRM after
-> 300 ms (no SA_RESTART), then sleeps until the device completes.
-> run.sh builds the initramfs and boots the guest:
-> ./run.sh /path/to/bzImage
-> Guest config: defconfig + kvm_guest.config + KASAN + I2C_CHARDEV=y
-> 
->      *
-> I2C_VIRTIO=y. Build: gcc -static -O2 -o poc poc.c
-> 
-> Fix (attached: 0001-i2c-virtio-keep-requests-alive-until-the-device-retu.patch)
-> "i2c: virtio: keep requests alive until the device returns them".
-> The requests and (now always used) bounce buffers are refcounted,
-> and every request the device still holds keeps a reference. So an
-> interrupted or failed transfer no longer frees memory the device
-> still owns, and the wait stays interruptible. Tested in QEMU on a
-> KASAN kernel with the reproducer: the device completes the abandoned
-> requests without any KASAN report or hang (3 runs).
-> 
-> Mitigation
-> Do not give untrusted users access to /dev/i2c-N of a virtio-i2c
-> Adapter.
-> 
-> Thanks,
-> Arad Cohen And Shahak Morag
