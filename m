@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277059;
-	b=xZF4s8TIrZdKLenIUhB6hn+/WPcTm/h+m4ti0H+awWZc3InRRZSL/yA0/YJnzbVWqfcI
-	 SB1Om69svqzgdNsiWv4Fd5fOxv3sB2sy1zeFX/urjWR8u5B8Bc8S09Dyr5MVwR1TV3Kj3
-	 TFhwQ7Cpg1rcZ7SODSAyQU8GgVeB/sr02kfLkq5ene2zQ3IkWJKcdhC4/94Z487do1Oz6
-	 kqKSVAqaeqOKOEofVup+GuMJ/7fkmcessESKfs4eXRpdZ7HXyBvRtNJfd98J+bfkqQzAT
-	 ak9vr4/QzGkGgdhkEeavDaARd4jvScRxTHqVGWHONOMm6ra/e8vJY7XjSrw2NZ58mig==
+	t=1797277658;
+	b=ScmWu7ugkhUzHIayAoN/qa9YLTHFG4ZS420hFpS5eQvAKr+4ymqVLxGl+E4pv2JNGP8G
+	 7KxOdO7YoYxKxhTa2bdr7xugbTyEPSIFFcU9Er1KiFqrZtZ5yGF3ZajMIhzUsRHp+XyD1
+	 F/AGrgbt/HOiHJXSXlNGtilE3VeKnLhubGfSeEkzkByovtOFvd6qzfcSJHIb4hHO1/hGC
+	 xidAjL0eGrEDOXaDPuaN6wTB1DVPetfycTb1tbvBIlp/8dsr430L2DvA8LVUBXnoOHDgQ
+	 qtpymb5wEvRiHbcivgQawqcir+B/tqR+qGhADn6ho+cMR/DX/OcKjOjR9rSUB4FEeNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277658;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:References:
 	 In-Reply-To;
-	bh=ecfEd10IhXL7j6j5pKjBLNPqp0WsvG6g3qsKDgNOcW8=;
-	b=mFyBIjRdOkXeVYgtsX1R0CgwQwgbl4Jce2HXfMAtPHMbEhhu/LoDnCJEpqCuLKGnRBuy
-	 LfpXGgGgE5cdoLjj8qJbQ125EwYUXxCapTIGyKdQVoPRcSaesEkTQmP4Faoz7lJnwWopI
-	 7jPT7+6gsyZAb5oHT6Ln39U9tq5aLQ7gCftda1DGFBhHJ7AFqDU+9+8uYdjnqmJIH/SwQ
-	 24BG8RT1qbGuozVEvNIR/4IJU9Z2RgrUzXVK0fXW7+KSACYX+CzVQ353y/BcH/7HiETOI
-	 W0IcoOD7T/Bzr+qLbLJxpqnVhJ3IkGpy4zDrWCxiSpv/w8zRmz4N0bGcWZj9k5UOHXA==
+	bh=h/3p8s0WVcn8LiHqgWfQVhGJgveDA8N8Fhy795tKIXo=;
+	b=YmlxWuN6zXpm6JQbKESvvoY3du2q0b4riJ27Jm2CyBUDL233+CePUJ4M9IGGZSihwfYu
+	 QllOi3/IuWfRoWlF1MgFnAbBO6oLMPZ2F/ya8TOqIQU6XOvAcpeZAbfpxc1DcMM3CIJhy
+	 oo/I0jm4ULGVNDFqdX7EwODs2xJHrSCs7dvJ6UsTm6g2rUKP84+z1ZEEe5HIq7UoYpGIs
+	 lLThRwc3UonZhqyNcpBSsWpuHXWtlANdEWcoLA+VFXpyVdfNiE6fVvFRZfIL/YOw6zVuy
+	 fPfnlhsxvAXVF1p2OTfj4VF22lQnOZG8kB5gWoNQIJcStqwBkUnFE3D01xYinwrbtCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cknow-tech.com;
 	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=FyyeYV1N;
-	arc=none smtp.remote-ip=95.215.58.155
-Received: from mta1.migadu.com (out-155.mta1.migadu.com [95.215.58.155])
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=UmLp6f4V;
+	arc=none smtp.remote-ip=95.215.58.11
+Received: from mta1.migadu.com (out-11.mta1.migadu.com [95.215.58.11])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85EF606A31D
-	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 19:37:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E85EF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B1CE606A31D
+	for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 19:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B1CE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=FyyeYV1N
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=UmLp6f4V
 X-Envelope-To: linux-i2c@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MGRH2hItojPFfBogn14gjyWc70pSUhaeMo8pBuLi4ZE=;
+DKIM-Signature: a=rsa-sha256; bh=yUPZX59CrCirXHP8f46KuEYAn9TevtslRFMBBAnoHtE=;
  c=simple/simple; d=cknow-tech.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797277055; v=1; x=1797881855;
- b=FyyeYV1N2saz8ynSlduKYU+gZ0cqkA97SPJBjJjK5Q9czivxxxaq2jo/FfpXNVQgD+O2XPAG
- W8Sx7XBYeGs4T9QeaR4gLFMUvPU2e94snUZDgDlj7BYwxnC6hb8ftpXQSOCciPW82yqeREmd7kk
- JgcJaxZ/s/DbTUzuBywAE5VtqDRD441Ve/8nEVVwDWxbvUhmwkpPxheltnQLLRLYY5KFf4Pxlhs
- G7RL6FTMzqXgcRhMPsQRRaX4ATG59zZmKbd+pE/h+QlhHAT4ZBcVi7DznWVQZzlVIWRTQQG5QZh
- v0he2Dk0+968o7owz6Uf4O2Ouni6W1cLAzDuWrjA0U3zA==
+ t=1797277655; v=1; x=1797882455;
+ b=UmLp6f4VKOwahcJJT8W3JwBvDLGpWKivyVPcQwUA/trfPx7jKM9DjB05/NwsQmqSPogLPkj1
+ U23sLAsgNF1ITlvBtIgfoDL4NYHiCW/HJ4Dn8zbLwgKRzjbdX5vuqzk5ehpK6KcwKxyT/CvBXhk
+ uuAi9ovSZstGKDGhC0O7b97VVMchAkatPY/tI2pF4cVEOob5kEjO8KgwRjxxPe/o4cfVKGrAipn
+ bGL3sAQk7CuSy8XQKcQOkXMn6dDbG2j5+h8dvcSKo2q1+M959hHxhIkP6Hi9HeFvk8L7EHCLl6C
+ mnxdIgXGx9i9BV7k4drwLm0EGny6nbnWz5jPCsWNnX6xw==
 X-Envelope-To: linux-i2c@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ec08098184bcd29a;
-	Mon, 14 Dec 2026 19:37:35 +0000
-X-Mizu-Trace-ID: ec08098184bcd29a
+Received: by smtp.migadu.com with ESMTPS id c3e898e8d6c7fdf0;
+	Mon, 14 Dec 2026 19:47:35 +0000
+X-Mizu-Trace-ID: c3e898e8d6c7fdf0
 X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
@@ -60,104 +60,47 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 20:37:30 +0100
-Message-Id: <DNKPJIU2W7IB.188WHHJWDJE88@cknow-tech.com>
-Cc: <linux-arm-kernel@lists.infradead.org>,
- <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
- <kernel@collabora.com>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
+Date: Mon, 14 Dec 2026 20:47:34 +0100
+Message-Id: <DNKPR895VXSY.OZ56X063RRXG@cknow-tech.com>
 From: "Diederik de Haas" <diederik@cknow-tech.com>
 To: "Diederik de Haas" <diederik@cknow-tech.com>, "Sebastian Reichel"
  <sebastian.reichel@collabora.com>, "Heiko Stuebner" <heiko@sntech.de>,
  "Andi Shyti" <andi.shyti@kernel.org>, "Wolfram Sang" <wsa@kernel.org>,
  "Jensen Huang" <jensenhuang@friendlyarm.com>
+Cc: <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>, <linux-i2c@vger.kernel.org>,
+ <kernel@collabora.com>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
 X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com> <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com> <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
-In-Reply-To: <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com>
+References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com> <DNIXRTR4BDSR.344V9OALZJE4H@cknow-tech.com> <DNJ0G775RIOA.PP5RT6YN33XB@cknow-tech.com> <DNKPJIU2W7IB.188WHHJWDJE88@cknow-tech.com>
+In-Reply-To: <DNKPJIU2W7IB.188WHHJWDJE88@cknow-tech.com>
 
-On Sat Dec 12, 2026 at 8:45 PM CET, Diederik de Haas wrote:
-> On Sat Dec 12, 2026 at 6:39 PM CET, Diederik de Haas wrote:
->> On Fri Nov 27, 2026 at 1:33 PM CET, Sebastian Reichel wrote:
->>> On the RK3576 Sige5 during shutdown the following trace appears on
->>> kernels with multi-core support and lockdep enabled:
->>>
->>> ...
->>>
->>> Cc: stable@vger.kernel.org
->>> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on po=
-ll")
->>> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
->>
->> In an entirely different context (I think) I tested this patch:
->> https://lore.kernel.org/linux-rockchip/DNIX5J7TLMLW.26H2DY7MLVKW7@cknow-=
-tech.com/
->>
->> So this patch seems to fix a poweroff issue I had on 7.4 on my NanoPi-R5=
-S,
->> so feel free to include:
->>
->> Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
+On Mon Dec 14, 2026 at 8:37 PM CET, Diederik de Haas wrote:
+> In the REGRESSION thread, I explicitly mentioned that I did NOT have UEFI
+> enabled on my NanoPi-R5S. On IRC I posted the following:
 >
-> I just replied to my above linked mail: I did similar tests on NanoPC-T6 =
-Plus
-> and either reverting 128115b520c6 or applying this patch also resolved th=
-e
-> poweroff issue I had with my NanoPC-T6 Plus.
-> So AFAIC, you can add that to the Tested-by device list.
+>   On my NanoPi-R5S I see in dmesg ``efi: UEFI not found.`` and ``EFI serv=
+ices
+>   will not be available.``. But on my NanoPC-T6 Plus dmesg has these: ``e=
+fi:
+>   EFI v2.11 by Das U-Boot``, ``efi: RTPROP=3D0xecb99040 SMBIOS 3.0=3D0xed=
+f69000
+>   INITRD=3D0xecb6c040 RNG=3D0xecb6b040 MEMRESERVE=3D0xecb6a040``, ``Remap=
+ping and
+>   enabling EFI services.`` and ``efivars: Registered efivars operations``
+>
+> But when I just tested that 7.4-rc7 kernel on my NanoPi-R5S, poweroff did
+> NOT work ... and now I do have EFI services enabled ?!?
+> I did NOT change my bootloader, so it's a mystery to me how this can happ=
+en.
+>
+> In any case, this makes my testing unreliable and this patch alone is NOT
+> sufficient to fix the poweroff problem since commit 128115b520c6.=20
+>
+> Sorry for the noise.
 
-I'm retracting my Tested-by tag for both devices.
+I just did ``journalctl -k --grep "EFI" -b N`` where N was 0 till -9:
+NanoPC-T6 Plus: 6x EFI, 4x no EFI
+NanoPi-R5S: 4x EFI (last 4 boots with 7.4-rc7), 6x no EFI
 
-I build a 7.4-rc7 kernel *with* this patch and poweroff does NOT power off
-either my NanoPC-T6 Plus nor my NanoPi-R5S.
-In the REGRESSION thread, I explicitly mentioned that I did NOT have UEFI
-enabled on my NanoPi-R5S. On IRC I posted the following:
-
-  On my NanoPi-R5S I see in dmesg ``efi: UEFI not found.`` and ``EFI servic=
-es
-  will not be available.``. But on my NanoPC-T6 Plus dmesg has these: ``efi=
-:
-  EFI v2.11 by Das U-Boot``, ``efi: RTPROP=3D0xecb99040 SMBIOS 3.0=3D0xedf6=
-9000
-  INITRD=3D0xecb6c040 RNG=3D0xecb6b040 MEMRESERVE=3D0xecb6a040``, ``Remappi=
-ng and
-  enabling EFI services.`` and ``efivars: Registered efivars operations``
-
-But when I just tested that 7.4-rc7 kernel on my NanoPi-R5S, poweroff did
-NOT work ... and now I do have EFI services enabled ?!?
-I did NOT change my bootloader, so it's a mystery to me how this can happen=
-.
-
-In any case, this makes my testing unreliable and this patch alone is NOT
-sufficient to fix the poweroff problem since commit 128115b520c6.=20
-
-Sorry for the noise.
-
->>> ---
->>>  drivers/i2c/busses/i2c-rk3x.c | 2 +-
->>>  1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3=
-x.c
->>> index 9ec3beced9f9..a07c60ab07b4 100644
->>> --- a/drivers/i2c/busses/i2c-rk3x.c
->>> +++ b/drivers/i2c/busses/i2c-rk3x.c
->>> @@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i2c_adapte=
-r *adap,
->>>  			time_left =3D wait_event_timeout(i2c->wait, !i2c->busy,
->>>  						       msecs_to_jiffies(WAIT_TIMEOUT));
->>>  		} else {
->>> -			disable_irq(i2c->irq);
->>> +			disable_irq_nosync(i2c->irq);
->>>  			rk3x_i2c_start(i2c);
->>> =20
->>>  			time_left =3D rk3x_i2c_wait_xfer_poll(i2c);
->>>
->>> ---
->>> base-commit: eeb63983deb23d68ddc47e5d1944a7d64acdaf22
->>> change-id: 20261127-rk3x-atomic-transfer-fix-23f2d43c38b6
->>>
->>> Best regards,
->>> -- =20
->>> Sebastian Reichel <sebastian.reichel@collabora.com>
-
-
+So yeah, unreliable.
