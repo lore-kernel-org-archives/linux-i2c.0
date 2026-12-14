@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287601;
-	b=zu0qiGL3qmfTTaRSlVqG00nNw517v64E/PAMj1/L0qbKNH4i/QPlgZx/yrd+OP3SVLS3
-	 0tYkmu1Cy7tbCW1c+83g7JiFxLK4dxMKvZkozea7tQ9cw2Dn4ViuMQnNaeFIuuZ2n0Zlq
-	 OuEWJVsDsffI3OHhirhtcMbMdfJ8Zh/CjWmYbxC1Vyu2f/TzMFsny+9M7Ae07M+nRLMNW
-	 ZMosWshKNjtT8TXem+AbNpNW/LB7B7mljEYYGokWZgF+C9rW9flFIqzZ9GQ3+lRcNR/fb
-	 0V2W88ybs5gthXkSWdh7xCEp8VaB24gZ2lK0TYI6DXViWJvBS3JXhoKvXxVa9quCcmw==
+	t=1797288099;
+	b=lKv7iv2nv774otrt8fyo367MbHxnBism921/rhnw6zSJF0xM6hiZelFx5N1TpMvusLNp
+	 rdtiSxumMD5qZREkG8rSdTdSDiNfQ7Hz4wRD8tU7pilAdU/kUD2WzuW31MHy70lHbpxID
+	 PhxXAzV8/2ChWpsfXmn3CehJ8hDPB+8UlmC5O7rkPNEI27lacY04PWviFMs0c7fUmcm71
+	 Z0QtJh1VpbWr4sM9jWDP1v/hBFKx3oNPwbzdHfJ+Xc0O3bLWmac9JUJyGn2LLi8x5t1TT
+	 xPrCjIdGc31qtkyyIOulPw8Ar8TJ22qTUo4dDv8/pyn8NYAmiPK0vhEpDS+hIRXZgCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288099;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FTSxk9pvDYcTYj7edGx3zhcttP8+JKReYfpLPDXZil4=;
-	b=Jm5HPMpWBMUN+Pii6AuqsIIBeYUKEcXHYo78sHObQxFYt66kciVIDPtzzlKJRCudsDMe
-	 Eh45AClHvkB6mVbcpNSAqv5Ozs7Ik0z2uurLTiIWcpLedgsrK63WRbmp/QuGWQMCJrSa7
-	 xU3aOiHc4qEaBlcN5MrNpwL+aVJty6idbbHvJvEhCb0KKiu/MzLX+Ryo3ElQK/QUJ5Si4
-	 8D4oJxud1nwQ/MreQlxMnnlcyboRm5jFnxPSU8u9j4oq067zsjXdWiycsDwiZyVjDC6iI
-	 AMCpYWFV/xJXangOX7Rzi8VTFiL2yWGfCgpnp0EAFY2MY3EJzjhv6ZYGxfG0iz6SqTg==
+	bh=Auga0CuqzJRWge5DG9iuIULLKfH34/Xy2lf01ztFsu0=;
+	b=Q4UzcbnjOWXi8OzTYi69xo2tVb1NWhpVptpw74H4dqJ3BTNJByNrYdrQoDQcyCxNaNdO
+	 hYx6DcsUY+VWzTnVDiMicRVE72tJhAKIZEqx9dwWlYa8E+PwYKEYnPwS123mwZTzSoAtG
+	 1loEo9vUQI5f+Dxm8LecFaKauDpfeZ88mutYMZEt5p+WLN+JcHhciKFMx9uSIG6qI5LnT
+	 7TZGhncpz8WsE3s/MKsVV/Kf76No4Dov2OOiFo3sGPhsgvMJLq12IGOYATfYEUceSRUVl
+	 3ZyO0IVhGoKFGAPSZcnKs5OVjl5FT02aYfLtEywVwkeSrtZmUyb6skNVUKPTZfO6OZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRzvSheq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfI23YI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AB2606A31D;
-	Mon, 14 Dec 2026 22:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC06F606A31D;
+	Mon, 14 Dec 2026 22:41:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRzvSheq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 886271F01564;
-	Mon, 14 Dec 2026 22:33:20 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfI23YI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA0F1F00936;
+	Mon, 14 Dec 2026 22:41:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797287601;
-	bh=FTSxk9pvDYcTYj7edGx3zhcttP8+JKReYfpLPDXZil4=;
+	s=k20260515; t=1797288099;
+	bh=Auga0CuqzJRWge5DG9iuIULLKfH34/Xy2lf01ztFsu0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IRzvSheq8MAq2x2S9jJe2L4q0DKkY/6ZOuBYYDnvoaH7zyv//v59uoqG2s5ZZAEJw
-	 akE86A3by94MKoBicqdl4pKOjuMeCJyH9tCKJrQP9ZLkJ+bSDtEiCVm4YIzikZBQTr
-	 9PwL9rTm2FRRSUmrDGCMwO2aIHHhn1Be05CrEGQtqyNNEgIplGp59/5xTByBDuhWZl
-	 4rcvH/iWGIqUqdBSHtWCu89AbxeN70K7UpNs87Iw/2mTg+8EbjWl4QmIcuFfZ+xiCI
-	 O1V9Gl/OyjXtydsLiVEtaFuwpUKhrR9PwB4Cyyhw+8lH6jQVuFJRZTQfaIRSpn7/8L
-	 WE3KX90YlZRBA==
-Date: Mon, 14 Dec 2026 23:33:17 +0100
+	b=IEfI23YIkQcalQmyHkz4HGL2XF2vLz3TT6JalwMw3olYGiB3KpxAwhwnYNtWcj1WV
+	 fO+x65PSk7Ddq91mXGElOMFbKybkbHaRST8v7dIo24KPLrZePHqJ9Yl+JPX/BUilb/
+	 zpUzqjUQi3o6yxagH9wcc4hNOLUNRy1SCIxjpxoJCB78fg3yyAHhISyvNbQ33USbvW
+	 4EAYKaT7RSHJzp4GD6MQMs5aDml4oBe5kF4NVXCdXe2BDBvvLT99XsQ/1ac7bpDgIg
+	 nv7aBm2DSaDBFZI6E+0ZQXMcIrazNa+eDosmBm68ui9BdKHFO6o+g2hycGj9B2Jw0o
+	 VXF26ELG8e7mA==
+Date: Mon, 14 Dec 2026 23:41:36 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Lingfei Cheng <chenglingfei@foxmail.com>
-Cc: Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org, 
-	Phil Reid <preid@electromag.com.au>, linux-kernel@vger.kernel.org, 
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] i2c: muxes: pca954x: Free the parent IRQ before removing
- the IRQ domain
-Message-ID: <ayBuW97fbPHnAm7h@zenone.zhora.eu>
-References: <tencent_493C0A71123F99903960EB3A71A234D8AC08@qq.com>
+To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
+Cc: Peter Rosin <peda@lysator.liu.se>, Wolfram Sang <wsa@kernel.org>, 
+	Patrick Rudolph <patrick.rudolph@9elements.com>, Phil Reid <preid@electromag.com.au>, 
+	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	Sanman Pradhan <psanman@juniper.net>
+Subject: Re: [PATCH v2 0/4] i2c: muxes: pca954x: bug fixes and cleanups
+Message-ID: <ayBv16Fl8mnmAuJi@zenone.zhora.eu>
+References: <20260903234410.1896930-1-sanman.pradhan@hpe.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -60,28 +60,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_493C0A71123F99903960EB3A71A234D8AC08@qq.com>
+In-Reply-To: <20260903234410.1896930-1-sanman.pradhan@hpe.com>
 
-Hi Lingfei,
+Hi Sanman,
 
-On Sat, Dec 12, 2026 at 08:06:22AM +0000, Lingfei Cheng wrote:
-> pca954x_cleanup() removes the IRQ domain before the managed parent IRQ
-> is freed. A concurrent pca954x_irq_handler() can therefore dereference
-> the freed domain, causing a use-after-free.
-> 
-> Free the parent IRQ in pca954x_remove() before calling pca954x_cleanup()
-> so any running handler finishes before the domain is removed. Check
-> data->irq to match the condition used when requesting the IRQ.
-> 
-> Fixes: f2114795f721 ("i2c: mux: pca954x: Add interrupt controller support")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+> Sanman Pradhan (4):
+>   i2c: muxes: pca954x: fix cleanup ordering in pca954x_cleanup()
+>   i2c: muxes: pca954x: free parent IRQ before dismantling IRQ domain
 
-This patch is not required as there was another one sent
-earlier[*] fixing the same issue in a more comprehensive way.
+pushed to i2c/i2c-fixes;
+
+>   i2c: muxes: pca954x: use sysfs_emit() in idle_state_show()
+>   i2c: muxes: pca954x: constify pca954x_irq_chip
+
+pushed to i2c/i2c-2.
 
 Thanks,
 Andi
-
-[*] https://lore.kernel.org/all/20260903234410.1896930-1-sanman.pradhan@hpe.com/
