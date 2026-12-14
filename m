@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236555;
-	b=SsCz+bQ9StoQ+Gs9MbYfrSr2dHCPcq4TiVwuzAjPKPT9VmaJ7zKeOAZyO0bBD3o3SOGD
-	 WYE4SnIULFk9FWTPS2ijr8pVR9GboER8uow8hnNNvdPmHmU30bagWXXsz+6FSS4OnzNY4
-	 ffUoHTCWTgTp86UWHUaWU7xQ38sv4k9y0ZDWa7AF4g74pAdjec8yOv0GyJ/MDBQ1ECMku
-	 7CNy8Nay5W05dj264x1bIFcR3MUavUKRuMlXykF7lGrbB0t8jRGyiIMzI6TJR8ogYjTEY
-	 5bvliYZrLGNO8KksG1RnOvmLbE8kVEXzmhhpHh8H11Pv3S1qbSqmhBSgUZYoVq+H76w==
+	t=1797236561;
+	b=qubDRJ++mL9PvZ33NjvKehAQ8UKt8jzl/mEUQtnMyA8Kw9N08vm2++/fpg10fxH/9SWt
+	 7IfRm/jtmHaBnl5cCWnUFDNaE3XWoojpZVxQmS92Vj1iHrGPTnF+xwyepc4vZXoPBj7zO
+	 pSID1iDk+OcuNItPWE2ewfFxmG8T4cxsmrQIM6Hrn1H75aSuMS5znelLtpKQph3Mny8Uo
+	 9Vc//dA42LaM+9bodEQg0BdkI4YxZzBfV3u+N4iFree7jedVlyozMWjISjyz1FfmqpDKi
+	 PEfzYm/Ut/2s5cVZFXFnpABoLFBMHV37wNes36JX0R0pX4Y0v7DyWaVuM8DnBObbxpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236561;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=c5wxmds0DAfVIlu01TnfTxEpCbTkWaN6QEtXZkdcfUA=;
-	b=2fjX7LFOP6qTevoSPfBD59aBFp+ch8220Fw2RYatD0k1HXQGmMNNrhu3y2JN7/T+/YRX
-	 uoxQWKBsQB8ktWbd9jeojZ3qdLzXeRsfoaxw72M11L10xgIe0gp2FuQj5nH3tsK4WD6jq
-	 QaVat7okFrzGxOOpX6SI/27OS0V+Yfoq2AbRbyov4QOFlEOokKxX4JipJNGM4om1kuYEZ
-	 Z2IM+fq9ylX7puiCNNi2SJdt6mvoJ/h2ALzPfqdqrgh3SGdMXQFbo8DNCiSTtmeb5QYaa
-	 IlSbvD073YGkS0BgCSIIpt2801YHZbl0DspTz1IjqR8J2V4wsVeu2qgTqUhOcCZPR6Q==
+	bh=xWLYH+UnQkOjTop9DCAl7vJ4gCC4UJHLOeljGX1958U=;
+	b=0Kl3qVIIq75/Gwg7uK63xToKXrROnmNlHzyVLSThhT24/aqfz5Ki+Iq1u9T4skjp7c7V
+	 RulC6NeFhOs1vcEh+gr5j3Lt29PBlI6dt+8yj01uKXdZis/2XNENgNQ3/8hFKvcbf/QGd
+	 WEn2wLByIAeYV2Ec4Da36SKumiNBxeBWNZRn995yqWvdbvZK2X+bY8Dqi7oFIVp92/h7b
+	 /HxFidK+nRBweDYezjLQ7XZQxt+yDdDgc2jsw89y6eMumrkPX0hzMrV4gUetGAuVrIOrv
+	 IKh4uf3yVF2YmLV4cIbTrf6EoSdbZhu8x7bnJO4kaU9deXKi0kjGD2w6cON5RI4h0AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=jdlJV2TD;
-	arc=none smtp.remote-ip=115.124.28.193
-Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=e0CiRYYw;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD7E606A32F;
-	Mon, 14 Dec 2026 08:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD7E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF1AE606A69F;
+	Mon, 14 Dec 2026 08:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF1AE606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=jdlJV2TD
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=e0CiRYYw
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
 	t=1797236551; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=c5wxmds0DAfVIlu01TnfTxEpCbTkWaN6QEtXZkdcfUA=;
-	b=jdlJV2TDSl7XZ4hBhyWPpjj/6IMPkKHPD0PyGV3dBeyWBK2HHM8skzgIOkt+s6JZE7wsH/UVVaafoviL9WKdmtB7pzaQRZmkuzFB6k4/joiHhLkm2xlf9OzCVjDg3KFjxW0H6xZXX9lpVCiAsQ5zS1sbUMxBFZ2sacbQo6pxuGI=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1266565|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0291547-0.00119731-0.969648;FP=16936738963101077847|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNVx5C8_1797236550;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNVx5C8_1797236550 cluster:ay29)
+	bh=xWLYH+UnQkOjTop9DCAl7vJ4gCC4UJHLOeljGX1958U=;
+	b=e0CiRYYweSOhOGIaiAEUjBLBelLS5zCCkBpEZQAqiN2h0NRiC5X/yUWo5sxzuRTaZ94mcQSVBwdU1RmfDq4kzZ0AsE9ERraldd2e73C30Dru2KtsJmFLKkvB4U39RDicMN0vqroyCZN2608TSWz28ZwlkJfgZLjwXo0umzu6JDU=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1962228|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0349191-0.000897419-0.964184;FP=16646188359112320326|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kNOjZH8_1797236550;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNOjZH8_1797236550 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:22:30 +0800
+          Mon, 14 Dec 2026 16:22:31 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
 To: Andi Shyti <andi.shyti@kernel.org>,
-	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
-	Elie Morisse <syniurge@gmail.com>
+	Krzysztof Kozlowski <krzk@kernel.org>
 Cc: linux-i2c@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>
-Subject: Re: [PATCH] i2c: amd-mp2: verify the read length reported by the firmware
-Date: Mon, 14 Dec 2026 16:22:29 +0800
-Message-ID: <20261214082230.52654-1-zhugl3@xiaopeng.com>
+Subject: Re: [PATCH] i2c: exynos5: reject a zero clock frequency
+Date: Mon, 14 Dec 2026 16:22:30 +0800
+Message-ID: <20261214082230.52678-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211101650.1859783-1-zhugl3@xiaopeng.com>
-References: <20261211101650.1859783-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101651.1859804-1-zhugl3@xiaopeng.com>
+References: <20261211101651.1859804-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -70,6 +70,6 @@ A correction to the note below the diffstat of this patch.  It says that
 the change was verified by compiling an x86-64 allmodconfig kernel.
 That build does not compile this driver, so the statement was wrong.
 
-The change has now been compiled in an x86-64 allmodconfig build (zero
+The change has now been compiled in an arm64 allmodconfig build (zero
 warnings).  The path it changes has still not been exercised at runtime,
-as the note says: it requires the AMD PCIe MP2 I2C controller.
+as the note says: it requires the Exynos platform clock setup.
