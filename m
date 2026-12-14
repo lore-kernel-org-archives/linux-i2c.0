@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288436;
-	b=QXJ5JKX8eLNuAyGk28VfWA9mMFumczYh7PtmgwrVOeW8evLGKtMqpBXNnAZ8GzWD4TtA
-	 kCfEO0jAiDEnrU6CobroBgfmTKlNZxaTXOSNatuJSeE5i0+PEVasmcoZDzD1ytWljQKs5
-	 3DS0srGWTpR4NioTs5BI31S9zA3utdZIGGeRtJdZbvFQ6tm6Zp41uffw+9VkE1QBwsl6Q
-	 aPkzKKg/CF6TU8jwBVOf+3gJv8U7CslbFbKM90pWDED+Wv5OuiQxAYtVgM1Zayhw8Duyl
-	 eyYM827lVRZMLbrKI3HT/dSm9OFLabmMBFgv7kaCGHeA+9kqqfYe38eV7OsBI97HDoA==
+	t=1797289373;
+	b=aTPuzIjAIihlCSIk3L2WnvRY+m1hr/Q5GpJiJ2a3rQRWYOBOxMmWHg+yJ0m4oeuSv8MB
+	 pNbs2BS6Ry+i+jckHmPAAlRdhqXic02VOZ+Y/b8xmNAxuoiG1Kg8PBDEp9TxSeQ7Zgt7i
+	 0Nnh/FB/IrcJe1MiyUHRFsD3j1z4m9iIROd/0lGbSYbLvmedrCCJUS7AHB7F5y5Z1UuDn
+	 aaeKdyo4f4ptYTBS/4DnHMsTEsF++kZ5xL8M4xetkPDSQAjYRLhDaQXWllZvfXkdv7EAR
+	 PXw+cVtjF43sHG/6AY91YWuUk64gqEPoMde5JG2n/6G0GljheuHfvrGBpKVsl9L+V5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289373;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d5PVrNvx1dXZqRy4/i9mXuF/j4DTZnTtc1L9BV0W7aE=;
-	b=taSvEK8kRxwgtO7sDR1d1ZGVLvXS7uJRFKgL5MX1K9IdSPHpBLn/8bF7rzDEisDVq7kW
-	 YN6+Bd8Km0UmUG9mejLbwWwVliXcXv4sWuSwkjpik1GGrmW/ega9QyhBVDAsZO67eOu71
-	 cuO3GEb3YxUdIatZDlWZEQjsQ0zWMxTFl0/V2Zvb8sv2PAqMrPS9IYTIYlHoBnvOYeBis
-	 R0CqrkLc5fK7A/6PrkoDs3/3u/exJ7G+OGJQjsNV4QBn/Z6Rdv8Xrn6iDL/NImYE/eYa5
-	 MvYD+4UBVFLN5QvVSnc0RvcwbMKUbhiMFzzux6jTeY8RHFeAcE9OWi2HCnORHi7A94g==
+	bh=6SVWZv6GqHmcDO7sVRRkjrDqNMddp0gycP0oxhV/YLw=;
+	b=k6jWR9oYiQoZ9XGBOBHa8oWy/pQp7ncwzeKgDDGgRrTZL9GBZk44lRsqbxONT8uu7+xe
+	 mTGtg+nc4NyimAfNFCjez7VQ3J3vkQQKuO2F/yiYO+Mb+y3AA1dbyoWWWG5i+8Zf2Ubg/
+	 qy9WTOCO2MvCKdWzePitCPfSricPNoxh0IQBUPOczF/+406Ykm6vKq6khENEJ2kfQ/1Jl
+	 fBTq6qnJf7X6KvfmPCSfNmJApqEQcXrxsn6Te9UJACL5skryQgmqcF2UdWtdWH3IN2NPE
+	 9BzwFKsi3xAVJmS5cRKcnCudtUNN+nTyG+QV6HtpNt5yOMwv6Zj5+vw2OYuuqObPSxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+EEcTHO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPWyn9Wh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D99606A31D;
-	Mon, 14 Dec 2026 22:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282C4606A321;
+	Mon, 14 Dec 2026 23:02:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+EEcTHO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188FF1F00936;
-	Mon, 14 Dec 2026 22:47:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPWyn9Wh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB4EB1F01566;
+	Mon, 14 Dec 2026 23:02:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797288435;
-	bh=d5PVrNvx1dXZqRy4/i9mXuF/j4DTZnTtc1L9BV0W7aE=;
+	s=k20260515; t=1797289372;
+	bh=6SVWZv6GqHmcDO7sVRRkjrDqNMddp0gycP0oxhV/YLw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d+EEcTHOaY/wBe+Nw7vPgyCQwLOWj8rUC7GZpnZG73+xjSLI8h/mQQzFWPuo7PfTv
-	 Qc7LUFTslU6viPRnSC0XWbZqxioUBXPAKRStT886FsIy3d12SrIHsSZezuCofxw9Lj
-	 hsF52Sd0CaBCETsrUC163omENLzePBOX6YshifuQAfQiOycRl96tUe4TqhiI6V1ozJ
-	 KVVtN/cAN0kIEKnoxX6U5mtBqA79dboZE4RCxWLSyJdDsBT00iEuPmPAzLJePpyFvn
-	 PCEYOv4sIn3jkhnYqUkzY2GVfIs8L1L2bfFAHAvXkenytuDKvI40p7pK/LItrirysE
-	 7GZ2I82cQh4fA==
-Date: Mon, 14 Dec 2026 23:47:11 +0100
+	b=OPWyn9WhXLVrcR42VuxX6FgCiXq9egFbsKG411vpiYMihFU1m5u26i1zdQVXjj2EQ
+	 nL/hZ3Ra8Ow6ZMj7EurYWtXstkHL0Ua/ZXH72DU0me7HcUomdxEfmfWfU3pq0h4rYM
+	 SYXvGc+siLVwlwFOnaSQd6fb2JAW9wN6E3zfghChDC8eBr5mjdoBxLPOcZRB/fjU33
+	 9VvoyHv4Ilm51NlepOlDeWYH6glazafPP6fqBrz5rehgtw9EcnuHGLeM7LFBICe/o1
+	 UMIgXUD/S5/wtA08ooq6/ubC/vic7j80r6DOLSUxisEuxox0VCEHjo71SFAM4GgyR0
+	 28Rf5JVcxT+hQ==
+Date: Tue, 15 Dec 2026 00:02:49 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Wolfram Sang <wsa@kernel.org>, 
-	Jensen Huang <jensenhuang@friendlyarm.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-i2c@vger.kernel.org, kernel@collabora.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: rk3x: Do not sleep in atomic polling transfers
-Message-ID: <ayBx3ADXCZ459bfE@zenone.zhora.eu>
-References: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Qii Wang <qii.wang@mediatek.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>, linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH 1/4] i2c: sh_mobile: clean up DMA before releasing bounce
+ buffer
+Message-ID: <ayB1YQTe3mnvNdAS@zenone.zhora.eu>
+References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
+ <20261212004418.25588-2-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -60,46 +62,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com>
+In-Reply-To: <20261212004418.25588-2-gianfranco.mariotti94@gmail.com>
 
-Hi Sebastian,
+Hi Gianfranco,
 
-On Fri, Nov 27, 2026 at 01:33:05PM +0100, Sebastian Reichel wrote:
-> On the RK3576 Sige5 during shutdown the following trace appears on
-> kernels with multi-core support and lockdep enabled:
+On Sat, Dec 12, 2026 at 01:44:13AM +0100, Gianfranco Mariotti wrote:
+> When wait_event_timeout() returns in sh_mobile_xfer() before DMA has
+> completed (either on timeout or an early ICSR_TACK wakeup),
+> i2c_put_dma_safe_msg_buf() frees the bounce buffer while it is still
+> mapped and submitted to the DMA engine. Subsequent DMA activity or
+> SWIOTLB unmap bounce-back in sh_mobile_i2c_cleanup_dma() then writes
+> into the already-freed slab object, corrupting the SLUB freelist; if
+> wait_event_timeout() returned with time_left > 0 on ICSR_TACK, DMA
+> cleanup was skipped altogether.
 > 
-> [  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
-> ...
-> [  167.963902] Hardware name: ArmSoM Sige5 (DT)
-> ...
-> [  167.972228] Call trace:
-> [  167.972445]  irq_work_sync+0xe8/0xf8 (P)
-> [  167.972796]  disable_irq+0x44/0x60
-> [  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
-> [  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
-> [  167.973925]  __i2c_transfer+0x180/0x9d8
-> [  167.974269]  i2c_transfer+0xc4/0x180
-> [  167.974589]  regmap_i2c_read+0x64/0xc0
-> [  167.974924]  _regmap_raw_read+0x120/0x468
-> [  167.975283]  _regmap_bus_read+0x4c/0xa8
-> [  167.975626]  _regmap_read+0x6c/0x260
-> [  167.975945]  _regmap_update_bits+0x104/0x160
-> [  167.976325]  regmap_update_bits_base+0x5c/0x90
-> [  167.976720]  rk808_power_off+0x70/0x110
-> ...
+> Move the pd->dma_direction != DMA_NONE check and
+> sh_mobile_i2c_cleanup_dma(pd, true) call before
+> i2c_put_dma_safe_msg_buf() so DMA is terminated and unmapped before the
+> bounce buffer is released.
 > 
-> Avoid waiting for a handler from another CPU to finish to fix the
-> problem. At shutdown time this won't happen as the other CPUs are
-> already stopped. Apart from that disable_irq_nosync() still prevents new
-> invocations of the handler, which is what avoids the spinlock recursion.
-> A handler already running on another CPU is serialized against the poll
-> loop via i2c->lock.
-> 
+> Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
 > Cc: stable@vger.kernel.org
-> Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll")
-> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-pushed to i2c/i2c-fixes.
+This fix has already been submitted[*] and currently under
+review.
 
 Thanks,
 Andi
+
+[*] https://lore.kernel.org/r/20261208163248.1658285-4-lee@kernel.org/
