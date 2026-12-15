@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294811;
-	b=mxg6N85E9d1Wb1179tIG8/Loqx+VJ31IIBBRktOAmCa4Xt3LCD6PmSoH9ZxqEu4MREOJ
-	 TErXx1EbSUcrpB2AmLSpUPXaS2MateYfEpIkgrLub6QGlPOxhWFndTa5XQUFXE1xzdLsO
-	 y5L65A9s5dV1x/m/hik1WozK+JpJTOiQDrifZZvn8idy1ab+u1BPfuS+rzmgTXWpikm99
-	 2SEhvK1FdAnue5HEs1qOmM+hVuNR8wRFQrfTmDlYHUPvEAyoGhJ84F1zpC/pDvTi1sj+5
-	 knwMR5KFCNLvDorHfNYY6pKj8JMsHyqpmrPY3AOCFW9mpEIr8tlC4fvOtFr3H1TQVBg==
+	t=1797294898;
+	b=S0hf6c4nIEn0AOQcU64YDXiES0bhQxO/t5Npqr2bg3VVkgBn9Gg4JyRr+LKsp0PhZnXv
+	 T7Xd6KzqX1KluSiA96tG1WgUnlS0ALTrOGuK3Vuyl58d6W6bCiCcj2A+dvTf6cSntVQP1
+	 pEfl31WhVDnmbduHesWGRGzeRvcCW1InLWqZWzUdwb+ZIJTs6Aj/Z0ywEz2Y2XKtrKq7X
+	 CiAJm+dcw8tI3nr7wJtk7O4XrdxI9EIe9ajYF7oHJkhbDqtqWrklpqwOeBx2LynhTUY/D
+	 AJqb+thN8u1/50eIpexQvxL4+71MJ9iZoi5EmePROJ7+847w2+QZoE7rGFul61lOn1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294898;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=i/3ZZn/4jzz0FvxaGzOI3PSfQEdyIRrVK4k/fqUBJos=;
-	b=RjYNfPoT9vxHu6FthU+u8G9SWp1CJCdY8KySZH6rFIQVZ7D5KFSTLAoD2ImE05C7TLDg
-	 hslnzAtvmJFKI/mzdinUowrwRgCDLJ30Wz19RBBtx4C7O2OPsEt40EC9n0p3xcrB9Gu7C
-	 1CafuxqnSZZRu5gqEFOWnQ/9NZzJfkyS/kF9ao+xRwt4JnOA8N5USMdelOnHBBf7kIwjD
-	 H2UakzcQWZ3jePsDPXP6e3s09+mx/flIyE8MUMZZZWv5oYtmdsfa25CuO36IJxpPoq6SY
-	 sNgNjc3syE1Vdazyt4CwvuWO3pWrHcsOG7hYFYptai6zBAmSLgNCrOeIrjqgde2J1aA==
+	bh=AGdGdzROCTwHxFv8oVbK4aA1qIaRN+8y/2HXLWWkJsU=;
+	b=XhP76qFJnZnq7yQazMFpDWthkqYwCLxiZztTEDPSXVG25P8GiFrjx+3S/MeSSZejS1as
+	 jVJejLjLYBP6AVzQ4VnVpPAvnI1BIfcXY/yCrSz9SZuT4o08lxC2BSgPByXIjWsyk8fit
+	 vZDGcYTaS1J/n60f8dJOEsF6Dt0SQkDI7hJDj/Zp9U0MFvlCSl5aWBQnCjWlUlrmjVrgb
+	 FA6e3jlUblgLS50K7cCFNQM8hThhQReHWolGTKPDrerrXvD+feh0a4b1LYd6eKuK4Lvgl
+	 H+NypgU2088FMHQO/URnDwoCKvA+1Al9gbGm2c4PrQdjHN63XAHGxOWQar34fVIdpiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2+S4A3p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAXSpOgs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513A4606A31D;
-	Tue, 15 Dec 2026 00:33:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F09606A31D;
+	Tue, 15 Dec 2026 00:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2+S4A3p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E23981F01564;
-	Tue, 15 Dec 2026 00:33:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAXSpOgs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32421F00936;
+	Tue, 15 Dec 2026 00:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294810;
-	bh=i/3ZZn/4jzz0FvxaGzOI3PSfQEdyIRrVK4k/fqUBJos=;
+	s=k20260515; t=1797294897;
+	bh=AGdGdzROCTwHxFv8oVbK4aA1qIaRN+8y/2HXLWWkJsU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k2+S4A3p3oR8JzR/kTLBdUABB+5m6MYCYaPKhBxKScBuw7Cpzv+mJVIZbTXdr6HCi
-	 MadJcqbi2hfod7arHwBirciQkhqOowT5xjTZvFoPI65k7SwTFURY23iAxI7IkfKp/b
-	 lR11AfVPqUITjI1tO/PGdgTQBBzQlr+DsW4y9vk4dExeqBFqhHFAlTkJ1+sTTQ047W
-	 JR46R0mn2pPM3dB9dtfGmUOGXfoAZB0kIMG/3EVqrv6mjpD0aYuVCmuqvt+RIuKgx0
-	 VCh2k9wVmX/FkVQsEeU0Y9kuDF2OcYmaUPcEs2tacrT98i9OSf2Bp+dMGx69BcoKrx
-	 LxPtLEYDUM3dA==
-Date: Tue, 15 Dec 2026 01:33:27 +0100
+	b=LAXSpOgs04BsZgC2emYzKQ482OF18bmVub29iQjenNTEb7wKunlM97Ryel1UdEUwK
+	 9SoR6Zk5Rf9qEnOhD6mxmxmq3scG5VEUl+uCcOY2JGu30/NOu7KRzb9FZ0B4CYVJ8m
+	 64w6LmPOSV4pgiYQrv+J8q3IpxxIfbmrsJ7uUzxLDzhCRSqKcWMC6WzF1Cgg03x+5s
+	 pQWIVaEl10Fz6J4oiVE16DQHBkyGYvtpso0g5fNjhsj8PZWAoH6vxR3d7NpqnOQvz1
+	 cgR5gXuuLPt5lcBTymztLVSTXwr5DwYtQZZfo6fhqCar/mK13McIu+R0gcSMyt7nwl
+	 UkzTHjsoRZ8dw==
+Date: Tue, 15 Dec 2026 01:34:54 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Mehmet Fide <mehmet.fide@gmail.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	Stefan Eichenberger <eichest@gmail.com>, Yao Yuan <yao.yuan@freescale.com>, Wolfram Sang <wsa@kernel.org>, 
-	linux-i2c@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v4 0/4] i2c: imx: fixes for a DMA write that is not
- acknowledged
-Message-ID: <ayCKnCdU0C2ftGDB@zenone.zhora.eu>
-References: <20261208181036.1795541-1-mehmet.fide@gmail.com>
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Qii Wang <qii.wang@mediatek.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/4] i2c: fix DMA teardown and bounce-buffer lifetime on
+ transfer errors
+Message-ID: <ayCK4Q0AHf4u1fzm@zenone.zhora.eu>
+References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -63,20 +60,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208181036.1795541-1-mehmet.fide@gmail.com>
+In-Reply-To: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
 
-Hi Mehmet,
+Hi Gianfranco,
 
-> Mehmet Fide (4):
->   i2c: imx: do not carry the interrupt status over to the next transfer
->   i2c: imx: wait for a DMA transfer in one helper
->   i2c: imx: unmap the DMA buffer when a transfer is terminated
+> Gianfranco Mariotti (4):
+>   i2c: sh_mobile: clean up DMA before releasing bounce buffer
 
-I pushed the three above to i2c/i2c-fixes.
+as commented, this issue has been addressed by Lee.
 
->   i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
+>   i2c: mxs: terminate and unmap DMA before releasing bounce buffer
+>   i2c: mediatek: reset hardware before unmapping and freeing DMA buffers
 
-Sashiko's review here looks legit. Can you please check it?
+I pushed these patches to i2c/i2c-fixes.
+
+>   i2c: imx: unmap DMA buffer on transfer timeout
+
+This issue has been addressed by Mehmet.
 
 Thanks,
 Andi
