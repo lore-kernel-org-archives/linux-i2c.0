@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339358;
-	b=VxRwhpwfdxyW3IIaHwfBhMXTc8ice7ZGop9h7z7aBjexOvFVjsBCSItBgZrrwbxA9JVL
-	 sbIE39EO8m2yk1PhCAF24a/F1OFn2GXkWWhhH67DS8x0tyrSmYA3uZCK3NqXGiCKseUhQ
-	 m+yD3u2Sp7YhR8sOtxeQII6HLqhlbeyFnHq5YWYCF3T+xa30bJLs3UV8oEyGxcxXYO4rp
-	 D+jXFsxlkokwVUCMfCPBB/d4OJgZR2sCkm1XQEtXth8dNNljfXSaUkzQhx744SA+SZ3lP
-	 Sw1VPFLVvQogZ2FXrlX/MR6nEeHe5rF85jRrKnLoJ/KV9D9TqVyc1fwT6cM92bJFKxA==
+	t=1797343777;
+	b=sR2NjXNf4HzYzxrPeajeXrdqlxiteDowJgMQbeZWYGYfx7jK4mdp1TBKMq9hWmCGWzEt
+	 2Gtni1jDnLDbJx+XWvfO27or6/lCje5U/KgoduN/yETUYPlx7yRxSRmOOFxMZRDumvMLn
+	 YM7+7dHsr+ielA+ZaERI7ofUpLKD7apf1PUj6HvFSofrHRtWD0sBjXTORtj/UZN3k2mvQ
+	 Wx9tjs6SOJGqe9NVH3WOeXYeCX0RKjecp7Y2T3J2KUU+mKoXveTGhPGE78CfPXRvvfELz
+	 Y5ggUkHQL8mit7MnDoCgUz2mRbdyUA0Qgvh+LWWpOI8fKR0ktzXttXVzWdgErYMl1OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339358;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dJ2TmcPbzm0dvAouk46dd7zg4/3RsX05tETGLK1ZaDI=;
-	b=vIlLx2A7+UoKH9aDnfPdUL0YLFT73uvHZHv4vFRv/N+traquN6dbocpor74+WoShAu0z
-	 XgcO2Tw/74OTpmxtMYu64Rruoo1VyWjyTGJhLVd1Vikwt8cGcSedAJBw9AKl1L3LA1R4x
-	 BM++Mb+SJ8KTghfsr2jmvgzbBh/OFSGBf+JWHwGP+MqrLWMzXAjU2QovTzL3IzfqrE3Qy
-	 MkgLnNYi2/JW5KED/wnGuOP6hwcekW0unt2TuFUGWiZeh2p74oaQv1ClP5Uww/iwzeF0G
-	 WDMGORq+1kJnd/U//TeCwsZ3DJGAaoAV3Vqf6/qtu65+1/QJikl/6I44Zr92/NVp8SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343777;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P5O8il5RF9qRyioUorca2DJUIlZFQ58oEszHt6/+vDM=;
+	b=g7eKq4SDyBD2ZXGJBp8DChRpMxC0tr/kdAKNBFt0ejNExNYFSHEq6Da6mtB/T+wwvzl6
+	 Af5IkDXhyItC4uQsjXHHwTPWYbb2YvRT2xA60chR46rp73YlZNvJHkfazr1Nh+0vwm+Z2
+	 wEcbZr5EvTrWAFdWRoKjB+eihvfuWsuwI4zSCbQULQ+gP6sp7iTq5Fs1KCS5Eb1W9rLAG
+	 7v728/dIKSTTNcKXbLGBFgPN87n6Ad6VTSJeXw501bPm79vcQllI09nuX395ybKPlukOG
+	 JjxMSyuabyIk5lbZJyWFoSZxVurPGW2IOJEvYVs/ozQUaEy38+o8W4kTLSCpiMIbCfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbmAoYKS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ZM5a5EEd;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15291606A322;
-	Tue, 15 Dec 2026 12:55:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8E9606A326
+	for <linux-i2c@vger.kernel.org>; Tue, 15 Dec 2026 14:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8E9606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbmAoYKS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FC9B1F00936;
-	Tue, 15 Dec 2026 12:55:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339357;
-	bh=dJ2TmcPbzm0dvAouk46dd7zg4/3RsX05tETGLK1ZaDI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jbmAoYKS/3YV5SZNLYfWNuACy08XXpZjzyY+bRJVFFwCR3sQ21hmdzRsHfJE0lrw+
-	 U8qF7D1nSxJ3CQFhXezmAkymU1LQDa1rBVlgIFIjkeoLR8bW7LpGLKFMbol8AyKbe5
-	 g95PQH+wqnInUHgg8yQTZewzbQH+vdSq2N5G+D/fl3GLFFXIIGbnApQdrBab7DydoI
-	 SCn+8H388AeivmP9zWayBVhPaXslv5fHwUllVwhCVbD8wuSFwZWNHxA9FJlGM34yiO
-	 SzQFTReGTL+gAtqsGVRHsH+dP5LTMCMaXdIZvVEltFNiXLP/8keowj+uUO/i6PkvJi
-	 T6AvXsg6zN9cQ==
-Date: Tue, 15 Dec 2026 13:55:53 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Viresh Kumar <viresh.kumar@linaro.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Yuho Choi <oss.patchbox@gmail.com>, "Chen, Jian Jun" <jian.jun.chen@intel.com>, 
-	Vincent Whitchurch <vincent.whitchurch@axis.com>, linux-i2c@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v1] Revert "i2c: virtio: Avoid hang by using
- interruptible completion wait"
-Message-ID: <ayE3nCiZs-drOrci@zenone.zhora.eu>
-References: <20260922050251.403857-1-oss.patchbox@gmail.com>
- <20260922011619-mutt-send-email-mst@kernel.org>
- <arWHzKEfy6HKMZr1@zenone.zhora.eu>
- <CAKohponsF=v6SpMP_kRvr5ZtAjra7mgWpsPNSV6adUud=v8N2A@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ZM5a5EEd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=from:to:cc:subject:date:message-id
+	:mime-version:content-transfer-encoding; s=k1; bh=P5O8il5RF9qRyi
+	oUorca2DJUIlZFQ58oEszHt6/+vDM=; b=ZM5a5EEdH/Ks7ZHJbg0iMgWZZOr/EI
+	M/pEulXtQXETlpNeHK4Mpf/kHjSt71BFnSb6dGSMCc46OVQdA3ts0eBElzyJl2So
+	44ole61VO+BnFIqVqYb6eOTqwB1sDoqERMCh/v7YVRrlZgYmJvjF59WQ2zWqtEZs
+	z84rFmlmWuh9ehcrIOp/zRQ88A1tTb38JcOFsLnm48wDLkeKfnQrQvo+SXnkCMiy
+	qsAK3Uwr5Y/cK1h0NQF8Y8vavWgqq5N+lgNmljkrOVHv+eD1SrMkFkFqNqI0NY6E
+	5cODPe4T7grlNwB39kjVRf+M04YaPm0DV4g3HQ9k0CJuOGn+BafQ4gCA==
+Received: (qmail 658151 invoked from network); 15 Dec 2026 15:09:26 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 15 Dec 2026 15:09:26 +0100
+X-UD-Smtp-Session: l3s3148p1@2HC2tKxihtcujnuH
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: linux-i2c@vger.kernel.org
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org
+Subject: [PATCH] dt-bindings: i2c: use inclusive language in macro name
+Date: Tue, 15 Dec 2026 15:08:56 +0100
+Message-ID: <20261215140855.7567-2-wsa+renesas@sang-engineering.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -62,25 +66,30 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAKohponsF=v6SpMP_kRvr5ZtAjra7mgWpsPNSV6adUud=v8N2A@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Viresh,
+The official I2C terminology is "target", so switch to it while staying
+backwards compatible.
 
-On Tue, Dec 15, 2026 at 10:39:42AM +0530, Viresh Kumar wrote:
-> On Fri, 25 Sept 2026 at 01:58, Andi Shyti <andi.shyti@kernel.org> wrote:
-> >
-> > Viresh, can I have a comment from you here, please?
-> 
-> Lets merge this first. I was hoping to get a better solution but
-> that's fine for now.
-> 
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+---
+ include/dt-bindings/i2c/i2c.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-let's get back to this topic after the merge window.
+diff --git a/include/dt-bindings/i2c/i2c.h b/include/dt-bindings/i2c/i2c.h
+index 0c12c38dfa2e..bbf5b40ee39f 100644
+--- a/include/dt-bindings/i2c/i2c.h
++++ b/include/dt-bindings/i2c/i2c.h
+@@ -12,6 +12,8 @@
+ #define _DT_BINDINGS_I2C_I2C_H
+ 
+ #define I2C_TEN_BIT_ADDRESS	(1 << 31)
+-#define I2C_OWN_SLAVE_ADDRESS	(1 << 30)
++#define I2C_OWN_TARGET_ADDRESS	(1 << 30)
++/* Old and deprecated, please do not use */
++#define I2C_OWN_SLAVE_ADDRESS	I2C_OWN_TARGET_ADDRESS
+ 
+ #endif
+-- 
+2.53.0
 
-As of now I'm applying this patch to i2c/i2c-fixes.
-
-Thanks,
-Andi
