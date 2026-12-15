@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370020;
-	b=CT/8bO5yiu7H0EFJW1kbg2o7ks8wtbWlB+H8Olu8GtEhAlMLVdjFq2HLe2EDjDY+uosx
-	 b4nYwnfhdt/moYsjv06GebpJSN1CN90DsMDQf5Vw8Iyu0lUKu0cptFm+3T6MNwl1rkrr9
-	 FSOpOBZ0mnD8vLCw63yIulf10+1tU9x2whsLgq3daM5n5FzKdELghpRFXmvyxn5GG5rfY
-	 0ooNDYZYwJd384G97aNGBtxGGqiBw/F67k+mL2kf4iv4HjRhhEBMC+c6/+IHr137S0GZI
-	 hGF6oKFI49oXVfnO5ehILYN8RxxKMUsIxWnVRT2jf+TeoFrwohQPFWRGg247fSexSzg==
+	t=1797370339;
+	b=iPsJR16OQiUx5+lw1Dqwi2gixKY92NfJaiVUzVjGp3Y54U1lJg/4w6yyazQYOsf4RGFQ
+	 mNrq1TeDlyo2mVjEEyEXN6JHcnrPRmDGA/yDtqXCYvvawkMZW9P1oN7WeLsp9INCIgjqN
+	 udXodoqJH7QFGKgNkh1De/pEubjwq0uP+Z/AN17tj3IDOxUT+ib0NtHrtupkiEXB+ZTyh
+	 C5bZzPUWt3DXVoZ2Hf2VYJYqm/L9z92cidhw1MYihP537Rus3unxS7xLT4Nck4peYEhzW
+	 eJsZIrvePKG4mTyw3AgI1nTRwNRXOSyEBeOGRd2t68L5W3/ITgDGOA7JH+re0WAKzDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370339;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=RHeBqnKUNtrj/8aJHGEMCc9jQBJuBpucJ/2dqxyMvlU=;
-	b=t60Us12nMv1htDn+pIIiyjQNAPKba+mul5ULka8Hwm6XEpskpK3A0B2XXkyN2Jv5REg6
-	 PI7aHRc92+nMDYAdi/9ItP5ekh7ZEn1RnvyO+djP8m9ETvzHs/PmJ/JHxbcRbqppKwIJf
-	 zusI8Sko3y3OAKfcqeFGabEg2O/yC7iw4i1qYFKhhvoZ06kEjiirXXaQjkjkI3WUh13Yy
-	 aEmlqfq/rPbiQtgkVVgnpQtLQrouCQ6EG0tpT+Xi6xT56swWb5RK5xxTtWINTXaYh04YB
-	 QsaqTIzlJD28bWIUoA38mLoaZwi0bquJVfPhc68aL0xsGBK9zgVeRtVcyXWFVc+APmA==
+	bh=BsKGid+dYybKkuMxoT+h+jwWTrDhvySmRGJFnnUVK70=;
+	b=kal6lt0oxM6ISpuM46QMVVuwwut2PKxPOcWLiHk6d1z9PnOJ4tWKz6wj75f/dMt+NrFk
+	 q6Ohwt46f/RudBfan1HNfgYRccRMfKhyX/QvdlzSJzzs143q5sVcehMSNCP7HQnxY+F2K
+	 9WETCcMdSZlIcGXuWvifExIYdkl3Zkxst3+Wlo34d9QP0SIGswYeLtQ7CHrC2rJ2Kbx4f
+	 N6Vtm0vAyZAN0yAFUVBLSZq4BUIs1u6rpYInY0QuQsKUQzCRqgYJwntGbGyNxKkenNz97
+	 /TpRpQZ4DqzY/4x3keKyYVtXbLN/3FamobejluzhGjmyL8uU4+kUAJyG3QcAE9W8/+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Hkwx21Hw;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=drKtmZU4;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F0D606A31D
-	for <linux-i2c@vger.kernel.org>; Tue, 15 Dec 2026 21:26:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F0D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165B6606A31D
+	for <linux-i2c@vger.kernel.org>; Tue, 15 Dec 2026 21:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165B6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Hkwx21Hw
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=drKtmZU4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=RHeB
-	qnKUNtrj/8aJHGEMCc9jQBJuBpucJ/2dqxyMvlU=; b=Hkwx21HwmB9L851K/vf7
-	KyVKefXh+eYtKODw95fcNU45sofN+E/yW+e7OIRdFNp0U6r59nxQe4oOTwhXVWfj
-	cRgvIv+d6kFIyHehhlDb10L2gjiFZSzMFd5kVCi6qADAbQ9lHXJO83Q0vk3xZVQv
-	ONd9AxM178XRnFwEYdicGAlMfzJP58+Hp0BL3yLrG9638HTX0kcc5MXNndJtr3CN
-	U299J0wai0+dvJCf8HB3+U8/jOjApAYjwYL9g4NP4EfiaTsnUdd7nMohNFUrQdX5
-	1zTdw+cldZ2PPsbQ4zf40+GRcBKpeaff++Kc6KlYEGNTUTXW7ECLwiLYLSQrjEU9
-	7Q==
-Received: (qmail 776847 invoked from network); 15 Dec 2026 22:26:54 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 15 Dec 2026 22:26:54 +0100
-X-UD-Smtp-Session: l3s3148p1@gxQ80bJihrgujnuH
-Date: Tue, 15 Dec 2026 22:26:54 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=BsKG
+	id+dYybKkuMxoT+h+jwWTrDhvySmRGJFnnUVK70=; b=drKtmZU4vSVOx9qvX0tr
+	oU1WJXI1juiRM2TQ7rWQW2Tt7LENJ/r34cC5GN4F8ZBvEu3l/Omkiq67O9MOWO67
+	9sY2aXKij7ODZ9sQCs9BIxcpypSRJ30at9/Eo5YbuY/7KcDcu3VKcboTfkex8M7F
+	5E9Q/If80+LeCtH6mp4OlFg70TiK6VdUE1QqVbkEM8L9low5Wtdq25jcUTXTotn1
+	GTMi7IpgN+0DTaGasvvAikUr7GJC2bKWC0onAlFp38atVs6R/xNgVHN7cHvFHPWc
+	gx5t3ofK2ACtrxQroj60kXfFHwF3vE8univYqwk36qhQ13K9CPkG26DiO2b2KEDN
+	OQ==
+Received: (qmail 778130 invoked from network); 15 Dec 2026 22:32:10 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 15 Dec 2026 22:32:10 +0100
+X-UD-Smtp-Session: l3s3148p1@gIwM5LJiPLQujnuH
+Date: Tue, 15 Dec 2026 22:32:09 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: Marcus Folkesson <marcus.folkesson@gmail.com>
 Cc: Michael Hennerich <michael.hennerich@analog.com>,
@@ -56,10 +56,10 @@ Cc: Michael Hennerich <michael.hennerich@analog.com>,
 	Bartosz Golaszewski <brgl@kernel.org>,
 	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v13 1/8] i2c: core: add callback to change bus frequency
-Message-ID: <ayGwnoIZA94appxy@shikoro>
+Subject: Re: [PATCH v13 2/8] i2c: mux: add idle_state property to i2c_mux_core
+Message-ID: <ayGx2ThOTEi75Ubq@shikoro>
 References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
- <20261015-i2c-mux-v13-1-778a12cfe93b@gmail.com>
+ <20261015-i2c-mux-v13-2-778a12cfe93b@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -71,58 +71,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261015-i2c-mux-v13-1-778a12cfe93b@gmail.com>
+In-Reply-To: <20261015-i2c-mux-v13-2-778a12cfe93b@gmail.com>
 
 
-> +struct i2c_bus_ops {
-> +	int (*set_clk_freq)(struct i2c_adapter *adap, u32 clock_Hz);
-> +};
+> +#define I2C_MUX_IDLE_AS_IS      (-1)
+> +#define I2C_MUX_IDLE_DISCONNECT (-2)
+> +#define I2C_MUX_IDLE_UNKNOWN	(-3)
 
-I was wondering about the seperate struct but thanks to your excellent
-cover-letter, I understand now. We can keep it. Maybe it can be
-reafctored away in the future, but for now it is okay.
+Very minor: my gut feeling tells me that I2C_MUX_IDLE_UNKNOWN should be
+-1 to ease debugging. If the default value is -1 / 0xffffffff, then we
+can see easier when states move away from the default value. Also, if we
+add more items in the future, the default value is not somewhere in the
+middle then.
 
->  /**
->   * struct i2c_bus_recovery_info - I2C bus recovery information
->   * @recover_bus: Recover routine. Either pass driver's recover_bus() routine, or
-> @@ -744,6 +753,7 @@ struct i2c_adapter_quirks {
->  /*
->   * i2c_adapter is the structure used to identify a physical i2c bus along
->   * with the access algorithms necessary to access it.
-> + *
-
-Unrelated and unneeded change?
-
->   */
->  struct i2c_adapter {
->  	struct module *owner;
-> @@ -760,6 +770,7 @@ struct i2c_adapter {
->  #ifdef CONFIG_I2C_DYNAMIC_TIMEOUT
->  	int user_timeout;		/* I2C_TIMEOUT ioctl value in jiffies */
->  #endif
-> +	u32 clock_Hz;			/* bus clock speed */
-
-If the comment needs to explain the variable, then the variable name can
-probably be improved. I think this is the case here. 'clock' can mean a
-lot of things, what about 'bus_speed_hz'? I know that DT uses
-'clock-frequency' but I was never happy with that name. It sadly was
-already defined back then. I also understand that this rename will be
-quite intrusive to your patches because some local variables later are
-also named "clock". But I think it will make maintenance in the future
-easier.
-
->  	int retries;
->  	struct device dev;		/* the adapter device */
->  	unsigned long locked_flags;	/* owned by the I2C core */
-> @@ -774,6 +785,7 @@ struct i2c_adapter {
->  	struct list_head userspace_clients;
->  
->  	struct i2c_bus_recovery_info *bus_recovery_info;
-> +	const struct i2c_bus_ops *bus_ops;
->  	const struct i2c_adapter_quirks *quirks;
->  
->  	struct irq_domain *host_notify_domain;
-> 
-> -- 
-> 2.55.0
-> 
