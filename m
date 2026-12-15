@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797311398;
-	b=B7CKOXVP6w9JvVXuLpDAAajRo4faWdDoUA/xJ4GtL0lUc0g1gGj+Aevo4+ckLLTP22KO
-	 ww3frqiW/NjGiIOwyT9yVHRF6XBxPtqcS8kb59AdtGoE9wt/+sWTuA5c02dN5MjTmXd3A
-	 yArlviuCS6uuyqymU7AiNsupZXTDCPYTj9x1ETS8PSd+w8no0Oo9VNWXlhlGJpLeLu2t7
-	 nX1uSYBSzgXK4/f5wpQZCfa6xjCOyXmhH51ok1ox9fUYfKz39yd/ccM4RMvcDmyuBgGkS
-	 PjMxKhnsrnc09f2vgU6aS5AOYVPZYf0AeBEwdLq7FqhRWQiT8yHiZyIGUNaMXzAH3Jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311398;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797311455;
+	b=tIfFAGecNhau1VlPVyN8ha+5h4FZFBWJNyJxoc5ndRpnplhNwa7Z33JGQ5I9FcBoElIj
+	 bQXvrC4Ub+8BDudfbo7dhxVjC3hTDhBkg4FMaziQzIQhK5rL2ZJk2bZdgLKqa94pKDkKo
+	 KlZtnMwdt/74O2lXbXB3B0mkqgSZvik3b2WJoHsTZlx5M+os7t+nzs1doGqJjxZzEV3te
+	 qOTc1Q3BR7kfbNh0eVY+yzn2NL7tmvsh21AyGPglJjEQfe7tNfLbi30hrZCX5QDE+Enzh
+	 cguXQd5sNMfbJgLOqUmXSa5qbXkoklskKhtX5Sl+AEKW+EaPZBI8GPN2vqwhUksWyoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=GLKT6F6mBc44xHGRuWHKilhd8q8fBrGoVswMP/i0mgU=;
-	b=vCCU8DaO9hHzHMK9jh+Y4GWiBKSD8NnVFrrLUwvymQPqyCpj6hcKvNLjgpFRj+3moz8Y
-	 A/Mb5CxB+q0hx/mKwc7xX5ZqZz8Y5x9TyBOOX1BmYIJ+n5J+lhv9Awb/sbIWnBh1NergB
-	 0e6k1Ec3teE1X/Y4OQyUTFMHKJfvmV6hkz1FmxRQ8r2SwrF6aLXdkRYeR8s1mxND9anb4
-	 2UEvd4uaOf2xDxRMV6iKB18fjMjONrOWOej6Z6nF7b/7WA4WhwgY0u1M/OC6EZrTPXvNK
-	 AyswxS+Y3tdLpM/PrG/EfLnpo+ZqshlG5Ks5JyFnAV0j2uaQryEwFofX4zTIf76t8yQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7yizy2bRQ2vplxDYRqbulDN9IOWiA+r95GO2ElCor10=;
+	b=RyQD+2YMcrmBXp+p2S/VgRpwk/8yWy4qrQaTOxMyvzDannLzBxnb6TxlWos+S5Oug4Jo
+	 Ut6u9eoBis8uisMWA3wUUNDumjRF+ezuxjLf3/83oxyrzVViJ9b7E3vNH0L8HJZEZ7sjf
+	 fhyMRdHh6CnvPcSdA83nxSJbSZlVWo46pWzQ6q0IGyxlksNfOAzb8a8FldkfyhIqbImKO
+	 F7tOCuxt/SCschDBErkZrcRntL4n2IdsF1c7U1wqpPAI/p8h7GhtG+S5t7gGgwB5fE8dP
+	 kvKHOIXfQfuyryAJwt/pd5BY26hp0Wv7a+G5ktOmKuf6fyvx4B7SHyo7md9shdWxBMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ex3GgLt7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FlwDCA8E;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5187F606A321
-	for <linux-i2c@vger.kernel.org>; Tue, 15 Dec 2026 05:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5187F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F38606A31D
+	for <linux-i2c@vger.kernel.org>; Tue, 15 Dec 2026 05:10:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F38606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ex3GgLt7
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so218766e87.0
-        for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 21:09:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797311395; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ccGAIcWu78zuivSFmrrDa3A+iTlh0xA678/a0Sc+oYWR44aB0htVl3CmyMqV8LJ2UB
-         EWMgwdNu0gqhjskA7JItwEwxDD5f+BNDCqNIK0+wMJTGXAYfhfmL27jih8LCxxqSXWGs
-         /3z1kaGE2F8/cCPq90fAHK9Oz+7KREsYc2j7YyfwnQNrMy6uY0nUupKhc1Np+8nsQZ1t
-         IAOD3907xXF6pR4ek+qvQad81xBtA5Ov2Xqu/5D2rt0WHSIq7NqSuQ35JldqVX3CHLoc
-         fn3iIfGb3KIsgF5cn279Z2nk54kREFCYIIIbtStmg0qYecWOnWGRKzU0zPQIYHvMSgCt
-         ECxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=GLKT6F6mBc44xHGRuWHKilhd8q8fBrGoVswMP/i0mgU=;
-        fh=bkcso/Gkbhp0Fhk6Talw50zD4rNTpeMWJmI03R3kb3s=;
-        b=rcfWXSVOUWIlK8UkNWe6gkziRm4oCvYaxAVR1I8xHcWty0YLP88xMpQMsk7Gd/M8kH
-         AYJHR9T4ZPhvpRc3h8yBhUJ5jr2t/kKWmOgK2vZbJxmXXlfHDVE0Hl8ZLBYmxZaDTi2A
-         6gxN74pJqpP91o252ChQXXyYOyr8kJhq+5MEZ04iZMFlDPq6OBSpi8otzUy73PKDrkKK
-         pA5xcG8hq6shfgrLjeKTfyz9DdIa6ET38SSzPhfveGhpI5sOpNQSjMGeBFKKvGOQY8jg
-         g2AGLSU7idsQNwZmpKRBTFp/uwj/gFbgvHBGD8GIc7PQjvLbPggGn2e/7Xww+GpqyM6F
-         1ptw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FlwDCA8E
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1af1d8f9cso203071a12.1
+        for <linux-i2c@vger.kernel.org>; Mon, 14 Dec 2026 21:10:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797311395; x=1797916195; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GLKT6F6mBc44xHGRuWHKilhd8q8fBrGoVswMP/i0mgU=;
-        b=ex3GgLt7rGhsxpfKGKdS5oTAcH03alGlj1Rs+nNwp+y6nBkB/RxN/23EQJDQFAUVm9
-         0etEI7fziP1UlCW7SO08ltK+DEdsJVCceYDc9xt4uzhlyHIzVrfNLrFjb5fmZoZoxhYY
-         FEdLR1ZJcVD7fbfHF/KJHBJqoOqqoDK54rq4/PCj7ANTX2jTnefPLrpe1Gv9OGQxQ0q6
-         q8l+6JNZ+k22n8SdpTlsnrVGN0NWVHmJFNKiCR2KKvYWEHssX2sfvOnlZpQRHqOKQhs3
-         2JWLgF0yCa5T8RuXvKP8eQPVCUZrDNV5EBDhqGgn8MsZ8SgYBHA7RfD/ZTwPHRz5GuEU
-         C4Tw==
+        d=linaro.org; s=google; t=1797311455; x=1797916255; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7yizy2bRQ2vplxDYRqbulDN9IOWiA+r95GO2ElCor10=;
+        b=FlwDCA8ERxkvMrPwCfbB2LXWiEIctf+6xZT24MHK7HMFrMA3msni7F15oJqLT3m4H7
+         BJ1Aftz6nNNPO5+Qbn3Mfd6Hx8+RQKIW57TDj/myCADVlW+DiKdt39X+cyQEwLBVyt/l
+         yyjrj9paEvsuKwLNExV7hFRmJI+Ma8mS7mpS9ub7Wq2YchJTloLEMgTwoRkN6y17dN8i
+         jBvqmpSv4/2eskoC2FV6O5Ui/HJB+mZhAEmNYxpkIK+yQyZsMOqvxuXBpxrkynE5v+ye
+         w3dMDmzwd5lZNFOjeZskaLLSVsodvVLj8QqaKIp16AfpQzpz6s3sgQ2JEWfDlosbw3ry
+         OwSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797311395; x=1797916195;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GLKT6F6mBc44xHGRuWHKilhd8q8fBrGoVswMP/i0mgU=;
-        b=k1AcSKVGHaoWWLMjE/6u0GcoqU7PRvjtQNik++CFcg8nBx/Zl6FqaH41p4eXuvyR9C
-         uHX/+ymVFYAwQpbXa3hfbcrx6wCP+kyIUPzKbFMv6TDzbj1lBfhOv88C5gl9dWRXQrr1
-         4Zukob6jBo/TA9SogKzp49+aCAwit+29WQci2FDaMLv7jemF80JbwbXjtm0aKnc8LUXu
-         0MKOYRkeHN9Su+L8TLv5gRjYdje5hwcytPKQPsyljEv+yd+cJfCUKmqRmDHE35x0Dqwd
-         1poDaIvu5UT5vqq1PcYhrXoZ+/vzL5FTS6TCEyt2fCI9/nlAYXGdSBiMvMTxPau4+z87
-         8HEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFatyV3rUoTnULxH08YkfPAEO/EZAfxqBAtpWYNTeTACEtX+22xfCJZDNe8tL8tRHbYLZJ3UVlziq8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMO6MF53RHgidHgvAHKoo/QYHE7T4y8auUYtWwLt3MAj1jrHkI
-	M7agzyT78FP5iPLM0YrVnh1O0yziKMTx5TGDoM3KlYLFySHgedRNZmJ5w8ljTHRmGVTooIKPL0C
-	kdi7Y9NGj/cP2nYVh8B0SLQOoeemTVOshGZESTwdSJw==
-X-Gm-Gg: AZFdTZeRYNgBRvXLLPDr0qxZRYouEq4YpAb76x/erkvLIAyAEsjrhmxxpTrf9rtrkFu
-	SMNoWvoSIMvYr6X0LO/m8wC2b7dSeyTQMMM4E7uKH5omLD18r4w/BH6oqre1w2jl6lRAqmN2GfJ
-	2DilgTiCi6db9ZuqDGlV3gBptlLQrLKfI4MOG/9bMEWcmIrNX0aNn51UWE//p4WjnY4bY++sySg
-	cA6Raq4lZLliODx8iOKFZkWdJU6RMwRtJH55rmS8A4K25H9mnThvU6lQgS2I/xQ5MpUjkEr6Jlz
-	nVGvfcqQ3/gWGsJ9hppwmfzzJH8yiOOEPIEs1VSHTo6OsAUaFRdmA8RUwMJmfX/1/pA2Nn7BYp2
-	cEs8rEbtEcHm7daPdl8GvtNGCWz82EbSPOmBq
-X-Received: by 2002:a05:6512:33d2:b0:5bf:d063:619 with SMTP id
- 2adb3069b0e04-5c518921ed8mr2341488e87.28.1797311394888; Mon, 14 Dec 2026
- 21:09:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797311455; x=1797916255;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7yizy2bRQ2vplxDYRqbulDN9IOWiA+r95GO2ElCor10=;
+        b=FgEK4V1cyF8+Ly3ibnCgrrYfY6LVufWMKC8hAHFsx3NfTUPYnU1u7NgRd6lHqcsXEw
+         Hiy73FpyEsi73ktMcG/5Z3+v0N7jxGERjKNbIEW8aqbQDWDw1jswgS9CI+yaRN6T3nkd
+         ug3Nqx9pTSRFYva1yljmh/rOCDzEMpas/KZk93ZpfoP13tryaPTvDgiAJSJSOI5h28yC
+         5EORCjRiGep7gxBxultwU6eFPEa93GMASC0VlRCmSFD6QBQiq26oKRJO+wVVk6PhZr/0
+         JgkyrcER7xEmIL2zPoWVFG9t6B8gAeyTflVMXE0VHS1cBxcj+uG3fS2mDCICshWAuiok
+         Q+CQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLuojPpea/CnWzgU7VxbIhsIUjtwnT78BU591Q6H3DPOka8TiqCR7dbPdaHXhgRc3EhFOLpt0oxqE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyOeTfc8uFPDUqD7LRTrUxI6VQ9sqhC3d6F09z0J9HYnOpU3Jj
+	/pqr145eL0eaCOwt3SyTz+UyCdTPvZ8gMHyLuzzLA54dcj2KQ10ct4GGuVao5Wt8Xt4=
+X-Gm-Gg: AZFdTZcYmymtSkK2KFL0TRwP9FRhlk5HE35I0sQIhfJduYtT/11T4pw5QBvlMJgorJF
+	wp3e1Si1V+tFxib17dm209A8nrUVGxS38dcdvpNoMQVHAHzsR/MXsUv69SfEq0Fj6l1eI0boGbQ
+	eKdidZ3x2dqQCiTyhD62agZuQ5vZGsBxmWjfxQ0e+09DXqPT8NQKHmM4sN3I764Fa8AAQCJxphd
+	ZfhfazZa5V+zQX799Ywv4BNnveEF7/U1VQ0VQ6lWuvjM0v4q91uClAd8nB3DAhZ9Cce0Z0m6NCE
+	qWXOlMf5IX2ksrHq5dnrUoJWmyQKu2s46cDdU6m2vPx/st3CXvFpgfGxD9VnKfq+9ZbCL88AgJG
+	pLyYhFr9WXRCLPeObjtbmV1Sduwh0CD1eAr7Ac7wX08zcaL2fL3W0u58OFOk3MCBqZ3X6PF/co4
+	wZz4lvM8Ydx4aILlBQ+zp71oOKRN+ig75Iw0xMI4wOokXST0DHhSyuuYYRtdJUl4LXtoHDdhvmr
+	XGivU+yNWyX9dh4EVXrhgDQzL+38MV1PiRkwMAWVp5fL6rXa9vNg4ZfyGJ4D2K0+guu5wr4rSw6
+	Q94O7Z++km7QgYlvWrZzsV79olohMg==
+X-Received: by 2002:a17:90b:5583:b0:3a4:f8da:2478 with SMTP id 98e67ed59e1d1-3b8ea002959mr6646110a91.29.1797311454345;
+        Mon, 14 Dec 2026 21:10:54 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351ed91esm1218909a91.7.2026.12.14.21.10.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 21:10:53 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:40:50 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Gavin Li <gavin.li@samsara.com>
+Cc: "Cohen, Arad" <arcohen@akamai.com>,
+	"andi.shyti@kernel.org" <andi.shyti@kernel.org>,
+	"security@kernel.org" <security@kernel.org>,
+	"Morag, Shahak" <smorag@akamai.com>, linux-i2c@vger.kernel.org
+Subject: Re: i2c: virtio: buffers freed while device owns them after signal
+Message-ID: <ayDL2slzdnB6vmKV@vireshk-B250M-D3H>
+References: <DM6PR17MB3946A8A6E1893A4AB8FCB141C7512@DM6PR17MB3946.namprd17.prod.outlook.com>
+ <ax-BjoG3RstEuS0x@vireshk-B250M-D3H>
+ <CAKvMnUVBFpCbDf5sp1G_N41QRcXgOooL1c+KJ4Hhjw3Q8KaaDg@mail.gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -103,27 +100,25 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260922050251.403857-1-oss.patchbox@gmail.com>
- <20260922011619-mutt-send-email-mst@kernel.org> <arWHzKEfy6HKMZr1@zenone.zhora.eu>
-In-Reply-To: <arWHzKEfy6HKMZr1@zenone.zhora.eu>
-From: Viresh Kumar <viresh.kumar@linaro.org>
-Date: Tue, 15 Dec 2026 10:39:42 +0530
-X-Gm-Features: Aa3M54phaWMKXnWs8LUH32S_vQ6hl5sr_TWVZkpSAa73slLDb24LAq-RIDj9PGM
-Message-ID: <CAKohponsF=v6SpMP_kRvr5ZtAjra7mgWpsPNSV6adUud=v8N2A@mail.gmail.com>
-Subject: Re: [PATCH v1] Revert "i2c: virtio: Avoid hang by using interruptible
- completion wait"
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Yuho Choi <oss.patchbox@gmail.com>, 
-	"Chen, Jian Jun" <jian.jun.chen@intel.com>, Vincent Whitchurch <vincent.whitchurch@axis.com>, 
-	linux-i2c@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAKvMnUVBFpCbDf5sp1G_N41QRcXgOooL1c+KJ4Hhjw3Q8KaaDg@mail.gmail.com>
 
-On Fri, 25 Sept 2026 at 01:58, Andi Shyti <andi.shyti@kernel.org> wrote:
->
-> Viresh, can I have a comment from you here, please?
+On 14-12-26, 15:38, Gavin Li wrote:
+> Hi Viresh,
+> 
+> I ended up putting into production my patch that simply replaces
+> wait_for_completion_interruptible with wait_for_completion. This sufficiently
+> addresses my issue of preemption via SIGURG when using i2c via Go.
+> 
+> This seems like something that should be addressed by the host virtio
+> implementation rather than the driver. Adding a timeout here hurts actual
+> use cases where a slave device emulates clock stretching for a long finite
+> amount of time.
 
-Lets merge this first. I was hoping to get a better solution but
-that's fine for now.
+Lets get this merged first then. Thanks.
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+https://lore.kernel.org/all/CAKohponsF=v6SpMP_kRvr5ZtAjra7mgWpsPNSV6adUud=v8N2A@mail.gmail.com/
+
+-- 
+viresh
