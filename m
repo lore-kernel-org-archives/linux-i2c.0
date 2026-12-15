@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356557;
-	b=01ByFcVr2hSXA0owrDZ+95unBE2pnRZpOpv3xh3rF/PtVRSr/J9QcrIKQjBCLEzGWJNZ
-	 faekKd389RpPkbHvunFBWnqZD3XwvtuoiMaySHcy4uzuTe9h13AP/Eakm1NgWs6dR2Ixz
-	 GQGBAEsSsQd2PwbQIRyeWt2GdPQl4sErcHjHzmL1ecLQAcogXsGwE82sHndVpR61aKv4F
-	 uhdJ1crVcE68TxnkKWKqQyD4BcVZSZMUT1oWNk35REGP1JXWRnc8L8+BwH6k606DCxjVX
-	 DfbN8/Avmo5Jyo8F1xrBL/zL9aINC9oAJ8RLA/HbZSNvPOgShHmmveHZ4/OpDYyucbw==
+	t=1797359396;
+	b=DOgGqfLrmsfqw0xhcSckI1QwDAU7K146tzr5OdXd9u5EeG7HH4lV8GJ91FspaOqV4nxu
+	 UTv7RrMPHPuytHo88ZqNhngPUSvTYqCmkJf39qEAtaBZF7J4gXH6FWa7erNBEqqtKM4sA
+	 PEHD9IiwQnxj5UwiwICBMSu3+ohdmPo/x0VAOrbmQL7bkon+4KXz0yW4sL1/5sU7/FPzH
+	 jy6QUJiTxF+3NyF563C9q2iHXCCXpTjywoAZ6sP6bygGzhIurK0axQJDv9ReoGAswz4U0
+	 t9j8whdjqnvlHJ/t+pkveLtXuOLkpTGpSpNk/46U6ldwmNwzdfsCFscOx5utQyG3a8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356557;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=39FeXvKDQVLX2f5jIDPWh2dRctRs85sR0b5pdj+4FjM=;
-	b=d5+7Om803WU/lor/Q1uAm56jJwqcDusFPJcjUgkhAG01UlyRJqJDuXzmxTGQezaeX+Jx
-	 9A9R9M3VkC4wYnXfIUqsQ/0Q0egPxu4qOp6Gx/dAlDd8dOZd+J/Fn0cTVwV4n8EacLnIq
-	 SgzgXpZ7/2l67c4dQk1L6gYxX0h19UKiwmimxHGLzDEIeB32iF8RMjE96eIU+i/dshNdf
-	 zKnQkrpKJxKi/EBuwHS2BwpDzsgm7v/ot84VNVDAqKHCjAMdZ1OQsjQPa7bMR9hc+qXbg
-	 iZ3pycMNz4LWA9f6NfoLPRZVRxMY1ujUI7+IGqBwc6imAX5E+G80feQJ091UDQ50iNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+	b=d+xZlGhP6T3ayeoeAGAjCmyRyKJ8eT+BgHT3KgChfEovKUSL36pZswGau82ZoOAXFVJO
+	 YK6EDuRmgN3KfOT6S4T2ffLzsr4yix1HUCyPS/5XgAlFlmPveKZ/F29qV7xCaKHCUlTAy
+	 LedGL47skZ/uL5E6bsaa5OCnd9xRRuMwTLJvcRGnpVISk9tkeaVn5foMpoj3FDPHK376C
+	 UOHOMnihHmzGdylf9hm/4UgM3II19fCyobZ0mbVodnzj8dMAK+KRLbgE65EZ7NUYqlqeg
+	 SI49Z7JYBf6uYrtcTg46Kq52vvhaKI/hhTs/Z/nc+HUdhkmf5yeAdZ+YLPkz3R/jNVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhH23VBp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaUmGMMF;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1B6606A31D;
-	Tue, 15 Dec 2026 17:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A713606A31F
+	for <linux-i2c@vger.kernel.org>; Tue, 15 Dec 2026 18:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A713606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhH23VBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 377051F00936;
-	Tue, 15 Dec 2026 17:42:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356557;
-	bh=39FeXvKDQVLX2f5jIDPWh2dRctRs85sR0b5pdj+4FjM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IhH23VBpJAU/tEy9siMJ5rcrRQz0zQCcXDSKqn2s1l6hUEq+1fBeqhnCybHXOHO2f
-	 SFdVkDZywfyFBEJNGb34kqXl3OyazpqQmty+o1OmXX2kIB/6ADTfX3vXFtvP+Q7Y7A
-	 QF12lMUhCg2y6Kpk5vI1jVGYbyF+8bvNSGmzBhFaqUjzsHwuo2j6Tc9TizAb0lPDOp
-	 OTIYkjytgTfifRUzluiaX4UxPZIKJqGuZ/FWcTXOTHG6QxYNkyW/56/p00dqokf6rN
-	 qknnd82k+TlKHsLE7cTwNf9k7s6T3EA3zmrICnuwLN3s3j2sxvGxX2s0IqW+GEGFQg
-	 Vr+KU9D77ASLg==
-Date: Tue, 15 Dec 2026 17:42:31 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Cesar Cibrian <cesarcibrian.ai@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
-	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <20261215174231.GD87716@kernel.org>
-References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
- <axabBlp2kJ_nSuip@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaUmGMMF
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so11365225e9.1
+        for <linux-i2c@vger.kernel.org>; Tue, 15 Dec 2026 10:29:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797359394; x=1797964194; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+        b=jaUmGMMFXzNEXwoXgl4C952GRBW4N1tQVkW/roznigv7tbLsjJ2ghHR5GNUfj4Qh4e
+         k5lxyo84FW8p9gOVKLnjxMefxjge+d5hT3A31tUKuhMBPYwkp2WjEp+53+TXbdAW8fwD
+         u4zJ+JDREzQDM8vEVHW3e3O7MOG2cx4n6/WGHosGDejE/3zZDmohldDLqcbhgvYhjJyY
+         8ZUY/Z79qXbnbY8u2dkvJRBb9Gr4KLtahhM9R4etxMNsFQ+SYeS639Q62RB1V8ZU+Kn1
+         ulBERefWGQodZSk6B23EUNxxhrvZmw6dK559H/jbvWm13adTltzo0Qf2f4+95JyTiAY7
+         xcBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797359394; x=1797964194;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+        b=TXdQgWMxAOOsYv72+QHuSkjFc4oJFlox68BMpi9zNa4cqyI5l5bH9O3/jh0Dc1iPWp
+         IqGd88UwmPuMr2SRfQJQapH1CUOmppPJSHclOJeWGizwGxUim4V1Rr63gYZam0FnrcWm
+         8XR83l8X4ZWblz7y1OenwQc/1c4cwLwpTrt19GI+ET/WzeOzF1GaZZNnuMRUydAwHjC/
+         psojTYUrUaazBQ8bKUjyW56oUmD+JgesEn76fxgHX9DCJppVbg4m7wDMQYs7xDUxyoY4
+         /+MO83BBV6IMSU4XSeovKHDwIQX1csQRv32TVrMw8F/MSUVZhHIjuWzFn64aQFONF8rS
+         BHng==
+X-Forwarded-Encrypted: i=1; AL+hErHZBcfVYEs66ahVUOOPWpNeYicsJnkFTD8iSp1PsORLQmv9qmrylL4D6omVIA5VhGv48kUpzgeoXUc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyZYbKi8LYxJ9lDmFY1DUV0rzScIf+Qd41OxBlABOTGyJJ6aQe
+	hoGtPkYuF5LHziv2S4Q9BWIVfvVJXmfRpKbkXG50Jj8px6XTABbmteAK
+X-Gm-Gg: AZFdTZcMiotsxwuJfqZAeU5aegVzsZGmPNTTPvqr39bvFHr8Gspd946S9T5z5MM1f+2
+	af4CBvspVrmcoX2LPZ/o3t3YLzfrnXC7A/rM/kUrYHCLGQs3ubUWRbNN4aa2nFnFSNBsGNwkPNu
+	AyZcjxWxLwqioMQlFJrUzyipGTqDe0j5MaGknu3Jwr5//Z+C7Mc4V/L8ED8IdWn1ygpmEZmEgld
+	+pnAoE+nKuX79Cj6fuIsfVwSrQ6tHYdEBQmuc0PXEYQpWIlrKdN6uDD1YHD6EcEFg9CorNoBA+B
+	H8B3ldN3XwmJzx33sEhY/UamC22l33/MI9ma3PiEx10Oi+9hLu2/CHqBJR/STFxJPqKy1c2l4qx
+	7HRqFUaNDBr00hhpLbRVWPfdlkvTeCZs4NRIlWZAm5k0/Pmf6D7/OmgC93PhFTd2W6xqp4Oqa2u
+	G172Yo+E3tz5AtSFQPWbXnlmxYPKi0zLBvG9QQTsZlZ16Xz6Er5y6vGpsXbo077IGUTsqx7D9WE
+	2QZ+uA13LTT5+Ao2jASIhKfvcQLgsE8nBwqypO6bnrLj7TAeNgq9ComE6QWPPytgle35zqB+mJf
+	SoO/dHB4c4B6glsxMMGxQI9fyiclAFLTyvU=
+X-Received: by 2002:a05:600c:8b28:b0:4bd:8751:8a59 with SMTP id 5b1f17b1804b1-4bd92d0b145mr1878135e9.18.1797359394500;
+        Tue, 15 Dec 2026 10:29:54 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm119337f8f.32.2026.12.15.10.29.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:29:53 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH v5 0/2] i2c: imx: fixes for a DMA write that is not acknowledged
+Date: Tue, 15 Dec 2026 19:29:50 +0100
+Message-ID: <20261215182952.2883404-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -68,50 +105,48 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axabBlp2kJ_nSuip@ashevche-desk.local>
+Content-Transfer-Encoding: 8bit
 
-On Mon, 07 Dec 2026, Andy Shevchenko wrote:
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-> On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
-> > mfd_add_device() attaches cell->swnode before calling
-> > platform_device_add(), but mfd_remove_devices_fn() calls
-> > device_remove_software_node() before platform_device_unregister().
-> > 
-> > If the child driver propagates dev_fwnode() to a sub-device (for
-> > example, i2c-designware sharing its fwnode with the i2c_adapter
-> > device on Intel LPSS), removing the software node first clears
-> > fwnode->secondary while the sub-device is still registered. When
-> > platform_device_unregister() subsequently tears down the child,
-> > software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> > sub-device and skips cleanup, leaking a swnode reference and
-> > leaving a stale sysfs symlink that triggers a warning on rebind:
-> > 
-> > sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> > 
-> > Move device_remove_software_node() after platform_device_unregister()
-> > so the secondary software node link stays intact until the child
-> > driver and any sub-devices have been torn down, while still detaching
-> > cell->swnode synchronously before mfd_remove_devices() returns rather
-> > than deferring to platform_device_release().
-> > 
-> > With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> > acpi_unbind_one() moves the secondary node attached by this device
-> > onto dev->fwnode and clears the shared fn->secondary, so the
-> > subsequent device_remove_software_node() drops the reference taken in
-> > mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> > so device_remove_software_node() clears the secondary node directly.
-> 
-> > This change strictly depends on "driver core: swnode: only release
-> > owned secondary software nodes"; without it, reordering leaves a
-> > shared ACPI primary node with a dangling fn->secondary
-> > (use-after-free on rebind).
-> 
-> This paragraph is not required inside the commit message and can be
-> moved to the comment block after '---' line below.
+Patch 2 makes a NACKed DMA write fail with -ENXIO at once instead of
+-ETIMEDOUT after DMA_TIMEOUT. Patch 1 makes i2c_imx_stop() wait for a
+late interrupt handler, which could otherwise end the DMA wait of the
+next transfer.
 
-Agreed.  Please resubmit.
+Tested on a Colibri VF50 with PREEMPT_RT: 500 NACKed DMA writes failed
+with -ENXIO within 31 ms. A handler delayed by fault injection after a
+NACK failed the next write 300 of 300 times with v4 and never with v5.
 
+Changes in v5:
+- 1/2: new, synchronize_irq() in i2c_imx_stop() (Sashiko)
+- 2/2: was 4/4; 1/4 to 3/4 are in i2c/i2c-fixes
+
+Changes in v4:
+- 4/4: end the wait only while I2CR_DMAEN is set (Sashiko)
+- 2/4: no Cc stable (Frank)
+
+Changes in v3:
+- 2/3 split into 2/4 and 3/4 (Frank)
+
+Changes in v2:
+- 2/3: new, unmap the buffer of a terminated transfer (Sashiko)
+- 3/3: check the acknowledge of the last DMA byte (Sashiko)
+
+v4: https://lore.kernel.org/linux-i2c/20261208181036.1795541-1-mehmet.fide@gmail.com/
+v3: https://lore.kernel.org/linux-i2c/20261207172344.3616028-1-mehmet.fide@gmail.com/
+v2: https://lore.kernel.org/linux-i2c/20261119134225.265242-1-mehmet.fide@gmail.com/
+v1: https://lore.kernel.org/linux-i2c/20261113073250.1037215-1-mehmet.fide@gmail.com/
+
+Mehmet Fide (2):
+  i2c: imx: wait for the interrupt handler when a transfer stops
+  i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
+
+ drivers/i2c/busses/i2c-imx.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+
+base-commit: b707db9a2cb2c808f7012ad068941184eb4383e0
 -- 
-Lee Jones
+2.56.0
+
