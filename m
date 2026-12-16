@@ -1,97 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.122
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797411927;
-	b=o4n7oCazQ2KUm/Iuk3LnkGifRDTlJpGIK7Q35GqNhq+7VT4K796TvktdWXRnqXNja9Mz
-	 c4c/fXoW9a4zDh9CY3Uuqqf/3FUm282PcHLtdtmM1ZcJosiAPAbZE9GPxm6i2lJnsP6qX
-	 GtLVRY2F397ELV88WfwPNzOpvBg7erJF8PPsf5W+jTAxfLWXezkpj6UC9Vn38f2LJ6mRn
-	 /QpteeiRppbUmGd9YSYl8TiIY59vArrBSta6LcUzLqoLQ3xKg6ITkbrfSrzGi2eaxKYsq
-	 64bn/fPq6CbE2y6ZGtHfMUlnaFoi4fMnVWWyZS7pOSLWrMq0as4t4VJLyHkM7uEDxMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411927;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xJwa4lr+mGDbn1mlDJqxCmjRUbjnELKfHrGgLUY/XVg=;
-	b=io7F1NiCwWt7iwY/7KIbcKLDAos83bxym5LrBXCmFlB0NLKFQu5yi/DI021BBGCpNzVN
-	 Ds37geRumntFAVBoslGNhUh35mX89X6jdGdvK7asEAiE6Q7CAeAEGVYcPT0CrFvXus3Kx
-	 uiCkN6xnC+batFou+PLTuXoHCGTBptUWlDjR+mnYL0Fia+ks502+RVqSKbuNuDCYBEct6
-	 K3j1fuQ0KN1Kn8q2z5O6Ewu8HGBYk3xPG5fpz5cw/8AWnufg13Sr0mySr07LHk10qSFL+
-	 34whPSvndubeU75mxpMoMll3wpsfpGcq2EsATdyFgPODlZ6cZDFYvowOraD9mfxtahg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=axiado.com;
-	spf=pass smtp.mailfrom=axiado.com;
-	dkim=pass header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=hQPSzEbx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.122
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11021122.outbound.protection.outlook.com [52.101.52.122])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.159.246.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797415595;
+	b=VJ2o9z1+85EhIQ3or1tJfRVEvOuSftUg3xwSF4BYDpbTnpsXu6e3DQoQVK2HwI0yccZe
+	 U5S4VzrfGhRp1kPhRwpRnAdy2YcCshdlHbFPE01KaafuqOsJJaLDQSbgpMLf94tmYeWif
+	 O68eTe1k+Nh+8WycOUKBb1MkMVgJN8szO0ue5s6SmLJ5BVBO6dwGub/1epL4m9vahOeaN
+	 lekh03WeE9GDRyzOQuJILW5gnPCJpjoQ30z4YPj/eKLsLr5f+63Uj6cUxnO4UAGiG+1ab
+	 6p1eOs5y35++aOfsoTDPBLTid39947cfHKf8Ov4iaZ0xaaf/Grfml8EHVokX3vd1fbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415595;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-originating-ip:Content-Transfer-Encoding:
+	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 Content-Type;
+	bh=FNYYFpgEL1oK9dHnu8kGl9ITlLl7iUvcjdZ2I4TvBAk=;
+	b=edMEoBgZkkjZ34JdwlQzmxV5od48UaAQOTv2dbv43vIuLfJDvprzxTPbSmv+icDyG+KS
+	 dlu5v+nKe62kqknrl3AgM5RQI1cN4xHeK+yk6EDHOfnAyaVRlduMvYfb1hhMCSdGLAOqY
+	 jnkJjYFjuKLPqdWhBfxxZUbf6Amzi7ksCiAbpc3BwzNmbvD1xQxO4dmqsqSjKx9rKBGr2
+	 CU5v6vScmelTqJjSpNYHER6G57WJoJPfgcxd0cTjiXvW/YPdYhLofKlzABB/QxpChy6ih
+	 ZN6pDAsQm+QFdEvzBTGAOTjg4nzB+MgJBtQ1xT1M/32908FLjSD+5wqJnK61dFGmDuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=beckhoff.com;
+	spf=pass smtp.mailfrom=beckhoff.com;
+	dkim=pass header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=SwhhTYA3;
+	arc=none smtp.remote-ip=66.159.246.175
+Received: from mx08-0090a401.pphosted.com (mx08-0090a401.pphosted.com [66.159.246.175])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDAA606A326;
-	Wed, 16 Dec 2026 09:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCDAA606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=axiado.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axiado.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18503606A68C;
+	Wed, 16 Dec 2026 10:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18503606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beckhoff.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=beckhoff.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=hQPSzEbx
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wTy9rdTDcSPx14fcTA9W/rJL8v0M6eU7802qr3vj0/LdYpBuyub8LLxd8N45fYljxUqIyM3exVa5y+XaIonGHKQPRxKEsSYHcnv93BAEEkumERNh27fbRsHsr6FJ2ZsFhvYYhbfryzJCBzlINU9TczuvNjJf2bRpgdJpyj6FLUG6Ak08tGk20XgEL+qjKAtRRTrwn0wknnQCq7y1Jxh4wVb16chAO48BcZvWlnEkwEZ+a2FVxRrrq5QUK+7c6TDZr6If+LJKvZ3mrwl88EFcTtFdHv40wbXUXavskEIIfLiJ2zaaPrX36PXeZUWkwhkWffudbz8WjMGB14Deg0//3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xJwa4lr+mGDbn1mlDJqxCmjRUbjnELKfHrGgLUY/XVg=;
- b=MVOVSYzwkBbsTha1Z2l444oNMqR+26oS+0S+IT37QQUFUpPXRmAhcV7hBZVHadwYy/CPvxXHcsXZfDHMBjLesebal0LrKqPpuUoe8UZmS0KtH/7CEcwEeB05pfbolai8AppW5GwwiW+8mt1gg8+FAeJ0ja1pIoRiC61qghkoXxBSQNWZQpm47dkCcSqr3IfKq0PJ8zErTlQ6c6LaY8ZvR6wAVEC+8cF7J45f0xFk8gT/f49uoJIkHJ/1WNuzxIIJ8kVz9ZNDeuXdd725Dg0XuVzVepUjJ9M16emRGeLwjD5QKCQnWbu6lRY9bmj9TNniyI8R1T4q9gZ/FR5NxWfpvg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 64.62.143.114) smtp.rcpttodomain=amd.com smtp.mailfrom=axiado.com; dmarc=none
- action=none header.from=axiado.com; dkim=none (message not signed); arc=none
- (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xJwa4lr+mGDbn1mlDJqxCmjRUbjnELKfHrGgLUY/XVg=;
- b=hQPSzEbxr5k5g3WYu/4sPhFgo7jxB9X3yoHgLad0n+mS8LHTxSnlh+Zsk02ieWaOUjuCtZyMAsHlfs8EPPWkkd3L6072F0NriO8mJzDFtRFTRFuiUyYJBvVzOTatf3i8jVqtBTc/XZJfg9b3jrjetrg9GORYvXgwO2/mfC6HQbez/P0AHuHNF+ErV4VdFsUsS1MOH7hsJnkpXFC6F/3yNXeC9G/1EoNcZVwyXx1hcmrAiUxygdYpbL1IOQiU0f2raec6WGST0bjycxKOkVuRRMaAXHyDtDnnq51DMTidUNBXkG0qqP3+/h6LXivtxTJxJ/QLiUTFM8j4gqT6Dd1/wA==
-Received: from BLAPR03CA0135.namprd03.prod.outlook.com (2603:10b6:208:32e::20)
- by CH3PR18MB5533.namprd18.prod.outlook.com (2603:10b6:610:15f::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Wed, 16 Dec
- 2026 09:05:22 +0000
-Received: from BL4PEPF000003F1.namprd04.prod.outlook.com
- (2603:10b6:208:32e:cafe::7f) by BLAPR03CA0135.outlook.office365.com
- (2603:10b6:208:32e::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed,
- 16 Dec 2026 09:05:22 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
- designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
- client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
-Received: from smtp.corp.axiado.com (64.62.143.114) by
- BL4PEPF000003F1.mail.protection.outlook.com (10.167.249.5) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Wed, 16 Dec 2026 09:05:21 +0000
-Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
-	by smtp.corp.axiado.com (Postfix) with ESMTPS id 4EE704186B52;
-	Wed, 16 Dec 2026 01:05:21 -0800 (PST)
-From: Swark Yang <syang@axiado.com>
-Subject: [PATCH v5 0/2] i2c: cadence: Add support for Axiado AX3000 and
- AX3005
-Date: Wed, 16 Dec 2026 01:05:13 -0800
-Message-Id: <20261216-axiado-ax3000-cadence-i2c-support-v5-0-1bee67d20069@axiado.com>
+	dkim=pass (2048-bit key, unprotected) header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=SwhhTYA3
+Received: from pps.filterd (m0463075.ppops.net [127.0.0.1])
+	by mx08-0090a401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG74M6A1084228;
+	Wed, 16 Dec 2026 10:06:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beckhoff.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=mail2022r; bh=
+	FNYYFpgEL1oK9dHnu8kGl9ITlLl7iUvcjdZ2I4TvBAk=; b=SwhhTYA3njBGNxh+
+	dlvXalyWDIMyZIL7sq+bjjfHdyeH7dkhkWbkdv1Qby37/y8787cT+daxBSlh5H7c
+	vp0YvfGmjiRycVz7WPXU+BzWoykfU5k/HWX/hBraMQ0bUq6IFe6YdipzRFY7sq94
+	6UTFs7ZvycYTD9ntZyU4p1/NjlUggnqoLoHExE5Bw9+2U8Xi0IhiLDm91tPEgTzM
+	iyc1RLOXuqBuo3dsC+MuqoM2f5MhCyQKCOwGeW9PihXGb5JQPW3Gq0EZ2AJb6c16
+	aFoPxLLBctGPVAgCyozCVVmhKTlgef264cSr0OE9e1kpVMD0jptSa65A9JloVpPS
+	d98B9Q==
+Received: from ex10.beckhoff.com ([62.159.14.12])
+	by mx08-0090a401.pphosted.com (PPS) with ESMTPS id 4jhhswua5u-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 10:06:16 +0000 (GMT)
+Received: from ex09.beckhoff.com (172.17.6.17) by ex10.beckhoff.com
+ (172.17.2.111) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
+ 2026 11:06:15 +0100
+Received: from ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24]) by
+ ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24%9]) with mapi id
+ 15.02.2562.058; Wed, 16 Dec 2026 11:06:15 +0100
+From: =?utf-8?B?WWFubmljayBWb8OfZW4=?= <Y.Vossen@beckhoff.com>
+To: Mario Limonciello <superm1@kernel.org>, Jean Delvare <jdelvare@suse.com>,
+        Andi Shyti <andi.shyti@kernel.org>
+CC: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "Shyam Sundar
+ S K" <Shyam-sundar.S-k@amd.com>,
+        "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: RE: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
+ is stuck
+Thread-Topic: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when
+ HOST_BUSY is stuck
+Thread-Index: AQHdgNQ4pQFqR90s8kS60kRJRxfWRLdGtqWAgAFdQrCAAH8tAIAViDBA
+Date: Wed, 16 Dec 2026 10:06:15 +0000
+Message-ID: <d59f4a525a964e3ebb278e03aaac0384@beckhoff.com>
+References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+ <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
+ <8db7978c30414489894930948e438a36@beckhoff.com>
+ <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
+In-Reply-To: <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -101,118 +96,98 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Proofpoint-ORIG-GUID: bvMheTK8E1MYMCDa5tgUElbNn2lKqssd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfXz9pU0nCOd7O1
+ +2gcFQZdCp8iNrNJDEEtFNQV1E7TA+v8fyZwtvCUjwR01z4Q438IZDnqA6ZE2C1OIznGAGLDRdH
+ 9XT5Yol7o6l8oWFtohNryK0KqELnZYrRf54kK0isKtgrlbXKqciXtdYnxmucCwdRQMbPVem0S7j
+ 8mh9lmhnvQAB1Es5tTrDY4B4jyexbNaWyF3qblkA6b7Pox1muIWUnJ7NJL2Xxy8PiKPhSuQZEKC
+ qAJ4Awwyu1NQw/JBxgD0XS80M03nTAdZbJmctV2e8m+eFDG3povQg17QwyaiPuMi18xMLN4VIsg
+ E1TYK/S7qtK7sPE5ujj2yleW0IuLFVDLdZ/iCTtgnf6Cqh2z3AV8fELf7yPUqSLYO1TRmB9s29t
+ y224FIY1M+zgPdk8sNxdj+FY1zrSGt8w/G5s+4Ht67j0qH8OQ4gZcbnn6VVQ1sPLYgqe+LpEGg2
+ yaeEWqvuNC236Ni51pQ==
+X-Authority-Analysis: v=2.4 cv=a+2lZkSF c=1 sm=1 tr=0 ts=6b226298 cx=c_pps
+ a=ZkhbYXbYXnnsONUOWLo3Bg==:117 a=ZkhbYXbYXnnsONUOWLo3Bg==:17
+ a=xqWC_Br6kY4A:10 a=O1aAFaL1pwYA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=a9bgyBvlNMQzFU9Z5g25:22
+ a=pEnWR6l_7HET9bmtpPat:22 a=k-jolHMNAAAA:8 a=rC-4394R2_9Ol1ZZ-SgA:9
+ a=QEXdDO2ut3YA:10 a=yeu0PtCsVa5VB5VCVbnF:22
+X-Proofpoint-GUID: bvMheTK8E1MYMCDa5tgUElbNn2lKqssd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfXxYeWvYAmCqMu
+ 7IJJMLrsYLCc4L/8Q6AATDDD8e47kvgb8Q8duucHHg/i/81DbnYvzeCLwlztp6xqkCQru6whiBe
+ MoC3XEtGofroSQ1gZfVG9ObjfVdMuac=
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAElUImsC/43OwW7DIAwG4FepOI/JGAhJT32PagcCZuWwEEGLW
- lV599FWWjv1kpP1W/ZnX1mhHKmw7ebKMtVYYppa0B8b5g52+iYefcsMATsQQnB7jtanViQAcGc
- 9Ta4NoePlNM8pH7mW5IQw4whGsebMmUI832/sv1o+xHJM+XI/WcWt+9A1qBV6FRz4YMhj8A5GM
- +4eO58u/bAbX/FJdqserthIF7z1oKWywb6R8oWUsIaUjVSEwrhAegD1Rqo/UiD0a0jVyL6ngbo
- ACEH+I5dl+QUrFGC0zAEAAA==
-X-Change-ID: 20260111-axiado-ax3000-cadence-i2c-support-53ec117bb074
-To: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- openbmc@lists.ozlabs.org, Swark Yang <syang@axiado.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3287; i=syang@axiado.com;
- h=from:subject:message-id; bh=jFUv+6Y+2JG7m9Os63UlRYAcBUfgb61GiX17gFXQdAw=;
- b=owGbwMvMwCHWlWK8+EozbyzjabUkhmylkIAWpWD7jKlRidPcAxeeXTfp+smnAYbxBwvPLNXif
- yLCEv+qo5SFQYyDQVZMkeWrzrf8k7na9zr3riyFmcPKBDKEgYtTACayjpfhr/Ai+7wdbAytgSZX
- u07FLWLSMuY87szcy/ZkaUEB8y2pGIb/3u5bjbKnSk6Yc3iG0SzGRSnGp1J3H7udwX5wPt/sSSt
- /MgEA
-X-Developer-Key: i=syang@axiado.com; a=openpgp;
- fpr=F52CF66FC96D2BDE89BDA9758A6433A3D4830D5D
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PEPF000003F1:EE_|CH3PR18MB5533:EE_
-X-MS-Office365-Filtering-Correlation-Id: 27e626bd-959b-49b9-aa93-08df5b53b70f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|34070700014|36860700016|1800799024|23010399003|7416014|376014|82310400026|18002099003|10067099003|261021123027099003|261022105027099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261009221227099003|6133799003|56012099006|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	sZWGW267iqQ4p++En0EdrZ/0zD6rs4or+inXhAc22J0/7AM7cmPca7MyStHMYITajioUMyNYibbpUcJuU0ElFrNvSFEZ8ptXyyeEEvvuNMagTXy+WCZYlXxK85lNzvucJrYtibkV1xou2NAdnCONyoOnq/TX7rKrXuREmzjVkHPFOonMYbK3SlHnz+XU9Im2KxMmOvQ/54W54MDrodzQ5km3m3bPtfa9MEyhmtZhKk7RCmhT4R3nXJaVn7En5jJIDkPCg2yxXgj3NzdQbunkNKWEOwbuTEOkeDcRnCSOtHVA0QZt9yB8H3De410755081uRi7BZAbD7v4MYwDAf49I3z1Cd2eu85wb2ooBGuzntLDfT9SbhU1hBE8/KnOj6njiF5jWGoa6icLiTQNMquv7pV0WZdeuekmc3cTFUSV1Ulhr44c0tq/0kXDF9B6HAgmwjbQEfEYcYct8ffcaTRfhzChf0DNhWEmxMdgOsCn1oGbO4DQhCB9RoRSz7A3Lt1nU9tz+dzSvF7bATdIzHsU21kZKwhQPWakMM8EubuVqEf1w7DY9UZmJh50E2qhqFuVv/OJ06CukN21X5h7ZQZZplkyKhkjNpyGSKgyZ3YUm+FXHH2ivnxdRqK67PNRfSJaLYrOmfMdc+rySZyQ/7o4A==
-X-Forefront-Antispam-Report:
-	CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(34070700014)(36860700016)(1800799024)(23010399003)(7416014)(376014)(82310400026)(18002099003)(10067099003)(261021123027099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261009221227099003)(6133799003)(56012099006)(13003099007)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	mLmj/9Qof7iXixbn6PnB8XqyyPQ15LKwqQD+cxSL7ywXDz+cwsHaEpwmu1PWDDPFomAirkmveCKO6keEBx6YjjGhkPZcR8+VMM2HtabSXQJ5SJr5ncvYUzOc5p/NazEQYnu9u4QfTiqGkTSvlDLsQZBRM3vO8dH6VDllBLyvaIohOoSySdb7IX/A7z+VXx2KXTwJyU06I5FeTUYn6ELTJDDB+Ka7OIcqh65UQgNJym2SmuMZg0WIhflFbY8NPvMEg8DevgxI/9UwXhMQaAeqQOX2Pir8PizFobmiK71mwc1CFbV7DxUWzVZoqrTp32ygbly5m+N0BuFpCIOTDY3Co2yGJj6f/5uJRzFx01akf32lU3G3hWmPBxyeBd8u7dhV6jOYXZg/2aU5hYZhDsdXvodVLtxchyfHEdpGLPWfXT2bchP/gFzk5v8omvZilPKY
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:05:21.9897
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 27e626bd-959b-49b9-aa93-08df5b53b70f
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BL4PEPF000003F1.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR18MB5533
 
-This series enables SMBus Quick Write on the Cadence I2C controllers
-in the Axiado AX3000 and AX3005 SoCs.
-
-Both SoCs use the Cadence I2C IP (r1p14). The i2c-cadence driver masks
-SMBus Quick out of I2C_FUNC_SMBUS_EMUL; these controllers handle Quick
-write, so enable it through driver match data for the Axiado compatible
-strings. This lets tools such as i2cdetect scan the bus with quick
-write commands. The adapter also gets I2C_AQ_NO_ZERO_LEN_READ, so the
-core rejects the zero-length read used to emulate a Quick read.
-
-Patch 1 adds the "axiado,ax3000-i2c" compatible with "cdns,i2c-r1p14"
-as its fallback. The "axiado,ax3005-i2c" binding is already upstream
-(commit edf133cdeeb3).
-Patch 2 enables SMBus Quick Write for both compatibles.
-
-These patches are expected to go via the I2C subsystem tree.
-
-Signed-off-by: Swark Yang <syang@axiado.com>
----
-Changes in v5:
-- Patch 1: combined "axiado,ax3000-i2c" and "axiado,ax3005-i2c" into a
-  single enum, as suggested by Rob.
-- Patch 1: kept Conor's Acked-by; the binding accepts the same
-  compatibles as v4, only restructured as Rob suggested.
-- Link to v4: https://lore.kernel.org/r/20261208-axiado-ax3000-cadence-i2c-support-v4-0-88e9e6f020f3@axiado.com
-
-Changes in v4:
-- Rebased on i2c/i2c-next; resolved the binding conflict with commit
-  edf133cdeeb3, which added "axiado,ax3005-i2c".
-- Patch 2: also match "axiado,ax3005-i2c" with the same quirk data, and
-  reword the commit message as suggested by Michal (no "this patch").
-- Dropped Michal's Acked-by from patch 2 because v4 also enables SMBus
-  Quick Write on AX3005.
-- Patch 1: kept Conor's Acked-by; the change is the same, only the
-  context changed after the rebase.
-- Link to v3: https://lore.kernel.org/r/20260630-axiado-ax3000-cadence-i2c-support-v3-0-4e217cfe5904@axiado.com
-
-Changes in v3:
-- Addressed Sashiko AI bot report: Populated adapter quirks with I2C_AQ_NO_ZERO_LEN_READ to safely reject 0-length reads and prevent potential bus hangs.
-- Note on AI review: The bot also reported a pre-existing UAF vulnerability triggered by 0-length reads. Since this v3 patch prevents the core from passing 0-length reads to the driver, this specific trigger path is mitigated for AX3000. Atomic transfer issues are left out of scope for this hardware enablement series.
-- Renamed the quirk macro to CDNS_I2C_ENABLE_SMBUS_QUICK for consistency.
-- Link to v2: https://lore.kernel.org/r/20260611-axiado-ax3000-cadence-i2c-support-v2-0-cfdad0534afa@axiado.com
-
-Changes in v2:
-- Collected Conor Dooley's Acked-by for Patch 1.
-- No functional code changes (sent primarily as a RESEND to update status).
-- Link to v1: https://lore.kernel.org/r/20260504-axiado-ax3000-cadence-i2c-support-v1-0-97ed2fdc0b7b@axiado.com
-
----
-Swark Yang (2):
-      dt-bindings: i2c: cadence: Add Axiado AX3000
-      i2c: cadence: Add support for Axiado AX3000 and AX3005
-
- .../devicetree/bindings/i2c/cdns,i2c-r1p10.yaml    |  4 +++-
- drivers/i2c/busses/i2c-cadence.c                   | 24 ++++++++++++++++++++++
- 2 files changed, 27 insertions(+), 1 deletion(-)
----
-base-commit: 289279370eae1cc84a77c2fd508482b09f17b480
-change-id: 20260111-axiado-ax3000-cadence-i2c-support-53ec117bb074
-
-Best regards,
--- 
-Swark Yang <syang@axiado.com>
-
+TWFyaW8gTGltb25jaWVsbG8gd3JvdGU6DQo+IElNTyAtDQo+IA0KPiBMZXQncyB3YWl0IHVudGls
+IHlvdSBoYXZlIHlvdXIgbWljcm9jb250cm9sbGVyIGZpcm13YXJlIGZ1bGx5IGNvbXBsaWFudA0K
+PiBhbmQgdGhlbiBkZWNpZGUgd2hldGhlciB0byBhZG9wdCB0ZWNoIGRlYnQgYW5kIHdoYXQgZm9y
+bSBpdCBsb29rcyBsaWtlLg0KDQpIaSBNYXJpbywNCg0KdGhhbmtzIGZvciB3YWl0aW5nLiBJIGZv
+bGxvd2VkIHVwIG9uIHRoZSBhcmJpdHJhdGlvbiBxdWVzdGlvbi4gVGhlIHNlY29uZA0KbWFzdGVy
+IG5vdyBmb2xsb3dzIHRoZSBhcmJpdHJhdGlvbiBydWxlcyBvZiBTTUJ1cyAyLjAgc2VjdGlvbiA0
+LjMuMiBbMV0uIFRoZQ0KRkNIIHN0aWxsIGhhbmdzLiBPYnNlcnZhdGlvbnMgYmVsb3cgYXJlIGZy
+b20gYSBsb2dpYyBhbmFseXplciBhbmQgYSBrZXJuZWwNCndpdGhvdXQgbXkgcGF0Y2guDQoNCjEu
+IFRoZSBGQ0ggZG9lcyBub3Qgc2VlbSB0byBmb2xsb3cgdGhlIGFyYml0cmF0aW9uIHJ1bGVzLiBJ
+biBhbGwgaGFuZ3MgSQ0KICAgY2FwdHVyZWQsIHRoZSBwcmVjZWRpbmcgdHJhbnNmZXIgc2hvd3Mg
+aG9zdCBiaXRzIG9yIHRoZSBob3N0J3MgY2xvY2sNCiAgIGluc2lkZSB0aGUgb3RoZXIgbWFzdGVy
+J3MgdHJhbnNmZXIuIEluIGFsbCBjb2xsaXNpb25zIEkgYW5hbHlzZWQsIHRoZQ0KICAgaG9zdCdz
+IGJ5dGVzIGFwcGVhciBpbiB0aGUgbWlkZGxlIG9mIHRoZSBvdGhlciBtYXN0ZXIncyB0cmFuc2Zl
+ciwgc2hpZnRlZA0KICAgYnkgYSBiaXQgb3IgdHdvLCBhbmQgdGhlIGNsb2NrIGNoYW5nZXMgZnJv
+bSB0aGUgb3RoZXIgbWFzdGVyJ3MgdG8gdGhlDQogICBob3N0J3MsIHdpdGhvdXQgYSBzZWNvbmQg
+U1RBUlQuIFRoZSBGQ0ggYXBwZWFycyB0byBzdGFydCBkcml2aW5nIHRoZSBidXMNCiAgIHdoaWxl
+IGl0IGlzIGJ1c3kgKDQuMy4yOiAiYSBtYXN0ZXIgbWF5IHN0YXJ0IGEgdHJhbnNmZXIgb25seSBp
+ZiB0aGUgYnVzDQogICBpcyBpZGxlIikuIEJVU19FUlIvREVWX0VSUiBpcyBzZXQgaW4gbW9zdCBj
+YXNlcywgYnV0IHRoZSBvdGhlciBtYXN0ZXIncw0KICAgZGF0YSBpcyBhbHJlYWR5IGNvcnJ1cHRl
+ZC4gT24gYW4gSW50ZWwgaG9zdCAoaTgwMSkgd2l0aCB0aGUgc2FtZQ0KICAgbWljcm9jb250cm9s
+bGVyIGFuZCBmaXJtd2FyZSB0aGlzIG5ldmVyIGhhcHBlbmVkLCBhbmQgdGhlIGhhbmcgZGlkIG5v
+dA0KICAgb2NjdXIgZWl0aGVyLg0KDQoyLiBUaGUgaGFuZy4gVGhlIGNvbnRyb2xsZXIgc3RheXMg
+YXQgU01CSFNUU1RTPTB4MDEgKEhPU1RfQlVTWSwgbm8gSU5UUiwgbm8NCiAgIGVycm9yIGJpdCks
+IFNUQVJUIGFuZCBLSUxMIGNsZWFyIGluIFNNQkhTVENOVC4gSW4gc29tZSBoYW5ncyB0aGUgYnVz
+IGlzDQogICBpZGxlIGFmdGVyd2FyZHMsIGluIG90aGVycyBpdCBpcyBsZWZ0IGF0IFNDTD0xL1NE
+QT0wLiBJbiBvbmUgb2YgdGhlDQogICBsYXR0ZXIsIFNEQSBzdGF5ZWQgbG93IGFmdGVyIHRoZSBy
+ZXNldCAoMHg4MCksIGFuZCB0aGUgYnVzIHdhcyBmcmVlIGFnYWluDQogICBhZnRlciB0aGUgbmV4
+dCB0cmFuc2FjdGlvbiBJIHN0YXJ0ZWQuIEkgY2Fubm90IHRlbGwgZnJvbSB0aGUgYnVzIHRyYWNl
+DQogICB3aGljaCBkZXZpY2UgaGVsZCB0aGUgbGluZS4NCg0KMy4gUmVjb3ZlcnkuIENsZWFyaW5n
+IHRoZSBzdGF0dXMgZG9lcyBub3QgaGVscCwgS0lMTCAoMHgwMikgb25seSBzZXRzIEZBSUxFRC4N
+CiAgIFdyaXRpbmcgMHg4MCB0byBTTUJIU1RDTlQgY2xlYXJzIEhPU1RfQlVTWSBpbW1lZGlhdGVs
+eSwgdGhlIGJpdCBjbGVhcnMNCiAgIGl0c2VsZiwgdGhlIG90aGVyIHJlZ2lzdGVycyBzdGF5IHVu
+Y2hhbmdlZCBhbmQgdHJhbnNmZXJzIHdvcmsgYWdhaW4gcmlnaHQNCiAgIGFmdGVyLiBXaXRoIHRo
+ZSBwYXRjaCwgYWxsIHJlc2V0cyBhZnRlciBhIGhhbmcgc3VjY2VlZGVkLiBUaGUgcGF0Y2ggb25s
+eQ0KICAgcmVjb3ZlcnMgdGhlIGNvbnRyb2xsZXIsIGl0IGRvZXMgbm90IHByZXZlbnQgdGhlIGNv
+bGxpc2lvbnMuDQoNCjQuIFNtYWxsZXIgcG9pbnRzOiBpbiBvbmUgY2FzZSB0aGUgRkNIIHN0YXJ0
+ZWQgd2VsbCBiZWxvdyB0aGUgNC43IHVzIGJ1cw0KICAgZnJlZSB0aW1lICg0LjEuMyksIGFuZCBh
+ZnRlciBhIE5BSyBvbiB0aGUgZmlyc3QgYnl0ZSBpdCBzdGlsbCBzZW5kcyB0aGUNCiAgIGNvbW1h
+bmQgYW5kIHRoZSByZXBlYXRlZCBTVEFSVC4gSSBhbSBub3Qgc3VyZSB0aGUgbGF0dGVyIHZpb2xh
+dGVzIHRoZQ0KICAgc3BlYyAoNC4yIG9ubHkgcmVxdWlyZXMgYSBTVE9QIGFmdGVyIGEgTkFLIG9u
+IGEgYnl0ZSBvdGhlciB0aGFuIHRoZQ0KICAgYWRkcmVzcykgYW5kIGNhbm5vdCBsaW5rIGVpdGhl
+ciB0byB0aGUgaGFuZ3MuDQoNCldoeSBJIHRoaW5rIHRoaXMgYmVsb25ncyBpbiB0aGUgZHJpdmVy
+OiB0aGUgcmVzZXQgb25seSBydW5zIGluIHRoZSBlcnJvcg0KcGF0aCwgYWZ0ZXIgdGhlIGRyaXZl
+cidzIG93biByZWNvdmVyeSBoYXMgZmFpbGVkLCBzbyB0aGUgY29udHJvbGxlciBpcw0KdW51c2Fi
+bGUgYXQgdGhhdCBwb2ludCBhbnl3YXkuIEl0IGlzIHJlc3RyaWN0ZWQgdG8gdGhlIEtFUk5DWiBt
+YWluDQpjb250cm9sbGVyLCB3aGVyZSBiaXQgNyBhY3RzIGFzIGEgY29udHJvbGxlciByZXNldCBp
+biBteSB0ZXN0cywgYW5kIGl0IGhvbGRzDQp0aGUgc2VtYXBob3JlIGZvciBhdCBtb3N0IDEwIG1z
+Lg0KDQpRdWVzdGlvbnMgb24gdGhlIEFNRCBzaWRlOg0KLSBJcyB0aGUgU01CdXMgY29udHJvbGxl
+ciBkZXNpZ25lZCBmb3IgbXVsdGktbWFzdGVyIG9wZXJhdGlvbj8gSWYgbm90LCBJDQogIHVuZGVy
+c3RhbmQgdGhhdCB0aGlzIHNldHVwIGlzIHVuc3VwcG9ydGVkIGFuZCBhIHF1aXJrIHdvdWxkIGJl
+IHRoZSByaWdodA0KICB3YXkuDQotIENhbiB5b3UgY29uZmlybSB0aGF0IFNNQkhTVENOVCBiaXQg
+NyBpcyBhIHN0YXRlIG1hY2hpbmUgcmVzZXQgb24gS0VSTkNaLA0KICBsZWF2ZXMgb3RoZXIgc3Rh
+dGUgYWxvbmUgYW5kIHJlbGVhc2VzIHRoZSBTTUJEQVQvU01CQ0xLIGRyaXZlcnM/DQotIEhvdyBk
+b2VzIHRoZSBGQ0ggZGVjaWRlIHRoYXQgdGhlIGJ1cyBpcyBmcmVlIGJlZm9yZSBpdCBzdGFydHMs
+IGFuZCBpcw0KICBjb250aW51aW5nIGFmdGVyIGEgTkFLIG9uIHRoZSBmaXJzdCBieXRlIGludGVu
+ZGVkPw0KDQpJIHdpbGwgd2FpdCBmb3IgeW91ciBmZWVkYmFjayBhbmQgcHJlcGFyZSB2MiBiYXNl
+ZCBvbiBpdC4NCg0KVGhhbmtzLA0KWWFubmljaw0KDQpbMV0gU01CdXMgU3BlY2lmaWNhdGlvbiAy
+LjAsIHNlY3Rpb25zIDQuMS4zLCA0LjIsIDQuMy4yOg0KICAgIGh0dHBzOi8vd3d3LnNtYnVzLm9y
+Zy9zcGVjcy9zbWJ1czIwLnBkZg0KCgoKVGhpcyBlbWFpbCBjb250YWlucyBjb25maWRlbnRpYWwg
+aW5mb3JtYXRpb24uIElmIHlvdSBoYXZlIHJlY2VpdmVkIGl0IGluIGVycm9yLCB5b3UgbXVzdCBu
+b3QgcmVhZCwgdXNlLCBjb3B5IG9yIHBhc3Mgb24gdGhpcyBlLW1haWwgb3IgaXRzIGF0dGFjaG1l
+bnRzLgpJZiB5b3UgaGF2ZSByZWNlaXZlZCB0aGUgZS1tYWlsIGluIGVycm9yLCBwbGVhc2UgaW5m
+b3JtIG1lIGltbWVkaWF0ZWx5IGJ5IHJlcGx5IGUtbWFpbCBhbmQgdGhlbiBkZWxldGUgdGhpcyBl
+LW1haWwgZnJvbSB5b3VyIHN5c3RlbS4gVGhhbmsgeW91CgpEaWVzZSBFLU1haWwgZW50aMOkbHQg
+dmVydHJhdWxpY2hlIEluZm9ybWF0aW9uZW4uIFNvbGx0ZW4gU2llIHNpZSBpcnJ0w7xtbGljaCBl
+cmhhbHRlbiBoYWJlbiwgZMO8cmZlbiBTaWUgZGllc2UgRS1NYWlsIG9kZXIgaWhyZSBBbmjDpG5n
+ZSBuaWNodCBsZXNlbiwgdmVyd2VuZGVuLCBrb3BpZXJlbiBvZGVyIHdlaXRlcmdlYmVuLgpTb2xs
+dGVuIFNpZSBkaWUgTWFpbCB2ZXJzZWhlbnRsaWNoIGVyaGFsdGVuIGhhYmVuLCB0ZWlsZW4gU2ll
+IG1pciBkaWVzIGJpdHRlIHVtZ2VoZW5kIHBlciBBbnR3b3J0LUUtTWFpbCBtaXQgdW5kIGzDtnNj
+aGVuIFNpZSBkaWVzZSBFLU1haWwgZGFubiBhdXMgSWhyZW0gU3lzdGVtLiBWaWVsZW4gRGFuawoK
+QmVja2hvZmYgQXV0b21hdGlvbiBHbWJIICYgQ28uIEtHIApNYW5hZ2luZyBEaXJlY3RvcjogRGlw
+bC4gUGh5cy4gSGFucyBCZWNraG9mZgpSZWdpc3RlcmVkIG9mZmljZTogVmVybCwgR2VybWFueSAK
+UmVnaXN0ZXIgY291cnQ6IEd1ZXRlcnNsb2ggSFJBIDcwNzUKCkRpc2NsYWltZXJJRDp4OWQ1dTE0
+MAoK
