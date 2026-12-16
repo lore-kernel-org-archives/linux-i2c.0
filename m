@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449637;
-	b=2lCKNRKrxq1HyTo/EuOpNc3D0mudt7q6MhpFL+VG6SY/PlCX1dob00/8s6TJqAbppVA4
-	 Fyaa2J6isrt26xTuQb3+NKzrJZC+r2YTC5n1xkio54NWWZadL+qnv6yFId6Oi0nTjyNHr
-	 ZZTa3ib6N3+1vFyNii+Fo/lUQ0WFiSlcZ0Lp0EI99sOoNeX/BExMrn27ViN2V0GIrJ2OI
-	 RCTWnu4zAYJU5rtTLr0ORZTMdqLH2XjRFLn5Ntt/SitBaxq0rlxS1/CwCQ5u3WiusNY17
-	 lYhI7jEdQc3GJPoZulysc0ekmkGxSSCG0wnSSR2YEZKfF6WlEBy88vhFunPe/ykqdfA==
+	t=1797454702;
+	b=DTLOvKgMdu3mK41+q2WHqFt/iYU2205l1eYHsXkvsVP4N1kBR5uRo0AjTA2TgRlTBbnv
+	 xd+6FIdKUYQTXutDNEbPJhDLLz/uW8FdMRw+qbsm1cpMvU9fo+Cs6EYD+OZw8611Uurl4
+	 Mi2/oJzuI8Jjmcb0z1fprMDkuoukaQsUIwGHYIsO8Kay1VOhxdxepGajdTXQBAfGnXDJ3
+	 dJOS4Vns7S6t1GR2yVFQCKJD6LEMEfmBEICi5ng9P4FNte9YS+TnMo0aBPJf+4Eq2LRHc
+	 0DcFFya+sCxZ+Gt4UWWLpRO8sKbQBEGeeUiwxfku+mb88A4sKYogWm56zCRmI4kwpZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449637;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=oVEqE0vPmbniQoUWDFbVf+Mso2JBiMcmjEIV9awFe0E=;
-	b=UqklWHjxTBi+I8L9M/hQaSIM/BzZIatVNFTESGlrUnlEA7iW2ugjcZzeQv7uQO3NWarB
-	 870uYe7TiwKGo9tqaJVGdJHlqoXC6vmr28nYZA3ey5w9cUSym4J4Yjm1/yjZLFQvGOkrM
-	 tTJMqY4DcAlPkihIYld2tlFMEeGh/orN4h4ZtfxLXUrlA1Yqu1yGlh64JaHbWyTTruT4M
-	 RoLwb+pByn7czly0FVwXc0cDUTvuYv3p3YjHg45PqCfJeeUWKBs+4LT5JO+zfQz/espRg
-	 65ERnDF0BA4U9Gfwf4GZZM8hQAm1dSlDhNrkR6+i2aFWLYg87R97LuPrWJwmxx/+FZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454702;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=69xf74rj8Xd+BXypoNQ0FyJSZ2FWzcSrTIdiAo1Yaf0=;
+	b=mGEy1JE2QB9Zu1tNXXCJ65YkS5Fp6MyWImBq2hbnKf1ejm4rrohQWhFXkXBTLuFK81du
+	 EpzHJ6GLY+mQw1fv6Jh1WPeDBg6S+S0phE/ScS7Te09SjFK1kLYE4K9cE/eaDGeOt07D+
+	 fkEciE9JlTTOd/tLpWswJo01VzPK207fztO9ddWItjcwlr2OFEor4kdOCN1E4OqCu9Cbe
+	 1EzAEaH9DGLifqSN1MI51ghme7tS0MVpUCy2dslnx2DrgUVmfCqMi0K8GxCSTLyNSX6az
+	 Unv49olDkVcHuQpOP7ghWywo0UhWO6h04IH2H5cmomc1qfLraoRpq6Jsg/MHCItyc/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIunTR7p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yCzfYm7X;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4AC606A32C
-	for <linux-i2c@vger.kernel.org>; Wed, 16 Dec 2026 19:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB8C606AD21
+	for <linux-i2c@vger.kernel.org>; Wed, 16 Dec 2026 20:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB8C606AD21
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIunTR7p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56FD1F0156D
-	for <linux-i2c@vger.kernel.org>; Wed, 16 Dec 2026 19:33:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797449636;
-	bh=oVEqE0vPmbniQoUWDFbVf+Mso2JBiMcmjEIV9awFe0E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KIunTR7p8bPDOdl5FBD/FeSTy151g73mJDCMnOm5JmKQ1nqpmrV8Wthsfyu9A5dpd
-	 A9Js+g1wiiBqN1UQWnS+mNYnCG9VWdWvN/Ud3FC+nmz6mtfTkEtCuAN3vf8x0kJmkl
-	 f/I+Q17ge8jTc3ZyWFOmiaYlTR5kyxDoqEwd8Uu4N16TsrK/JeSISDgMS2864C9DG2
-	 ekxoRO+EkGi8gzNvDnTtx7ebJA7J7xp5wufoA0EVtTspCZwMC9fSEo/irLbsonmP0M
-	 YdtGqSSClVTe6EYrtj5v7Lg/VgVcdEcbkn6Gkpi/3FQgERsn4DtGvyqp/16Ro8yWN+
-	 /uKNYlenY/g+A==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso2340025e87.2
-        for <linux-i2c@vger.kernel.org>; Wed, 16 Dec 2026 11:33:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEY+gGI+qiVNix86PdayzzR90L6h5A9ftxWouDnSWb7ufri6/e1kJmciSaHoWRnofdvsW5loGMX+ko=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLkiFnqHaNARQfRRMoJaw7RLwYvs5U78QMg2EzKBgPo9T+k4ax
-	JkCY+pZzrxZPcBsfD5QrBqErBQNx1VnBuSY92Srn1ZZZD7A3R051SVzNuCGAM69i4EMYkmJPuZu
-	qY/dwuVpBXRC045dCe0xM5+m1wdqAtq4=
-X-Received: by 2002:a05:6512:31cf:b0:5c3:abc3:3048 with SMTP id
- 2adb3069b0e04-5c54dd39908mr822008e87.40.1797449635156; Wed, 16 Dec 2026
- 11:33:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yCzfYm7X
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b02bf2d335so108061fa.0
+        for <linux-i2c@vger.kernel.org>; Wed, 16 Dec 2026 12:58:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797454700; x=1798059500; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=69xf74rj8Xd+BXypoNQ0FyJSZ2FWzcSrTIdiAo1Yaf0=;
+        b=yCzfYm7XanOiJPKBfQnve5GylEmdtyLPjheML4/BVZpJnfgkZTNVqpI1HoD5xNt5Yh
+         rykoXRIJKb+6YdDXHTCMwMJ+lV9jDT7rERfgPSQFVTAMC3WWjoITgzReMAZxdmN+CfwV
+         jRLnhHvNPxtxyXCNmYV93fvG2PAVEVjvs33BrD8IDde7czIMLGrUDWWuE5e4GqddXKpi
+         WbOwaSFxxHJpZYJglO+2A3CHX93h4lAi/0ZkwAGx+Rh0STd6WUjMro/dYQ/AerOyWAXQ
+         P4gx7e8PHZZA9jjBCFmOdnEBYd1xOVpGoFDfVgvHWSTWb/yS9oss8OTVi+tOwvLjP6w/
+         cq0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797454700; x=1798059500;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=69xf74rj8Xd+BXypoNQ0FyJSZ2FWzcSrTIdiAo1Yaf0=;
+        b=dLEtaMSJrNVCBilCCd93CVHhSGf1fjW3v3AdK2gDijVdWrCRHBb1SCA0WoViasM9C8
+         8LqLV05vBXTO2SeijVhUgTYjqiwtAXXoy3CUkf9YUpYQFuWfCeEG7N+lmtJhxutw4Zth
+         rqm3ByP4IHpF4lwQj3CDsPBrGaJhdVbfVXYkHq42gmQU+f4OI7+bwJfUUMo7tUU6uML+
+         3hdFoAGi/gg+LlIFmVRZBK6VyHrKFrSfWeKUedz7jALNNT1A2c0Sdk5C61GBLRNnHyha
+         Vf8m3MYd5aEfT54qyY4WncpfIDLA0UNgjMrdIK01sHJkA44aMdp4Xy97Kb482zpTtTrV
+         eFXA==
+X-Gm-Message-State: AB4q+uE2Uwfx7eeof6HL+Oh/U5aFAZ8+2NgAdgAsFgXwYjuBCf1YFemw
+	oFV/n8ojOWm8xYWahkK+DSfYgns824AjOriYHNduXahCEipfd0xSOX3Yv2jQTNiEnNs=
+X-Gm-Gg: AZFdTZeUW3IS7tP8VP6NKfHnUGuBKhSTz6hfY/m4aPdjBusExATZ6d02743u3rTrlYY
+	W15+ykpHmgepsXyqDvX7lSU3QbLujgJwo20AM4xUWsMf/orkfbKCgarpDB2nom6Xx640NdfMNvr
+	OdBLQ5KIPJ39p6PqMI5QLCRIp2B5MraD+XGtwkdzY2oUuSqWRCRrcz+pUUk03uHNqgBkTXLkTQq
+	jJv/kyXw3kjYfEDJGJK3YnDfoPMbeokGW+AXFPzmzKXgXrWPMzRlXdEOcP2QGnqLW5hZs3IrVpr
+	IEWAbmdXVOPtL+Umda89yKgRxo86td+WM2e2IMvJdja8aN2gHt7vtEG44ehhLAj+5MkxWXIw7pM
+	bIb1al7gn2pXAxigLU6LVJqKQuvjUcwONoMyqBfJ6e1AmwW2EvBlhUSY9SESz4YiXtIjAhTBi7p
+	W63dwrEB3VBbJ+nDriO/0tLVouD60f4c8nsO29OuRqF4+ybdfw2K87igoCDvfxjF+da+ys43XUR
+	mwNaP1YiWa1bOTuvyn6G8w5hBmARmSSVO7w3MxzHWiSBRjwE0bEoL4doP8efOUDNktdLX4YsPUw
+	o7ap8SCWAXm2FYZCiML97HQo/KYAZW082VsYAnk3kj3V5qtUbQ2CcprQ8WOHE/poWmD/Cvbna9/
+	KnFxlBhVuXEqRO+BhB7oA+PabZRDC
+X-Received: by 2002:a05:6512:2216:b0:5c3:9015:7726 with SMTP id 2adb3069b0e04-5c54bca420dmr1331918e87.1.1797454699671;
+        Wed, 16 Dec 2026 12:58:19 -0800 (PST)
+Received: from [192.168.1.102] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5404005b0sm1402681e87.35.2026.12.16.12.58.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 12:58:19 -0800 (PST)
+Message-ID: <1c21eac0-09b2-47b0-9f3d-aa92a795556f@linaro.org>
+Date: Wed, 16 Dec 2026 22:58:10 +0200
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -59,125 +90,74 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
-In-Reply-To: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 16 Dec 2026 20:33:41 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-X-Gm-Features: Aa3M54q-G0Ik1yzoyDkDc123vuoAwChObH0CrxSBxFkqcn6imWg71LXIf807jJA
-Message-ID: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
-	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>
-Content-Type: multipart/mixed; boundary="000000000000016e800662c55b8c"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] i2c: qcom-cci: Do not disable the clocks twice on
+ the probe error path
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>, Todor Tomov <todor.too@gmail.com>,
+ Vinod Koul <vkoul@kernel.org>, Wolfram Sang <wsa@kernel.org>,
+ Guangshuo Li <lgs201920130244@gmail.com>
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261211-cci-rpm-fixes-v2-0-e8a9a20df636@oss.qualcomm.com>
+ <20261211-cci-rpm-fixes-v2-2-e8a9a20df636@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261211-cci-rpm-fixes-v2-2-e8a9a20df636@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---000000000000016e800662c55b8c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On 12/11/26 16:16, Loic Poulain wrote:
+>  From devm_pm_runtime_set_active_enabled() onwards the clocks are owned by
+> runtime PM: the device is marked active while they are on, and the devres
+> cleanup calls pm_runtime_dont_use_autosuspend(), which runtime suspends
+> the device synchronously and so disables the clocks. The error_i2c path
+> therefore has nothing left to undo and must not fall through the clk
+> disabling.
+> 
+> With CONFIG_PM=n there is no such cleanup, as
+> devm_pm_runtime_set_active_enabled() is a no-op stub and the clocks stay
+> on for the lifetime of the device, so the error path still has to disable
+> them itself.
+> 
+> Fixes: f98d49864821 ("i2c: qcom-cci: fix autosuspend cleanup")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+>   drivers/i2c/busses/i2c-qcom-cci.c | 8 ++++++++
+>   1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+> index 9f6d5c3a28e59df6d206d599a71b9c60f678c2a6..b4e54249eee8660294a7a0428b9c3090481e8436 100644
+> --- a/drivers/i2c/busses/i2c-qcom-cci.c
+> +++ b/drivers/i2c/busses/i2c-qcom-cci.c
+> @@ -805,6 +805,14 @@ static int cci_probe(struct platform_device *pdev)
+>   		if (cci->master[i].cci)
+>   			i2c_del_adapter(&cci->master[i].adap);
+>   	}
+> +
+> +	/*
+> +	 * Runtime PM owns the clocks from here on and releases them from its
+> +	 * devres cleanup, unless runtime PM is not built in.
+> +	 */
+> +	if (IS_ENABLED(CONFIG_PM))
+> +		return ret;
+> +
+>   disable_clocks:
+>   	cci_disable_clocks(cci);
+>   
+> 
 
-On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> >
-> > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redha=
-t.com> wrote:
-> > >
-> > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and r=
-etest?
-> > >
-> > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > >
-> > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
-> > > Further testing identified the actual culprit:
-> > >
-> > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for acti=
-ve devices
-> > >                [ Upstream commit 55b2b8af704f ]
-> > >
-> > > A revert of this commit on 7.3.8 was tested by the reporter across
-> > > 4 consecutive boots, with the touchpad working correctly every time a=
-nd
-> > > no "irq 27: nobody cared" events in any of the logs.
-> > >
-> > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
-> > > through a D3cold transition during initialization after this commit,
-> > > at a point where i2c_dw_isr is already registered.
-> >
-> > So have you figured out why it did not happen before commit 55b2b8af704=
-f?
-> >
-> > It is unclear to me why updating last_busy would cause an unwanted
-> > suspend to occur.
-> >
-> > > The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt=
- that the driver cannot
-> > > handle,
-> >
-> > Which indicates a driver problem.
-> >
-> > > resulting in IRQ 27 being permanently disabled and the
-> > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > autosuspend delay set by the driver and the ~1 second gap observed
-> > > between LPSS initialization and the "nobody cared" event in the boot
-> > > logs are consistent with this theory.
->
-> Is the i2c_designware controller a platform device or a PCI device?
+This change has a conflict with the other change:
+* https://lore.kernel.org/all/20261210-cci-imp-v9-1-2c876d45ebe9@oss.qualcomm.com/
 
-I gather from the logs attached to
-https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-platform device.
+What is important, it is not just another merge conflict, under the regular
+CONFIG_PM=y situation devm_free_irq() from v9 1/7 above will be skipped, and
+unlikely this has been intended.
 
-In that case, the reason why it works without commit bb77d679bdf6 is
-probably because dw_i2c_plat_probe() doesn't update last_busy (and the
-driver never updates last_busy directly at all AFAICS).  Since
-last_busy is zero and the device is active to start with, the
-PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-timer to be started and the device remains active till the first
-transfer.
+I'd recommend to join two changesets into one to exclude the resulting new error
+coming from two fixes.
 
-With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-last_busy which allows an autosuspend timer to start, so the device
-gets suspended and receives an interrupt while suspended.
-
-If I'm not mistaken, the attached (untested) patch should make the
-symptom go away.
-
-The expectation in the driver seems to be that the device will not be
-suspended if it was active to start with and last_busy was never
-updated, but if user space flips power/control auto -> on -> auto in
-the meantime, it will cause the device to suspend, so the expectation
-has never been actually correct.
-
-If the driver wants the device to never suspend before the first
-transfer, it needs to ensure that explicitly.
-
---000000000000016e800662c55b8c
-Content-Type: text/x-patch; charset="US-ASCII"; name="i2c-designware-probe.patch"
-Content-Disposition: attachment; filename="i2c-designware-probe.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mxqitbxx0>
-X-Attachment-Id: f_mxqitbxx0
-
-LS0tCiBkcml2ZXJzL2kyYy9idXNzZXMvaTJjLWRlc2lnbndhcmUtY29tbW9uLmMgfCAgIDExICsr
-KysrKystLS0tCiAxIGZpbGUgY2hhbmdlZCwgNyBpbnNlcnRpb25zKCspLCA0IGRlbGV0aW9ucygt
-KQoKLS0tIGEvZHJpdmVycy9pMmMvYnVzc2VzL2kyYy1kZXNpZ253YXJlLWNvbW1vbi5jCisrKyBi
-L2RyaXZlcnMvaTJjL2J1c3Nlcy9pMmMtZGVzaWdud2FyZS1jb21tb24uYwpAQCAtOTY4LDEwICs5
-NjgsMTMgQEAgaW50IGkyY19kd19wcm9iZShzdHJ1Y3QgZHdfaTJjX2RldiAqZGV2KQogCSAqIHJl
-Z2lzdGVyZWQgdG8gdGhlIGRldmljZSBjb3JlIGFuZCBpbW1lZGlhdGUgcmVzdW1lIGluIGNhc2Ug
-YnVzIGhhcwogCSAqIHJlZ2lzdGVyZWQgSTJDIHNsYXZlcyB0aGF0IGRvIEkyQyB0cmFuc2ZlcnMg
-aW4gdGhlaXIgcHJvYmUuCiAJICovCi0JUE1fUlVOVElNRV9BQ1FVSVJFKGRldi0+ZGV2LCBwbSk7
-Ci0JcmV0ID0gUE1fUlVOVElNRV9BQ1FVSVJFX0VSUigmcG0pOwotCWlmIChyZXQpCi0JCXJldHVy
-biByZXQ7CisJZ3VhcmQocG1fcnVudGltZV9ub3Jlc3VtZSkoZGV2LT5kZXYpOworCisJaWYgKHBt
-X3J1bnRpbWVfc3RhdHVzX3N1c3BlbmRlZChkZXYtPmRldikpIHsKKwkJcmV0ID0gcG1fcnVudGlt
-ZV9yZXN1bWUoZGV2LT5kZXYpOworCQlpZiAocmV0KQorCQkJcmV0dXJuIHJldDsKKwl9CiAKIAly
-ZXR1cm4gaTJjX2FkZF9udW1iZXJlZF9hZGFwdGVyKGFkYXApOwogfQo=
---000000000000016e800662c55b8c--
+-- 
+Best wishes,
+Vladimir
