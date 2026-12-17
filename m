@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531004;
-	b=W2tpAUeYGfny2/M7yOf3rrHfzIGsq6VXkVyZVF+sVFESEHS9FkpeCb4lX27ArOm8xLpk
-	 i+qNHw073GdWfzfWIOqHoJ5LHmK/k/1+OSw6yOlM+WITs35lIghfDs402WgpJz3g2lBy7
-	 dHTty8BuJHmsuXKOr3DLeCo5wX/+dscd+VdblN/NBAejNmz+QL945O/TLTDE35lOuJv3A
-	 r4wObrW179ZrY0sI1n5k7Vo4JvzXDKF+r/MxNsOvPaftokhyj0xC+ZaXUBLNJ6rP3f3vf
-	 zfQbUoR7N+R9vrTEtqrn6xRFE+wWJNmL4BnTKIXys1ydkx0rUw22wtyHAhLt+7rXWrA==
+	t=1797534349;
+	b=3Daw/3JJjPXBD8YAWcwWWr3ocjfoF5YCJpDhhfo/9r+2IfEUfX9SatLj6lsdTQbxDd30
+	 xvFIvjaDJtpp1eOP1aUL+ydOlnp9j9yWAHsTh+232pB+9HxdPptBOANVyLmhWi9xzRV/O
+	 0tly1YQUSluo/EKsGZsPbr2bg/vDn8KaCbLxF6bLfBUGowhpB2LYdWQgtIsaP7pcAy/cD
+	 dctt7HsypJWMAadKxdyLHVFz4AsOd78Z/7FQoNyVDTp3GWSzFPba3LO7+8GOdY/q629iw
+	 7J/W8zX8TolbuxCsFcqB5n7vDIs0P5wkreOj/K2+t4+R/qkYuNTy+HTcyjuvy6zbWvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531004;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZQkQKyOy1iIt7dEQRirrWzdAv4uanS9fPzJwgB9LZxg=;
-	b=DxHhA47BjyRAD4rex/buCRS/JFTL5sjt/WMjkBw/obY9r4uHCLD9EcM/csNQYN16hWt0
-	 B08GTDWzxRTCqa0bWwGkoCEPcqOXguIG9sGHlw7SdD6Brv14s4mkHXf0vq3938E+U6THG
-	 OA+Fk/FfHmYVBUPYAfFXgNp7cOutVYurmqmKPqr9/H4fq8/fQeYN5TRR7VYJhai07ennd
-	 9W/wII+ogZNAXQros4qDriyUEMYE3ZiwyibPEOztohJFoR2wyn0PYDes7RnRVmKL5fABE
-	 5EV/UmvGORFV7gQVjwju4hvjQs24FP7gyML4XbWGRug6X7XYRpRJepGbRs/aNqJZpFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534349;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=N9DwBpHD7WnKAv/xHZOWXCynI5cv1BNqrKZKRZ0TpBs=;
+	b=m8eGuohSR7EM0eusBMbCNGPlcOTB/z8YfcM3pnnS79z0DZDQ+hyLMcSxfT3JDEq1aaXI
+	 ygn1jxCVUX3kHwBpdz5XwSyeqlwtmi7G1V0a6Z9DTHo5VQ/o109T8GtprjjyfPTPWHvlk
+	 TgVS0L9cUwdbl44CNvBJAoeDmKSJN5NMOFcamQlOCAEFYjHSwobshzh6j54eIdrPk2jPm
+	 4lp+XTtCxAskZifsNyWJnABqRpJYmLwcdpdL04Fcb1NitgJkmnFav0mgwKYAanmeWiHUE
+	 +rVgKn/kNuN+GRdsSLgAGDfSGD5q/LdGMZ/zNCKr7d8mkigK+czuGSM1cN4UQaTt+Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCUG6FyY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2EGgLB3;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEF8606A323;
-	Thu, 17 Dec 2026 18:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA23606A31D;
+	Thu, 17 Dec 2026 19:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA23606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCUG6FyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91B4D1F000DA;
-	Thu, 17 Dec 2026 18:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531003;
-	bh=ZQkQKyOy1iIt7dEQRirrWzdAv4uanS9fPzJwgB9LZxg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KCUG6FyYuY9t9j+CCJbGKuATM+waqVmXoN1tkxqBuruxG+BLqdtiHB9Ar/UHb0g/q
-	 mRIpQY1+UqOk37zIN/dFTQrFeyoim0IAzm5ssnwJSfzMdM01ArhbYviNhxo4qOMk+x
-	 LUx7EDiXO9CR8YzMgGjLr7PMhbQNqD6vvzj7Rn+88lEOIWPuBcGqB5AkzRfsUkhHtP
-	 ApNOtSbmXfFMwPBCL668zp35dHX6YiB1MYScRKXT4rU48SCjJ/WfEu1wHTC37uRnhm
-	 hDllIFMbv8ORtHby9QxrsO0QLCzIPQUD7N5mKemTAg5Y0CYDvALH4vCYPIU6GXEm0a
-	 NMK6UE68S29uQ==
-Date: Thu, 17 Dec 2026 12:10:01 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>, devicetree@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v3] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
-Message-ID: <179753100103.629657.13853189163421791210.robh@kernel.org>
-References: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2EGgLB3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797534349; x=1829070349;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=N9DwBpHD7WnKAv/xHZOWXCynI5cv1BNqrKZKRZ0TpBs=;
+  b=h2EGgLB3NnRHHT+bJCphc4o1oVPHsAIdGo2X9fxKtVRviP0qKZ30Cg0r
+   ArFDq4atYP2EB0mJ8iFgsUPGKmwWzahJdNcweCq3yEm9nXaSi+Nt+oRWS
+   qXnpMwAa5Xf6GwQcn9Vg7Ql4oK73sobTPqQvVYBnQ+hY5wCp2qBz7053T
+   r96lD1nnvPrYBt6+JIMWHjaiUs2mR2Ml5HpHdV/Az9lSnA66FV4f1tz90
+   0uqf1GHg3zA8TqoF5aPzlKhgyLosmKrbF5d7nkJ4c6e8zU8oPpTwO6mPp
+   2u+hgxzXwb2z5vjW9rfNsW5ZkTRs2QUKQFRwW3lUG3J4ESnIQ9lcYtxT7
+   A==;
+X-CSE-ConnectionGUID: Sup3kdgiSbqyhP4xiVvkqg==
+X-CSE-MsgGUID: 4uvjCumPQAOf9XjfuKsHEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6619529"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6619529"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:05:48 -0800
+X-CSE-ConnectionGUID: OBour34cSuWiWLKSZTyFww==
+X-CSE-MsgGUID: fP4zg3PqSXye/h5ovOUdbg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19405760"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa012.fm.intel.com with ESMTP; 17 Dec 2026 11:05:45 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id D5D2A9B; Thu, 17 Dec 2026 20:05:43 +0100 (CET)
+Date: Thu, 17 Dec 2026 20:05:43 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
+	sashal@kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Brian Norris <briannorris@chromium.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <ayQyh-CFDAVJEjTz@black.igk.intel.com>
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com>
+ <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -59,33 +92,105 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
 
-
-On Thu, 10 Dec 2026 16:31:04 +0530, Ankit Khushwaha wrote:
-> Convert the Nokia CBUS GPIO controller bindings from legacy text
-> format to modern dt-schema (YAML).
+On Thu, Dec 17, 2026 at 04:21:55PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Wed, Dec 16, 2026 at 8:33 PM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 5:48 PM Rafael J. Wysocki (Intel)
+> > <rafael@kernel.org> wrote:
+> > >
+> > > On Mon, Dec 14, 2026 at 1:56 PM Rafael J. Wysocki (Intel)
+> > > <rafael@kernel.org> wrote:
+> > > >
+> > > > On Mon, Dec 14, 2026 at 4:56 AM Augusto Caringi <acaringi@redhat.com> wrote:
+> > > > >
+> > > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and retest?
+> > > > >
+> > > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> > > > >
+> > > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > > > > Further testing identified the actual culprit:
+> > > > >
+> > > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active devices
+> > > > >                [ Upstream commit 55b2b8af704f ]
+> > > > >
+> > > > > A revert of this commit on 7.3.8 was tested by the reporter across
+> > > > > 4 consecutive boots, with the touchpad working correctly every time and
+> > > > > no "irq 27: nobody cared" events in any of the logs.
+> > > > >
+> > > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+> > > > > through a D3cold transition during initialization after this commit,
+> > > > > at a point where i2c_dw_isr is already registered.
+> > > >
+> > > > So have you figured out why it did not happen before commit 55b2b8af704f?
+> > > >
+> > > > It is unclear to me why updating last_busy would cause an unwanted
+> > > > suspend to occur.
+> > > >
+> > > > > The D3cold→D0 resume appears to generate a spurious interrupt that the driver cannot
+> > > > > handle,
+> > > >
+> > > > Which indicates a driver problem.
+> > > >
+> > > > > resulting in IRQ 27 being permanently disabled and the
+> > > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > > > > autosuspend delay set by the driver and the ~1 second gap observed
+> > > > > between LPSS initialization and the "nobody cared" event in the boot
+> > > > > logs are consistent with this theory.
+> > >
+> > > Is the i2c_designware controller a platform device or a PCI device?
+> >
+> > I gather from the logs attached to
+> > https://bugzilla.redhat.com/show_bug.cgi?id=2592640 that it is a
+> > platform device.
+> >
+> > In that case, the reason why it works without commit bb77d679bdf6 is
+> > probably because dw_i2c_plat_probe() doesn't update last_busy (and the
+> > driver never updates last_busy directly at all AFAICS).  Since
+> > last_busy is zero and the device is active to start with, the
+> > PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
+> > timer to be started and the device remains active till the first
+> > transfer.
+> >
+> > With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
+> > last_busy which allows an autosuspend timer to start, so the device
+> > gets suspended and receives an interrupt while suspended.
+> >
+> > If I'm not mistaken, the attached (untested) patch should make the
+> > symptom go away.
+> >
+> > The expectation in the driver seems to be that the device will not be
+> > suspended if it was active to start with and last_busy was never
+> > updated, but if user space flips power/control auto -> on -> auto in
+> > the meantime, it will cause the device to suspend, so the expectation
+> > has never been actually correct.
+> >
+> > If the driver wants the device to never suspend before the first
+> > transfer, it needs to ensure that explicitly.
 > 
-> Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-> ---
-> Changes in v3:
-> - drop linux reference from description.
-> - use GPIO_ACTIVE_HIGH instead of raw 0 in example
-> - Link to v2: https://lore.kernel.org/linux-devicetree/20261210103020.539494-1-ankitkhushwaha.linux@gmail.com
+> AFAICS, there's no proper synchronization between i2c_dw_isr_master()
+> (in particular) and i2c_dw_runtime_suspend().  The
+> pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
+> driver uses autosuspend, which means that an autosuspend timer may
+> trigger when interrupt processing is in progress.
 > 
-> Changes in v2:
-> - fix GPIO specifier descriptions.
-> - correct DTS example formatting.
-> - Link to v1: https://lore.kernel.org/linux-devicetree/20261210080256.479846-1-ankitkhushwaha.linux@gmail.com/
-> ---
->  .../devicetree/bindings/i2c/i2c-cbus-gpio.txt | 27 ----------
->  .../bindings/i2c/i2c-cbus-gpio.yaml           | 54 +++++++++++++++++++
->  2 files changed, 54 insertions(+), 27 deletions(-)
->  delete mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
->  create mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
-> 
+> I think that i2c_dw_probe() should just leave the device's runtime PM
+> counter at 1 until the above is addressed properly.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+I only started looking at this issue, so no answers yet, but git-blame
+gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
 
+I don't yet know if it has any effect to this issue, maybe not, but it
+changes the behaviour, and IMO should be just reverted.
+
+Thanks,
+
+-- 
+heikki
