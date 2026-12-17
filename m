@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514951;
-	b=4PRGswe9KbvmPW20oZu7uTvjOebUfUb3U6n87icRQ8wnnrKEGgUTNO2intGm1u3nsXps
-	 X3JJNSO9M8DhiFtBl3Djr5A1rWoCAmYrW/tSS8pW4EiManOJgA6Z82uIBBOFYxxiLIYQS
-	 E5CivDeZaIfDd2X51uEeFeVxJq/4Sw61hCYD7YumM6DHkQrLxwY5Wi5PlObexdm+3cW4T
-	 JzvfmKgVG7EsTzGGzhK11wgsRH8qc45PmUhQI7rycVWaHdEtzjP7F2GOls6SUUYvCyrak
-	 kxdshITJfbGAVqkGG1nm6UKcydhuL39ngKtYbABQcNFVu91XXgVTLf2SkLGCZi6AE5g==
+	t=1797514953;
+	b=gg248Ltz2ydAZBaJxY3rT7+x/S/PJcRQeum+blETOWUhSY0EvPlfXwvALbKzfSaI4NPc
+	 i2jMIuqcPZfe3xdDq60sXG3iPRFmq8/UHQPXye8S2HLbVYG5mFqE+UU3f2b1uA6Vd481x
+	 q33Vn4mEdiNDuASpTJqTKXi3dMAPBwp7Yv1KSLcKDPu9yY7ninVXrK03QWwGKPtEHne/k
+	 1FL7NpBt9NakNE0+EciHKjp+sd/kIcAOXaTldeXVcIs1HSPqo+L5Y2jizQSm0Ag7NIVcu
+	 oflg/dq4UkGWFLPNV/5L72epeKcdifzMu/0/Uxogwngpawel9n3OQCvPxJIVCZJIddA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514953;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=fZgehVh4ktk8DDT/iRTu4pxSEnQDyAS+7xm8Lf6cZsY=;
-	b=mTqZuZeOqX6wu6IQK8FNhllu58aBozNPt92Xygw/0OE6MkhMppjVoJPHrt11xhQOhfQ4
-	 OOxPDBvQknmI1EpfG2F76GxUNEYw9pFjcdzI6xf/vyMV4d4bcborO5xhhGZMBwT9U6flj
-	 RSchN7yJXT15TbdFNqBUWrYMNdbQwVGzRhGmK6DTSp/VEty0Q4g/omaJXJOPqSgZIW7Vx
-	 P//wiMYoW99XNeXzfvTLJhGnqkZCGTvgpGmswTUrcDCRYoDYigTDzogH6KCWPMMJF26Xj
-	 QVhFCwz/NvlMavLVr3w1Nw3gf4AsewUgryO99xSWuRF6rw2XRFhvLI80a2FtWbGT79g==
+	bh=aomI3r9WCQcFKWaw/7WzRpcWx6Ay+6ql/IxhcrxGqxo=;
+	b=v9r7wQa8YW2OiULbDH/8Fj0hHFSPUNjZYkPEyOFUTOCavAvi/An9mWJRe2b+gspbLioB
+	 fcXmcEL1rNWlJb51JE+6LC8hJzEQCpmV9NuQgIN0OEblurxnreCI00gFZloNhB/k7W7aM
+	 owhgF74iaf04qx9+LT445yftsBByqv1t2SYLbXwaj300e9Qy5NBSSVCnvZiazWn4J7aiu
+	 Ss4jZLmpl3Msckex+KvL92h8lTDrcAKNrGM5GLyz5nKwGs7iwUaJXfYGigwgYZhMvGZMv
+	 TkjNy15sw9aksjU42EW5nALjK6wJSqf8l/wRrGeN2/6W9ASUaCjheJg4Mnygut+30TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,24 +26,24 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C10C606A6AC;
-	Thu, 17 Dec 2026 13:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C10C606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688C5606A6A7;
+	Thu, 17 Dec 2026 13:42:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 688C5606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
 Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
-	by Atcsqr.andestech.com with ESMTPS id 6BHDfiTS036916
+	by Atcsqr.andestech.com with ESMTPS id 6BHDfYG7036753
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 17 Dec 2026 21:41:44 +0800 (+08)
+	Thu, 17 Dec 2026 21:41:34 +0800 (+08)
 	(envelope-from cl634@andestech.com)
 Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
  (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 17 Dec
- 2026 21:41:44 +0800
+ 2026 21:41:34 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
  (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 17 Dec
- 2026 21:41:44 +0800
+ 2026 21:41:34 +0800
 From: CL Wang <cl634@andestech.com>
 To: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -58,9 +58,9 @@ CC: <linux-i2c@vger.kernel.org>, <devicetree@vger.kernel.org>,
         Tim Shih-Ting Ouyang
 	<tim609@andestech.com>,
         CL Wang <cl634@andestech.com>
-Subject: [PATCH v6 4/4] riscv: dts: andes: qilai: add I2C controller
-Date: Thu, 17 Dec 2026 21:41:25 +0800
-Message-ID: <20261217134125.370158-5-cl634@andestech.com>
+Subject: [PATCH v6 1/4] dt-bindings: i2c: Add support for Andes ATCIIC100
+Date: Thu, 17 Dec 2026 21:41:22 +0800
+Message-ID: <20261217134125.370158-2-cl634@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261217134125.370158-1-cl634@andestech.com>
 References: <20261217134125.370158-1-cl634@andestech.com>
@@ -80,52 +80,94 @@ X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
 X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BHDfiTS036916
+X-MAIL:Atcsqr.andestech.com 6BHDfYG7036753
 
 From: Ben Zong-You Xie <ben717@andestech.com>
 
-Add the I2C controller node and its APB clock to the QiLai DTS.
+Document device tree bindings for the I2C controller on Andes AE350
+platform.
+
+The ATCIIC100 is a dedicated I2C controller IP developed by
+Andes Technology. This IP block is a core component of the Andes
+AE350 platform, which serves as a reference architecture for SoC
+designs. The QiLai SoC also integrates this I2C controller.
+
+The binding introduces the following compatible strings:
+- "andestech,qilai-i2c": For the implementation integrated into the
+  Andes QiLai SoC.
+- "andestech,ae350-i2c": As a fallback compatible string representing
+  the base IP design used across the AE350 platform architecture.
 
 Signed-off-by: Ben Zong-You Xie <ben717@andestech.com>
 Signed-off-by: CL Wang <cl634@andestech.com>
 ---
 Changes in v6:
-  - Added a 100 MHz APB clock and referenced it from the I2C node.
+  - Added required `clocks` property for the APB bus clock and updated
+    the example.
+  - Changed the maintainer to CL Wang.
+  - Dropped Conor's Acked-by because of the new property.
 
- arch/riscv/boot/dts/andes/qilai.dtsi | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../bindings/i2c/andestech,ae350-i2c.yaml     | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/i2c/andestech,ae350-i2c.yaml
 
-diff --git a/arch/riscv/boot/dts/andes/qilai.dtsi b/arch/riscv/boot/dts/andes/qilai.dtsi
-index de3de32f8c39..52a26b7f16d1 100644
---- a/arch/riscv/boot/dts/andes/qilai.dtsi
-+++ b/arch/riscv/boot/dts/andes/qilai.dtsi
-@@ -120,6 +120,12 @@ cpu3_intc: interrupt-controller {
- 		};
- 	};
- 
-+	apb_clk: clock-100000000 {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <100000000>;
-+	};
+diff --git a/Documentation/devicetree/bindings/i2c/andestech,ae350-i2c.yaml b/Documentation/devicetree/bindings/i2c/andestech,ae350-i2c.yaml
+new file mode 100644
+index 000000000000..ced5f2d87514
+--- /dev/null
++++ b/Documentation/devicetree/bindings/i2c/andestech,ae350-i2c.yaml
+@@ -0,0 +1,51 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/i2c/andestech,ae350-i2c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	soc {
- 		compatible = "simple-bus";
- 		ranges;
-@@ -182,5 +188,13 @@ uart0: serial@30300000 {
- 			reg-io-width = <4>;
- 			no-loopback-test;
- 		};
++title: Andes I2C controller on AE350 platform
 +
-+		i2c: i2c@30800000 {
-+			compatible = "andestech,qilai-i2c",
-+				     "andestech,ae350-i2c";
-+			reg = <0x0 0x30800000 0x0 0x100000>;
-+			interrupts = <6 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&apb_clk>;
-+		};
- 	};
- };
++maintainers:
++  - CL Wang <cl634@andestech.com>
++
++allOf:
++  - $ref: /schemas/i2c/i2c-controller.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - andestech,qilai-i2c
++          - const: andestech,ae350-i2c
++      - const: andestech,ae350-i2c
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: APB bus clock
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c@f0a00000 {
++        compatible = "andestech,ae350-i2c";
++        reg = <0xf0a00000 0x100000>;
++        interrupts = <6 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&apb_clk>;
++    };
 -- 
 2.34.1
 
