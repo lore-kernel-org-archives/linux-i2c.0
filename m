@@ -1,60 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538287;
-	b=eMD6tX0ytAxgis++HuUBpw0ot3OwsU8cpneBuqv7lT4XalanOGl+EjsrgsnkL2sdQk9t
-	 9EoD564Q44wTToNQmg/LnVddB/138/SC7h3uuVx67c+pTy4AtTTNigTfg15HczdpL2+hk
-	 CR2NFhsJS6cog9Z8bq68E0r9TfqGDB0bZzBJyh2ddybWL2Nv7gMDn6E+zQ8K9aV1/rBH3
-	 xXEGnUFX6/eveyV0zJLa8LdWQ8wNil6moFclJ7n2qAgDK2WCVO/e+L+twfeB6v25Jrvwp
-	 jVmGdYJZtM5dVzm2PC98Okaq04vWUa3NfvHtOuvjAv4W90maT6Q9PbvFxA6TZ2H9SlA==
+	t=1797552737;
+	b=v6D6LHh8jzlx/Rn+GDKR9Ksoq7mQkG3DysLoVEvmZKJOKWlGRyUSSIqYobo19UnBjQFA
+	 3S7C4RINCmfcloDlI5loYpWjxQZ5yjh9rU522xlVmxz7qP6xHoEt94bTdtiY0ICiOjbcU
+	 IYiN/jhbvyXcI7INCZo9bnowwglR1eHtL/wiRBAzL3Wv5vNcpphOnMEGCvLyUNy96i4gn
+	 MWdC7XCE4FM30v+YWCT9ORKMSpxuif6cCCuHTCv9NK4X1v/NrddWgeiOnGcyArvPMd0I2
+	 XApHelkHp9vrWYD5B38NBEgPzfcUZu5o9GylOdpoL6O/UnftlFiEWHNpQ6ew/D5Yhsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552737;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=df5rhVnFwLxLA9NKUd2F704rkQcmIxKsN9RKYD/H3Jc=;
-	b=GES6Wv0duGPVNw54THVRVFHlfK71oCwHJXfXZA4PvBW9NwdUQX03tuRk2SIRI05YRw+k
-	 YjbWpqlI08RslL/ZOzmNe71AzomjnP8c63n90PLNPXIGUSOYV37xkvtF8a6c+enRcymxn
-	 URv27d5/D0zPiChKICWceilO7KhLYg9PmGv/D8TE4U0NA3GpTB5/A1u05+XWyoXl0++At
-	 19YfH6YVrKelav7IapbWhjb7wm54gw/nhZOAZqTVxo6NRGhU7FNBXp3RP2oMe++DGxWKi
-	 RhZY7CCJiLphr44yBmpVeDpYon0VooBAvj+IlphktcjARo47QSNTHi58w7xXyye3ckg==
+	bh=5g7EEj4GAJlj48xFDPx+YwCD+tpH7Fk2goSJto2wMRo=;
+	b=PkL0+7M3CcbPjQE7Y7Dx+avcza6rJPxo6O7csdonGrZMY9QkI5K/csPCYDJ6VXLLtAiX
+	 A6IRxO4jmV/bwCZYpQUXntioIxVpCXMCjtMusiBs7Jr1gTuhy2szAzqEKq0EyPNvN7atn
+	 VbSQWQpX1ChIoQ2KDsMYvI5q9M4IvDNYcEJtMbqv4yIRmQQ2C8YBfiS6g0XUtaU7tc6E3
+	 t92ZHvgbi8laNcLzu4olEsqchergjmW1X1FRKlPaI9kXB6vgee1HhNmeLQDvWZIGjSaLm
+	 i0H5a+exMOT9uFUJiKVl06uDzZscil4nZKw8V/P5KDRiXftoZA8LiY1x8/8DNCTzcPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxErvlLE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6P0f8mv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5088C606A31D;
-	Thu, 17 Dec 2026 20:11:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49712606A336;
+	Fri, 18 Dec 2026 00:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxErvlLE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AF11F000D9;
-	Thu, 17 Dec 2026 20:11:23 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6P0f8mv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D876D1F000D9;
+	Fri, 18 Dec 2026 00:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538286;
-	bh=df5rhVnFwLxLA9NKUd2F704rkQcmIxKsN9RKYD/H3Jc=;
+	s=k20260515; t=1797552736;
+	bh=5g7EEj4GAJlj48xFDPx+YwCD+tpH7Fk2goSJto2wMRo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IxErvlLEbt5/8pG//U8DtzjqwKCDVZcfwynPIvelTv+l9fFDsBDpw3A4Y0DtPATH/
-	 yjJi11J4jnGb9lUV5lvIF3Nx4bnYXWkYQyN3LGu975xYOki6gPPUAv6KIKvPig52UM
-	 S/PUZ4HuA1zkXpIHFyVAv9K3E7O2kjordgjUu0Su8EwWBNVwYyzsSM8d3jHwoDuqBF
-	 ysydHspZ7pF99cqDmal0KloevOfH1W6AfvumD79xTu69xo3JM1APOd0x+aXHt+G4eV
-	 E5BKvoqC1pmIWCgom3QS7dJRWoZcgKDPt6HEWjvu5tkwwj8eE0HFFFfx3vZTqHzIiq
-	 F+AJ2+v71c94Q==
-Date: Thu, 17 Dec 2026 20:11:22 +0000
-From: Conor Dooley <conor@kernel.org>
-To: CL Wang <cl634@andestech.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	Ben Zong-You Xie <ben717@andestech.com>,
-	Tim Shih-Ting Ouyang <tim609@andestech.com>
-Subject: Re: [PATCH v6 1/4] dt-bindings: i2c: Add support for Andes ATCIIC100
-Message-ID: <20261217-unbeaten-enlarging-f6806434592a@spud>
-References: <20261217134125.370158-1-cl634@andestech.com>
- <20261217134125.370158-2-cl634@andestech.com>
+	b=E6P0f8mvDtOoz30+PDchHG32nxZxbWksUOLAhwBq6/B6rSEwXosrIrf9/rIEjxaqI
+	 93XrRpRvhRLbPoSY0kca6XGYWKB/laLy/KQtxuN+WvKv35hYdqVmal4u0c3jGnRpfH
+	 HRzRko/kfPMq8fvYxm4Vum4g23fSNk/+gKEjuYWxPhXfQZVsLTVy/wt07guhMdXgFx
+	 9GmkGZVcQTgBjP/UneJlGQha2BcSeJc0fJ7xZtwUQ7f7/9Po/QiIkYqsKt3rT8dBg6
+	 CMJZeVR1sZAz3wf9Q46YsqJV0d6ct+XgAcCW/HFlVjqo+qlINyvQ9oeH2fq00O5w3r
+	 fcUaaLW7bmtfA==
+Date: Fri, 18 Dec 2026 01:12:12 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Khalil Blaiech <kblaiech@nvidia.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: mlxbf: Avoid out-of-bounds read in
+ mlxbf_i2c_smbus_write_data()
+Message-ID: <ayR6MLw71XWvPoWK@zenone.zhora.eu>
+References: <20261214181236.526590-1-irogers@google.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,27 +57,35 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="I5Lx88T2i3WJHAjU"
-Content-Disposition: inline
-In-Reply-To: <20261217134125.370158-2-cl634@andestech.com>
-
---I5Lx88T2i3WJHAjU
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261214181236.526590-1-irogers@google.com>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Hi Ian,
 
---I5Lx88T2i3WJHAjU
-Content-Type: application/pgp-signature; name=signature.asc
+On Mon, Dec 14, 2026 at 10:12:36AM -0800, Ian Rogers wrote:
+> mlxbf_i2c_smbus_write_data() rounds `length` up to a 4-byte boundary and
+> dereferences `*(u32 *)(data + offset)` directly. In
+> mlxbf_i2c_smbus_start_transaction(), the read path calls:
+> 
+>     mlxbf_i2c_smbus_write_data(priv, (const u8 *)&addr, 1,
+>                                MLXBF_I2C_MASTER_DATA_DESC_ADDR, true);
+> 
+> where `addr` is a 1-byte stack variable (`u8 addr`). Dereferencing it as
+> a `u32 *` performs a 3-byte out-of-bounds stack read (and an unaligned
+> 32-bit load) and leaks 3 adjacent stack bytes into the hardware data
+> descriptor register.
+> 
+> Zero-initialize `data32` and copy `min_t(size_t, sizeof(data32),
+> length - offset)` bytes per iteration with memcpy() instead, preserving
+> the exact byte layout passed to iowrite32be() on both little-endian and
+> big-endian hosts while zero-padding trailing bytes.
+> 
+> Fixes: b5b5b32081cd ("i2c: mlxbf: I2C SMBus driver for Mellanox BlueField SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
------BEGIN PGP SIGNATURE-----
+pushed to i2c/i2c-fixes.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRB6QAKCRB4tDGHoIJi
-0km9APoCJiGsg+u0ygsxX6uA1HrhHeQPSnwIXd3aLNukm+C1bAEA1Uus1fTaBRSH
-TMNLAC3sLznlDfa+nJElvKDnkMGvygE=
-=aKFb
------END PGP SIGNATURE-----
-
---I5Lx88T2i3WJHAjU--
+Thanks,
+Andi
