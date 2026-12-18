@@ -1,91 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612191;
-	b=MOSr0Ghn69QXoGck7ZtCMO+n9ObIWpttSTzHUYpVDQKSOUYLhxO8/TeMl+JBcPBE1FxC
-	 HhgPd1UMwHFsXJmKjDXdavnBLaTXISwWYklttagTLlyzW1WcpwCea5XWKOZi/Xodt8wP3
-	 dALYrM+khcgEmizQ/MT+QEqfu6BThhbp13nkQm+cPHLrPY/qQn+xBG9a23qd16pQBa+Ou
-	 OpVYE/fXZ7LAJfUCm8zpR35u5vaUwFMaVZnPqaVwYy8GuSk2ucmYfuoHF3WtBkmgAphCW
-	 UIQ/2zhdmj+htiXZcYytWDqJWf6XnBXl0y/NCg3C6zZFl5XTmK6ubxjbwUTQHc7TDHQ==
+	t=1797612917;
+	b=OrfWJZO0S30Udq4zPBZCw9YovMCXGSkWWABS6yA5Ju2lrSthXY8+s0uUMoq7wR8LOLGo
+	 3Vg7zBxisBaR2/eTDji0FmlQz2F9Q2igEBu+SPhGKIeGkLU3G8vPPFYoX15n83KlWhoCP
+	 HlBgycjQE8U5tW8ipItDdZPIQP1nfrhEDQompEPVPQnFwjN/5KyFRuE1JhfFSgW0QQVkt
+	 kzJiDbPy7YBxFdoIfhVjH94WNxLpkJd9U46FVKB2Mp0wNCjMip9SF/4JiVF93Eey9N/rw
+	 k57fLj5nFzRd6IBeEddOVoUT4HqdHbWwcW8HErIkmegDvB6mG0nxpKhtGU9YzQnJXaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612191;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=ke5yKR5KSS3uVqxp+5ovIdRBX8PDp8puI/9ITOqPuJI=;
-	b=lPIohnrI6u1leI68ffBmUvpzemUDjV8QXlo/D2lLKyKrWaSDYnd0fPo5frmR5BK5pW15
-	 +gJctbXTQLC9hEmyWSf2bZYYkelDUrYvEbSEcfw8m7phXiaQek+l1uki3e7sgcStoY1QC
-	 ZOvtE7Sa9WDsOnmGtfHLuM2oCy8xa2B5CY4VW1m2cf6NI0RBTOiSnXTGExWiPi4O4Ophb
-	 lGdRkVFH9C0DNCA0rI1KJDCB7/jdjHAMmhOzdfm0X8hRgmIjN7mRPX9v9ycvNwdJxXVr1
-	 SP9ScfJcYjLOShoTPBgNQkj0GgqRzcJ982O3Ldvu0jSZEpWx5FeTPokmaQcT+Os6AJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612917;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hhsdvhjo7lrTMlz4joV+53OF0T22jL+/rt5V6tlQ9nM=;
+	b=T/LYLkbsr4jkinjPUIj5rmz8Z5lze84E37REBa3jSPAAp+QO345Ju65pQgd5x7Ab4S9c
+	 M/ZYkPNKUbZRUrCr1CkS3HBoWJAAJr3c/w1046LuBq+6Z5mNdCW25H/adGXoOAhoLmiOa
+	 QXxvpG1ws4Ein8YfOfewVFEPsb4tqVNWcmJ72XZm9gOtn2R5Wza1i4dXWSk1zDxbyeKsM
+	 GMuA5lFiTdKubDWCnEkcdcvlX9qDMSZI93fe6BEkqk41RM9HxzyenNLeHi0icIHq/0Y8Z
+	 akZNWnzHVCH0jpm+b4Z6QNYvCzOajiXdlGBcNGUgrnvx61dARh0baJ7dp48Tl/AEbsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJJj4DUC;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VUp14J5U;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AAC606A680;
-	Fri, 18 Dec 2026 16:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7AAC606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98877606A334
+	for <linux-i2c@vger.kernel.org>; Fri, 18 Dec 2026 16:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98877606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJJj4DUC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797612191; x=1829148191;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=ke5yKR5KSS3uVqxp+5ovIdRBX8PDp8puI/9ITOqPuJI=;
-  b=fJJj4DUCahFGByMiLAEi19s82V0Jnuyvvcg62G6unpzH+72GNuw8BP55
-   HvCKvCkqQ5ajfA0pHso3uhcoHEcyt+7cv9jm7iS1PpoxGfgbtsf1tKR8i
-   53XBx1YZzpH34PmOJGIuFMypabGH8EUlc4cweGH8Stih8pKknZk02238f
-   lGOfXCCdKx/2MST2MWflvBb2CVBY4R3DrIsEoCBhIUILDspM/lmEajjJH
-   Ia+O6jTREgf2/e78AW+IL6j79eaVKf1vXRWR9MPWK2DeQSj5IdRDAXK4G
-   lgNMY40D7ZcacE0UYxrj1E2HPirbZrm+DNf+LiWLhs3cAgjFF3ZrRy/A8
-   A==;
-X-CSE-ConnectionGUID: vWF6URK5QBiJfVgLFD6k5Q==
-X-CSE-MsgGUID: /AncKYkiSPO2W6GjBPFZFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6754657"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6754657"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:43:05 -0800
-X-CSE-ConnectionGUID: tRd6jLE5QeCLsdjqIGjqAg==
-X-CSE-MsgGUID: CiLtwOc+QV6zB08liFRdmA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="20030829"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 08:43:02 -0800
-Date: Fri, 18 Dec 2026 18:42:59 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
-	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayVikw0h460W2zfH@ashevche-desk.local>
-References: <20261214035628.2306816-1-acaringi@redhat.com>
- <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
- <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
- <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VUp14J5U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797612910;
+	bh=hhsdvhjo7lrTMlz4joV+53OF0T22jL+/rt5V6tlQ9nM=;
+	h=From:To:Cc:Subject:Date;
+	b=VUp14J5U7TGrZDIQBv/2slGw75YIMVarwb7mGiXhh54zxM1da2+w3Fs/3nN6KunX3
+	 IFgwE35nD+DHNm9Wi21WQn8W7LY8f1Hx2JYXj4ih15mbDIRaPdNL7A3J5JYkUkBWnX
+	 XXCBg6HjRr6vGu1ssn8L1rG4i65UIlBn+6BRjXzI=
+Received: from LAPTOP-TKBJAGN4.localdomain ([121.235.10.95])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id DC0BB4C9; Sat, 19 Dec 2026 00:55:00 +0800
+X-QQ-mid: xmsmtpt1797612900tex5dqh8l
+Message-ID: <tencent_F0EFC5F395D25F28650064F4175F534BD608@qq.com>
+X-QQ-XMAILINFO: MlWHLI1Iugf/Wnahm6+gCK/smGEFb/FJXhi+4x6lLcl6O/QdTVM3M1/6ZpjxPW
+	 /p3PPV79uNldpNhQCulf1NxgJy0vRJd3Z/VbE3RHZiUcg13qGVMgztkg2R0Ym6SKKeGRibz0zdRr
+	 iTb7KutFHwZuLzmQ813Il8l8AyVLjaz3ROKGWOQS29psbpGi5TMApIlXDbsBwyGmspOdrlliyaAI
+	 PCWwQegDxNQh5u4tLhBMIHPU9swLFv1oNlCKiInjKkBpjg5HhyImrSwJHVmWyeBG6Kg6FJ0s7E0B
+	 Mz81Ah2tanYt+feOPDrlRpGQ7GJybuIu0mOCrOLzAqbEYOlJbexOb4HAtfpetxp7ON5ARn9Ul1xf
+	 /yOaIn+NxTxFsUVO+DDQWYSRq1docSINvWsVHXil4w7nubi1mp0FjuNQ+XanZxi3w6+aN7ZrS5Wq
+	 GRjhtwt9cQUgP/3yYY7Xz+kjgYKBGaYFqhAXbj049jSKtLGNPFXuHPDfvpGVbsrHMbBB/JGKiVh5
+	 9wPRPikvdyrQm0hVsX3i5Zeju9sMBedRvvV/FAPYJfg9/6/eZ0UTp6bGVyto/UIV/ogtEa7mIXJ6
+	 T9uyHIuR0kbzvLOa0h6jewMr1TyOHCrrpEIMSso8ODSUlke1A4H14XvWdL9868n9h4VLJwSDNVhZ
+	 fPs5gdsNb8QGz1SpBwHLCG6ooAplhjyD5hzGqI3pc/36GX0t0090yQpryDvea6L7i71wkvS1hHWn
+	 wsP7lIYZdT8mU1b73D/jICpNh0M2ev4SuFYKFEo84NwQy2vSxhw69bQtxEmDfT6e1OOe1E43yrOd
+	 XE046+mVTtk+cXnfZbbVUOFN37NC0l4uqpYzhvcBuGKDLa/aKZap/rSxRKwzxok8EZpMeygZyovt
+	 WEYZeEl/vhpSFEgs6PzlnPvblvwQpQW5U1evTuKIvJjc8SB+JKKfK0UYapwOMYLartUOjNur6lpO
+	 3TPkBKjdLavKYvytZ0ifj6x6tZwUK/S6sUuzW+0B2WPUINc+nrb9zYqjhjZKtul6uNvO4NYQIzvx
+	 l9kghAWLvsRDyj4v+t352sqlKVHO9DLXKxB7ix72nIOIXYCHnI/050gLQDJxex1wGJ5wCMVlRDh9
+	 MNdrF6
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Haobin Jiang <lemonoutput@foxmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	linux-i2c@vger.kernel.org
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Carlos Song <carlos.song@oss.nxp.com>,
+	Vincent Jardin <vjardin@free.fr>,
+	dillon.minfei@gmail.com,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Haobin Jiang <lemonoutput@foxmail.com>
+Subject: [PATCH v7] i2c: imx: honour I2C_M_IGNORE_NAK
+Date: Sat, 19 Dec 2026 00:54:58 +0800
+X-OQ-MSGID: <20261218165458.115412-1-lemonoutput@foxmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -95,139 +89,196 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayVYHNIcaa5gXYgH@black.igk.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 04:58:20PM +0100, Heikki Krogerus wrote:
-> On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
-> > On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
-> > <heikki.krogerus@linux.intel.com> wrote:
-> > >
-> > > > > I only started looking at this issue, so no answers yet, but git-blame
-> > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > > >
-> > > > > I don't yet know if it has any effect to this issue, maybe not, but it
-> > > > > changes the behaviour, and IMO should be just reverted.
-> > > >
-> > > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > > symptom if I'm not mistaken, although replacing it with
-> > > >
-> > > > guard(pm_runtime_noresume)(dev->dev);
-> > > >
-> > > > would be even better.
-> > >
-> > > I agree.
-> > 
-> > OK, do you want me to send a patch doing that?
-> 
-> Hold on. I'm still not sure I understand everything. :)
-> 
-> That hack was originally introduced in commit cd998ded5c12 ("i2c:
-> designware: Prevent runtime suspend during adapter registration"), and
-> it appears to be just an optimisation. So do we need it at all,
-> especially if it hides issues like this?
+The driver rejects I2C_M_IGNORE_NAK with -EOPNOTSUPP. This prevents
+sending wake-tokens that need to continue after an address NACK.
+Honour the flag in both interrupt-driven and polled PIO transfers.
+Keep these messages off DMA to avoid DMA stalls.
 
-Not sure about this one, but in the past (a few years ago) I have a problem
-in that area when I tried to clean up the PM handling. AMD complained that
-my attempt broke the boot on their platforms.
+Allowing the I2C_M_STOP flag preserves existing behavior and
+backward compatibility [1]. Reject flagged zero-length reads before
+START with -EOPNOTSUPP to avoid an existing receive-path overrun [2].
+Unflagged zero-length reads are unchanged. Tested on an ALIENTEK
+i.MX6ULL mini board [3].
 
-https://lore.kernel.org/linux-i2c/20231229120820.GCZY62tM7z4v2XmOAZ@fat_crate.local/
+AI assistance: GLM 5.3 assisted with driver code; GPT-6.1Sol/Codex
+assisted with test plan and submission text.
 
-> > > > However, it would not address the general interrupt handler vs runtime
-> > > > suspend callback synchronization issue, which might still occur if
-> > > > events did not line up properly.
-> > >
-> > > I'm not sure I understand? The interrupts are enabled only when there
-> > > is a transfer after the PM counter has been incremented. When the
-> > > transfer completes, the interrupts are disabled, and the PM counter
-> > > should get decremented.
-> > 
-> > OK, I missed that part.
-> > 
-> > However, it looks like the probe leaves interrupts enabled.  Otherwise
-> > the issue at hand (dropping an interrupt on the floor after probe)
-> > would not have been observed.
-> 
-> No, the driver is unconditionally masking all the interrupts in
-> probe. If the interrupt is still firing, it's because a i2c child
-> device driver has started a transfer, or it's a spurious interrupt.
+Link: https://lore.kernel.org/linux-i2c/392c76a6-1ba5-4bc1-bfba-524025359042@oss.nxp.com/ # [1]
+Link: https://lore.kernel.org/imx/sashiko-outbox-187010@kernel.org/ # [2]
+Link: https://github.com/JHB11Hinson/i2c-imx-ignore-nak-test # [3]
 
-In some other drivers we use pm_runtime_get_if_active() to check if the
-device was powered on or off and do nothing if not. It is suitable for
-interrupt handlers.
+Signed-off-by: Haobin Jiang <lemonoutput@foxmail.com>
+---
+Changes in v7:
+- Rebase onto 95793dd6f77d and rework the commit message following
+  Carlos Song's review; no functional change from v6.
+- Link to v6: https://lore.kernel.org/linux-i2c/tencent_D0E2628A4AA62FB8B265B2A28BBFA9566B07@qq.com/
 
-> > > i2c_dw_xfer()
-> > >         # Increment the PM counter
-> > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> > >
-> > >         # Enable interrupts
-> > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> > >
-> > >                 # Process interrupts
-> > >                 i2c_dw_isr_master()
-> > >                 ...
-> > >                 i2c_dw_isr_master
-> > >                 ...
-> > >
-> > >         # Disable interrupts
-> > >         __i2c_dw_write_irq_mask(0)
-> > >
-> > >         # Done, the PM counter is decremented
-> > >
-> > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > > there to cover shared interrupts, but I'm not sure it works like that,
-> > > so that probable needs to be fixed. However, the normal flow looks
-> > > correct to me. Maybe I'm missing something?
-> > 
-> > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> > causes an interrupt is dropped, for example in
-> > 
-> > https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
-> > 
-> > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> > "irqpoll" option)
-> > 
-> > as the following messages:
-> > 
-> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
-> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-> > 
-> > indicate a transition of the controller to D0 and it previously went to D3hot:
-> > 
-> > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
-> > 
-> > So it looks like an interrupt triggers more or less at resume time,
-> > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> > change of the runtime PM status, so IRQ_NONE is returned.
-> 
-> I would like to get a confirmation that a transfer has really been
-> started when this happens. Otherwise there should be no interrupts
-> coming to the driver.
-> 
-> If there is no transfer, then issue may not even be with the
-> pm_runtime_suspended(). The interrupt could then really be a spurious
-> interrupt.
-> 
-> I think Andy should also look at this. Is it possible that the
-> interrupt is actually from the idma64?
+Changes in v6:
+- Clarify the I2C_M_STOP comment; no functional change from v5.
+- Rebase onto f7813d226107; the base driver is unchanged from
+  123cffeca4a3.
+- Rework the commit message and review history following Carlos Song's
+  feedback, and document AI assistance.
+- Retest on an ALIENTEK i.MX6ULL mini board on the new base.
+- Link to v5: https://lore.kernel.org/linux-i2c/tencent_E6D69775D91AD9FE45C994B3755CB1452506@qq.com/
 
-idma64 is completely unused for i2c host controllers, so it may not be
-interrupt from there. We enumerate it for simplicity, in theory we can
-even not add DMA child device in MFD for i2c host controllers.
+Changes in v5:
+- Reject zero-length reads carrying I2C_M_IGNORE_NAK before START,
+  following Sashiko's review of v4.
+- Link to v4: https://lore.kernel.org/linux-i2c/tencent_877C99956190215D644EB959DF1663542A0A@qq.com/
 
-> > Reverting commit beec6b0a30da will effectively case the controller to
-> > remain in D0 until i2c_dw_xfer() runs for the first time, which
-> > prevents the above from happening, but only so long as user space
-> > doesn't play with power/control in sysfs for the controller in the
-> > meantime.
+Changes in v4:
+- Rebase onto i2c/i2c after Vincent Jardin's series was merged as
+  c2867bb0fa1d ("i2c: imx: add I2C_M_REV_DIR_ADDR and I2C_M_NOSTART").
+- No functional change from v3.
+- Link to v3: https://lore.kernel.org/linux-i2c/tencent_342A87BFCECA70C9982E68A79AAD878B6909@qq.com/
 
+Changes in v3:
+- Rebase onto Vincent Jardin's I2C_M_REV_DIR_ADDR and I2C_M_NOSTART
+  series; move flag checks to i2c_imx_check_msgs().
+- Keep ignore_nak=false in the DMA write ACK check and leave
+  I2C_M_STOP unhandled for compatibility, as agreed during review.
+- Fix spacing, disclose AI assistance and record v6.6.44 backport tests.
+- Link to v2: https://lore.kernel.org/linux-i2c/tencent_E6A52FBBB25132C90B8E296FEB96E2C8CA07@qq.com/
+
+Changes in v2:
+- Honour I2C_M_IGNORE_NAK on reads and force flagged messages to PIO.
+- Reject I2C_M_NO_RD_ACK; leave I2C_M_STOP unhandled for ov2659/SCCB.
+- Link to v1: https://lore.kernel.org/linux-i2c/tencent_0D2E46A782AC418BC52A1BBF04CA1AC98E09@qq.com/
+
+ drivers/i2c/busses/i2c-imx.c | 37 +++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index 38d15a8253c7..e91c0fb2573f 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -611,9 +611,12 @@ static int i2c_imx_trx_complete(struct imx_i2c_struct *i2c_imx, bool atomic)
+ 	return 0;
+ }
+ 
+-static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx)
++static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx, bool ignore_nak)
+ {
+ 	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
++		if (ignore_nak)
++			return 0;
++
+ 		dev_dbg(&i2c_imx->adapter.dev, "<%s> No ACK\n", __func__);
+ 		return -ENXIO;  /* No ACK */
+ 	}
+@@ -970,11 +973,15 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
+ 	return ret;
+ }
+ 
+-static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx)
++static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx,
++				    bool ignore_nak)
+ {
+ 	i2c_imx->isr_result = 0;
+ 
+ 	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
++		if (ignore_nak)
++			return 0;
++
+ 		i2c_imx->state = IMX_I2C_STATE_FAILED;
+ 		i2c_imx->isr_result = -ENXIO;
+ 		wake_up(&i2c_imx->queue);
+@@ -987,7 +994,7 @@ static inline int i2c_imx_isr_write(struct imx_i2c_struct *i2c_imx)
+ {
+ 	int result;
+ 
+-	result = i2c_imx_isr_acked(i2c_imx);
++	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+ 	if (result)
+ 		return result;
+ 
+@@ -1016,7 +1023,7 @@ static inline int i2c_imx_isr_read(struct imx_i2c_struct *i2c_imx)
+ {
+ 	int result;
+ 
+-	result = i2c_imx_isr_acked(i2c_imx);
++	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+ 	if (result)
+ 		return result;
+ 
+@@ -1248,7 +1255,8 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+ 	if (result)
+ 		return result;
+ 
+-	return i2c_imx_acked(i2c_imx);
++	/* I2C_M_IGNORE_NAK messages never take the DMA path. */
++	return i2c_imx_acked(i2c_imx, false);
+ }
+ 
+ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+@@ -1267,7 +1275,7 @@ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, !use_dma);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1400,7 +1408,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, true);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1415,7 +1423,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+ 		result = i2c_imx_trx_complete(i2c_imx, true);
+ 		if (result)
+ 			return result;
+-		result = i2c_imx_acked(i2c_imx);
++		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+ 		if (result)
+ 			return result;
+ 	}
+@@ -1612,8 +1620,9 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
+ 	return ret;
+ }
+ 
++/* I2C_M_STOP is not implemented between messages; leave it unhandled. */
+ #define I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS \
+-	(I2C_M_IGNORE_NAK | I2C_M_NO_RD_ACK | I2C_M_STOP)
++	I2C_M_NO_RD_ACK
+ 
+ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+ {
+@@ -1624,6 +1633,12 @@ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+ 		if (msgs[i].flags & I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS)
+ 			return -EOPNOTSUPP;
+ 
++		/* The receive path cannot handle zero-length reads. */
++		if ((msgs[i].flags & I2C_M_RD) &&
++		    (msgs[i].flags & I2C_M_IGNORE_NAK) &&
++		    msgs[i].len == 0)
++			return -EOPNOTSUPP;
++
+ 		if (msgs[i].flags & I2C_M_NOSTART) {
+ 			/*
+ 			 * NOSTART continues an already open frame. The first
+@@ -1711,6 +1726,10 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
+ 		use_dma = i2c_imx->dma && msgs[i].len >= DMA_THRESHOLD &&
+ 			msgs[i].flags & I2C_M_DMA_SAFE &&
+ 			!(msgs[i].flags & I2C_M_NOSTART);
++
++		/* A NAK'd byte may not generate a further DMA request. */
++		if (msgs[i].flags & I2C_M_IGNORE_NAK)
++			use_dma = false;
+ 		if (msgs[i].flags & I2C_M_RD) {
+ 			int block_data = msgs->flags & I2C_M_RECV_LEN;
+ 
+
+base-commit: 95793dd6f77dffe55ebc81c06df5880a5af88126
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.34.1
 
