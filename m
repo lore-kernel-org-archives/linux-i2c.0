@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601812;
-	b=sLqhs0HBabibCC4OVGnAKqq+Bxwi5NM2ShuIIEe1ECCo2MARs7qbd+NkkEiW8kCLLts3
-	 CDpcrm2JCn/z7BJ+Q5AP7L82JJlTMeUf39hIFpa2qzQ8QF4tCLGV0P2K598uuPGvGfqpd
-	 iUEQhY6rwXljmiZzxr5zuKLclheZw9AEOFcBsRa9Cq4ua/KszYVu3DVS9q8Qi5NjeLIcf
-	 CAMmgwSvlSdLHjFkNFmpVT7H0kdecQJDYTh6VV1oxoo3b00k1reJntlTR6fo2hOdb/6qC
-	 eDA/uT3cNbEF1LbcjuHmnRWtP+KZG5/MRHlGiQ/35aJIXkYVDzH7eqZI+hB9hqhwvbA==
+	t=1797601816;
+	b=4NKAcddde1egRqevBmcg2oYr/2jtEA3WQ1Tb/l5gN4Firr+kHoYy2J93gWmriPbB2gEg
+	 wRf8Fm0+QccdM92/Gok57mBbpgla8SX+r71E1gFtPH1QDTxMnxjZie0cnBH6f49f3v6DW
+	 SEHYgNuUrh3AfFbwhAfSam8OGqGqDcToXVNBFMaj6hlZRGd39lnk7SW4iKPqZqw6dW972
+	 2PFlDmj97BSmoosi8aHWtbITMU5Uu01q+LFYajzopjRDLkdeiFK8B9Ytu4vTbbTPm438w
+	 F0e08aI0WEdhKL4DlsGt35PSb1dinYkEttYv9NOhJa87pjgzoIaJjPH4hFEV0U7m1Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601816;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=AehVnZtCtLEJO5q0Pydg/deUg1M81qsQxUuk+Avd6jA=;
-	b=ZvCU2s8LCX2Nd8rj5pVa7VAjvVVrWS6LkZ02g9oM7rMDOZTt6xYAGBYlH8DZeCf72w5/
-	 CVIWEow6TXYdB1FkjaSKoDyqflGsJI571+vsYIvQ1AbuWAaeaOPGRU50aSpCOnkmarRg3
-	 hjCjsYyGXoQYgN0w0/pUMhF1Rx7GfoOq44i6rbV5TClyQtNbTJ2AlXdNOL56HZQamJIXg
-	 J/doYZ8+wcH6RL75H3h5SjVkgFMdJxe7ZA106yg/Km3XXd+OLbUGdSA0OttF9rXXUQbu2
-	 LopkIuPX7L0exwmjJPInoGR+mbrrJ969l7XopqAgOiNStrfA2YJZ7nnE1dTVnMG+mrw==
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:
+	 X-Flowmailer-Platform:Feedback-ID;
+	bh=7EUtlW7hY211EitGAn8s/cxbICsKr43DrcexaBi8Ux8=;
+	b=r0JVWP+TMBXvNGiHXVABHuow1QDELNJBM5n3+TMH4WeK9pSRIkKPxY/5qkJbIQ2AOOCq
+	 zpjBSir+WnW80o5FVHjWojqNfDVCZ1Mgw29BmFgxafZ5ChTlgzmv4sSasWOhUIGyhzP2a
+	 mhAiQ19ND4WEiuBVcQUEqmvRXD78jWO0OV3Ticim8HqTBydG0JZpY44q2d9nB7idjLCZD
+	 xAnPif6qsdKRyQJVAIByw2uZZjkltcManlx9enV5Lz/E1SdYf9ewfNk9igYfKBi/yT9UP
+	 HHQYvCsjAwTp8Xw3AEof7Y8bSPJ/QVfYmMb3E5XBkoDCHh7gOzIOa7wMLtY6HHn5pbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=gWHmV+O+;
-	arc=none smtp.remote-ip=185.136.65.226
-Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=OTdOZ3e+;
+	arc=none smtp.remote-ip=185.136.64.225
+Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723F7606A33E
-	for <linux-i2c@vger.kernel.org>; Fri, 18 Dec 2026 13:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 723F7606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B82606A337
+	for <linux-i2c@vger.kernel.org>; Fri, 18 Dec 2026 13:50:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B82606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=gWHmV+O+
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 2026121813500066b8bc05dc000207be
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=OTdOZ3e+
+Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 202612181349581cf52fbb5500020710
         for <linux-i2c@vger.kernel.org>;
-        Fri, 18 Dec 2026 14:50:01 +0100
+        Fri, 18 Dec 2026 14:49:58 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=alexander.sverdlin@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=AehVnZtCtLEJO5q0Pydg/deUg1M81qsQxUuk+Avd6jA=;
- b=gWHmV+O+q4vWMlgEqs/M0LhsIx2EFhErqd0p/k99v01l5RnDr0gpfXIie8X2hJdkoJeqGn
- RH7orWQS2b/DDOesHUpry4AsZKv3dnQc68qHryAHVKjzRfdQ/FA+/JqA1PIN5SHCZqnRSS2h
- V/QsqEOFIHbU6+J5LJu/RuSQDjtueje+UXbPv1gqZx1aIakamVlvoyfcH0FSWJibVWLdu3jj
- SB3du2ZA90vmk7bskzsB4u9iwTNQBTlRIXBbyTbK5w+7sgyahpA7ZzT9+4RmcmWeoP5ShpTG
- F0DOzT1j+hrbE+FCj7ruoPCMw8jCtg1WJ+bl7NKqzruzifgX4hxax+vQ==;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=7EUtlW7hY211EitGAn8s/cxbICsKr43DrcexaBi8Ux8=;
+ b=OTdOZ3e+EfCnVW/pBwkNgegLKgWzNiSd9a5aN7z3GaMAp4TdW9DPwLMYpsJIfick3z28A1
+ TebYsZp/+/pBmDbM0cpj8S0tspR7281qdk3l79SVR4Y8PzxsaZ23ILRXPJ+ECJywdqgaUu3w
+ Tx2P/WgRkG/ZKLuOaReLPkWlbu7a4wxBjFl1RmFP11jW9P1d2/FEKkQHB8399JoXXS1y0L5U
+ U52CZ9r/HqdZfWyy2KCs/w+H8pZfTIsBQW1XvIstsgj7CrxiMBj1ac0FyuPEEbv/aEIeqaRJ
+ yXKh3KScwyhtoWHsmiy6SEDm40KfwV4dk3Eqyb+qTPzstp8LCIUWCa7g==;
 From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
 To: linux-i2c@vger.kernel.org
 Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
@@ -61,13 +61,10 @@ Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Alexander Kochetkov <al.kochet@gmail.com>,
 	linux-omap@vger.kernel.org,
 	Lukas Stockmann <lukas.stockmann@siemens.com>,
-	Antoni Pokusinski <apokusinski01@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 5/5] i2c: omap: Reset the controller after arbitration loss
-Date: Fri, 18 Dec 2026 14:49:53 +0100
-Message-ID: <20261218134956.2170858-6-alexander.sverdlin@siemens.com>
-In-Reply-To: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
-References: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
+	Antoni Pokusinski <apokusinski01@gmail.com>
+Subject: [PATCH v3 0/5] i2c: omap: Fix interrupt storms and overruns after bus disturbances
+Date: Fri, 18 Dec 2026 14:49:48 +0100
+Message-ID: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -83,73 +80,107 @@ Feedback-ID: 519:519-456497:519-21489:flowmailer
 
 From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-On arbitration loss the controller clears CON.MST and drops off the bus,
-but the driver only reports -EAGAIN and leaves the controller as it is.
-After every other bus error the controller is reset and reinitialized.
+On AM335x, a short disturbance on SCL while a device is being read can
+leave the controller in states the driver doesn't handle. It drops out
+of master mode while still requesting data, loses track of the byte
+count, or keeps the bus marked busy forever. Depending on the timing,
+this ends in an endless interrupt storm, reads past the end of the
+message buffer, a partially filled buffer reported as success, or the
+bus being unusable for seconds.
 
-The reset was dropped by commit b76911d2fe14
-("i2c: omap: don't reset controller if Arbitration Lost detected"), arguing
-that AL is reported correctly and that the driver never creates the
-condition of advisory 1.94 (OMAP3) / erratum i595 (OMAP4), "After an
-Arbitration is Lost the Module Incorrectly Starts the Next Transfer", as it
-always sets MST and STT together. This only considers losing arbitration to
-another master, which finishes its transfer with a STOP. Losing it to a
-glitch is different. On AM335x, with SCL briefly pulled low during a read,
-the controller reports AL and is left with
+The storm is the worst of these. The IRQ thread (SCHED_FIFO 50) is
+re-run immediately, finding nothing to do every time. If the transfer is
+done by an RT task of lower priority on a single core, that task, and
+with it the transfer timeout that would reset the controller, never runs
+again:
 
-  CON=8000 STAT=1000 (BB) IE=601f BUFSTAT=8003 CNT=0003
+  omap_i2c 44e0b000.i2c: Arbitration lost
+  sched: DL replenish lagged too much
 
-i.e. no longer master and the bus considered busy, as no STOP follows.
-Without a reset, BB stays set, and omap_i2c_wait_for_bb() after the failed
-transfer and again before the next one waits the full second each time,
-until it gives up in omap_i2c_recover_bus().
+  CPU:   0% usr 100% sys   0% nic   0% idle   0% io   0% irq   0% sirq
+    PID  PPID USER     STAT   VSZ %VSZ CPU %CPU COMMAND
+    887     2 root     RW       0   0%   0 100% [irq/35-44e0b000]
 
-Reset and reinitialize the controller before returning -EAGAIN. This clears
-BB, and the bus-free detection of the BB-bit workaround runs on the next
-transfer. That detection is only done on IPs newer than OMAP3430/3530 since
-commit 23173eae7b9a
-("omap: i2c: don't check bus state IP rev3.3 and earlier"). On the older
-ones, BB would be wrong after the reset while another master is using the
-bus.
+  $ grep i2c /proc/interrupts; sleep 1; grep i2c /proc/interrupts
+   35:  192752     INTC  70 Level     44e0b000.i2c
+   35:  731004     INTC  70 Level     44e0b000.i2c
 
-Fixes: b76911d2fe14 ("i2c: omap: don't reset controller if Arbitration Lost detected")
-Cc: stable@vger.kernel.org
-Cc: Alexander Kochetkov <al.kochet@gmail.com>
-Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
----
-Changelog:
-v3:
-- no changes
-v2:
-- only handle IPs newer than OMAP3430/3530
+Reproducer
+==========
 
- drivers/i2c/busses/i2c-omap.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Read an EEPROM in a loop from an RT task:
 
-diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index a0f8c572bf3b5..843bb2bcb87bf 100644
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1055,8 +1055,16 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 		return -EIO;
- 	}
- 
--	if (omap->cmd_err & OMAP_I2C_STAT_AL)
-+	if (omap->cmd_err & OMAP_I2C_STAT_AL) {
-+		/*
-+		 * No longer master, start over from a known state. BB is 0
-+		 * after a reset, so only do this if the next transfer waits
-+		 * for the bus to be free, as another master may be using it.
-+		 */
-+		if (omap->rev > OMAP_I2C_REV_ON_3430_3530)
-+			omap_i2c_reinit(omap, polling);
- 		return -EAGAIN;
-+	}
- 
- 	if (omap->cmd_err & OMAP_I2C_STAT_NACK) {
- 		if (msg->flags & I2C_M_IGNORE_NAK)
+  chrt -f 40 watch -tn 0 \
+      hexdump -C -n 16 -s 0x120 /sys/bus/i2c/devices/0-0050/eeprom
+
+and briefly pull SCL to GND through a 1 kOhm resistor, a few times.
+
+Analysis & Testing
+==================
+
+The driver was instrumented to dump the controller registers on every
+unusual event. Four problems were found and fixed in patches 2-5.
+Patch 1 makes the controller resets in omap_i2c_xfer_msg() wait for the
+IRQ handler, which the later patches rely on, as the handler now
+disables the controller interrupts.
+
+Tested on AM3352, in both PIO and DMA modes, different scenarios similar to
+above reproducer: with the series applied, neither the storm nor the stall
+after an arbitration loss could be reproduced, and transfers succeed again
+once the disturbance is gone.
+
+Changes in v3
+=============
+
+The issues below were found by the Sashiko AI review of v2 [2].
+
+- Patch 2: wait for the IRQ thread before checking the result of a
+  message. With IRQF_ONESHOT it may run once more and abort the message
+  after the check, leaving the interrupts disabled for the next one. On
+  the legacy IP, don't re-enable the interrupts disabled by the abort
+  when disabling the PIO interrupts, and flush that write.
+- Patch 3: reset the controller and fail a message ending short right
+  away, instead of setting cmd_err outside of the IRQ thread.
+
+Changes in v2
+=============
+
+The issues below were found by the Sashiko AI review of v1 [1].
+
+- New patch 1: disable the interrupt around the controller resets, so
+  that the IRQ handler neither runs during them nor disables the
+  interrupts after the reinitialization.
+- Patch 2: don't save the IE register to iestate on runtime suspend, it
+  could save 0 and the interrupts would never be enabled again. Reset
+  the controller also when START doesn't complete on b_hw controllers.
+  Flush the write disabling the interrupts. Flag the error in cmd_err,
+  so that polling mode reports -EIO as well.
+- Patch 3: also move the number of bytes reported in BUFSTAT.TXSTAT on
+  XDR, instead of buf_len.
+- Patch 4: only count the loop iterations which don't move any data,
+  long messages with erratum i462 would hit the limit.
+- Patch 5: don't reset after arbitration loss on IPs up to
+  OMAP3430/3530, where BB isn't re-validated after a reset.
+
+Rebased onto i2c/i2c-2 with "i2c: omap: add DMA support".
+
+v2: https://lore.kernel.org/all/20261217092643.1091500-1-alexander.sverdlin@siemens.com/
+v1: https://lore.kernel.org/all/20261203080245.572992-1-alexander.sverdlin@siemens.com/
+[1] https://sashiko.dev/#/patchset/20261203080245.572992-1-alexander.sverdlin%40siemens.com
+[2] https://sashiko.dev/#/patchset/20261217092643.1091500-1-alexander.sverdlin%40siemens.com
+
+Alexander Sverdlin (5):
+  i2c: omap: Don't reset the controller under the IRQ handler
+  i2c: omap: Abort the transfer on persistent wrong-direction status
+  i2c: omap: Never move more bytes than the message has
+  i2c: omap: Fail the message on too much work in one IRQ
+  i2c: omap: Reset the controller after arbitration loss
+
+ drivers/i2c/busses/i2c-omap.c | 178 ++++++++++++++++++++++++++++------
+ 1 file changed, 146 insertions(+), 32 deletions(-)
+
+
+base-commit: 2c1c6a58c9aa4ea6ebacbdf053d561d20f4ab87f
 -- 
 2.56.1
 
