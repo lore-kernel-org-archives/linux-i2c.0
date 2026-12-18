@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600175;
-	b=GJV378wGSz054QWLTHmRDxjLdRhKNjIrzdwPc+hL8fxkP+pwo69/2bttNbnUrtltmgFX
-	 RcvfOzxZrj3ROrlk4pU83bUfEpqAGBepPswGP4iGsGCK6UlQdT8GbVmCTMIAUmzuOQFGq
-	 C4mMPrIb1YoN6/oGfL7ohas7MLBidiDGMDdp0wtscvBQuK/+n0X5QZ5kMEwQFLenHmkLd
-	 JHkVtb+BYdHZjNJQ5hfQAL25XFzfPpxfiO+bXhgGH0E8pMhL07XtXVcOzCQcbynv+BueV
-	 KdsayMFV1+QjNkXx2vZ7mTW0iroelFMn1jJ1gZcr+DPlBoK9trHo/KRgjjVnxJIbxBg==
+	t=1797601807;
+	b=WWK/xYLNJ9FTHyNK6WlPUJBFiUH4GaenZJc+rV8A/+oOrKhDZDQPxXO1WYhsWyUa3oJS
+	 7BwjDXuHpGRSgMX45OflGshp/IDzyKIpLSdz0rC1fRiIQK0uRfyZZTKoqLrM3q/EELv9o
+	 nJ0PaDZhXliJYHgDYtHEE3kd86y+s4vNKe+4TN2XjyNJZ8PpM8Zwhor0Q2rb5LWG2MV++
+	 yFWJl7Goo5VsoTe/f+LbIuth+bRZq5/6cPIWMYAHM4qYOhJBvwfBCe3r1OaLuRY/vFCu1
+	 FvhudscruYw05ilYSVKELpr6ADSmQnGQ/pPkew71/JCSspC9FjdOT3PdgDmU0vzu/VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600175;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
-	b=BXpyl2mUniLBbzC6s8g8QNQLfaF/GaMEJ4fHA36Wzxnqi/27sK5PyjfbltNcEMeqFe3R
-	 2drrX5G9tfJANS6WVNUP/1avgh/2URwQ0kbwUw+DiWdpOzSCxr8aALxHxlqHJO3jb2zq4
-	 kwcPIkDEfs+++gqODIV+waPpgkg7TdT6hQuisoks3e+39tK41VFqWBKHt3ND9YfnDnHdb
-	 V/QTtOExD/2FQQcgjyDLdcBzaMdF+PcP2pP9ewl1mMLTHVtSlJSmmHXxG0W455sRvRhGN
-	 ljDsbhjbIVxKM33Yk6wWeUbvkj+qG4Lrz9kRmjofkzwSy1ckEgOoHOBMQmFGgiOWI2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601807;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
+	bh=m0phUQ0lqmoUsxYhGjxMRe+WhXc1ETyBq8mEh987WK4=;
+	b=1vATdsbW+K6fOmvIkktXeHv/6bMWCcgS8+DZ0Ug/xnX5KhOLhkza4xQkNWHgPE7KE90p
+	 COf63Y0e6p4TzbTg0k+6i2dvgwtsaWeBoKxtj7zSVYffICwxDcOIWEqgU62p5vKHT3hR9
+	 bokdhu0PfpBqMXIG4oFhRfaoOPCaF9ILbx/IiwCi7gFgqom/uA8MTyGDtINydcza8pSsZ
+	 mI+4eK+6P3I2XlZk5A0F1mGEMAvfHtjs08SHWqcFFuKR9U7TwPfqRZb/nB//tqe5qfIgI
+	 3o5JTatAEn5pKgULmXBHNlI1VmadOhQznE7hQz6cIpjBClgLv0INnZICya06bUZLwZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=fPikcXnl;
+	arc=none smtp.remote-ip=185.136.65.227
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C65606A334
-	for <linux-i2c@vger.kernel.org>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8920606A32F
+	for <linux-i2c@vger.kernel.org>; Fri, 18 Dec 2026 13:50:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8920606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8FE1F000DE
-	for <linux-i2c@vger.kernel.org>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600174;
-	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OVE+D09knRNNjo2EKvj0eNEUkD7w5gDXHINkbgJEA5ZsEfkqmOhqnEqZD8jyAXCe1
-	 r7AppW3VsFs8Kkadbm97jc+lh1WX7r30FD4/Wz7zZfrK6Mo78kqGY00zaFeCruyXp+
-	 lu5iFHQ7/UqYPkjSlvhkrlaEEXS9asSj/XL9n12/2tw0JmbsRR8zD9HLLQ01dfiNrb
-	 eXLE9QfCM066ErUelbnkGUrzclyT8m7/GcEF5dpCNjknZSXrLQ1v8uYBtppvF3CJVp
-	 5fomigER0MPMM9QD45TYTB7O8Osg91fJY8BhCUU3cwQap5OrWgYA29SF5r/xmUx8nh
-	 hFavnBoPqckpQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3bd7eed7e58so2236921fa.1
-        for <linux-i2c@vger.kernel.org>; Fri, 18 Dec 2026 05:22:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGQkfV52I7bhs2g5sDMF6kV8dxCtes4ZR6Vo+UgwoJIn7c0q/DIqzb9SRoZUVvRJeX7ENdB8oEo07M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9OcMpbpWi1WELbutlDcrToIn4dXQpnnddVH1LQOlieMHDYa/p
-	oErxwa0H+tq+dDxxncrMmuIc7kQ0ymuqQW0S/OqkAbMt+9PR5BMWgJMDslLfX6PzEyGJfBizAG2
-	+D17gI0n4pbATt+ZDOEQC3Cjx7pCO8U8=
-X-Received: by 2002:a05:651c:1b06:b0:3b0:205e:f42c with SMTP id
- 38308e7fff4ca-3bcde2fe46dmr6044521fa.5.1797600173129; Fri, 18 Dec 2026
- 05:22:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=fPikcXnl
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612181349583396c609ac0002076d
+        for <linux-i2c@vger.kernel.org>;
+        Fri, 18 Dec 2026 14:49:58 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=m0phUQ0lqmoUsxYhGjxMRe+WhXc1ETyBq8mEh987WK4=;
+ b=fPikcXnlwaiPGs2P+H4SknLpbZq35kA8ZpXbnRxx3Zfi/dgVqMJ3lkue1gdysZZIc7pHlQ
+ isk/fryKAm6y9iP6LA54Hr1lvYo8zSln0Uheh7Zo1U07c4kGs1ssKe763wGcEh1Pdj3GqzU8
+ WpgN/Ru5nH3TsinII8D5kXdcht9XAqvlqoBiQBVEn4Ig7bpPA18db4a6f/6NamKuHaaitb+D
+ dYmkIPjtYTS6gbmHZQ2A+FU3usrr6kNJhklz12zw5oCjEXLn3HbdAauBPSZHxi6tUrVEzoCA
+ 91mOVUR9nOKYuUmat1SVVcOUUsjSrkXdl1lobhJvO5Vfk+lKEUaU9kIQ==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+To: linux-i2c@vger.kernel.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Felipe Balbi <balbi@ti.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	Alexander Kochetkov <al.kochet@gmail.com>,
+	linux-omap@vger.kernel.org,
+	Lukas Stockmann <lukas.stockmann@siemens.com>,
+	Antoni Pokusinski <apokusinski01@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/5] i2c: omap: Don't reset the controller under the IRQ handler
+Date: Fri, 18 Dec 2026 14:49:49 +0100
+Message-ID: <20261218134956.2170858-2-alexander.sverdlin@siemens.com>
+In-Reply-To: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
+References: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -59,117 +77,82 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
-In-Reply-To: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 18 Dec 2026 14:22:39 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
-X-Gm-Features: Aa3M54qt3SyksAfEnUTrmaw1sxJ6XP0-jmqibn4Ghrtj4YgI8TK4PI13QoXH_dI
-Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
-<heikki.krogerus@linux.intel.com> wrote:
->
-> > > I only started looking at this issue, so no answers yet, but git-blam=
-e
-> > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > >
-> > > I don't yet know if it has any effect to this issue, maybe not, but i=
-t
-> > > changes the behaviour, and IMO should be just reverted.
-> >
-> > Indeed, reverting commit beec6b0a30da would address the observed
-> > symptom if I'm not mistaken, although replacing it with
-> >
-> > guard(pm_runtime_noresume)(dev->dev);
-> >
-> > would be even better.
->
-> I agree.
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-OK, do you want me to send a patch doing that?
+omap_i2c_xfer_msg() resets and reinitializes the controller after a timeout
+and after an overrun or underflow without synchronizing with the IRQ
+handler. After a timeout, the (threaded) handler may still be running on
+another CPU or be preempted on the same one. It then accesses the
+controller during the soft reset, and may still move data between the FIFO
+and msg->buf after the message has been returned to the caller.
 
-> > However, it would not address the general interrupt handler vs runtime
-> > suspend callback synchronization issue, which might still occur if
-> > events did not line up properly.
->
-> I'm not sure I understand? The interrupts are enabled only when there
-> is a transfer after the PM counter has been incremented. When the
-> transfer completes, the interrupts are disabled, and the PM counter
-> should get decremented.
+Disable the interrupt around the reset in interrupt mode.
 
-OK, I missed that part.
+This was found by Sashiko when reviewing changes which make the handler
+disable the controller interrupts [1].
 
-However, it looks like the probe leaves interrupts enabled.  Otherwise
-the issue at hand (dropping an interrupt on the floor after probe)
-would not have been observed.
+Fixes: f38e66e00776 ("omap: i2c: Add i2c support on omap4 platform")
+Fixes: 3b2f8f82dad7 ("i2c: omap: switch to threaded IRQ support")
+Cc: stable@vger.kernel.org
+Link: https://sashiko.dev/#/patchset/20261203080245.572992-1-alexander.sverdlin%40siemens.com [1]
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+---
+Changelog:
+v3:
+- no changes
+v2:
+- patch introduced
 
-> i2c_dw_xfer()
->         # Increment the PM counter
->         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
->
->         # Enable interrupts
->         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
->
->                 # Process interrupts
->                 i2c_dw_isr_master()
->                 ...
->                 i2c_dw_isr_master
->                 ...
->
->         # Disable interrupts
->         __i2c_dw_write_irq_mask(0)
->
->         # Done, the PM counter is decremented
->
-> The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> there to cover shared interrupts, but I'm not sure it works like that,
-> so that probable needs to be fixed. However, the normal flow looks
-> correct to me. Maybe I'm missing something?
+ drivers/i2c/busses/i2c-omap.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-causes an interrupt is dropped, for example in
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 2f2ca97944c09..8eae59f2a4373 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -853,6 +853,18 @@ static void omap_i2c_disable_pio_irqs(struct omap_i2c_dev *omap, u16 mask)
+ 				   mask);
+ }
+ 
++static void omap_i2c_reinit(struct omap_i2c_dev *omap, bool polling)
++{
++	if (!polling)
++		disable_irq(omap->irq);
++
++	omap_i2c_reset(omap);
++	__omap_i2c_init(omap);
++
++	if (!polling)
++		enable_irq(omap->irq);
++}
++
+ /*
+  * Low level master read/write transaction.
+  */
+@@ -1007,8 +1019,7 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 	}
+ 
+ 	if (!time_left) {
+-		omap_i2c_reset(omap);
+-		__omap_i2c_init(omap);
++		omap_i2c_reinit(omap, polling);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -1017,8 +1028,7 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 
+ 	/* We have an error */
+ 	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF)) {
+-		omap_i2c_reset(omap);
+-		__omap_i2c_init(omap);
++		omap_i2c_reinit(omap, polling);
+ 		return -EIO;
+ 	}
+ 
+-- 
+2.56.1
 
-https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
-
-Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-"irqpoll" option)
-
-as the following messages:
-
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
- D0
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-
-indicate a transition of the controller to D0 and it previously went to D3h=
-ot:
-
-Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
-
-So it looks like an interrupt triggers more or less at resume time,
-but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-change of the runtime PM status, so IRQ_NONE is returned.
-
-Reverting commit beec6b0a30da will effectively case the controller to
-remain in D0 until i2c_dw_xfer() runs for the first time, which
-prevents the above from happening, but only so long as user space
-doesn't play with power/control in sysfs for the controller in the
-meantime.
