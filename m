@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552737;
-	b=v6D6LHh8jzlx/Rn+GDKR9Ksoq7mQkG3DysLoVEvmZKJOKWlGRyUSSIqYobo19UnBjQFA
-	 3S7C4RINCmfcloDlI5loYpWjxQZ5yjh9rU522xlVmxz7qP6xHoEt94bTdtiY0ICiOjbcU
-	 IYiN/jhbvyXcI7INCZo9bnowwglR1eHtL/wiRBAzL3Wv5vNcpphOnMEGCvLyUNy96i4gn
-	 MWdC7XCE4FM30v+YWCT9ORKMSpxuif6cCCuHTCv9NK4X1v/NrddWgeiOnGcyArvPMd0I2
-	 XApHelkHp9vrWYD5B38NBEgPzfcUZu5o9GylOdpoL6O/UnftlFiEWHNpQ6ew/D5Yhsg==
+	t=1797553434;
+	b=Ty3Mfj/z7BD6dma0uAmXCg9NSYV3s1rnXbFBYYaAVB+b8FbllqtLbOqlXQv0VaBahXyh
+	 1mBuGX8P/pjH0CVfcRAP1Y5bxeNU06CcfjlgukBkqXO3pV3SsH/QHneiEfBf6ZJ0+EU2u
+	 Ey4TpdRpVx/peA99qwLVIphZwcwJRHQOToOy59F/w1Fh1nWuxRdnJMZkrehP18OBnhPhH
+	 GwthjvvG30lKVvidzPHWR54YKYs5XiGQgCmmCtdcLcb6htVG38fKky6gnOKpcaOunY8bo
+	 NzvgxwY4+PirLrjcL+n4KAzuRlzDKDcZGYSk9rodM32ZfCLKjKUXNBwixraNxfYuiSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553434;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5g7EEj4GAJlj48xFDPx+YwCD+tpH7Fk2goSJto2wMRo=;
-	b=PkL0+7M3CcbPjQE7Y7Dx+avcza6rJPxo6O7csdonGrZMY9QkI5K/csPCYDJ6VXLLtAiX
-	 A6IRxO4jmV/bwCZYpQUXntioIxVpCXMCjtMusiBs7Jr1gTuhy2szAzqEKq0EyPNvN7atn
-	 VbSQWQpX1ChIoQ2KDsMYvI5q9M4IvDNYcEJtMbqv4yIRmQQ2C8YBfiS6g0XUtaU7tc6E3
-	 t92ZHvgbi8laNcLzu4olEsqchergjmW1X1FRKlPaI9kXB6vgee1HhNmeLQDvWZIGjSaLm
-	 i0H5a+exMOT9uFUJiKVl06uDzZscil4nZKw8V/P5KDRiXftoZA8LiY1x8/8DNCTzcPw==
+	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
+	b=Yd1unFJl0Jq2g1W90pKtjXExoCK4wQzMDKOcaGkWdPvtQEMwGaOn5EHb8EBIkWfzSNxJ
+	 0qieWek13dOcgp3QUdsHXTF0v6HDzucRY00SR8IYI1cSrAsLZDE1aboVkTMY+7x9PHEv0
+	 +4eXdAa15gc0N2SvDwcYaCDrSQChm0wNosMsKXXwlBqetMBH6Q+sl07MTtrAfWvXw7wlf
+	 HZRMToGwg/cXr7wbWPndGnJxY8leyYnx3zRYR8SHiAYwIAZWjFq6xB3FBDO4UjjkzK6C4
+	 9Lmbw8wt0YPRit5miG/WCQtKGCqxny/cjx2xnmH585yDOxUVRWPRL2LvZsCgI3DgGuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6P0f8mv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49712606A336;
-	Fri, 18 Dec 2026 00:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E36606A32E;
+	Fri, 18 Dec 2026 00:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6P0f8mv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D876D1F000D9;
-	Fri, 18 Dec 2026 00:12:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553C61F000E4;
+	Fri, 18 Dec 2026 00:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552736;
-	bh=5g7EEj4GAJlj48xFDPx+YwCD+tpH7Fk2goSJto2wMRo=;
+	s=k20260515; t=1797553434;
+	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E6P0f8mvDtOoz30+PDchHG32nxZxbWksUOLAhwBq6/B6rSEwXosrIrf9/rIEjxaqI
-	 93XrRpRvhRLbPoSY0kca6XGYWKB/laLy/KQtxuN+WvKv35hYdqVmal4u0c3jGnRpfH
-	 HRzRko/kfPMq8fvYxm4Vum4g23fSNk/+gKEjuYWxPhXfQZVsLTVy/wt07guhMdXgFx
-	 9GmkGZVcQTgBjP/UneJlGQha2BcSeJc0fJ7xZtwUQ7f7/9Po/QiIkYqsKt3rT8dBg6
-	 CMJZeVR1sZAz3wf9Q46YsqJV0d6ct+XgAcCW/HFlVjqo+qlINyvQ9oeH2fq00O5w3r
-	 fcUaaLW7bmtfA==
-Date: Fri, 18 Dec 2026 01:12:12 +0100
+	b=Qh2SaYtU/4ah2Nyxin52uG+IiNaWuccSLymbSZzE+ep6IhZ1GInhOOkIk7QSOwW0y
+	 3T9XH7YlWrkHx2hdaxOI/ql6XmBHlhMnJ+IAktJvXICQjXs314AFRyoR3Xm7czTzvy
+	 AA9G6kSZTi0TJJpZ0K916TCTBA215cxaLvrMVj4xlKtJR6Qz0/NJU4jlJRjY+g4PpR
+	 HvEVr7kTlq4DZhbtQjL9X7bIsbR43nR+IdW1/BnUBWS4UUTSI312WpPbZ1uQkzCYwv
+	 bIvX5hIPGT9PJVhm/uIyxneXxvWZxYjWvTn+Aa7BKgR+ElfrTOovk/DA62fHke3vyi
+	 shuu8BMFxMpEA==
+Date: Fri, 18 Dec 2026 01:23:50 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Khalil Blaiech <kblaiech@nvidia.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: mlxbf: Avoid out-of-bounds read in
- mlxbf_i2c_smbus_write_data()
-Message-ID: <ayR6MLw71XWvPoWK@zenone.zhora.eu>
-References: <20261214181236.526590-1-irogers@google.com>
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Johan Hovold <johan@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev, driver-core@lists.linux.dev, 
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <ayR9AIL9lgiDPs8w@zenone.zhora.eu>
+References: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -59,33 +64,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214181236.526590-1-irogers@google.com>
+In-Reply-To: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
 
-Hi Ian,
+Hi Cesar,
 
-On Mon, Dec 14, 2026 at 10:12:36AM -0800, Ian Rogers wrote:
-> mlxbf_i2c_smbus_write_data() rounds `length` up to a 4-byte boundary and
-> dereferences `*(u32 *)(data + offset)` directly. In
-> mlxbf_i2c_smbus_start_transaction(), the read path calls:
+On Tue, Dec 15, 2026 at 12:27:13PM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
 > 
->     mlxbf_i2c_smbus_write_data(priv, (const u8 *)&addr, 1,
->                                MLXBF_I2C_MASTER_DATA_DESC_ADDR, true);
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
 > 
-> where `addr` is a 1-byte stack variable (`u8 addr`). Dereferencing it as
-> a `u32 *` performs a 3-byte out-of-bounds stack read (and an unaligned
-> 32-bit load) and leaks 3 adjacent stack bytes into the hardware data
-> descriptor register.
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
 > 
-> Zero-initialize `data32` and copy `min_t(size_t, sizeof(data32),
-> length - offset)` bytes per iteration with memcpy() instead, preserving
-> the exact byte layout passed to iowrite32be() on both little-endian and
-> big-endian hosts while zero-padding trailing bytes.
+> Move device_remove_software_node() after platform_device_unregister()
+> so the secondary software node link stays intact until the child
+> driver and any sub-devices have been torn down, while still detaching
+> cell->swnode synchronously before mfd_remove_devices() returns rather
+> than deferring to platform_device_release().
 > 
-> Fixes: b5b5b32081cd ("i2c: mlxbf: I2C SMBus driver for Mellanox BlueField SoC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ian Rogers <irogers@google.com>
+> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+> acpi_unbind_one() moves the secondary node attached by this device
+> onto dev->fwnode and clears the shared fn->secondary, so the
+> subsequent device_remove_software_node() drops the reference taken in
+> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+> so device_remove_software_node() clears the secondary node directly.
+> 
+> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-pushed to i2c/i2c-fixes.
+Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
 
 Thanks,
 Andi
