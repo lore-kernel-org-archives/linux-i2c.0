@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797809018;
-	b=ypcOmEx6Y5IBR7ZYT9ylXLW+60+yrG9/pK4+gON2gX+1wmJ9rDYB6lbUPWJa7qSSpU4j
-	 UugE4tKmY4vTcQc55KvlgUrALEJT+zb/ggP2t+9abOxsGsLaKns/2Xl77BmslCcjnjgq9
-	 X62sekv6SMLDpSXeRsYFLEnftix2/l6uYxx9KDsJxGnV023ZQn6bkAq0Ga8Byqef/UUwS
-	 jyVHQAUEIDhC2z1r7Bjbh60HxCVxp+1KYZ+eAWFMyt51L6VLGWDX1tSr3EMjpx2vQbXwt
-	 +qV4at17yeHvIgqs3e8fIGuwHGHNyxrlnmGCl2+fOkm4A8OvtJuqpMePEkUgRFYpiLg==
+	t=1797809019;
+	b=pzMM13+kQpu/swlSUC8pvPJnsMGA7ORNd9vljJNo4aUMLz5TG6EFQH4r4Lxu4G6Rtz0n
+	 lCRmG2WPY+eORqOpbndsnuSC21byLlUOP6zXcPzL4qTqYvQ3Jsou5cMbLeAGTqqBreZ7O
+	 vVFptNo5aDPfQ4xfruO/DSuSOYf2kTkEg+jfjO4y+XEMD1BMeI0t1fj0iNgFVXSHqV3NK
+	 XY487F/AuRDRzixXTgXac2u0eSXx3B9LaQ6HppDLLz26tJCdRjoigsU8Relnfy4FXzifQ
+	 053RaLqgv6j3J51iuzHUmXLKn/2jo2rN34l8Ov3yEAHE7i530vOZdfvxc03kkKBZorg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797809018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797809019;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=AjrMAOPs7a4dzljAKvYYwmjlWmV3iIGK9gxlp8AhUB8=;
-	b=GpDSq2aplXNqWK3alXvqG9DRnhIOdEJ2Efuh+P+azQFEzm5Sn526ysDSpwqerrceGsW9
-	 VvZRIevaEblRTIs5AwVn649bQFDs2taJybMQpdUbUOdNz4y1QEi3pSZuj3Wdt3rWp8nro
-	 Ev9dKBw6Y7dVVUoCP1orVVE/Q9MEac+VB3G+eBdJFH39lgxPllSOrqA72Vs6OnbWYPTmL
-	 Kt2LHYaISZItFHjM9ZNQEfNPwfhLQP37S5ZfE5Zbk1xYVbQQdCYVzWlJuG7bcLMqtpaD7
-	 3QCdiTOtDhgSPkV82ENWaIuesL9wey2cfx3gY0B+Ln50/CFAomZNxydOsIP2ebQ9u/A==
+	bh=YmmHD18yX4bspGX9M7KpZeziPWcumQsjKcynZ8i/mFk=;
+	b=0s2K/Reahekd1Qsy05nyLVBr3fwHsGR3RasDje8thKnJTkLtCxS15wxdBlhQcm7MLfkY
+	 cdTRSPTRKFZ16n9z4IwwGwFJtWYRTYctqpnUbZyuZrb9PaIZz9FYNUSXV70gwgybBgZGL
+	 05FOGE9EMLjiW1iPhFwvrDI2KXKK8e8SrBDh93G9AbC2UiWIkSwDU/pYbOnyhODYtJpBc
+	 0akZ510+I0UBgiYug5427xJ0SZW2h3mZgmy1nKWN9cshMPMAFfK5Aj8EYFasPGunau/PX
+	 b0EG45XiVku8BKUu9mXCyXTEHFSXg5OD36is8CB/6nAV8LelOotIv9hdorDSgkoopIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jonasjelonek.de;
 	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=Jpne0KuH;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=BbBTthjF;
 	arc=none smtp.remote-ip=212.227.126.134
 Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF326606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3763A606A68A
 	for <linux-i2c@vger.kernel.org>; Sun, 20 Dec 2026 23:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF326606A685
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3763A606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=Jpne0KuH
-DKIM2-Signature:  i=1; m=1; t=1797809015;
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=BbBTthjF
+DKIM2-Signature:  i=1; m=1; t=1797809016;
  mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
  rt=PGxpbnV4LWkyY0B2Z2VyLmtlcm5lbC5vcmc+;
  d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:QIusH4D1k30SeMH6E8QetzYhQqcA
-   M/qncqvx7jvS2E1qD6DcuTM0/uJtJ26iFEvmO39IdVRsn7z5Dfq2AUggjO3crWOvrILr8Zn3bx2
-   aCJn6Vtx8XUPNhAQ24sF4ej69tMpZzlwBLYzOSvYvjlkjVd5wJDOZePLYqGEXsfBiGI2i+A7HEf
-   xZ5mfuwDEpVvg6eNfGfRXMg7+J7cZYlkO+daBpgn/HhG1h6d8Ag17ehug8A+qnNwKdvF0ltquv4
-   +ElHRtrXDcxw/gYTEpS+nn6cjRbfSiQjpRIjCEF6DT1VlJR4eQ+UfX8T8lPbB1b5wEI3XSJG/+1
-   25NSc4NjDpTBlg==;
+ s=s1-ionos:rsa-sha256:zMeV9pua4Ov718+V17n3xI2tqsLm
+   nepskMdh8z8UciVuqV4H2mwv1sAXv46TrCs+AFnjw6gMI19ODZxFTW5VJfAoG2c9QMj4ENc+WmM
+   xXlgIlgwxANK6/Lv5KCweofOv12ChHoHvPpLQ7Bx2Nq1IH2jUB/GUywbuWSqClxEj4YtvbGeN16
+   JWwHzQeeySrNEfXTSZPkyNEtPz/mxF+kv1oeOSAPgpHqEAtZAfH75Eep+a5EZ0GoYFUPJKNjUH/
+   xMhuh2EcBTC/0mJKRpFWI5y3wBmI6bQRtvg8DYFjcIIy1QhZuY0LYzOa1vCes3gFdHdrQlZRTFH
+   LTfXsg7ZOXZNYA==;
 Message-Instance:  m=1;
  h=sha256:
-   WQws0sLPIlThc899QZrTAWe6U4rfq6uzBTMyi8CFRos=:
-   SFRdB7j6waqbKLjZhnxaGdvIeyrYJIJVhvz7kB//bJI=,
+   TugAQNJ/H777Y/7Xl+IwzFUsN6AE1eAh1MxFoyCYaqo=:
+   fm1ZsfrMH1YmtGUZ9l2xmY/Xj99iCvF3FLm/IZfxNww=,
   sha512:
-   3qeKfDtCn170tQlGGbDuuqJ7RW2LFmOI+c4wjZkw+cZfiptXe+HEgd7xC0Ad+i6IrlNsghmuUFyxb/j/ky2ssw==:
-   ZNiCHw6NEp+1QDZyrtVndqdON7EBF0+rxwUQ+ov/S0JfU3N2OxY1S1UsnjKRYx0NVkpD/r8aWDO46gEMyafECQ==;
+   JlzPY7iKqZQ8TgP3SeQakOuAKYbabYRvf+lQFIeqksH/R4Tk4q0QmJR5f+aVVRFCf7fiUshqLE+RIQRav5X6lg==:
+   IVEtU0pXgDbYUI9+qFKc9hfSQtnsnuYMhUz3fNWlVq51Uf2LiKxGRwnKT4k5lDIAvFH1Acke5fFHGTwe4dLxjg==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1797808994; x=1798413794; i=jonas@jonasjelonek.de;
-	bh=AjrMAOPs7a4dzljAKvYYwmjlWmV3iIGK9gxlp8AhUB8=;
+	s=s1-ionos; t=1797808995; x=1798413795; i=jonas@jonasjelonek.de;
+	bh=YmmHD18yX4bspGX9M7KpZeziPWcumQsjKcynZ8i/mFk=;
 	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:cc:
 	 content-transfer-encoding:content-type:date:from:message-id:
 	 mime-version:reply-to:subject:to;
-	b=Jpne0KuH3vCwloENsCS3XMOXOq5kVw8OTYi4Cf+sx1u5qgyYio3lZ/aDFvRc3SUw
-	 xC+/34hZDLOaV2bmJ/7lDSsSa6xLHgs4wAujSZM1a7zGpPg5I5pZix+tzKTp0ciwK
-	 kfjBAd5UnPJg5jihjdd5vBfMqPCd1h0t478F58QMCPdtFM78eKOoepWNFljkpnEnK
-	 2HWqmirGK/Uu3wucQP/XfgvIXxAo/zJ9i7/JwdVFHcOCZsgIME/yztr5AqCNhInBg
-	 FdHepjyQJLl0XUDuEyykTrZGf+XoTkt3OaXaIUOBG9sXOnoidGLY1rx3vz1ukYBt+
-	 cpEwlhZSEJQUkl4xmQ==
+	b=BbBTthjF4qedzM13CEbZq4RlUhlz7lpAKC6dNV/sZoZkFLs2djEwP0XYFPU+icfz
+	 u8hY9sxj2XFdJiryYCHG9VN6J4VcMKRhdLjuUeiESWWxFw/T+NVMDp6m14ruOPN/V
+	 tGUrAzD2Q4z2V2RVO5NftH5Q8L+wYXGmkwISC8GpHNIqpf0Nm5nHqFCpJ4z/wY+ys
+	 lDUBZHb4XKh2NR/oRzuWaup5v+BhqC6rcScSfmBofA0x1k+fXnKzQ0xcZ9GamZV3U
+	 ZjEAneWncdV1kPmptkIB7m+EsEL20g6vmRaCjM4N+mASPIMRt7brPk0jj9RDXgD8p
+	 axyU0j0rb60+WmJovg==
 X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
 Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1My6xz-1yaRJt1EuV-00wnPx; Mon, 21
- Dec 2026 00:23:14 +0100
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1MVJZv-1xq2nk1kiF-00U5QL; Mon, 21
+ Dec 2026 00:23:15 +0100
 From: Jonas Jelonek <jonas@jonasjelonek.de>
 To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
 	Andi Shyti <andi.shyti@kernel.org>,
@@ -78,9 +78,9 @@ Cc: linux-i2c@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jonas Jelonek <jonas@jonasjelonek.de>
-Subject: [PATCH v2 2/6] i2c: rtl9300: initialize hardware before registering adapters
-Date: Sun, 20 Dec 2026 23:23:01 +0000
-Message-ID: <20261220232305.2548219-3-jonas@jonasjelonek.de>
+Subject: [PATCH v2 5/6] dt-bindings: i2c: add support for Realtek RTL9330 family
+Date: Sun, 20 Dec 2026 23:23:04 +0000
+Message-ID: <20261220232305.2548219-6-jonas@jonasjelonek.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220232305.2548219-1-jonas@jonasjelonek.de>
 References: <20261220232305.2548219-1-jonas@jonasjelonek.de>
@@ -94,99 +94,196 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:1qsqiyJ+pHat8eiQwYxrIvV9RrkaN6YEb0drGnEJuQCZMb6mxaN
- Gfk9iPcxHTlChepFfCljjjCzqm5tw3zygra3VjWtmC+tdH7M4bB8BPfbQ0mgl4RGzhkCwRG
- +q54fiBggWZOOD3F6B0NgUIVXr6w6sUz1EuVNzGCQNjBAK2QfFqS2ltTl/QzxIuOa4WWioh
- mFkuFvGZOS1riuJnj1E1Q==
+X-Provags-ID: V03:K1:EavgC88hCuDZKpsAD5a5R45F50v6iBXvkU4uK0ZqPE9iZtqel4P
+ 4j+PZGDxJqkyDyWcY+BzT39KRqEXMq8wJzUEaVlFvjhAcZT8L4GHjL1UZMW1rVD3o08Sn/k
+ SHgmIYi/qa6agz8tK1qFjwh8DG8+wxcVD/6jo2GUBzsm19nsubqTsYOcv907bRplD/F6SGb
+ FejqUC3V6mh8IoODb6kJQ==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Kn84GBLJ65w=;iE7HGRoOMGt7+ew9m5YdjVbQXT5
- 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
+UI-OutboundReport: notjunk:1;M01:P0:Oa+9K2U4hxs=;JULZKiepu11U1AeGtZhU6qNu7rC
+ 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
 
-Adapter registration can probe clients and initiate transfers before it
-returns. Calling misc_init() afterwards leaves those transfers running
-before the read-format or clock-extension setting has been initialized.
+RTL9330 SoCs have four independent I2C masters with dedicated SCL/SDA
+pairs. Their clients sit directly below each master node rather than below
+the intermediate SDA channel nodes used by the existing variants.
 
-Initialize the hardware after enabling the clock but before registering
-any adapters. This also reports initialization errors before adapters
-become available to clients.
+Describe this topology in a separate binding instead of conditionally
+changing the node hierarchy in the existing Realtek binding.
 
-Fixes: d5b4fd6ed8ea ("i2c: rtl9300: do not set read mode on every transfer=
-")
+Describe each master's interleaved registers as four ordered ranges rather
+than a single private contiguous block. All four ranges must belong to the
+same master. The resources are relative to the parent switch-core system
+controller, which uses one address cell and one size cell.
+
+Add RTL9332 and RTL9335 compatibles with an RTL9330 fallback, following th=
+e
+existing RTL9310-family pattern. Document the supported 50, 100 and 400 kH=
+z
+clock frequencies without SCL selection.
+
 Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
 =2D--
- drivers/i2c/busses/i2c-rtl9300.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../bindings/i2c/realtek,rtl9330-i2c.yaml     | 96 +++++++++++++++++++
+ MAINTAINERS                                   |  1 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/i2c/realtek,rtl9330-=
+i2c.yaml
 
-diff --git a/drivers/i2c/busses/i2c-rtl9300.c b/drivers/i2c/busses/i2c-rtl=
-9300.c
-index 1130d241aeda..a9570a37b87f 100644
-=2D-- a/drivers/i2c/busses/i2c-rtl9300.c
-+++ b/drivers/i2c/busses/i2c-rtl9300.c
-@@ -522,6 +522,10 @@ static int rtl9300_i2c_probe(struct platform_device *=
-pdev)
- 	if (IS_ERR(i2c->clk))
- 		return dev_err_probe(dev, PTR_ERR(i2c->clk), "Failed to enable i2c cloc=
-k\n");
-=20
-+	ret =3D drv_data->misc_init(i2c);
-+	if (ret)
-+		return ret;
+diff --git a/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yam=
+l b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
+new file mode 100644
+index 000000000000..8a6b7e85f325
+=2D-- /dev/null
++++ b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
+@@ -0,0 +1,96 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/i2c/realtek,rtl9330-i2c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	i =3D 0;
- 	for_each_child_of_node_scoped(dev->of_node, child) {
- 		struct rtl9300_i2c_chan *chan =3D &i2c->chans[i];
-@@ -556,10 +560,6 @@ static int rtl9300_i2c_probe(struct platform_device *=
-pdev)
- 			return ret;
- 	}
++title: Realtek RTL9330 I2C Controller
++
++maintainers:
++  - Jonas Jelonek <jonas@jonasjelonek.de>
++
++description: |
++  RTL9330 SoCs have four independent I2C masters with dedicated SCL/SDA
++  pairs. Each master is represented by a controller node containing its
++  I2C clients directly, without an intermediate SDA channel node.
++
++  Each master is represented by a child node of the switch-core system
++  controller. Register addresses are relative to the switch-core register
++  block. The parent uses one address cell and one size cell.
++
++allOf:
++  - $ref: /schemas/i2c/i2c-controller.yaml#
++
++$defs:
++  register-resource:
++    items:
++      - description: Switch-core-relative register offset.
++      - const: 0x4
++
++  data-resource:
++    items:
++      - description: Switch-core-relative buffer offset.
++      - const: 0x10
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - realtek,rtl9332-i2c
++              - realtek,rtl9335-i2c
++          - const: realtek,rtl9330-i2c
++      - const: realtek,rtl9330-i2c
++
++  reg:
++    description:
++      The four ranges must describe the control registers, memory-address
++      register and data buffer of the same hardware master.
++    items:
++      - description: MST_CTRL_0 register.
++        $ref: '#/$defs/register-resource'
++      - description: MST_CTRL_1 register.
++        $ref: '#/$defs/register-resource'
++      - description: Master memory-address register.
++        $ref: '#/$defs/register-resource'
++      - description: Master data buffer.
++        $ref: '#/$defs/data-resource'
++
++  clocks:
++    maxItems: 1
++
++  clock-frequency:
++    enum: [50000, 100000, 400000]
++    default: 100000
++
++required:
++  - compatible
++  - reg
++  - "#address-cells"
++  - "#size-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    /* This wrapper stands in for the switch-core syscon parent. */
++    bus {
++      #address-cells =3D <1>;
++      #size-cells =3D <1>;
++
++      i2c@1004 {
++        compatible =3D "realtek,rtl9335-i2c", "realtek,rtl9330-i2c";
++        reg =3D <0x1004 0x4>,
++              <0x1014 0x4>,
++              <0x1024 0x4>,
++              <0x1034 0x10>;
++        #address-cells =3D <1>;
++        #size-cells =3D <0>;
++        clock-frequency =3D <100000>;
++
++        temperature-sensor@48 {
++          compatible =3D "national,lm75";
++          reg =3D <0x48>;
++        };
++      };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ce3843db600c..0042b2037eaf 100644
+=2D-- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24579,6 +24579,7 @@ M:	Chris Packham <chris.packham@alliedtelesis.co.n=
+z>
+ L:	linux-i2c@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/i2c/realtek,rtl9301-i2c.yaml
++F:	Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
+ F:	drivers/i2c/busses/i2c-rtl9300.c
 =20
--	ret =3D drv_data->misc_init(i2c);
--	if (ret)
--		return ret;
--
- 	return 0;
- }
-=20
+ RTRS TRANSPORT DRIVERS
 =2D-=20
 2.53.0
 
