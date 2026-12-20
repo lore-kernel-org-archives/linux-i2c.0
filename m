@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747045;
-	b=GuEtWEuq7oVZYsluoZpmg3GfNkZiaKqD2OoKoM6h10mTphIrGpAhVRuvx+UeQtTFe9AK
-	 qi1cPP+A49TRGfa18OhL55MeTqVB8v6mBM7fMFpzC49Ubj3I7HD0qBlzSwYNo9eCzmdZM
-	 YUVfimfcXEzY2GSlGCdVTo9S6l4wRzmMx6igxonVxf4swkj+avKFSDzEKBODy8grZvGvS
-	 kSHxm/9tsrF+ldeIBqbVgkvcJISZRdiHQMNABtFUiEFXOa9oUZk4l+u4YsA7CY+4ykd0o
-	 5zC+ENK7RLVrJfO4vkQzxzuK8ZOQGjLYau7ZE2E2Mdeq8i0qwvAK/7xxGLd3X1zAhKg==
+	t=1797771474;
+	b=lDAMNNQYSpFlSEISNhkpV/tNFOnIAnNHMxi5CWXwEKFP+SWNql4st1VfFoNVwKzwR9zx
+	 ac6h3zKNbEmkI2jhwFz8z6NTPEOcGiok4mE49E2xPl0ErECt6In+/foJyWOY+WgWE5Tc9
+	 2UDCoMdncuMTq04mJ6t9tnK+HdJTXH/TKlDFnOJwmK5EbetwrpOP7tBcl6mcCYjAzcgky
+	 99ISbSrtKKKFppoD6sat1oymaKRDZiUK+uCFz0bNTcI4aAy5QOrBuo7iTAbdiXlQJggTF
+	 Uk2ZwuoZRwdyV+VHjceW8gbd7o4N6McqpYXxLxCVWzP6Fmc3Epg87YrZfcoFRYfgR6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747045;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ybZho3BCM9Uk3MR7SsV/Xtr2ulaHZlSAvb01I9wZEGI=;
-	b=xOnP2Cw8CGyg3r2I2ibtYlbK3J9mgX11DVdWV79ftaw6WoBiQOcJQy1cZOvg+rT2u5Zg
-	 W4MVjuPm69vjacZ91m1MBwRikmBY2KQ4JKxiXZFAYKIdfsAxE8EBY44hxufWUtTBsZxYf
-	 Kf0z55Z7Xlf0Js1DPNqADMIdTQLLohfTILTwruvlNoW4qr2hCmm6KOODkMVP0vqRkdrPk
-	 bHw3qJb5xZ/glda9PQYLzCk078S3MQG43aLEdNeKTcJ2/6nWfrvjuNCBEskaC440Wdctj
-	 GzyppT00+hb3ASYF1fObIwVnD1ajAeS9H8ln4fGIv8S4ErV8/NaauhCP++LGe1+xibA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771474;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=bIt/pDX2ZOROeNxrvncBlE2Ek7tafAUWzddOQVyXc2I=;
+	b=p0M1EYwOZvck8dQhkOVteHZcXP4ZI+IL7T+gMWQBuoEGkjC8BlyV+2WwH0nB2Z5nKHvf
+	 wPZESZNa8Go702pppU0pNfya8yHON1SaDgcmORr+DHDVZZpP8quzjAM+0Qh5QAemK5GqG
+	 4p9Xqq9D/HIcdkewHIpRrWny33GJXcbTx12dt074KC3mg+BTQ2AweS1ChXinzxNOvPOmS
+	 G/7nh1wrM5Wa9hLZwHjFT7h9Rb/8PcukQDeV/bRjfNuiFWCd0YnTC8vJavqrvlx2oqMgS
+	 wXvWGL3jA5xvRrDrkCZeBLQyd1x4zTXDxXup/zyl555AjFHfbqDbHtmFwOce8jQlVNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Gs2ZmYkY;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjL2DDsP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA15606A31A;
-	Sun, 20 Dec 2026 06:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7FC606A31A;
+	Sun, 20 Dec 2026 12:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Gs2ZmYkY
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797747041; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ybZho3BCM9Uk3MR7SsV/Xtr2ulaHZlSAvb01I9wZEGI=;
-	b=Gs2ZmYkYr6e4QU5lLx1ej5GJSnEagV6o73lkhB7zf7y0ug/BApz2O9zSpUP3txBOL/YY1OSfRm43ivY4N9clH9X31K+W2w8a8eJRfbadXmdNIaVnvPu3n9xdESSnaa5P6g9CEnMjqJdU1A2JtWr00UbrfeB3uj9KMnls6nXeR8s=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1508812|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00470929-0.011202-0.984089;FP=16596595778779848953|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kRyncHL_1797747040;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRyncHL_1797747040 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:10:41 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Jean-Marie Verdun <verdun@hpe.com>,
-	Nick Hawkins <nick.hawkins@hpe.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] i2c: gxp: ignore slave events when no slave is registered
-Date: Sun, 20 Dec 2026 14:10:40 +0800
-Message-ID: <20261220061040.1707055-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjL2DDsP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B971F000D9;
+	Sun, 20 Dec 2026 12:57:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797771474;
+	bh=bIt/pDX2ZOROeNxrvncBlE2Ek7tafAUWzddOQVyXc2I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EjL2DDsPLGtIp7o5LAtx0f5QuRwgT632/MLGpaUXOZYFIZuuFRoljkgDbDfPii9g9
+	 T7/ZatSvFRERSlE1s4hZvxRZ4EuySNBcAdf0V+14sI+xyXdBET+Gi7MqWZ0o9j4xTh
+	 dEQwkRwEwkkKmwbtrHysuWmx4BsBBvEuwax4dDiawz+E5sQFuzYMY3SykxGLi2yo3T
+	 mYEbUKh6dWU2yteDkVGsMF9L1cf9SHKnD6K/5K5NUvtQGuLD7f1ONCrshITSkUoKc+
+	 Saxfu0vscUWOnNwFiI6OBqAfFHsKlX9BjOqBRHLXmJZ80nTMONAKmM3WHniYA7vKeY
+	 j96Q4KWNs2Kug==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id B88323996D8B; Sun, 20 Dec 2026 12:57:51 +0000 (GMT)
+Date: Sun, 20 Dec 2026 12:57:51 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Aniket Limaye <a-limaye@ti.com>, Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	gehariprasath@ti.com, u-kumar1@ti.com, s-jain1@ti.com,
+	lianfeng.ouyang@starfivetech.com
+Subject: Re: [PATCH v6 4/5] i2c: dwc-adv: Read ACPI bus speed limits
+Message-ID: <324daf88-9941-4349-9344-472a45fe2082@sirena.org.uk>
+References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
+ <20261218-tda54-upstream-i2c-v6-4-3d9453e0ba9c@ti.com>
+ <ayWspHTtAqlc4a9n@ashevche-desk.local>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,48 +67,48 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xE+4TtDCFwY7u+30"
+Content-Disposition: inline
+In-Reply-To: <ayWspHTtAqlc4a9n@ashevche-desk.local>
+X-Cookie: Phasers locked on target, Captain.
 
-The interrupt handler hands slave events to gxp_i2c_slave_irq_handler()
-whenever the event register reports a slave command or slave data event,
-without checking that a slave has been registered:
 
-    if (value & (MASK_SLAVE_CMD_EVENT | MASK_SLAVE_DATA_EVENT)) {
-            if (gxp_i2c_slave_irq_handler(drvdata))
-                    return IRQ_HANDLED;
+--xE+4TtDCFwY7u+30
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The handler then passes drvdata->slave to i2c_slave_event(), which
-dereferences it. drvdata->slave is only set from reg_slave() and cleared
-again in unreg_slave(). Slave events are masked at init and only unmasked
-by reg_slave(), so an event latched before unreg_slave() masked them can
-still reach the handler through the shared interrupt in the window after
-unreg_slave(), dereferencing NULL.
+On Fri, Dec 18, 2026 at 11:59:00PM +0200, Andy Shevchenko wrote:
+> On Fri, Dec 18, 2026 at 06:22:47PM +0530, Aniket Limaye wrote:
 
-Return early when no slave is registered, as the other drivers with
-shared master/slave interrupts do.
+> > +	if (acpi_speed && t->bus_freq_hz)
+> > +		t->bus_freq_hz =3D min(t->bus_freq_hz, acpi_speed);
+> > +	else if (acpi_speed || t->bus_freq_hz)
+> > +		t->bus_freq_hz =3D max(t->bus_freq_hz, acpi_speed);
+> > +	else
+> > +		t->bus_freq_hz =3D I2C_MAX_FAST_MODE_FREQ;
 
-Fixes: 4a55ed6f89f5a877a39b7d06620457f0c4913c42 ("i2c: Add GXP SoC I2C Controller")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/i2c/busses/i2c-gxp.c | 3 +++
- 1 file changed, 3 insertions(+)
+> This reminds me 1:1 copy from the other driver. I don't think it actually
+> depends on the I=B2C host controller IP and can be factored out into
+> i2c-core-acpi.c.
 
-diff --git a/drivers/i2c/busses/i2c-gxp.c b/drivers/i2c/busses/i2c-gxp.c
-index 6a5cef7e4383..8518e23a1b43 100644
---- a/drivers/i2c/busses/i2c-gxp.c
-+++ b/drivers/i2c/busses/i2c-gxp.c
-@@ -359,6 +359,9 @@ static bool gxp_i2c_slave_irq_handler(struct gxp_i2c_drvdata *drvdata)
- 	u8 buf;
- 	int ret;
- 
-+	if (!drvdata->slave)
-+		return false;
-+
- 	value = readb(drvdata->base + GXP_I2CEVTERR);
- 
- 	/* Received start or stop event */
--- 
-2.50.1
+I thought about that when I was writing the code, it probably should be
+factored out but I looked at all the existing implementations and there
+was rather more variation between how they handle things that I'd have
+hoped.  It seemed like something that was worth going back for a second
+pass just doing the consolodation, I'd be nervous about breaking some
+systems due to differences being workarounds.
 
+--xE+4TtDCFwY7u+30
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfQzwAKCRAv73Ows9A4
+ifJ0AQCsyqkRFMO1TBqmYhY2h8ku3DQSw9HJj8hRbfLKdLLUiAD9G4YB2cWAuVVs
+Gxfgmx2blLj5M2v9sxavhRwoGwua/g0=
+=E6ZA
+-----END PGP SIGNATURE-----
+
+--xE+4TtDCFwY7u+30--
