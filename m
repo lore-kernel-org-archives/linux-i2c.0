@@ -1,87 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862589;
-	b=5HhHqPVCUcaaS7upl9Z89ztU1HgSC6rpIJM4F7uZnZHnqnqZuLZeiFvmj8nrIFaoxvUH
-	 HJLbxqxirPSkYvHy2WrWXjDqnZMSMn5HTvbJ8iCQXqYSmwSU27LB9AIl6/qrRfAD3POd6
-	 j1hCwFNx1DaWgrbuNyGelyMPhtiAG8BYEsK0BY7BT2yChH4i6DuEoTx8HNKr1lDP9gxeI
-	 wbx/tw73kKpakOl8r/umcwVA+04Pmkne8bvMXl7lJsKAqWjmJIXdDttt/FuXDSOkptWv8
-	 49AmfpTlxCLCwvF7wiwy+ajHSAN3L6ZYcWHexyxj8BgZCvRfH7ex7jknRiOCSTh8Jww==
+	t=1797867585;
+	b=d1eOOtHyrrjcYBNxLoJupmYx1MKSXUvY3zpAOQD2EsO/DSHX1SN7zKgw/QAYTeVdlnpu
+	 pj2YXd3DWQ2PdZc6oMPk1wJ4icUt8pQ5qWu9L4A9QOMJduNBRthaIj9vUbKbpaqtuJDwp
+	 Nnlq9UseOMtuZxMWPW3tXXU17rRFFIDDuQop62g4tNi36U3PjRfkvvj8P5IYd5J/9WDYR
+	 Z3HrAONIrLiDAa64GfVLddzlvEuVswl+ZHtJ9jp2oK8NDs92/9/w2dzVRDYsFtrT0gtFh
+	 92D7sMdhG8P80M/HqGrAh2FSFSeKG1RfVNaB939RKUPYrn6SlOVTF38gPoAimIE3LOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862589;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=ih60QEUHc/CgXeSPxD6B0Qw4mk7fjE2mv4KITO6DvXI=;
-	b=Irgylz6uP6tdT28k5gCnUvsX7KPrYFN0JwlbouDLdsFeyvYLqUfYxx2aP49IaiKj76nB
-	 ahFuvCq4U9cvB5MkjVQmg4cSOdB4Zeq3X2wHHQ7qmT8RMT+6+/MavFdE6kxB+Par0avZF
-	 bNAQWmddYeZ0svgPu7YEea660aFDxrzaZ/Es7PBvYV8/NmlMwCEZWAV8hGYPibPfSBvm6
-	 DT2aPsrS/b7X+DY5QrBk/+H3RN78z1VOpbiFuI42ME1WPajV66PII3w7MtPUKbl/p7zEq
-	 hVyQ5MTFY4WPAcIDUAeHutEvCsqXp8uZbuDmLrzyMarmME3yqOe7mx3nKx88bNP/R5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867585;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Oij83Scaav4aq7zfGqqiGc26dR3Gn92YmCe/r3tuRfM=;
+	b=mKipTNA+mprqSjGuBlwCLeuk+QTKhNT+9c/lX2FVrzHv2Oc7N2AMM7OBppP052HdoOBh
+	 S6FaAK2gfik6KYB/z79yiYN5ER4vphPGo7hNZt3xKDT41ZOSER3Kf3/pseV0w9HG8/eLb
+	 Uqn72JIksFcaZlasp/mXEC03n0z/dt5ZizPRJIUqpptjauos/qFMjEEtWwyi3N86dWoOs
+	 XoTVUIlV+e5cegAoExxGjHSbaAJs45aFk27YWcEllFuGzmKx7vZTik7Obxwc5jT6uriZ0
+	 3HMQ9D7X+aUs2TQvwxWL17HUcAexOwFRcLjSTTuxUQYy5iu2xdO3zcbjk79JOoSqwuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bv1icnaq;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcbkSux8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B46F606A337;
-	Mon, 21 Dec 2026 14:16:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B46F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7996606A31A;
+	Mon, 21 Dec 2026 15:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bv1icnaq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797862588; x=1829398588;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ih60QEUHc/CgXeSPxD6B0Qw4mk7fjE2mv4KITO6DvXI=;
-  b=bv1icnaqhxDdgs1nW7jisXaDi3Xadz7Y0DWUpL7XPAZQhmKQgSGS6JMw
-   hISqPNIYFlxW1X2oXXz8Fkj9CKpGHpoSAWVOTCal4VguJUyiDbeT/j5DX
-   tvTGynzuHl/MNrqPI+mqCMZGDoRimBWawZiAHSbPOlI8oUlKO7/C/nmrO
-   HewjHhb5AMYtMhwpQr9TraEkQUMdeJt4iqRdG/WvFaMc0AwRBlv3dC3De
-   FH+K89oHdpq25Qek5ZMsDoeP8ilCQBk9I0uZauzx7BYLVQgHZtN9o4OKn
-   zXx6hQNkl8/ivAOm6wVKzoq1T3RDHPFO1FY1WVNNspovmZZWqxLpr83n0
-   Q==;
-X-CSE-ConnectionGUID: 2Moe7Um2RH20rlxdb/69vQ==
-X-CSE-MsgGUID: +ymLLE7UR0G26G0O/2vFnw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6833269"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6833269"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:16:27 -0800
-X-CSE-ConnectionGUID: orcSG6AaSbW0lzeEx8wIsw==
-X-CSE-MsgGUID: /hqQ/3j7TT6aT90kYRSbWg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18623858"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 06:16:25 -0800
-Date: Mon, 21 Dec 2026 16:16:23 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Javier MV <javiermv@gmail.com>
-Cc: correctmost <cmlists@sent.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
-	vkoul@kernel.org, linux-i2c@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
- when idma64 is present in initramfs
-Message-ID: <ayk0t0kDuwCifiZ-@ashevche-desk.local>
-References: <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
- <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
- <179648820320.14288.1822100622136732138@gmail.com>
- <axZ9L7RaWLgN6yt8@ashevche-desk.local>
- <179675379010.7778.4448134525128150564@gmail.com>
- <axhU0upicWj833pC@ashevche-desk.local>
- <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
- <axvt1Omu2s-thviH@ashevche-desk.local>
- <CAG6q6aXzyYWfUnO_oQCfai1Ch6UGHBgVGUKe43aV7kQ7pc25+A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcbkSux8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A961F000E8;
+	Mon, 21 Dec 2026 15:39:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797867585;
+	bh=Oij83Scaav4aq7zfGqqiGc26dR3Gn92YmCe/r3tuRfM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=TcbkSux8vVbgwcKa6x+znYSZ2teQKNTcYbeI6ij2NO7F5yKFXaOMs6rqSH0fjsxjI
+	 tx8HhF/Wh852o1LIsk61vsYYcGE6hcA35xj5aVNOmgCwXWrKi7ccRfieoGTBU7XHP4
+	 Hnl+jCQviYaPveNsbT6JRxGH1cFg+3qxHHVIxL9mFT5wNqTs3KSfkPfTKZXQkg99qt
+	 9H3BSVeL4k5OEv/UpuuU//Tmt+Jx8Ez0oDMMQ7aIcGVjbeU3DT0ZicT9/qFuxD7sze
+	 4wsLx8773pDWyitM7YlXdMFDmO1pw/eH/xzQYOMN7T2IbSigqPktMzJq+syFaNG8nM
+	 tOK4H2sl8OmVg==
+Message-ID: <b1aa99ea-9f6c-40a2-bdea-b841c3976567@kernel.org>
+Date: Mon, 21 Dec 2026 16:39:40 +0100
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -91,51 +51,113 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAG6q6aXzyYWfUnO_oQCfai1Ch6UGHBgVGUKe43aV7kQ7pc25+A@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/6] dt-bindings: i2c: add support for Realtek RTL9330
+ family
+To: Jonas Jelonek <jonas@jonasjelonek.de>
+Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261220232305.2548219-1-jonas@jonasjelonek.de>
+ <20261220232305.2548219-6-jonas@jonasjelonek.de>
+ <20261221-swan-of-inspiring-karma-5feaa7@quoll>
+ <200b1ac7-4f83-4b47-ba72-69cb586a1f3a@jonasjelonek.de>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <200b1ac7-4f83-4b47-ba72-69cb586a1f3a@jonasjelonek.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 01:57:27PM -0300, Javier MV wrote:
-> On Fri, Dec 11, 2026 at 02:34:28PM +0200, Andy Shevchenko wrote:
-> > While I'm still thinking on a better approach, can you test this one
-> > https://lore.kernel.org/r/20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com
-> > and tell if it anyhow helps in your case (it sounds familiar, but the
-> > case there is slightly different, I would like to sort out if these
-> > are for the same root cause)?
+On 21/12/2026 13:23, Jonas Jelonek wrote:
+> Hi Krzysztof,
 > 
-> It doesn't help here, and it doesn't look like the same root cause.
+> On 21.12.26 11:13, Krzysztof Kozlowski wrote:
+>> On Sun, Dec 20, 2026 at 11:23:04PM +0000, Jonas Jelonek wrote:
+>>> +properties:
+>>> +  compatible:
+>>> +    oneOf:
+>>> +      - items:
+>>> +          - enum:
+>>> +              - realtek,rtl9332-i2c
+>>> +              - realtek,rtl9335-i2c
+>>> +          - const: realtek,rtl9330-i2c
+>>> +      - const: realtek,rtl9330-i2c
+>>> +
+>>> +  reg:
+>>> +    description:
+>>> +      The four ranges must describe the control registers, memory-address
+>>> +      register and data buffer of the same hardware master.
+>>> +    items:
+>>> +      - description: MST_CTRL_0 register.
+>>> +        $ref: '#/$defs/register-resource'
+>>> +      - description: MST_CTRL_1 register.
+>>> +        $ref: '#/$defs/register-resource'
+>>> +      - description: Master memory-address register.
+>>> +        $ref: '#/$defs/register-resource'
+>>> +      - description: Master data buffer.
+>>> +        $ref: '#/$defs/data-resource'
+>> Individual registers are not an address space. If you pick up pieces of
+>> an address space, it means it is not a separate device.
 > 
-> I tested v1 on vanilla 7.3.8, without my local workaround. Times are in
-> seconds since boot:
-> 
->   boot  patch  pinctrl probed  LPSS probed  IRQ 27 disabled
->   1     no     2.921           1.023        2.518
->   2     v1     2.789           1.059        2.741
->   3     v1     0.947           1.095        2.779
-> 
-> In boot 2 the line was already disabled when the patched code ran, so
-> it doesn't say much. For boot 3 I put pinctrl_tigerlake in the
-> initramfs and blacklisted i2c_hid_acpi, so the patch masked the pad
-> interrupts before LPSS requested IRQ 27, and nothing reconfigured the
-> touchpad's pad afterwards. IRQ 27 was still disabled, after about
-> 100,000 interrupts, while IRQ 14 (INTC1055) had none. Pad 82 still read
-> 0x80100102 at the end.
-> 
-> In Timur's case the pad interrupt arrives through the GPIO controller,
-> where GPI_IE masks it. In mine, GPIROUTIOXAPIC is set and it goes
-> straight to the IO-APIC, so GPI_IE makes no difference.
-> 
-> I have the build set up, so I can test other patches. I can also send
-> the full dmesg of any of these boots.
+> Do you suggest to just drop (and hide) this, or invent kind of a master-master
 
-Can you give a try of this one
-https://lore.kernel.org/r/20261219083932.1005277-1-andriy.shevchenko@linux.intel.com
-?
+I suggest to represent the device better way, e.g. consolidate
+half-represented devices into one, but I have no clue about memory
+map/address space of RTL9330.
 
--- 
-With Best Regards,
-Andy Shevchenko
+> node which (just for the sake of having one device in a contiguous address
+> space) wraps these otherwise independent I2C controllers? Realtek and their
+> SDK suggest there are 4 distinct controllers without shared parts like RTL930x
+> and RTL931x. I don't know how that looks like on the silicon level but for
+> whatever reason they decided to interleave these addresses of the controllers.
+
+If registers are interleaved, then likely it is just one device.
 
 
+Best regards,
+Krzysztof
