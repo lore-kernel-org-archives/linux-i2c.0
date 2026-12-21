@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874495;
-	b=uXTa0gtx9CbbdvruBJu5HWxFDDh7xZIj8cxUThR4lV1RYdv8CEdpkS3HzqVX3YPAyhYM
-	 NVZGY+MKIn89cA5DLzUtvqruKPjtY1kETIdxlQyY1gfX7i1Ik8UrVohklSG2UhmXQ1s6e
-	 3dJ5eODB54lA4M5ZykNPbfJxblBko6AEg5qDu/NR18owOm2i125icZUs7PXUxH8vTpAJP
-	 tz/hHeVlTAR2fptROOyBF5N4E/piUAK3X/iWTNeOkDD7HIV1UD8ob+OSvRYvWZtP+OA4J
-	 py30OOykA2gzII5vUyKheP0qYD43iH/tlmkRiJTrsFQjaRzBIX1KStanwgzlW8OkKew==
+	t=1797875035;
+	b=W40FEqzaZzDy0RCuuvIRkZBWXoJ6tT7T61kbGzIUyxs4wwFeCYQI9mCzxE0eApM5/OwG
+	 62xpItmPF6eWQFnuVhnARpKagueIdgDR+JWmG+3z8RRMOUsqoGWAgMoNXNAN13ec+BuWW
+	 f2NloR3A2zyNwvO4ATu3zArKDzC/BaTePgKhNdPKiZgIQghwOiyslEs4Pi2mY22Ls2MaV
+	 k1ykFCIf7fj3UxMI49hdoMKBPDc7E8SevvvOwqY9miv/tsMtV9+vwshKq+W3dBZjcaoA7
+	 FPA2p+DnVxUv8IhgsY5W4PJ/tB8il2b0JLsvcFDXjgc9y2DnrokDIh0tF7boRcWvjZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ioNwNa0DqwBIBS10rhZGkT5Tza2zaxHX6AgRhmgvq9w=;
-	b=CtwMGh1EqrjjAjhC6omjqb25dRIX67NgB0gjrtMKIFlHqhbnhTv1Dv+/BjbsX/sT3Rsh
-	 o+crlayiYUWqRyl7HLbOdUnOZpx79vCbcNenVlPpe67QuC6bj3mFksY/OeTbygeGMfYGb
-	 ByVExhu7CGKk9Gfe5OfHra27BdehwJO1wPRkOL42yB+tGg3Cc/8jtdDMdLpgPsNU/xomM
-	 F1g4EdMia1sW57z2CZC4Kxr7vY22fcIGR45HBSfsz6k6BsEPVLZNDmEHAVp4STSGYkosZ
-	 l/QUNMM8s9r1lGfG0Hluo/py91Ml63OV6P40EOb2CNGT84jFM+5XersCUbUt1Qxn22Q==
+	bh=HsiAZY/avk2V+Y6V1pV/JwBjIlQ6acWygwbbsZsX66Q=;
+	b=EhoOqacCaLRBeCqXgw8G4lO6P2q53dHaXhk5tl0YhGrU77wQUfm90Kw18uQVSlmprcmH
+	 ZvTGpVgUBWAW8DYPZRo0WUYfF8Vz3T0qh1LxkO8m/vmxhh64epozKeYJPy0Zhr5NYJlfY
+	 Ci+2ysGoUcTeAgO7DWPMjH3ELL2xRc1sCd5LDz4Ph4Q5iiJBmFPeStjzwQme621Y7aF8J
+	 9YTGlZ3+jcnoBguICoUVjpCMfkX463fF0kbFkTDA7lVqlvFTNcsVXWQTxV6nvpqBsZcIK
+	 zSFpHc1VPnkzkoOHf4tYkajB5HSJXg6Li1/Ry46Qiv0IlzGklUL9hLqNaVyPqsMLdZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VRR3dQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAheq8pR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C11611FDC8;
-	Mon, 21 Dec 2026 17:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EFB60A263B;
+	Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VRR3dQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519701F000D9;
-	Mon, 21 Dec 2026 17:34:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAheq8pR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36DDF1F00ACA;
+	Mon, 21 Dec 2026 17:43:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874495;
-	bh=ioNwNa0DqwBIBS10rhZGkT5Tza2zaxHX6AgRhmgvq9w=;
+	s=k20260515; t=1797875035;
+	bh=HsiAZY/avk2V+Y6V1pV/JwBjIlQ6acWygwbbsZsX66Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y0VRR3dQc44IbZpMZlZFhy6yqGHmUoLGDJGGz/Mz6Ee7Q15BFbRlH4156iDwjMrGJ
-	 NB0qvE3tu259Xp41ULyF4qxk69HCbw9Bc1/8beZPaz8iSAOyOBarQ8B+NgdMpHwDGQ
-	 nhYmQdhBjdh7IEi7krJi8JDq//19cKuGabiDaGjFOBA4U+hGeegHd6rD6Sz130eHZR
-	 RQxE291Gu4LmFy0ywdDxkZEB6ejoSMLT+2jp1Fm0q3Xg7a/zaHdKUH/qiLsOdrMngv
-	 uKGCLVtExn6P8Z0/SjIs21YjeKvbv55/FcrZVKKy2hzkRPhwcNa1Z9a3+TrCsZ4Dje
-	 NIyDO1cmQ/DsA==
+	b=hAheq8pRfiAp8zjdFX4SAnD0iafaRsoe7GuAybCqt199tlXpiA3yb22PQVLYxYA1S
+	 it0rPD4iKjLkLed65wI8m68hKJ89Vcpf8DuyfZ0U1sHMoetiI++WPL6Z41Yq3irGEF
+	 ALNMZAbnxKGFVbGRg4gb5RUVE5YWLjIl43PyAObHUda5fiSAsLBsI1Y/kg6WZIszEE
+	 6Iu1jhmhrUGrd3yEbmXIK/N40vlVmOdaI8WCYOiPJ1RPWwRsdCQkZIFRkHK1wTroYX
+	 o8czgIz3hf9KX9vTpZV469ZM+W7JGjOXA+S8dwgJSvmqTyfpVJuoWDT7MzCc03Y9CZ
+	 2A4CDYZkzvNpA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuXin Xiao <xiaoyueyoqwq@gmail.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
+Cc: Dumitru Ceclan <dumitru.ceclan@analog.com>,
+	Quentin Freimanis <quentin@q-lab.dev>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	wsa@kernel.org,
 	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] i2c: acpi: Add DELL0A86 to i2c_acpi_force_100khz_device_ids
-Date: Mon, 21 Dec 2026 12:00:15 -0500
-Message-ID: <20261221171316.1184659-700-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] i2c: atr: serialize attach/detach against bus transfers
+Date: Mon, 21 Dec 2026 12:05:19 -0500
+Message-ID: <20261221171316.1184659-1004-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,358 +71,354 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: YuXin Xiao <xiaoyueyoqwq@gmail.com>
+From: Dumitru Ceclan <dumitru.ceclan@analog.com>
 
-[ Upstream commit 6bbac64095dfa606fac5fe87e9161913cae92294 ]
+[ Upstream commit 424e37817b94264bc83d393ae45e8752002c4031 ]
 
-The ELAN 04F3:3185 touchpad exposed as DELL0A86 on the Dell Inspiron
-13 5310 intermittently exhibits excessive smoothing when the I2C bus
-runs at 400 kHz. During an affected period pointer movement becomes
-severely sluggish and sticky for tens of seconds.
+The attach_addr() and detach_addr() callbacks may need to reconfigure
+the remote side of the bus. Maxim GMSL deserializers, for example,
+disable all links but one to reach a serializer at its default address,
+since all serializers power up at the same address.
 
-The ACPI firmware configures the touchpad bus for 400 kHz. Add DELL0A86
-to i2c_acpi_force_100khz_device_ids so that the bus runs at 100 kHz, as
-is already done for other touchpads exhibiting the same excessive
-smoothing problem.
+Transfers on other channels of the same ATR can run concurrently with
+these callbacks and fail with -EIO while the links are disabled.
 
-With the quirk applied, the kernel reports that the firmware requested
-400 kHz and that the bus is forced to 100 kHz. The problem did not recur
-during extended heavy use, including an S4 hibernate/resume cycle.
+Take the ATR bus lock around both callbacks, before alias_pairs_lock.
+i2c_atr_replace_mapping_by_addr() already calls them under this lock,
+so ATR drivers see no new constraint.
 
-An independent 2021 report from another Dell Inspiron 13 5310 user
-describes the same intermittent sticky behavior and identifies the same
-DELL0A86 / 04F3:3185 touchpad.
-
-Link: https://www.reddit.com/r/linuxquestions/comments/nsso5b/help_needed_with_sticky_touchpad_spoiling_brand/
-
-Signed-off-by: YuXin Xiao <xiaoyueyoqwq@gmail.com>
-Assisted-by: Codex:ChatGPT-5.6-Sol
-Assisted-by: OpenCode:Ox Alpha (x-preview-f-free)
-Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20260824181559.146133-1-xiaoyueyoqwq@gmail.com
+Suggested-by: Quentin Freimanis <quentin@q-lab.dev>
+Signed-off-by: Dumitru Ceclan <dumitru.ceclan@analog.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Dell Inspiron 13 5310 touchpad quirk should be backported to this
-tree. Linux 7.3.6 already has the 100 kHz ACPI quirk table and the one-
-line `DELL0A86` entry is missing from it.
+**Backport `424e37817b94` to the checked-out Linux v7.3.6 tree.** The
+Maxim driver used in the original report is absent here, but the locking
+bug has a concrete consequence for an existing driver. On a TI FPC202, a
+native SMBus transfer can select an alias, then a concurrent client
+attachment can reprogram that alias before the parent adapter uses it.
+The patch keeps the mapping valid for the duration of the transfer. It
+applies cleanly, and the patched object compiled against the local tree.
+[ATR transfer path](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:469) ·
+[FPC202 translation table](/home/sasha/linux-
+cve/drivers/misc/ti_fpc202.c:314)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject is `i2c: acpi:` / **Add** / put ACPI HID
-`DELL0A86` on `i2c_acpi_force_100khz_device_ids`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `i2c: atr`. Action `serialize`. The intent is
+to exclude bus transfers while client attachment or detachment changes
+remote addressing. |
+| 1.2 Tags | `Suggested-by: Quentin Freimanis <quentin@q-lab.dev>` ·
+`Signed-off-by: Dumitru Ceclan <dumitru.ceclan@analog.com>` · `Signed-
+off-by: Sakari Ailus <sakari.ailus@linux.intel.com>`. These are all the
+commit trailers. |
+| 1.3 Body | The author describes Maxim deserializers temporarily
+disabling sibling links to reach one serializer at its power-up address.
+A transfer to a disabled link can return `-EIO`. The message identifies
+the missing ATR-wide lock and gives no affected kernel version or stack
+trace. |
+| 1.4 Hidden fix | This is an explicit synchronization fix. The subject
+names the missing exclusion, and the body identifies the failing
+operation. |
 
-**Step 1.2.** Tags:
-- No `Fixes:` tag. Expected for a hardware quirk; the bad behavior is
-  the firmware bus speed, not a single kernel commit.
-- No `Reported-by:` and no syzbot.
-- No `Tested-by:` tag. The body describes the author’s own testing.
-- `Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>`
-- `Signed-off-by: YuXin Xiao <xiaoyueyoqwq@gmail.com>`
-- `Signed-off-by: Andi Shyti <andi.shyti@kernel.org>` (I2C maintainer)
-- `Link:` reddit report of the same laptop symptom
-- `Link:` `https://patch.msgid.link/20260824181559.146133-1-
-  xiaoyueyoqwq@gmail.com` (v4 submission)
-- `Assisted-by:` Codex and OpenCode. Process tags only; the diff did not
-  change across revisions.
-- No `Cc: stable`. Absence is expected for this review and is not a
-  reason to reject.
+### Phase 2 — Diff
 
-**Step 1.3.** On the Dell Inspiron 13 5310, the ELAN touchpad
-`04F3:3185` is exposed as ACPI HID `DELL0A86`. ACPI programs that I2C
-bus for 400 kHz. At that speed the pad intermittently applies excessive
-smoothing: the pointer is severely sluggish and sticky for tens of
-seconds. Forcing the bus to 100 kHz, the same workaround already used
-for other ELAN pads, stopped the recurrence through heavy use and an S4
-cycle. The kernel log the author cites is the existing `FW_BUG` warning:
-firmware asked for 400000, bus forced to 100000.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/i2c/i2c-atr.c`, with 12 additions
+and zero deletions. Two existing functions change. Five added lines are
+mutex operations. |
+| 2.2 Before and after | `i2c_atr_attach_addr()` previously held only
+`chan->alias_pairs_lock`. It now takes `atr->lock` first and releases
+both at the common success/error exit. `i2c_atr_detach_addr()` now takes
+`atr->lock` before the driver callback and keeps it through mapping
+removal. Both the missing-mapping return and normal exit release it. |
+| 2.3 Mechanism | The per-channel mutex protects the alias list. The ATR
+mutex covers the child transfer through the parent I/O. Using the latter
+in the notifier closes the interval in which hardware addressing could
+change during a transfer. |
+| 2.4 Quality and risk | The order matches the existing transfer path,
+which takes the ATR lock before acquiring the channel lock and can
+already invoke both driver callbacks during alias replacement. All exits
+balance. The added cost is that a transfer on the same ATR can wait for
+a client attach or detach to finish. |
 
-**Step 1.4.** This is not a hidden bug fix. It is an explicit device-ID
-workaround for broken touchpad behavior.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `a076a860acae` introduced the ATR in v6.6 with
+a shared transfer lock and unlocked client callbacks. The specific local
+path that can replace a mapping during attachment dates to
+`b09d8a9cce26` in v6.16. Both commits are ancestors of this checkout. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. Inspection of the original
+implementation and the later mapping changes established the history
+independently. |
+| 3.3 Related changes | `c3f55241882b` added dynamic translation.
+`5988589eb381` split the mapping helpers. `b09d8a9cce26` explicitly
+allowed replacement when aliases run out during attachment.
+`ec8c1b92eaec` addressed lockdep classes for nested ATRs. None
+serializes the two notifier paths. |
+| 3.4 Author | The local `drivers/i2c` author search found no earlier
+commit by Dumitru Ceclan. He submitted the Maxim series that exposed the
+problem. The local `MAINTAINERS` entry names Tomi Valkeinen as ATR
+maintainer and Luca Ceresoli as reviewer. |
+| 3.5 Dependencies | The mutex, adapter lock operations, notifier, and
+mapping helpers all exist in v7.3.6. This patch has no code dependency
+on the Maxim series. |
 
-**Step 2.1.** One file, `drivers/i2c/i2c-core-acpi.c`, **+1**. No
-function body changes. The only edit is a new entry in
-`i2c_acpi_force_100khz_device_ids`. Scope: single-line quirk addition.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2.** Before, a `DELL0A86` device keeps the ACPI speed (400 kHz
-on this machine). After, `i2c_acpi_lookup_speed()` matches the new ID
-and sets `lookup->force_speed` to `I2C_MAX_STANDARD_MODE_FREQ` (100000).
-`i2c_acpi_find_bus_speed()` then returns that speed and warns when it
-differs from the ACPI minimum. Normal enumeration of every other HID is
-unchanged.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v18
+13/23**. The v18 cover letter identifies ATR serialization as new since
+v17. The media archive returned only v18 for this patch subject. `b4 dig
+-a` timed out twice, so a complete revision census is unverified. No
+objection to patch 13 appeared in the retrieved thread. [Original patch]
+(https://lore.kernel.org/all/20260930-gmsl2-3_serdes-v18-13-
+43117818f499@analog.com/) · [Series
+changelog](https://lists.openwall.net/linux-kernel/2026/09/29/2923) |
+| 4.2 Recipients and review | `b4 dig -w` confirmed that Tomi Valkeinen,
+Sakari Ailus, Quentin Freimanis, `linux-media`, and `linux-kernel` were
+included. `linux-i2c` was absent from the returned recipients. The
+commit carries no formal review or test trailer. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/09/29/2927) |
+| 4.3 Bug report | Freimanis observed `-EIO` during probe on a MAX96724
+with four MAX96717 serializers and four different camera sensors. One
+camera requested a reset GPIO through a serializer whose link had
+temporarily been disabled. He reported that taking `atr->lock` in both
+wrappers fixed it on his setup. He used an older kernel with the series
+and his own camera drivers. This is one hardware report. [First-hand rep
+ort](https://lore.kernel.org/all/76b9381d-dcd6-40d3-84f2-661413f56521@q-
+lab.dev/) |
+| 4.4 Series context | Later patches add the Maxim framework and
+drivers. The cover letter reports hardware testing of the series. Sakari
+raised a series-level Smatch concern involving `field_prep()` in media
+CI. The ATR patch contains no such call. [Cover
+letter](https://lists.openwall.net/linux-kernel/2026/09/29/2923) ·
+[Maintainer reply](https://lore.kernel.org/all/arzcgO9KcD_2Qc2U@kekkonen
+.localdomain/) |
+| 4.5 Stable discussion | Direct lore stable searches returned HTTP 403.
+The stable archive mirror returned no results for the exact subject or
+the underlying lock/GMSL terms. I found no stable-specific nomination or
+objection in those searches. |
 
-**Step 2.3.** Category: hardware workaround. Mechanism: the existing 100
-kHz force list already contains `DLL0945`, `ELAN0678`, `ELAN06FA`, and
-`ELAN1300` for the same excessive-smoothing failure.
-`acpi_match_device_ids()` returns 0 on a match (`drivers/acpi/bus.c`).
-The new ID uses that path.
+### Phase 5 — Code semantics
 
-**Step 2.4.** The change is the same one-line pattern as the IDs already
-in this file, inserted in sorted order ahead of `DLL0945`. It does not
-change locking, APIs, or data structures. Machines without this HID
-never hit the new entry. On a machine that has it, the whole adapter
-that the device sits on is clocked at 100 kHz, which is the established
-behavior of this table. The author exercised that path, including resume
-from hibernation.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `i2c_atr_attach_addr()` and `i2c_atr_detach_addr()`. |
+| 5.2 Callers | Each has one direct caller,
+`i2c_atr_bus_notifier_call()`. It handles `BUS_NOTIFY_ADD_DEVICE` and
+`BUS_NOTIFY_REMOVED_DEVICE` for clients on this ATR’s child adapters.
+These are blocking device-model notifications.
+[Notifier](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:591) |
+| 5.3 Callees | Attach creates a mapping or, on a dynamic ATR, can
+replace one. Replacement calls the driver’s detach and attach
+operations. Detach calls the driver, looks up the mapping, releases the
+alias, and destroys the entry. [Mapping replacement](/home/sasha/linux-
+cve/drivers/i2c/i2c-atr.c:287) |
+| 5.4 Reachability | Client registration reaches the add notifier
+through `i2c_new_client_device()` and `device_register()`.
+Independently, kernel clients and permitted `i2c-dev` callers can issue
+SMBus transfers. The core holds the child adapter lock through the
+transfer. The ATR’s native SMBus callback copies the alias, releases the
+channel mutex, and only then submits the parent transaction.
+[Registration](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:961) ·
+[SMBus core](/home/sasha/linux-cve/drivers/i2c/i2c-core-smbus.c:537) ·
+[ATR callback](/home/sasha/linux-cve/drivers/i2c/i2c-atr.c:469) |
+| 5.5 Similar paths | The ordinary I²C message path marks selected
+mappings `fixed` during the transaction. The native SMBus callback does
+not. The two local driver implementations are TI DS90UB960 and FPC202.
+Both program hardware alias entries. FPC202 configures two aliases per
+port and enables dynamic mapping. [I²C mapping](/home/sasha/linux-
+cve/drivers/i2c/i2c-atr.c:380) · [FPC202 port setup](/home/sasha/linux-
+cve/drivers/misc/ti_fpc202.c:561) · [DS90UB960
+callbacks](/home/sasha/linux-cve/drivers/media/i2c/ds90ub960.c:1292) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1.** `git blame` on the table:
-- `i2c_acpi_force_100khz_device_ids` and the match in
-  `i2c_acpi_lookup_speed()` came from `bfd74cd1fbc02` (Randolph Ha,
-  2025-01-14), `ELAN06FA`.
-- `DLL0945`: `0b7c9528facdb` (2025-08-03).
-- `ELAN0678`: `9998e388be993` (2026-05-04).
-- `ELAN1300`: `9e9762e578db7` (2026-07-01).
-All four are ancestors of `HEAD`. `DELL0A86` is not in the file.
+| Step | Record: |
+|---|---|
+| 6.1 Buggy code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both notifier paths lack the outer lock. The Maxim ATR
+framework from the report is absent. The FPC202 driver and attach-time
+replacement path are present. |
+| 6.2 Application | `git apply --check --verbose` passed. The only
+difference between the candidate parent’s ATR file and local `HEAD` is
+an unrelated adapter-pointer cleanup on registration failure. I applied
+the patch to a temporary copy of the local file and compiled `i2c-atr.o`
+successfully. The checkout’s `.config` disables ATR, so this was an
+explicit object build. |
+| 6.3 Equivalent fixes | File history and direct inspection found no
+equivalent serialization. The local adapter-pointer fix, `ad34235808b6`,
+affects a different function and failure path. |
 
-**Step 3.2.** No `Fixes:` tag. Nothing to follow. The touchpad problem
-is a firmware speed interaction, reported on this model in 2021, not a
-regression from a later kernel commit.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Recent history of `drivers/i2c/i2c-core-acpi.c` is
-unrelated leak, resource, and helper fixes plus the earlier 100 kHz IDs.
-No prerequisite refactor is required for this line. The v7.4 conversion
-of these tables to C99 initializers (`{ .id = "..." }`) is not in 7.3.6;
-this patch still uses the positional form this tree has.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for users of I²C address translators.
+The change is confined to the ATR helper. |
+| 7.2 Activity | The last 20 local `drivers/i2c` commits include
+controller and core fixes through November 2026. The ATR file history
+separately establishes that the relevant locking and replacement
+behavior predates this release. |
 
-**Step 3.4.** YuXin Xiao has no other commits under `drivers/i2c/` in
-this tree. Andi Shyti is the I2C maintainer (`MAINTAINERS`, `I2C
-SUBSYSTEM`). Mika Westerberg maintains the Intel ACPI/GPIO side and
-acked the patch. Andy Shevchenko reviewed it on the list.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** No dependency. The entry is standalone. `git apply
---check` of the one-line hunk against this tree succeeded.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Hardware- and configuration-specific. The
+strongest local example is an FPC202 port on a parent adapter supporting
+native SMBus transfers. |
+| 8.2 Trigger | A transfer has selected an alias while registration of
+another client on the same port needs to reuse it. With both FPC202
+aliases occupied, the attach path may choose the unpinned mapping and
+reprogram its destination. No source-level lock in v7.3.6 prevents that
+ordering. Frequency is unknown. Userspace can submit transfers with
+device access. The explicit sysfs client-creation control is owner-
+write-only. |
+| 8.3 Severity | **HIGH potential impact** for a misdirected hardware
+write. The local code establishes that the parent operation can use a
+remapped alias. There is no verified FPC202 field incident or persistent
+corruption. The observed Maxim symptom was an I/O failure during probe.
+|
+| 8.4 Trade-off | The benefit is preserving the destination of in-flight
+I/O. Regression risk is low: two lifecycle paths acquire an existing
+mutex in the established order. The concrete cost is added waiting
+during reconfiguration. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-`b4 dig -c <sha>` could not be run: the commit object is not in this
-checkout. It was merged into the I2C tree for **v7.4**, after 7.3
-closed. The v4 thread was retrieved from the public archives instead.
+**9.1 Record:** The case for backporting is the local alias-replacement
+path, the reporter’s successful test of the locking approach, balanced
+exits, a clean application, and a successful object build. The limits
+are the added contention, the absence of the reported Maxim driver here,
+and the lack of a local TI hardware test. The local recommendation rests
+on the FPC202 and ATR code paths.
 
-Thread: https://lore.landau.one/lkml/20260824102221.GE893316@black.igk.i
-ntel.com/T/ (msgid `20260824181559.146133-1-xiaoyueyoqwq@gmail.com`).
+**9.2 Record:**
 
-Revisions: v1 (2026-08-23) through v4 (2026-08-24). Code was identical
-in every version. v2 fixed mail whitespace, v3 used the author’s full
-name after Mika asked, v4 added the reddit link after Andy asked for a
-public report. v4 is what Andi merged.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — lock ordering and exits
+checked, equivalent locking verified by the hardware reporter, local
+object compiled. |
+| Fixes a real user-facing bug | **PASS** — an in-flight transfer needs
+its hardware mapping to remain valid through parent I/O. |
+| Important issue | **PASS** — a transfer can fail or reach the wrong
+downstream device. |
+| Small and contained | **PASS** — 12 additions in two functions in one
+file. |
+| No new feature or API | **PASS** — the change uses the existing ATR
+mutex and callback interfaces. |
+| Applies to this tree | **PASS** — clean application to v7.3.6 without
+adjustment. |
 
-Review:
-- Mika Westerberg, 2026-08-24: “looks good to me”, `Acked-by`.
-- Andy Shevchenko, 2026-08-24: agreed with Mika. Asked whether a public
-  bug report existed, and noted that C99 initializers can land before or
-  after this change. He did not NAK the ID.
-- Andy, 2026-08-27: asked for the DSDT excerpt, explicitly not for the
-  commit message.
-- Author, 2026-08-27: posted `_SB.PC00.I2C1.TPD0` with `_HID`
-  `DELL0A86`, `I2cSerialBusV2` speed `0x00061A80` (400000), and the
-  kernel line `DSDT uses known not-working I2C bus speed 400000, forcing
-  it to 100000`.
-- Andi Shyti, 2026-08-26: process nits only, then “I merged your patch
-  in i2c/i2c.”
+**9.3 Record:** No exception category is needed. This is a
+synchronization fix in an existing helper.
 
-The I2C pull for v7.4 (2026-10-21, msgid
-`atfu5GAnLLhoGn9N@zenone.zhora.eu`) lists this commit under “acpi: run
-ASUS and Dell touchpads at 100 kHz to avoid lag”. That pull is based on
-`Linux 7.3-rc1` (`cee9395acd80`, 2026-08-30). v7.3 itself was released
-2026-10-18, so the quirk missed this series.
+**9.4 Record:** Backport the single commit to this checkout. No
+companion Maxim patch is required.
 
-Recipients on v4: Andi Shyti, Mika Westerberg, `linux-i2c`, `linux-
-acpi`, `linux-kernel`.
+### Verification
 
-Reddit post `nsso5b` (created 2021-06-05, author since deleted) is a
-Dell Inspiron 13 5310 report: the cursor becomes “glued” / “super
-sticky” for “a few tens of seconds”, then returns, across several
-distros and both X11 and Wayland. The post does **not** name `DELL0A86`
-or `04F3:3185`. Those IDs come from the author’s DSDT and from linux-
-hardware.org probes of `DELL0A86:00 04F3:Touchpad` on Dell Inspiron 13
-notebooks. The commit message overstates what the reddit text itself
-identifies. The symptom and the laptop model do match.
-
-No stable-list discussion of `DELL0A86` turned up. A later, separate
-patch (2026-11-19) proposes narrowing the older `DLL0945` entry because
-Dell reuses that HID across ELAN and Synaptics pads and 100 kHz drops
-frames on an XPS 13 9310 Synaptics pad. That patch is not in 7.3.6 and
-does not touch `DELL0A86`. The hardware database entries found for
-`DELL0A86` are this ELAN touchpad on Inspiron 13 machines, not a second
-controller.
-
-## Phase 5: Call chain
-
-No semcode tools are available. Callers were traced with search.
-
-Modified object: the static table, consumed only by
-`i2c_acpi_lookup_speed()`.
-
-`i2c_acpi_find_bus_speed()` walks ACPI and is called while adapters are
-configured, not from a syscall hot path:
-- `i2c_dw_acpi_round_bus_speed()` → `i2c_dw_adjust_bus_speed()` →
-  `i2c_dw_fw_parse_and_configure()`, used by DesignWare platform, PCI,
-  and AMD ISP probe. On this laptop the DSDT node is `\_SB.PC00.I2C1`,
-  the Intel PCH controller. `i2c_dw_adjust_bus_speed()` takes
-  `min(acpi_speed, clock-frequency)` when both are set, so a forced 100
-  kHz wins over a 400 kHz firmware clock.
-- Also called from `i2c-amd-mp2-plat.c`, `i2c-synquacer.c`,
-  `i2c-ls2x.c`, `i2c-viai2c-zhaoxin.c`, `i2c-usbio.c`, and
-  `drivers/crypto/atmel-i2c.c`.
-
-The match runs only when `CONFIG_ACPI` is on and a slave with that HID
-is on the adapter. An unprivileged user does not invoke it directly; it
-runs at controller probe on the affected laptop. The same pattern is not
-duplicated elsewhere; this is the single speed-quirk table.
-
-## Phase 6: This tree
-
-`git describe HEAD` is `v7.3.6`. `Makefile` is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. Tag `v7.3` is 2026-10-18; `v7.3.6` is
-2026-11-23.
-
-The buggy configuration exists here: the 100 kHz table and
-`i2c_acpi_lookup_speed()` are present, and `DELL0A86` is absent (`git
-grep`). Context around `DLL0945` / `ELAN0678` / `ELAN06FA` matches the
-patch. `git apply --check` returned clean. No other fix for this HID is
-in the file. The v7.4 C99 rewrite and the separate `ASUE140D` entry are
-not prerequisites.
-
-## Phase 7: Subsystem
-
-I2C core ACPI helper, `drivers/i2c/i2c-core-acpi.c`. Criticality is
-**IMPORTANT** for laptop input, not core mm/vfs. The file is actively
-maintained (several fixes already in 7.3), and the quirk table is the
-stable place new bad touchpad IDs go.
-
-## Phase 8: Impact and risk
-
-Affected users: owners of machines whose ACPI namespace contains
-`DELL0A86`. Public probes tie that HID to the ELAN `04F3` touchpad on
-Dell Inspiron 13 systems, including the 5310. Everyone else is
-unaffected.
-
-Trigger: every boot that probes the I2C adapter behind that device, when
-ACPI asked for 400 kHz. The failure is intermittent and lasts tens of
-seconds, so it is easy to hit during normal use and hard to catch in a
-short test. Not a privilege boundary.
-
-Failure mode: the pointing device becomes severely sluggish. Not a
-panic, deadlock, or data corruption. Severity for those users is
-**HIGH** as a broken primary input device, **MEDIUM** against the
-crash/corruption bar.
-
-Benefit: restores usable pointer movement on hardware that already ships
-and already has an independent user report. Risk: one line on an
-existing match, no-op without the HID, same clock-down already accepted
-for four other IDs in this file. The shared-bus slowdown is real and is
-what the author tested. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-For backporting:
-- Real, reproduced input failure on shipping hardware, with a 2021
-  report of the same model and symptom.
-- Maintainer ack (Mika), reviewer agreement (Andy), merged by the I2C
-  maintainer for v7.4.
-- Author posted the DSDT and the 400000→100000 kernel log, and retested
-  through S4.
-- One line, applies cleanly, infrastructure already in 7.3.6.
-- Explicit stable exception: a hardware quirk for an existing driver.
-
-Against:
-- Not a crash, leak, or security bug.
-- Root cause of the smoothing is still unknown; this only clocks the bus
-  down.
-- The reddit post does not itself name the ACPI or USB IDs.
-- A different HID in this same table (`DLL0945`) later turned out to be
-  reused and to hurt a touchpad that did not need 100 kHz. Nothing found
-  shows that reuse for `DELL0A86`.
-
-Unresolved: no commit SHA in this tree, so `b4 dig` was not run; the
-thread was read from archives. No proof was found that `DELL0A86`
-appears on a non-ELAN device.
-
-Stable rules:
-1. Obviously correct and tested: **PASS**. Same table entry as the
-   existing IDs; author tested it; maintainers acked and merged it.
-2. Fixes a real bug that affects users: **PASS**. Intermittent unusable
-   touchpad on the Inspiron 13 5310.
-3. Important issue: **PASS** under the hardware-quirk exception. The
-   device is intermittently unusable. It is not a system crash.
-4. Small and contained: **PASS**. One line, one file.
-5. No new features or APIs: **PASS**.
-6. Applies to this tree: **PASS**. `git apply --check` succeeded on
-   v7.3.6.
-
-Exception category: hardware quirk / ACPI device-ID workaround for an
-existing I2C core helper.
-
-## Verification
-
-- [Phase 1] Parsed the supplied message: no `Fixes:`, no `Cc: stable`,
-  `Acked-by` Mika Westerberg, `Signed-off-by` YuXin Xiao and Andi Shyti,
-  reddit `Link`, msgid `20260824181559.146133-1-xiaoyueyoqwq@gmail.com`.
-- [Phase 2] Diff is one added initializer, `{ "DELL0A86", 0 }`, in
-  `i2c_acpi_force_100khz_device_ids`. Local table at
-  `drivers/i2c/i2c-core-acpi.c:359-378` has `DLL0945`, `ELAN0678`,
-  `ELAN06FA`, `ELAN1300` and not `DELL0A86`. Match at lines 399-400 sets
-  `I2C_MAX_STANDARD_MODE_FREQ`. That macro is 100000 in
-  `include/linux/i2c.h`.
-- [Phase 2] `acpi_match_device_ids()` returns 0 on match
-  (`drivers/acpi/bus.c:1099-1102`).
-- [Phase 3] `git blame -L 346,400`: table introduced by `bfd74cd1fbc02`;
-  later IDs `0b7c9528facdb`, `9998e388be993`, `9e9762e578db7`. `git
-  merge-base --is-ancestor` confirms `bfd74cd1fbc02` and `9e9762e578db7`
-  are in `HEAD`.
-- [Phase 3] `git log --author="YuXin Xiao" -- drivers/i2c/` is empty in
-  this tree. `MAINTAINERS` lists Andi Shyti as I2C maintainer.
-- [Phase 4] Lore via `lore.kernel.org` was blocked by Anubis. Full v1–v4
-  thread read from lore.landau.one. Mika acked; Andy agreed and
-  requested the DSDT; author posted `_HID` `DELL0A86` and speed
-  `0x00061A80`; Andi merged it. v7.4 pull `atfu5GAnLLhoGn9N` includes
-  the commit and is based on v7.3-rc1.
-- [Phase 4] Reddit JSON: Inspiron 13 5310, sticky cursor for tens of
-  seconds, created `1622888301` (2021-06-05). Body does not contain
-  `DELL0A86`, `04F3`, or `3185`.
-- [Phase 4] linux-hardware.org lists `DELL0A86:00 04F3:Touchpad` on four
-  Dell Inspiron 13 probes. No stable-list hit for this HID. The Nov 2026
-  `DLL0945` narrowing patch is a different ID and is not in this file.
-- [Phase 5] Callers of `i2c_acpi_find_bus_speed`: DesignWare
-  (`i2c_dw_adjust_bus_speed` from platform, PCI, and AMD ISP probe),
-  plus amd-mp2, synquacer, ls2x, zhaoxin, usbio, and atmel-i2c.
-  DesignWare takes the minimum of ACPI speed and `clock-frequency`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. `v7.3` is 2026-10-18,
-  `v7.3.6` is 2026-11-23, `v7.3-rc1` is 2026-08-30. `git grep DELL0A86`
-  on this file: absent. `git apply --check` of the hunk:
-  `APPLY_CHECK_OK`.
-- [Phase 8] Failure is intermittent severe pointer lag on this HID, not
-  an oops. Quirk is a no-op unless the HID is present.
-- UNVERIFIED: upstream commit SHA inside this git checkout (`b4 dig` not
-  run). UNVERIFIED: that no unlisted product reuses `DELL0A86` for a
-  touchpad that is fine at 400 kHz. Neither gap changes the verdict: the
-  line matches the quirk mechanism already shipped in 7.3.6, and the
-  tested machine is the one the ID is documented on.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject against path-limited history and read
+the full upstream commit with `git show`. Its body and trailers match
+the supplied candidate. |
+| 2 | Compared the supplied blob IDs, checked the commit stat, and
+examined each lock acquisition, return, and unlock. Confirmed `+12/−0`
+and both detach exits. |
+| 3 | Used scoped `git blame`, file and author logs, original commit
+inspection, and `git merge-base --is-ancestor` against release tags and
+`HEAD`. These establish the v6.6 locking origin, v6.16 attach-time
+replacement, and their presence here. |
+| 4 | Ran `b4 dig`, `-w`, `-m`, and `-a`. Read the v17 report, v18
+patch, cover letter, and replies. Checked media and stable archive
+mirrors after direct fetch failures. The exact submission and first-hand
+report were recovered. The exhaustive `-a` lookup remained incomplete. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection for
+both callers, notification dispatch, adapter lock operations, I²C and
+SMBus transfers, replacement eligibility, and every in-tree ATR driver
+callback table. |
+| 6 | Checked `git describe HEAD`, the Makefile, local blob differences,
+relevant history, local configuration, clean application, and the
+isolated Kbuild object build. |
+| 7 | Read the ATR and I²C `MAINTAINERS` entries and the last 20 scoped
+subsystem commits. |
+| 8 | Traced FPC202’s two-entry port configuration, hardware register
+writes, and dynamic ATR flags against the SMBus alias lifetime. Checked
+`i2c-dev` entry points and sysfs permissions. Local hardware behavior
+and incidence remain unmeasured. |
+| 9 | Applied the checked-out [stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) to the verified
+local behavior, patch scope, test evidence, and regression risk. |
 
 **YES**
 
- drivers/i2c/i2c-core-acpi.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/i2c/i2c-atr.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
-index 37d1309e93b59..55830f629785b 100644
---- a/drivers/i2c/i2c-core-acpi.c
-+++ b/drivers/i2c/i2c-core-acpi.c
-@@ -371,6 +371,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
- 	 * the device works without issues on Windows at what is expected to be
- 	 * a 400KHz frequency. The root cause of the issue is not known.
- 	 */
-+	{ "DELL0A86", 0 },
- 	{ "DLL0945", 0 },
- 	{ "ELAN0678", 0 },
- 	{ "ELAN06FA", 0 },
+diff --git a/drivers/i2c/i2c-atr.c b/drivers/i2c/i2c-atr.c
+index ca29633dcd623..b98442ffff946 100644
+--- a/drivers/i2c/i2c-atr.c
++++ b/drivers/i2c/i2c-atr.c
+@@ -540,6 +540,12 @@ static int i2c_atr_attach_addr(struct i2c_adapter *adapter,
+ 	struct i2c_atr_alias_pair *c2a;
+ 	int ret = 0;
+ 
++	/*
++	 * attach_addr() may reconfigure the remote side of the bus, keep
++	 * transfers on other channels out until it is done.
++	 */
++	mutex_lock(&atr->lock);
++
+ 	mutex_lock(&chan->alias_pairs_lock);
+ 
+ 	c2a = i2c_atr_create_mapping_by_addr(chan, addr);
+@@ -557,6 +563,8 @@ static int i2c_atr_attach_addr(struct i2c_adapter *adapter,
+ 
+ out_unlock:
+ 	mutex_unlock(&chan->alias_pairs_lock);
++	mutex_unlock(&atr->lock);
++
+ 	return ret;
+ }
+ 
+@@ -567,6 +575,8 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
+ 	struct i2c_atr *atr = chan->atr;
+ 	struct i2c_atr_alias_pair *c2a;
+ 
++	mutex_lock(&atr->lock);
++
+ 	atr->ops->detach_addr(atr, chan->chan_id, addr);
+ 
+ 	mutex_lock(&chan->alias_pairs_lock);
+@@ -574,6 +584,7 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
+ 	c2a = i2c_atr_find_mapping_by_addr(chan, addr);
+ 	if (!c2a) {
+ 		mutex_unlock(&chan->alias_pairs_lock);
++		mutex_unlock(&atr->lock);
+ 		return;
+ 	}
+ 
+@@ -586,6 +597,7 @@ static void i2c_atr_detach_addr(struct i2c_adapter *adapter,
+ 	i2c_atr_destroy_c2a(&c2a);
+ 
+ 	mutex_unlock(&chan->alias_pairs_lock);
++	mutex_unlock(&atr->lock);
+ }
+ 
+ static int i2c_atr_bus_notifier_call(struct notifier_block *nb,
 -- 
 2.53.0
 
