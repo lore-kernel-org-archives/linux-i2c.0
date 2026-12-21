@@ -1,112 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873869;
-	b=pYtcaJSTL+qAx7ddJqaT7gDm7ExjZ8e+Eaj+xK+nYzljppKZ+JnsCN905AMwR5UC5SyZ
-	 wa4XZGnMhkePUOelAaZY+5Hwry4bBwv4LP/++dRyv0EB2uiB2OmHWQsxZfgoDY2e2Uacb
-	 3r0GPMaj7qN/Zw8yEKEgrSzpcP3Qxqzylg6Fb+G/Fh+/w43z6owYd8EryDJrT8PHEIvMx
-	 aOOVllBSi4Hhx2ni8iQP+LMM8JasH6H9Yodk/OJ8bxUia9afar9M3/NLcQ7f8OBdtnwDC
-	 5eTRHdEjxjXuDHbtQTpuP9vVPiI+thk4TPnG/J9PZiZW8Sx5/wyo0t9ZECn3+/UYazw==
+	t=1797874489;
+	b=dPXVMBSdpdD4r8hQKtEnwPvKnedRLtNQxQ/4WFc344OlyLRmYuQ9ZD+/vu0i86rRwUrI
+	 p2ucF/tj7hPT73/JIPP6MqabCL3BmpsKGIScZ6tN//EOTXMLiQz7V/EV+8QCw6smJlIba
+	 xqKpig/xz3C0m+dutIS5dAxEGLynQsa8aqxFG1Rp7WJ6dTOdrZ6/RBgp65vNfPJPmf2vs
+	 WTNaYEANEaUeIslmQQkHhX4UfWflcrXuPASYXx4NkK7BBJRH1Lr9H4QGql7IxwmPyCKoF
+	 3tg/6irMAlUUP0X5CxO6LLvtsQI5AsyBt4VVpPGm8+4TKq+t3ZRBU2/KFzUqfQYrhQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873869;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-	b=IOz2hCXncDjxVT1U4R0z+N6p93MlfCUzR87NJS6c7+T10pM72rf2r3FJ8BvwB4L+l3no
-	 TU7CsWIqNNGh4sWGLq1UWnbV+zbiQLr3PIBoRFe2qepJ8nIYdLkZEm95dgTLbiS9t/WU3
-	 R5vIuS40EHDVqrJpo9yZAHqYypgDaI2Rj074H8NMeEqexX4WEXM2JjWKydeW0PertS3OG
-	 P0w86D4w/dCO2S2N1DcyHF9SxrnXvL1ohpqTe3LxJMhShcI7g7Mo4e198L7WzzQzHhSDm
-	 jBjtGRJor7jymwT3y53EPXy1eF8nM4QKL/SdG8kWLQMHmGovWkpkxDGo+pzOmxDDoqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874489;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Yr3Pd8zKuf+xKYuk7oStDBoJGi0/qDdTO4WhUbzIvLU=;
+	b=xovDIabginMvMmUlclYr0zhKDi+KJWFeTXtfkUo742u3KLdc+F6VL7brUYtE/SlttnEG
+	 HfcSkQVZazRvcuTmTD7KDOzz77M4K5rhadycaACC985aEkAkgyk0eygvsJIRl8KVtcA3C
+	 gOhZRgkp/5e2474aqGjPiryPoqWTKnfg5seWw+R9rTg1mY9eOwgFvaFTKDba71iyikpmm
+	 s7WYLy24t/wvXkgvX3YYQGx5UmfxRcDMZ2i4dG7k1ABZLUgQnPs88jIPBHo3OrrfQ+DjM
+	 pNHG9KFDkMIstIOMp51ETDSP85PoBlZe+6nkSk+v6/A2kvDITm8IrlUi/4QHD0BOLHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0n+yMAtF;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjaCnIR+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7AF6086818
-	for <linux-i2c@vger.kernel.org>; Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7AF6086818
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE1260A92E6;
+	Mon, 21 Dec 2026 17:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0n+yMAtF
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so3930309a12.0
-        for <linux-i2c@vger.kernel.org>; Mon, 21 Dec 2026 09:24:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797873868; x=1798478668; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-        b=0n+yMAtF6xB3KMhv3kAszEl3WDK0sFfuc6/MLPcKUoEjn5jqBLvBGAjqKuOIpX5Rw9
-         rQG5LFHIPCmeQQBuBOwS0syonuy1AG9IoD9V2IW+MXFi7cCVz5IpSbPXiG6nIYp99og0
-         vcsVgZOpjWJ+GYUYIkPqTFMhEgR2PxGIWBELW/B0UviiJYA+sp01UuB049xcDlVC7kYq
-         QIPDjAQTEiqbots9UFDgh+EbeqP+ZPQWZakZp7s3oePMQEbcC7P/NRZ1VNHsgi7DbBlc
-         W+662EvVB4RdRvYawYUN0a++gEOlQFMwByRwO95CoPwFuDmtMZluS7DBQXhIi6USONf+
-         9K7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873868; x=1798478668;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NIZzTcDdPiK4tsNwchWga67ylSOIo511xp0INQnQVsc=;
-        b=CfL6sD3cZR35m+MirjgZ64P7ihWcLAHnmAgUIPKmWfogHjfk/fcBVDkGA5aMIHvq1J
-         bdVlimxFDKgTcnOQ4j2DhBQQuRdd0KMYrj5BO9NAPv7etsJopSwA2p/p88jAP0kXFvUc
-         Epq/awuADTmny/nHMq3CMGUu6Wg+d3u6TgH5zGWTDKeXdSXtLjzSq/e/H2EzvSQ0zK78
-         8kWrS6pqYiruZShDbmOBU9lWEpq4CxIQiP+4OscyqutPIfDjpWKkaVTmKV2d/f2PyHGP
-         mD8ECQob5WO2Un8kTWhcbY3QDnuG4zCDCDcXrl0OXh4x/x0KYeQMOR4RWEuPXsA2p9O2
-         56Cw==
-X-Forwarded-Encrypted: i=1; AL+hErFtN5bTctEsNJWXhf7/f2b40pafxRf0kZxXW6xkZUeq63kD+89N+PrD8JOc3spW6OzgOYr76tN6MgM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFKM0wauT526IyhqpbR1e2fbusg4SbxmzAgAvCFC4JNhppR340
-	zKvVxeu8kuVziNJpG4aFedEuo3bBaM2A2eeQUQSTjYzHMCodwuIvjBX8
-X-Gm-Gg: AZFdTZe2ZUOXg+lHDC+6swybt7iXZXN0rOl5qKTrUMrcKQJnsagfPnGuD6BYEDTK8+F
-	/S35rsB37/pEyN6D/Km6rNQ9LSQ1PmhvS/r9qbJUpG4FYyEPUyMHanLySB8WN7Yt9EBq+L/EZlF
-	904lnkWdPLH817aRzeypwPDCBDtUyDwD+VFKvH5O0iDGmc3z9n0vot+qYdwKgqB/eZWskZBEOSZ
-	N9+mEOgBMLbAaR7vHKlta6uu4iC2sEowLST0Prak7wDXXjP2saBSnqA2H32SjXLEdF5j2ydyM/J
-	PcZg0B7GABb08xd5uj8UjwUmvy6v5Gsne/o3SO3O6uAUSZ3YHdMcB1s+S4bRJ/tuJyZkXTtkvOY
-	T2NAFaMh29riKctMRcZiMRuiOm/H7xNc90cnBmO3G2PTv4rJxcS91uVy4zzjOw3BBUdUmgspwEN
-	J4mOkVXFPwcG9Sg8d8FkM60IQ6630g1R4r2GkAXP3Inl2bX4RqHGpFuK+ldsM8l1IK9RC+R+H8a
-	E+eyROnK2rMjcYm6Fy+Vqn/bShPIXpEZ//ioyz5s+vKl56T+1NrFK1TQGCOdHY/SOzcFe+k8FrS
-	iM8x8Y1mTcTStkDeEyZ2lSZHKFI+KMj+DRMVGi0HPC/Hz6fupumqLiY4/4Cyh7m/Y4T7Yd3BW0u
-	7Cx4ZGBl8z++K0Ok=
-X-Received: by 2002:a05:6a21:8210:b0:42a:1a1e:7c98 with SMTP id adf61e73a8af0-42cb67a2b32mr6627805637.34.1797873867643;
-        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
-Received: from localhost.localdomain ([182.8.41.239])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm2516541a12.26.2026.12.21.09.24.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 09:24:27 -0800 (PST)
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Igor Korotin <igor.korotin@linux.dev>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjaCnIR+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556911F000E8;
+	Mon, 21 Dec 2026 17:34:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874488;
+	bh=Yr3Pd8zKuf+xKYuk7oStDBoJGi0/qDdTO4WhUbzIvLU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TjaCnIR+V52nxvkE7nNRGL9WWkqw2QksyRTl7ndY6N5DXofuJT0Nm8Pi3tevWL+iB
+	 JhgdGynubVB1ntnrWUVv6XwR9nuf974ps8yZJc77eo51Gcs2koqH6Pnjoo2piiwdyY
+	 rYKrgIIxttZoigiCZKBpvDkE0JoOKiTa39DuaCUgpjAcEM2ZknjfmHaOyCWUuUIs4N
+	 lyr+EeL/vMLBwrlYzer4jlYYWv8LXt8vld94oBi1BPUjPUrMJS3kEBFYkGhgS9yZwi
+	 YvemH8lnVpTjJlS3kM/ZilXuwjCOt0C6ZK2f51Cry4qoMoknB75tpESdbavtp51DU7
+	 U4mwwjoHMep4A==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Harinn <prinn.dev@pm.me>,
+	Mika Westerberg <westeri@kernel.org>,
 	Andi Shyti <andi.shyti@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Mark Brown <broonie@kernel.org>,
-	Joshua Crofts <crofts@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Markus Probst <markus.probst@posteo.de>,
-	Bruce Robertson <brucer42@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	linux-iio@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	mika.westerberg@linux.intel.com,
+	wsa@kernel.org,
 	linux-i2c@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v9 4/4] iio: position: add Rust driver for ams AS5600
-Date: Tue, 22 Dec 2026 00:23:57 +0700
-Message-ID: <20261221172358.4635-5-muchamadcoirulanwar@gmail.com>
-X-Mailer: git-send-email 2.50.0
-In-Reply-To: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
-References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+Subject: [PATCH AUTOSEL 7.3-6.1] i2c: acpi: Force ASUE140D touchpads to 100 kHz
+Date: Mon, 21 Dec 2026 12:00:10 -0500
+Message-ID: <20261221171316.1184659-695-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -116,338 +67,311 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a Rust driver for the ams AS5600 12-bit magnetic rotary position
-sensor and add its driver entry to MAINTAINERS.
+From: Harinn <prinn.dev@pm.me>
 
-Expose the raw angle and scale through the IIO sysfs interface in direct
-mode, allowing modular IIO builds. Read the status register before each
-angle sample and return ENODATA when the magnet-detected bit is clear.
-Serialize the status and angle transaction sequence with a mutex and
-propagate I2C transport errors directly to userspace.
+[ Upstream commit 249fa862deccee0de8071e61fe9946f2fdeb3a8e ]
 
-Capture a bound I2C client reference during probe and store it in the
-IIO private data. The registered IIO device carries the same bound
-lifetime, keeping the client valid throughout read_raw callbacks.
+The ASUE140D touchpad on the ASUS Zenbook UX3404VC (BIOS UX3404VC.303)
+starts lagging shortly after boot when the bus runs at the 400 kHz the
+DSDT asks for, and only recovers after rebinding i2c-hid. Forcing
+100 kHz fixes it.
 
-The AS5600 stores the raw angle with the high byte at register 0x0c.
-Use the byte-swapped SMBus word helper, mask the result to 12 bits, and
-compute the nano-precision scale from PI shifted by the 12-bit scale
-factor.
-
-Add usize bit and mask helpers for constructing the IIO channel
-information mask.
-
-Suggested-by: Shuai Liu <847807867@qq.com>
-Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
-Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Signed-off-by: Harinn <prinn.dev@pm.me>
+Acked-by: Mika Westerberg <westeri@kernel.org>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261004-i2c-acpi-asue140d-100khz-v1-1-cc2dbad00470@pm.me
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- MAINTAINERS                    |   1 +
- drivers/iio/position/Kconfig   |  11 ++
- drivers/iio/position/Makefile  |   1 +
- drivers/iio/position/as5600.rs | 201 +++++++++++++++++++++++++++++++++
- rust/kernel/bits.rs            |  29 +++++
- 5 files changed, 243 insertions(+)
- create mode 100644 drivers/iio/position/as5600.rs
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 3626179b7bb0..62c6188709e8 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12975,6 +12975,7 @@ F:	drivers/iio/multiplexer/iio-mux.c
- IIO RUST SUPPORT
- M:	Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
- S:	Maintained
-+F:	drivers/iio/*/*.rs
- F:	rust/helpers/iio.c
- F:	rust/kernel/iio.rs
- 
-diff --git a/drivers/iio/position/Kconfig b/drivers/iio/position/Kconfig
-index 1576a6380b53..dedddb540448 100644
---- a/drivers/iio/position/Kconfig
-+++ b/drivers/iio/position/Kconfig
-@@ -6,6 +6,17 @@
- 
- menu "Linear and angular position sensors"
- 
-+config AS5600
-+	tristate "ams AS5600 12-bit magnetic rotary position sensor"
-+	depends on I2C=y && RUST
-+	help
-+	  Say Y here to build support for the ams AS5600 12-bit
-+	  contactless magnetic rotary position sensor with I2C
-+	  interface.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called as5600.
-+
- config IQS624_POS
- 	tristate "Azoteq IQS624/625 angular position sensors"
- 	depends on MFD_IQS62X || COMPILE_TEST
-diff --git a/drivers/iio/position/Makefile b/drivers/iio/position/Makefile
-index d70902f2979d..2d26f6d6ace3 100644
---- a/drivers/iio/position/Makefile
-+++ b/drivers/iio/position/Makefile
-@@ -4,5 +4,6 @@
- 
- # When adding new entries keep the list in alphabetical order
- 
-+obj-$(CONFIG_AS5600) += as5600.o
- obj-$(CONFIG_HID_SENSOR_CUSTOM_INTEL_HINGE) += hid-sensor-custom-intel-hinge.o
- obj-$(CONFIG_IQS624_POS)	+= iqs624-pos.o
-diff --git a/drivers/iio/position/as5600.rs b/drivers/iio/position/as5600.rs
-new file mode 100644
-index 000000000000..37767da85e06
---- /dev/null
-+++ b/drivers/iio/position/as5600.rs
-@@ -0,0 +1,201 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+// Copyright (C) 2026 Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-+//! ams AS5600 12-bit magnetic rotary position sensor driver.
-+//!
-+//! Exposes `in_angl_raw` and `in_angl_scale` through the IIO sysfs interface
-+//! in `INDIO_DIRECT_MODE`.
-+//!
-+//! Datasheet: AS5600, document DS000365.
-+
-+use kernel::{
-+    bindings::{
-+        iio_chan_info_enum_IIO_CHAN_INFO_RAW,
-+        iio_chan_info_enum_IIO_CHAN_INFO_SCALE,
-+        iio_chan_spec,
-+        iio_chan_type_IIO_ANGL,
-+        INDIO_DIRECT_MODE, //
-+    },
-+    bits::{
-+        bit_u8,
-+        bit_usize,
-+        genmask_u16, //
-+    },
-+    device::{
-+        Bound,
-+        Core, //
-+    },
-+    i2c::{
-+        DeviceId,
-+        Driver,
-+        I2cClient,
-+        IdTable, //
-+    },
-+    i2c_device_table,
-+    iio::{
-+        Device,
-+        IioChanInfo,
-+        IioDriver,
-+        IioVal,
-+        Registered, //
-+    },
-+    io::Io,
-+    module_i2c_driver,
-+    of,
-+    of_device_table,
-+    prelude::*,
-+    sync::{
-+        new_mutex,
-+        Mutex, //
-+    }, //
-+};
-+
-+const AS5600_REG_STATUS: u8 = 0x0B;
-+const AS5600_REG_RAW_ANGLE_H: u8 = 0x0C;
-+
-+const AS5600_STATUS_MD: u8 = bit_u8(5);
-+const AS5600_RAW_ANGLE_BITS: u32 = 12;
-+const AS5600_RAW_ANGLE_MASK: u16 = genmask_u16(0..=(AS5600_RAW_ANGLE_BITS - 1));
-+
-+// Scale factor: radians per LSB = 2 * pi / 4096 = pi / 2048.
-+// PI scaled by 10^9 (nano precision), shifted right
-+// by log2(2048).
-+const AS5600_PI_NANO: u32 = 3_141_592_654;
-+const AS5600_SCALE_SHIFT: u32 = AS5600_RAW_ANGLE_BITS - 1; // log2(2048)
-+const AS5600_SCALE_NANO: i32 =
-+    ((AS5600_PI_NANO + (1 << (AS5600_SCALE_SHIFT - 1))) >> AS5600_SCALE_SHIFT) as i32;
-+
-+module_i2c_driver! {
-+    type: As5600,
-+    name: "as5600",
-+    authors: ["Muchamad Coirul Anwar"],
-+    description: "ams AS5600 12-bit magnetic rotary position sensor",
-+    license: "GPL",
-+}
-+
-+i2c_device_table!(
-+    I2C_TABLE,
-+    <As5600 as Driver>::IdInfo,
-+    [(DeviceId::new(c"as5600"), ())]
-+);
-+
-+of_device_table!(
-+    OF_TABLE,
-+    <As5600 as Driver>::IdInfo,
-+    [(of::DeviceId::new(c"ams,as5600"), ())]
-+);
-+
-+struct As5600Channels([iio_chan_spec; 1]);
-+
-+// SAFETY: `iio_chan_spec` is a plain C struct with no interior mutability.
-+// All pointer fields (`event_spec`, `ext_info`, `extend_name`, etc.) are
-+// NULL - set via `zeroed()` and never reassigned - so no shared mutable
-+// state exists behind them. The static is a compile-time constant with no
-+// `&mut` access path, making concurrent shared access safe.
-+unsafe impl Sync for As5600Channels {}
-+
-+static AS5600_CHANNELS: As5600Channels = As5600Channels({
-+    let mut chan: iio_chan_spec = pin_init::zeroed();
-+    chan.type_ = iio_chan_type_IIO_ANGL;
-+    chan.info_mask_separate = bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_RAW)
-+        | bit_usize(iio_chan_info_enum_IIO_CHAN_INFO_SCALE);
-+    [chan]
-+});
-+
-+#[pin_data]
-+struct As5600Priv<'a> {
-+    client: &'a I2cClient<Bound>,
-+    #[pin]
-+    io_lock: Mutex<()>,
-+}
-+
-+// SAFETY: AS5600_CHANNELS contains one valid, immutable IIO_ANGL channel
-+// exposing only RAW and SCALE. It has no event or extension callbacks,
-+// and all optional pointer fields are null.
-+unsafe impl IioDriver for As5600Priv<'_> {
-+    fn read_raw(&self, _chan: *const iio_chan_spec, info: IioChanInfo) -> Result<IioVal> {
-+        match info {
-+            IioChanInfo::Raw => {
-+                let _guard = self.io_lock.lock();
-+                let client = self.client;
-+
-+                let io = client.smbus_io();
-+                // Read status register to verify magnet presence before
-+                // reading the angle.
-+                let status = io.try_read8(usize::from(AS5600_REG_STATUS))?;
-+
-+                if (status & AS5600_STATUS_MD) == 0 {
-+                    return Err(ENODATA);
-+                }
-+
-+                // Word read at register 0x0C returns big-endian data.
-+                // smbus_read_word_swapped() handles the byte swap.
-+                let raw = client.smbus_read_word_swapped(AS5600_REG_RAW_ANGLE_H)?;
-+                let angle = raw & AS5600_RAW_ANGLE_MASK;
-+                Ok(IioVal::Int(i32::from(angle)))
-+            }
-+
-+            IioChanInfo::Scale => Ok(IioVal::IntPlusNano(0, AS5600_SCALE_NANO)),
-+        }
-+    }
-+
-+    fn channels(&self) -> &'static [iio_chan_spec] {
-+        &AS5600_CHANNELS.0
-+    }
-+}
-+
-+struct As5600;
-+
-+#[pin_data]
-+struct As5600Data<'bound> {
-+    _iio_dev: Device<'bound, As5600Priv<'bound>, Registered>,
-+}
-+
-+impl Driver for As5600 {
-+    type IdInfo = ();
-+    type Data<'bound> = As5600Data<'bound>;
-+
-+    const I2C_ID_TABLE: Option<IdTable<Self::IdInfo>> = Some(&I2C_TABLE);
-+    const OF_ID_TABLE: Option<of::IdTable<Self::IdInfo>> = Some(&OF_TABLE);
-+
-+    // `try_pin_init!` returns a concrete anonymous type that may expose more
-+    // bounds than the trait signature declares (e.g. auto-traits like `Send`).
-+    // This refinement of the RPITIT return type is intentional.
-+    #[allow(refining_impl_trait)]
-+    fn probe<'bound>(
-+        dev: &'bound I2cClient<Core<'_>>,
-+        _id_info: Option<&'bound Self::IdInfo>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+        try_pin_init!(As5600Data {
-+            _iio_dev: {
-+                // Deref coercion: I2cClient<Core<'_>> -> I2cClient<Bound>.
-+                let client: &'bound I2cClient<Bound> = dev;
-+
-+                let priv_init = pin_init!(As5600Priv {
-+                    client,
-+                    io_lock <- new_mutex!(()),
-+                });
-+
-+                let unregistered =
-+                    Device::build_device(dev.as_ref(), c"as5600", INDIO_DIRECT_MODE, priv_init)?;
-+
-+                // SAFETY:
-+                // - The returned `Device` is stored directly inside `As5600Data<'bound>`,
-+                //   which `i2c::Adapter` owns via `set_drvdata()` and drops in
-+                //   `post_unbind_rust` (both on unbind and on post-probe failure in
-+                //   `really_probe()`); it is never leaked or exposed to safe callers.
-+                // - Dropping `As5600Data<'bound>` runs `iio_device_unregister()` before
-+                //   destroying `As5600Priv<'bound>` and before `'bound` ends (`dev->driver`
-+                //   and `i2c_client` remain valid until after `post_unbind_rust`;
-+                //   `As5600Priv` uses no bus-managed devres resources torn down by
-+                //   `i2c_device_remove()`).
-+                // - `LocalModule` is this module (`as5600`), which defines `As5600Priv`,
-+                //   `AS5600_CHANNELS`, and `c"as5600"`; `module_i2c_driver!` unregisters
-+                //   the I2C driver (unbinding all devices) before module unload.
-+                // - Nothing else holds a raw pointer to unregister or free this `iio_dev`.
-+                unsafe {
-+                    unregistered.register(kernel::module::this_module::<crate::LocalModule>())?
-+                }
-+            }
-+        })
-+    }
-+}
-diff --git a/rust/kernel/bits.rs b/rust/kernel/bits.rs
-index 2daead125626..a6537a668dd6 100644
---- a/rust/kernel/bits.rs
-+++ b/rust/kernel/bits.rs
-@@ -41,6 +41,7 @@ pub const fn [<bit_ $ty>](n: u32) -> $ty {
- impl_bit_fn!(u32);
- impl_bit_fn!(u16);
- impl_bit_fn!(u8);
-+impl_bit_fn!(usize);
- 
- macro_rules! impl_genmask_fn {
-     (
-@@ -203,3 +204,31 @@ pub const fn [<genmask_ $ty>](range: RangeInclusive<u32>) -> $ty {
-     /// assert_eq!(genmask_u8(0..=7), u8::MAX);
-     /// ```
- );
-+
-+impl_genmask_fn!(
-+    usize,
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # #![expect(clippy::reversed_empty_ranges)]
-+    /// # use kernel::bits::genmask_checked_usize;
-+    /// assert_eq!(genmask_checked_usize(0..=0), Some(0b1));
-+    /// assert_eq!(genmask_checked_usize(0..=3), Some(0b1111));
-+    /// assert_eq!(genmask_checked_usize(1..=3), Some(0b1110));
-+    ///
-+    /// // `200` is out of the supported bit range on all platforms.
-+    /// assert_eq!(genmask_checked_usize(0..=200), None);
-+    ///
-+    /// // Invalid range where the start is bigger than the end.
-+    /// assert_eq!(genmask_checked_usize(5..=2), None);
-+    /// ```
-+    ,
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// # use kernel::bits::genmask_usize;
-+    /// assert_eq!(genmask_usize(0..=0), 0b1);
-+    /// assert_eq!(genmask_usize(0..=3), 0b1111);
-+    /// assert_eq!(genmask_usize(1..=3), 0b1110);
-+    /// ```
-+);
+LLM Generated explanations, may be completely bogus:
+
+**Backport `249fa862decce` to the checked-out Linux v7.3.6 tree.** Two
+users reported that 100 kHz restored reliable input on ASUS laptops with
+the `ASUE140D` touchpad. The upstream commit has a one-line context
+conflict, but the author’s original posted patch applies cleanly to
+v7.3.6. I compiled that version against the local kernel configuration.
+[Original submission](https://lists.openwall.net/linux-
+kernel/2026/10/04/382) · [Independent hardware
+test](https://lkml.iu.edu/2610.1/15732.html)
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** Subsystem `i2c: acpi:`. The verb is “Force.” The patch
+  selects 100 kHz for adapters serving an `ASUE140D` touchpad.
+- **1.2 Record:** The commit has four trailers. `Signed-off-by: Harinn
+  <prinn.dev@pm.me>`, `Acked-by: Mika Westerberg <westeri@kernel.org>`,
+  `Signed-off-by: Andi Shyti <andi.shyti@kernel.org>`, and the `Link`
+  below. The independent `Tested-by` arrived later in the discussion.
+  [Commit’s Link trailer](https://patch.msgid.link/20261004-i2c-acpi-
+  asue140d-100khz-v1-1-cc2dbad00470@pm.me)
+- **1.3 Record:** Harinn reported that the Zenbook UX3404VC, BIOS
+  `UX3404VC.303`, requests 400 kHz in its DSDT. The touchpad starts
+  lagging shortly after boot. Rebinding `i2c-hid` recovers it, and
+  forcing 100 kHz resolves the symptom. The message identifies neither a
+  first affected kernel nor the electrical or firmware cause. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **1.4 Record:** This is an explicit hardware workaround. The author
+  describes both the user-visible failure and the result of changing the
+  bus speed.
+
+### Phase 2 — Diff
+
+- **2.1 Record:** One file, one insertion, zero deletions. The sole hunk
+  adds `{ "ASUE140D", 0 },` to `i2c_acpi_force_100khz_device_ids[]`. It
+  changes no function body. [Local quirk table](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:359)
+- **2.2 Record:** Before the change, this ID contributes no override, so
+  the reported configuration can select 400 kHz. Afterward, an ACPI
+  match on the adapter sets `force_speed` to
+  `I2C_MAX_STANDARD_MODE_FREQ`, defined as 100,000 Hz. The lookup
+  returns the forced rate ahead of the firmware-derived minimum. This
+  happens during bus configuration. [Speed lookup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:381) · [Frequency
+  definition](/home/sasha/linux-cve/include/linux/i2c.h:44)
+- **2.3 Record:** The bug category is hardware compatibility. The fix
+  reuses the existing ACPI speed override for a touchpad reported to
+  malfunction at its firmware-requested rate.
+- **2.4 Record:** The change is minimal and uses the same initializer as
+  neighboring entries. Its material risk is scope: the ID match has no
+  model or BIOS restriction, and the selected speed applies to the
+  adapter, including any other clients on it. [Adapter filtering and
+  override](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:390)
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Blame identifies `bfd74cd1fbc02` as the commit that
+  introduced the 100 kHz table and match logic, first present in
+  mainline v6.14. It added a workaround for `ELAN06FA`. The history and
+  reports do not establish a Linux commit that introduced the `ASUE140D`
+  hardware symptom.
+- **3.2 Record:** The candidate has no `Fixes:` target to follow.
+- **3.3 Record:** Local history shows analogous additions for `DLL0945`
+  (`0b7c9528facdb`), `ELAN0678` (`9998e388be993`), and `ELAN1300`
+  (`9e9762e578db7`). The upstream parent also has `DELL0A86` from
+  `6bbac64095dfa`. That commit added a separate ID on the adjacent line.
+- **3.4 Record:** The author-email search in upstream `drivers/i2c`
+  found this candidate only. Local `MAINTAINERS` identifies Mika
+  Westerberg as the maintainer of this exact file and Andi Shyti as I²C
+  subsystem maintainer. [I²C ACPI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:12231) · [I²C subsystem
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:12288)
+- **3.5 Record:** The speed table, matcher, constant, and consumer are
+  present in v7.3.6. `DELL0A86` is a patch-context difference only. The
+  successful application and build without that entry verify the ASUS
+  fix is standalone.
+
+### Phase 4 — Mailing list and bug report
+
+- **4.1 Record:** `b4 dig` found the October 4 v1 submission. Mika
+  acknowledged it. Andi reported resolving a small context conflict and
+  asked the author to use the subsystem development base and a full name
+  for future submissions. The four-message thread contains no technical
+  objection. [Submission](https://patch.msgid.link/20261004-i2c-acpi-
+  asue140d-100khz-v1-1-cc2dbad00470@pm.me) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/06/1084)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that both
+  maintainers were addressed, with `linux-i2c`, `linux-acpi`, and
+  `linux-kernel` copied. [Original
+  headers](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **4.3 Record:** James Heppell independently identified the same ACPI
+  ID on a Zenbook Flip UP3404VA. His touchpad could become unresponsive,
+  most often after leaving tablet mode, until a rebind or restart. He
+  built Fedora’s 7.2.10 kernel with the patch, reported that it appeared
+  to resolve the issue, and supplied `Tested-by: James Heppell
+  <formularsumo@outlook.com>`. That gives two identified machines with
+  this ID. [Hardware test](https://lkml.iu.edu/2610.1/15732.html) · [KDE
+  bug 480671](https://bugs.kde.org/show_bug.cgi?id=480671)
+- **4.4 Record:** `b4 dig -a` returned one revision of one patch. The
+  posted diff places the ASUS entry immediately before `DLL0945`,
+  exactly the context available locally. [Posted
+  diff](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **4.5 Record:** Heppell explicitly requested a stable backport in his
+  test reply. The searchable stable-list mirror returned no separate
+  result for `ASUE140D` or `UX3404VC`. [Stable
+  request](https://lkml.iu.edu/2610.1/15732.html)
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** Only the ID table changes. Its direct reader is
+  `i2c_acpi_lookup_speed()`, the callback passed to
+  `acpi_walk_namespace()` by `i2c_acpi_find_bus_speed()`. [Callback
+  registration](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:429)
+- **5.2 Record:** Local callers of the speed helper include DesignWare,
+  AMD MP2, LS2X, SynQuacer, USBIO, and Zhaoxin I²C drivers, plus the
+  Atmel I²C crypto client’s probe. The ACPI callback checks the adapter
+  handle before applying an ID match. [Adapter check](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:390)
+- **5.3 Record:** `i2c_acpi_do_lookup()` reads the device resources.
+  `i2c_acpi_fill_info()` records the resource’s adapter handle and
+  `connection_speed`. The callback then calls `acpi_match_device_ids()`
+  to select an override. [Resource decoding](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:107) · [ID match](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:399)
+- **5.4 Record:** One verified path starts at `dw_i2c_plat_probe()`,
+  passes through `i2c_dw_fw_parse_and_configure()`,
+  `i2c_dw_adjust_bus_speed()`, and `i2c_dw_acpi_round_bus_speed()`, then
+  reaches the ACPI helper. Thus probe can configure the rate before
+  ordinary touchpad use. The reports establish user-visible reachability
+  without a special userspace operation. [Platform
+  probe](/home/sasha/linux-cve/drivers/i2c/busses/i2c-designware-
+  platdrv.c:133) · [Speed selection](/home/sasha/linux-
+  cve/drivers/i2c/busses/i2c-designware-common.c:467)
+- **5.5 Record:** Four local touchpad IDs already use the same 100 kHz
+  path. The adjacent `MSSL1680` table uses the same matching mechanism
+  for a 400 kHz override. [Sibling quirks](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:346)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The checkout contains the
+  affected speed-selection path and lacks the `ASUE140D` entry. [Local
+  table](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:359)
+- **6.2 Record:** `git apply --check` on the committed diff failed at
+  the missing `DELL0A86` context line. A three-way file merge isolated
+  the same conflict. The original v1 passed `git apply --check --index`,
+  and applying it to a temporary copy of the `HEAD` file produced
+  exactly one insertion before `DLL0945`. Kbuild compiled the patched
+  object, and the object contained `ASUE140D`.
+- **6.3 Record:** Local driver and x86 source searches found no
+  `ASUE140D`, `UX3404VC`, or `UP3404VA` match. File history identified
+  the sibling quirks and an unrelated adapter-reference fix. I found no
+  equivalent local workaround.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, I²C core ACPI support. Several drivers
+  consume this helper, while this change takes effect on adapters with a
+  matching device. [I²C ACPI support](/home/sasha/linux-
+  cve/MAINTAINERS:12231)
+- **7.2 Record:** The subsystem is active. The latest 20 local
+  `drivers/i2c` commits include controller and ACPI fixes in November
+  2026. The specific 100 kHz mechanism predates that activity.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is hardware- and
+  configuration-specific. The I²C core builds this file with
+  `CONFIG_ACPI`; the local configuration enables both I²C and ACPI. The
+  two documented ASUS machines identify their touchpad as `ASUE140D`.
+  [Build rule](/home/sasha/linux-cve/drivers/i2c/Makefile:7) ·
+  [Independent report](https://lkml.iu.edu/2610.1/15732.html)
+- **8.2 Record:** The reported triggers are ordinary use shortly after
+  boot and, on the convertible, returning from tablet mode. A user can
+  experience the failure without privileges. Neither report gives a
+  failure rate per boot or mode switch. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/04/382) ·
+  [Convertible report](https://bugs.kde.org/show_bug.cgi?id=480671)
+- **8.3 Record:** **MEDIUM severity.** Persistent pointer lag or loss of
+  the built-in pointing device is a functional failure requiring
+  recovery. The reports describe input failure without a kernel crash or
+  data loss. [Hardware reports](https://lkml.iu.edu/2610.1/15732.html)
+- **8.4 Record:** **High benefit on affected machines, low regression
+  risk.** Two same-ID machines benefited. The residual risk is lower
+  bandwidth for another client on the bus or a different implementation
+  using the same ID. That concern has precedent: a tester measured lost
+  frames from a 100 kHz quirk on a different touchpad ID, `DLL0945`. The
+  reviewed `ASUE140D` thread contains no such report. [Related quirk
+  investigation](https://lists.openwall.net/linux-
+  kernel/2026/11/19/2014)
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** The evidence for backporting is the reported loss of
+  usable input, independent testing, file-maintainer acknowledgment, an
+  existing quirk mechanism, and a verified one-line backport. The
+  counterweight is adapter-wide speed selection across machines sharing
+  the ID. The physical cause, first affected kernel, and behavior on
+  other `ASUE140D` implementations remain unverified.
+- **9.2 Record:** The six stable criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Existing matcher selects 100,000
+Hz. Two hardware reports support the workaround, and the local object
+compiled. |
+| Fixes a real user bug | PASS | Lag on UX3404VC and unresponsive input
+on UP3404VA. |
+| Important issue | PASS | Loss of reliable built-in input qualifies as
+a real hardware quirk under the local rules. |
+| Small and contained | PASS | One initializer, one file, zero
+deletions. |
+| No new feature or API | PASS | Uses an existing internal table and
+speed-selection path. |
+| Applies to the local tree | PASS | The original posted hunk applies
+cleanly and builds on v7.3.6. |
+
+- **9.3 Record:** The applicable exception is a hardware-specific
+  workaround in existing code.
+- **9.4 Record:** Use the posted v1 hunk to add `ASUE140D` immediately
+  before `DLL0945`. It delivers the upstream behavior on this checkout
+  without importing the unrelated Dell entry. [Applicable
+  patch](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the subject with path-limited Git searches. `git show`
+confirmed the SHA, message, author, committer, and four trailers. |
+| 2 | Inspected `git show --numstat --patch`, the local table, matcher,
+return path, and frequency definitions. Confirmed one data-only
+insertion and adapter-level scope. |
+| 3 | Ran line-range blame, path-limited file and author history,
+targeted commit inspection, and ancestry checks. Confirmed the quirk
+infrastructure is in `HEAD`, first present in mainline v6.14, and that
+`DELL0A86` is an independent addition. Checked both maintainer entries.
+|
+| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes. Exact patch-ID
+lookup returned a server error, but subject/author matching recovered v1
+and all four messages. Direct lore web requests were unavailable. Read
+the saved thread, public mirrors, KDE report, and stable-list mirror
+search results. |
+| 5 | Searched local call sites and read the ACPI lookup, resource
+parser, and DesignWare probe and speed-selection functions. Confirmed
+the call chain, adapter check, seven driver consumers, and sibling
+quirks. |
+| 6 | Checked `git describe`, `HEAD`, Makefile version, local file
+history, source identifiers, and the diff against the upstream parent.
+Tested both patch forms and the three-way merge. Applied v1 to a
+temporary `HEAD` copy, verified its exact contents, compiled `i2c-core-
+acpi.o`, and checked the resulting object for the ID. The tracked source
+matched `HEAD` afterward. |
+| 7 | Read local `MAINTAINERS` and the latest 20 path-limited I²C
+commits to verify ownership and subsystem activity. |
+| 8 | Checked the Kbuild rule and local configuration. Compared the two
+ASUS reports and the separate Dell report to distinguish observed impact
+from residual risk. |
+| 9 | Checked the local stable rules against the reviewed diff, hardware
+evidence, apply checks, and object build. **Unverified:** runtime
+behavior on this exact v7.3.6 build, the physical cause, the first
+affected kernel, and the wider affected population. |
+
+**YES**
+
+ drivers/i2c/i2c-core-acpi.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
+index 55830f629785b..c1e1acf44c6d1 100644
+--- a/drivers/i2c/i2c-core-acpi.c
++++ b/drivers/i2c/i2c-core-acpi.c
+@@ -371,6 +371,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
+ 	 * the device works without issues on Windows at what is expected to be
+ 	 * a 400KHz frequency. The root cause of the issue is not known.
+ 	 */
++	{ "ASUE140D", 0 },
+ 	{ "DELL0A86", 0 },
+ 	{ "DLL0945", 0 },
+ 	{ "ELAN0678", 0 },
 -- 
-2.50.0
+2.53.0
 
