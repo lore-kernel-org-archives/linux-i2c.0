@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797973824;
-	b=D8xJsOkWDJVMaMTg+MOXYiilj9PwRMSZ1v8GPmoaUwKylWjmGVyOGp7nUOzlm0HwefRa
-	 Gq/59kH9wPFXFhes079XF4xQOSN1k5NmJtei+CZvbxO/nAI4tRD8J9hdNo6lxYHK8SRFB
-	 TqQ7p3gWPzpY6niYNsqnvPohOexLg7mCg/E/p4gNLg/MEpXz97a+PWoaS1v461ZH4qWto
-	 3cCjXpcuE+vKdXZugFNz/5quqAE3nLMwfFnsWy/Iakqntv9XI6MlsxxjmF2RAjJt5NyvU
-	 ogQFTaMsP7wCCWM3Ahbc2ezgdHHTNlQFN41kcBq4SRW9K5Ffovp/UBiMIN+UdH5/rwQ==
+	t=1797973825;
+	b=QLfmor/tihJzhMqDQ7C1Mz8nCkltaIZjwjskzcUdNxmvayJ7LpbK21CjyYuQ242e4Sv+
+	 Swur0SgV5p2in02AFPqKiF1tZgOz18vE6wUWQhVVtR/QChHI/GeCd+7xYPoDEUxItdyUM
+	 uEoHpXTSmJAns+1RftlEP0hVNhiUK5VLv6pi0mHKbRYn9S8yNaF9HAOnC+ilFwoNEAmpI
+	 JxGTf2+LCbAJCFFqG7jkQ8c/YZYO/nFPBHzloLrjAWCU5oEC1MkC16cSwr9JggXeK994y
+	 GiET9LtVNgsUARzV8EBr4QGtpcYzJFRLm1AUnIxs/9tA1PrgRdFvy3LHZcuxnllujpA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973825;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=onorR46Cl+P6u9+UbmaPEDF3Bzd8tLtJshW0frVYEwQ=;
-	b=YRUmrAfKKKYRK/OhiHQ/T3BXvDfSB11am6vA8IHpiS8UNMI8pMuJgMP7hG1+S22BkkoX
-	 kKr5CGbfGEf9FPFXnj/yGpOruwPSFCD1xMgZ59iIhsfKDcXt/3uI+pwlHIRm1bcxfKJKf
-	 6qVK07kge5PT/vMqvSo2FIWkmCwiK/iV15YLHi0sHk3esUJdrtDoNrafAIwAswLSis+ud
-	 r7sLgbit3nrYC6sHG9IYWWKCD6zo1QWxpJYh6GUfa2a2mhdj12MnmqZFMFXf8lC4yS9zC
-	 ZJpVYtmNeWimjF1Y5Mt4yPq43nPJ2BZsKPBXkw5O5+4UU52oxWcLR6/yHOczDZMWyuQ==
+	bh=YlF/dfyZwfR0fG7Kce+GMoZn+43ZixwtOUbJ/IGke8Y=;
+	b=bqI/iZbQ5sC0Mob0y4ckDE//dBAk3ZIcJoG2DJaLX23lc0eeIXYqpnZoVZZZQLzaq94F
+	 U9WQ77WupuBL4knkBJyx43jlRVgqSU7dn6qEMQm1NzJ1KyAsyNiwJ5bzpNjXA0CkY6EtP
+	 N1YYC3CroJQ1tXUFepxKNAjAYe57KE+Mh/C+FScjA2s0mE+4yr3rRtySZ064PYhfSWnLW
+	 q0kDLWTO5/mXRIrYvPneBTJjPOS2Ihe9AYzZtOyQX0YGodbAm53OcboruZZM6WuJgqj+w
+	 7kmoY1Op8pVr+CqF3qqO0ms57MQRT/g/rYL7yfzC5vysc5U/F1eeeNgawTjtNVrgOoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CshFni29;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeM1lEqM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB9E606A686;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1704606A688;
 	Tue, 22 Dec 2026 21:10:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CshFni29
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeM1lEqM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797973824;
-	b=WGregcO9PQC334ORtIkWHr3b7x9KYTxOpJ3qgB/5jRrTU8EVih9VG9RGorTetIcS+TCw
-	 wr1jrizMtI8mdIWiwppNxeMBuS10LELyWPcHkDOHOrgHczIcBj1xV2SJm0bBuqgqVGq9U
-	 /egAZld8qq6ceiak7o5eVgSEkQaarYbkrB4ZWiFIJDiw1628YuworEmXPEL27CDNbT5uH
-	 6kh9jWbMp/ttnGUb6sUQeb1YwX8kejoVeAW4BRbPJ2YoTnPS6qCLDcehM4EEeN00nl28O
-	 AjvN7OzWpNhIUsp6pZr4fmggDDsyMM0HPBI5gBuN67aDUFs7D5pdIou3+5s00moaGuw==
+	b=luIQKODo5064CrxRgV3j5GafMBIi5jFMD+Ow1oBR8t1SSQOAfQujwxM1ssTekzJqbvJg
+	 OXtDw3Te811EOzva3FKOJ2vWVvk5C7PQmMWzvH4FBTyfSe6gkcBVLQAlg3GqVY1kwdmgs
+	 UbBJByB0xjjFh7vUFSdAvS8E6i1oGRKXzmKYlOM07wVkRMfzQV4aIZBloKb0hTiRMTH70
+	 edX7e2HNzxssUiKaXcDPhzcEBfqJLzmfOEN6jfkzw9BvZMG1N2h7JmVyx6AWW/lWx8nwJ
+	 OfjgpNJzPaaQ/42r+/qW6iTJDVliGNBwoExfphEl2kk7NmkKfggf3/nkIiQqjQXPtwQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797973824;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=onorR46Cl+P6u9+UbmaPEDF3Bzd8tLtJshW0frVYEwQ=;
-	b=s/ZDlVGzbx/uNPzPwrEsB1Ye/eNoPXZKYwdV9LE6U5PKvECgxEtzAcBSzk78+erjU8jx
-	 mBITuFjgqECq6bKAOh3zxn5epO4+oTc+9xd4Ce0xA3xBWrgxO/juMZS9u1R9ip0mQsAuN
-	 iF0Ja7Df2WVxUJCMMkpf6F6RWs7MuTI4a5/K1eigeLiszcBZT6xXhZ981f54t9w///5pc
-	 nzq2b/n+pDZ4yABqqtJ+FPA3/povgMLan++IWZhwuQFRblBb63RCCrRWY3b0NksAKgJNp
-	 t8F/smbpc8he8qadJa731FhMrgTid82PqH4vSiULnWXUbrQt9+JIiodU+LHCkQeUgJg==
+	bh=YlF/dfyZwfR0fG7Kce+GMoZn+43ZixwtOUbJ/IGke8Y=;
+	b=Dp2nPO+AhV842cqXvSlzW0xOagds2ma3jGxUd1Zuzr+QzeB7vLFPQBgnOvN9/8cuvoqp
+	 nedEO2DMNxwPpR46kvYis8B6RsxinVLAjr+4xqbBsc1qluIdr3aY5yRtjsVieWH+BeXn9
+	 eOexC5E6Sml++4Rzct+BVzJxJ+1y3MwZEBZDlSJLwIFOI/r6zyEA4GmbMDZYzgTsyfcIn
+	 WdgBDoGBsKj8TrqlcM4n9I3ciYNFaHHIvDCPc6D/qQCQBty8whA3b8CvL4yovBD3dIwNY
+	 UvJLk3oCRN5DMgxMC8nV6uh4/cVCBfkfU6a/w2B9mwVdXeV/oY4jIkh5EHAn/uS9FzQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DCA201F000DB;
-	Tue, 22 Dec 2026 21:10:23 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 296B11F000DA;
+	Tue, 22 Dec 2026 21:10:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797973824;
-	bh=onorR46Cl+P6u9+UbmaPEDF3Bzd8tLtJshW0frVYEwQ=;
+	bh=YlF/dfyZwfR0fG7Kce+GMoZn+43ZixwtOUbJ/IGke8Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CshFni29cXd+GSTY+ADm4Qjfc2JKiLldlqcK93UZvBtHw8TOy/S8PBSWJNCOqlWWd
-	 VFdJ0wvePD55enW+OurN+NitdwDyGKmRadzrYRtX30TE/FaQPud4AMriKnyf3xLj9f
-	 iV4liLjzwPbdV2gRLppws4hc/nRmMo3cVxInrWMukRPObylF5HARngxi5LEuExTLD+
-	 lWFW2xwhsrziLjGGlHiwIOpyBmY9Ghr/7EC8hR6flhgEKfyanlDNOVF0GlNiUVDA2A
-	 xudmtxi7z/fEDZYyYL5ekw8CuG7OWFCBp9sNF8O387iFn+u8qezO2W99MlCBNEWozP
-	 Xe+5BJw9t1OSQ==
+	b=DeM1lEqMiUxfEhvQejqmdcKex7knW+9Opy7rF20JJ78os+NFqORT38HD7C/A08MnB
+	 Fl0zgwRBmAGlt1n3MJoJJrp99FliceA/C/fXA9LYdLoYloBkP8LBKqxmiq7LIGmPZm
+	 +wGfV1AJTJHWEl2+zlUrfjHphrMlwyLnPHEtPhffw3sX0EcVbM0h1lzLIPsI4mHajU
+	 zE8RS96dL5cg7MDLWtPjMypU0Wsli9tzyc/lpTCg28Zh9VqJvld30KTTheSD7+ayfy
+	 qOKjlfz2Ov8HPaa9Rboz2Lw9BKmFHME3EJxxM9EZDInPwB1E8QiiDgyYwHGlU/jKcE
+	 JnTzKzMBTvbGA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 650E256AF7;
+	by lkml.kernel.org (Postfix) with ESMTP id A59AF56B13;
 	Tue, 22 Dec 2026 21:10:23 +0000 (UTC)
 From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
-Date: Wed, 23 Dec 2026 00:07:56 +0300
-Subject: [PATCH v2 01/10] dt-bindings: i2c: qcom-cci: Document opp table
- properties
+Date: Wed, 23 Dec 2026 00:07:57 +0300
+Subject: [PATCH v2 02/10] i2c: qcom-cci: Check only i2c-bus nodes
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-msm8952-camss-support-v2-1-840b98d8183a@mainlining.org>
+Message-Id: <20261223-msm8952-camss-support-v2-2-840b98d8183a@mainlining.org>
 References: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
 In-Reply-To: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -102,11 +101,11 @@ Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
  linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Muzaffer Kadir <muzafferkadir@mainlining.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797973819; l=978;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797973819; l=905;
  i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
- bh=uOngobonBfoa6V2faS48eWC/JcZepyru3VSlkWcWhC4=;
- b=AXqgYJ5tzzsUvScJ9sYgMCejOhxDwrW6LtKLaJjo6YW12lbsUxkHiYUelZYzzc7i9ohIMVnQQ
- +WMJsRz3bRLBC+kZgbw8z0KsoUziBYRTyr4pjGC1ycBY29DXO+HtErY
+ bh=fpx7V4z9oF+TKUerJFAMWzxMcE3JxZjmgwaU20K7tdU=;
+ b=FYU2oStFoz8E8vVrbBAKAFQUYyV7jlFOMLZqSj/VON0v72mUQU5rPVdbvRl93p2/u6eH44uVh
+ 0kfIlVdpsCwCW4nIURUmucYQKmkw51XQiYATFroYr/oGjqaSEY+A/4k
 X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
  pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
 X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
@@ -117,33 +116,31 @@ Content-Transfer-Encoding: 7bit
 
 From: Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-CCI support for opp tables was added in this commit:
-commit fa1eb3af12fa ("i2c: qcom-cci: Enforce the required CCI clock rate")
+According to the DT binding, only i2c-bus nodes can represent I2C
+bus masters. Other child nodes do not need to be checked.
 
-CCI needs 19.2 MHz or 37.5 MHz depending on the I2C bus speed, and
-each rate needs its own VDDCX level. The OPP table describes which
-level goes with which rate, so the driver can request it.
+Skip these nodes when checking for I2C bus masters to avoid warnings
+caused by the opp-table node.
 
 Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
 ---
- Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/i2c/busses/i2c-qcom-cci.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
-index 6cab4c81339f..fb076c82d93d 100644
---- a/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
-+++ b/Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml
-@@ -71,6 +71,10 @@ properties:
-   power-domains:
-     maxItems: 1
+diff --git a/drivers/i2c/busses/i2c-qcom-cci.c b/drivers/i2c/busses/i2c-qcom-cci.c
+index 476526b099c3..a7519a6236bf 100644
+--- a/drivers/i2c/busses/i2c-qcom-cci.c
++++ b/drivers/i2c/busses/i2c-qcom-cci.c
+@@ -686,6 +686,9 @@ static int cci_probe(struct platform_device *pdev)
+ 		struct cci_master *master;
+ 		u32 idx;
  
-+  operating-points-v2: true
-+  opp-table:
-+    type: object
++		if (!of_node_name_eq(child, "i2c-bus"))
++			continue;
 +
-   reg:
-     maxItems: 1
- 
+ 		ret = of_property_read_u32(child, "reg", &idx);
+ 		if (ret) {
+ 			dev_err(dev, "%pOF invalid 'reg' property", child);
 
 -- 
 2.56.1
