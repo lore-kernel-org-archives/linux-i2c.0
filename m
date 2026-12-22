@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797927646;
-	b=srZF7YIZoX6j5APnRug2j7myishv9OFQytcomcG/BMl4ZtErhBs2EQSrzwZ21N/6DtNB
-	 WcF9jEnxxczHd5iKwr/TAtsH7EuG7C6++N0jvcquo42b2tx94L+HMqICqaiU36Ux+uRTN
-	 NnZrpKPzj8Vp/+G0g3fb59wsmczn9Np8o22IfPYYeQ/M3O97zAzFtdwVbZYoo0r2iNz2O
-	 1AM6qPNwYzkaOia3NQKAxm3yu7BnPraaXVx2JiE2owjNpVcwAfblrPhFZRveiPpFlvgnb
-	 NTIG8IDXvYZA2LgZwf+2CUX7LQVhBfQzvld4mUnsjU7IKsX+AAQdEZfLZl51ED98h+w==
+	t=1797928831;
+	b=kFaelwoNs3DcU7dlQ/32naGIpF5ku/Hh2CL3Ta5Furt2PXLLlaD7cJgHu+k2FxJ3U0wb
+	 mNSWi0fF2yQWi6iUzPNGIPgrJXCBAQVXnHmBAoq6P2ouODr4bxdo5O3HDSbiDHchPk6Ae
+	 kluL0qS4Sk05yobbcxkr6NJfCm5FHX9cLpC9tQrP3j/q0OulJAXs3h7/VTwUc34ks9sjt
+	 c4Fu4yARTVxSnpswBzWL1thKSuuysVaJ2baXi+bu7v7SPNCkDZeZcvpl8A3zXptqRSiCr
+	 2y2SBdZXJ2bLq0gcLTKOhBacIzaG1LZCrxXquQpRkMH3Y5DmpFa32sUb63TLK9Sks8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797927646;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yTploWUvTxVuQsnuwBd8rszUczvmGDIph37xjY3B9C0=;
-	b=hvQL+EfsdHm8UXUDZirbjVsfN0Dq9HhNHgIXR3e1sQZLilc+mdrS8gRBH9cgE/rT1Szh
-	 oI5SrGNATfxuZSFjarjzoMkbTJUiBx4VX66SvT8r+R6fx9LS3itxD68bKzkrkOOo4pMSN
-	 tAcNLH4m8Wm+2TcHVxsynLs0RPNgOsmTJcn6aImjY70TSfJfgqROIHOHTjtZKUK7SEKtr
-	 1HZBD4YMDL9oR3331ge+sfs85QK6POB9zixAcayfRUh1jPTVGnQLik36CSiukMytKebZT
-	 8firzs3QZ6nDf4cjgl5BGtIqgok2dpm2qD4s1ZaZyW3WIZEAzyldCPXfJG3Pb8eMStg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928831;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RMGi2XbigAMU81+J+b4aWOT1JV1GHyTp5OaLJ9XPX/Q=;
+	b=n73pJWk65+zybQmAByInAl8jeXhvVvlyd1OLOni4v9RQcEykXaSQIb1RMn57Qb/OXeyy
+	 4yVloFYFzyRhi45cnSxZu0yDNK2LoBS1NOmCXMfhxnGQpIW6pLu2KySZSLv4VkGUI04Rp
+	 nFfGlWBKDaEVdUUAc16BUx/uyqwShq79a9xhIcU7moPwyEayS3OGwZPDOu2Txt2V+bKjy
+	 n70bLHTnPcVWNsYbb7ftgPaHdToWydaidkrjCScqeRQ/v7sZIpqyrohj7iAY9yLQQ4V+O
+	 QsEccpjT9g/GRzMC9EQRqF2VAcrygA7yGPbTe2b0d9ypRr1jMrWSJeFgmOFV3VjOIpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzNc9yPS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lUMOGeFv;
+	arc=none smtp.remote-ip=115.124.28.173
+Received: from out28-173.mail.aliyun.com (out28-173.mail.aliyun.com [115.124.28.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE95606A31A;
-	Tue, 22 Dec 2026 08:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D718F606A334;
+	Tue, 22 Dec 2026 08:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D718F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzNc9yPS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9921F000D9;
-	Tue, 22 Dec 2026 08:20:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797927646;
-	bh=yTploWUvTxVuQsnuwBd8rszUczvmGDIph37xjY3B9C0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AzNc9yPSdkYrub7Yp1wTJhk2mlP5J49PU1BWElFtNYxUza1giRgCWieZyP8SFuswy
-	 nUISGUXRwzya50N6+7cZgQI52WUD6tYGB59J+SFudIvrxOroZn9QSAcM2vqtp0UV4I
-	 Zb9IXfwKjz6Se6SCzZnEDpGcZu9nK5ps0Yb+11IO/5mvDC1+GspwiOH+YKfOUqLaTQ
-	 SoZkNj8Z1PFayqsXkSBADcH2nPuUDWyMXHwcChm2mz40nWwFXtkwVVpNMN+zHU6w7Q
-	 3zC1YZdoaf+3Gfa7vd3S40ooT5koCO9J+BzgALSYDViUlpnJs7IyRu2g+0f+ew1ViK
-	 eMU3kga63OyqA==
-Date: Tue, 22 Dec 2026 09:20:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aniket Limaye <a-limaye@ti.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, gehariprasath@ti.com, andriy.shevchenko@linux.intel.com, 
-	lianfeng.ouyang@starfivetech.com, s-jain1@ti.com, linux-i2c@vger.kernel.org, u-kumar1@ti.com, 
-	broonie@kernel.org, devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [PATCH v6 1/5] dt-bindings: i2c: Add Synopsys DWC_i2c controller
-Message-ID: <20261222-granite-marten-of-merriment-cc7fec@quoll>
-References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
- <20261218-tda54-upstream-i2c-v6-1-3d9453e0ba9c@ti.com>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lUMOGeFv
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797928823; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=RMGi2XbigAMU81+J+b4aWOT1JV1GHyTp5OaLJ9XPX/Q=;
+	b=lUMOGeFvJ2iqLB2VwwjU75j32ZMtwmHRD8r9O1VaDhd3lLRzYVLmM0C4E1fi+2WwunzoEgh9tmKhgbjfM4KutIDOMUMhmea4s6+Tl+f8luiUSp1tF3Vrn3ZB9A3dewb8Dcjl5E9qn2u3K/7AEf9C1D0uURH7knUJdqRym2KcvgY=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07731075|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00225422-0.00168377-0.996062;FP=10031617889775882106|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kTc3L.8_1797928821;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTc3L.8_1797928821 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 16:40:22 +0800
+From: Liu Weibin <liuwb@xiaopeng.com>
+To: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Wolfram Sang <wsa@kernel.org>,
+	M'boumba Cedric Madianga <cedric.madianga@gmail.com>,
+	linux-i2c@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] i2c: stm32f7: reject an oversized SMBus block length
+Date: Tue, 22 Dec 2026 16:40:21 +0800
+Message-ID: <20261222084021.896686-1-liuwb@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -61,39 +67,44 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218-tda54-upstream-i2c-v6-1-3d9453e0ba9c@ti.com>
+Content-Transfer-Encoding: 8bit
 
+For SMBus block transfers the first received byte is written to the
+NBYTES transfer counter without validation. The remote device controls
+this byte; a value larger than I2C_SMBUS_BLOCK_MAX makes the controller
+receive more bytes than the smbus_buf array (I2C_SMBUS_BLOCK_MAX + 3
+bytes) can hold.
 
-On Fri, 18 Dec 2026 18:22:44 +0530, Aniket Limaye wrote:
-> Add documentation for the Synopsys Advanced I2C (DWC_i2c) controller, as
-> found on the TI TDA54 SoC.
-> 
-> The block needs SoC integration, e.g. the FIFO depths are not
-> discoverable from the IP. Require a SoC-specific compatible followed by
-> "snps,dwc-adv-i2c" as a generic fallback. The driver matches against the
-> generic fallback for IP specified default minimal configurations.
-> 
-> Signed-off-by: Aniket Limaye <a-limaye@ti.com>
-> 
-> ---
-> Dependencies:
-> - This patch depends on dt-schema commit d1fbcafd6716
->   ("schemas: i2c: Document i2c-sda-hold-time-ns") [0] for newly added
->   "i2c-sda-hold-time-ns" property, without which dt_binding_check will
->   fail for Unevaluated properties.
-> - [0]: https://github.com/devicetree-org/dt-schema/commit/d1fbcafd67168c1f736d81f335a05e18183148c3
-> 
-> Changes in v6:
-> - Add "snps,dwc-adv-i2c" as a fallback compatible after the SoC-specific
-> [...]
+Discard the transfer when the reported count exceeds the SMBus limit.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+No hardware testing was possible; verified with a userspace replica of
+the affected code path in QEMU.
 
-Best regards,
-Krzysztof
+Fixes: aeb068c57214 ("i2c: i2c-stm32f7: add driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/i2c/busses/i2c-stm32f7.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-
-
+diff --git a/drivers/i2c/busses/i2c-stm32f7.c b/drivers/i2c/busses/i2c-stm32f7.c
+index 2e1cc6a92b81..c3b76efbc601 100644
+--- a/drivers/i2c/busses/i2c-stm32f7.c
++++ b/drivers/i2c/busses/i2c-stm32f7.c
+@@ -838,6 +838,12 @@ static void stm32f7_i2c_smbus_reload(struct stm32f7_i2c_dev *i2c_dev)
+ 	 */
+ 	val = f7_msg->buf - sizeof(u8);
+ 	f7_msg->count = *val;
++	if (f7_msg->count > I2C_SMBUS_BLOCK_MAX) {
++		dev_err(i2c_dev->dev, "Invalid block length %u\n", f7_msg->count);
++		f7_msg->count = 0;
++		return;
++	}
++
+ 	cr2 = readl_relaxed(i2c_dev->base + STM32F7_I2C_CR2);
+ 	cr2 &= ~(STM32F7_I2C_CR2_NBYTES_MASK | STM32F7_I2C_CR2_RELOAD);
+ 	cr2 |= STM32F7_I2C_CR2_NBYTES(f7_msg->count);
+-- 
+2.50.1
 
