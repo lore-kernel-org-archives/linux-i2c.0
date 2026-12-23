@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798024337;
-	b=cnIi6hUe9LxxpNXxCq22EgQ0lhfyDOoAP6BPiti1zddtj2q+2ZVavn6ftK7Cq240a074
-	 /0TStyJlfiR/wfDMuir4Bj4an9g1zoX+T/o+s99wvlhwHrQpG0nAXf4PiZLYdoYdhgsvX
-	 vEDsqjZ9Tiq5q63UH7IJENNwPfGJfP4S5lrUs/zqSzhOAR1M4Jn8HN+yiYhf5Sp4QaKMN
-	 erORYdSJgtnGH2Sak5KHSX8P65DteLafFAUGvxFGKcTRITyajkJFPuWD5XcyzZiL27Wli
-	 JVIzZG76oFPPdlWGieOmoBtKlSVSSGhsxKEuPasiu2zoc5OxKpRzCHxyLyhyPnUji9w==
+	t=1798025480;
+	b=rN0TGCrv5uakfaF92cl0XZVl7SeZblOCmt9bIBRJKW6m4PJqKZ72FWtMgTMnyZZb60Oh
+	 ykLhQJ+J0hZpykqv/J6FM7H5OzNKEHvDoBUkLXRtdWgSRjxxW8yKHIyYairHtlOeqJt9T
+	 gqMSFR34LovfPO1QrgUb6C8vWzNd4mmY0Mi6RXaK6GzIppiV5/ohvLVunekVXZ5Iy0LUp
+	 qnUfGY8xmKM3JMf/orkmsAWLoj0DIqaHpQ0vUjJUZ7EbSGb2s6qArUIc8viVxmD/mQQrX
+	 ySfP6AF3XJfi8xeY/j69OiKvnQUHZuKPEazuo4qAZ5TGKzwThbU/bUye+p20/OJD6CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798024337;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/Imh9oQcTmmFne/mwzxAh+suREPE3WOpsDftgxsbaHw=;
-	b=sj0uTArLODVC1ZWvxGA7a375g+WGjjm1JRggAQ46yB4xurMbQ9PkPSU8qlc6piugPGTs
-	 gLJ0zC3FnHJDkLbeHSbBRQ7z0XRLn1qrX2bt3AFK9nAh9uexXswumJ2f+8J6PlmsViqSA
-	 qXOfmrcadUqniJO1txH3MTTni4Z7PE87i3txO54YY3pqAOxCPg5aL80q1AsTvD9OyHa9S
-	 Vg6GZZUQfkBkw8NZe+jXvCVHBYbZ6N5uPCzQPBG1Wdp9b51BkPLX4SavvarRDE8nE3IyG
-	 inKOP61vqXF4wDVe6QwWXCUBD3yAeypSFKK6ryoeZLq76i3Q+QobTEU3HiFqt6tM6Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025480;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iR5PCEADJpUp/Z/Me6vJojnRYp/ZiELfmnSKSHb/wFw=;
+	b=PORFyzlgsrWT+HHlbmZFBLWZ1TUj+z2OI+SdoPYWmfkZ+3LP1+0XXsBUC7f1MLZuNnzQ
+	 SjCokNR+Bmu3KAxOaQ0rO1y5Istvtr0+fj/yfJ1T9etj7CtBwzD0aBSekUIlGJFS4KM+m
+	 RPiVlMkcj/rklgU3pfON51fHYJpX/Dc+fLBvOxxKADam2e/QPFBw0oHKDihYgGKskFGwz
+	 qfX4qrifL7Zx2JkcRQ4uOvu2z30K6niXIq4BJm8ejTxxWa4GWM784LyyPJ2+F1BEvsya0
+	 /6DNLp24FJWQhAtKGdLkyZFB/KbTFOCGrGjcS4JYuQeozpCEPbhYQJ0PQpcifC77cMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OrryOn5V;
-	arc=none smtp.remote-ip=185.70.43.16
-Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYPBkFO3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92834606A31A
-	for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 11:12:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92834606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2CE606A337;
+	Wed, 23 Dec 2026 11:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OrryOn5V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798024334; x=1798283534;
-	bh=/Imh9oQcTmmFne/mwzxAh+suREPE3WOpsDftgxsbaHw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=OrryOn5Viekx7bS/kdCPjAIYfzn9+QyBZ4uAz6mqC00j8na+46r48SSE2/1BSmugh
-	 5TFlFUEMCLUkXAfbHsoLlZNRDJJwlWxzInxSWKyP/QOeUzVvw2E48Aj8ZUTtKddyTI
-	 dn9OzTlTCX+d8QJFTLzvXU4wblY2uTtmMSdnL1zmmCJQXmpErcGy59J8jVqDztrFx2
-	 G09U5MxkSeD99I9jp8bieqNtzRt6IZu+nrWy18mzo67xVEUL6I5jA3eICc7Q6nZZNv
-	 kMvZjn0gDDUf8pT8HJGrbTZeko3YsvWY7qNaXgZJAvoXWRoDAEsZ3FD3nB7KcpAMgr
-	 NpdZl0T5IxjTg==
-Date: Wed, 23 Dec 2026 11:12:10 +0000
-To: Rosen Penev <rosenp@gmail.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: linux-i2c@vger.kernel.org, Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>, Guenter Roeck <linux@roeck-us.net>, =?utf-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Subject: Re: [PATCH] i2c: piix4: don't register SPDs on the AUX adapter
-Message-ID: <ympQ9Q4QF9V_0-yxKB5o_Fr81a6WTG_3imGkF7eG84cJQUBiX0R7Cwen_bM50K1OH2z-QRzlbOeiNzQd3o0dGO0otUsUuTTKRe8J3RZDfxY=@protonmail.com>
-In-Reply-To: <Hxio4OISO4BpzufY_-NQWwSXJzWvlUG_t4VkubEIIcUHv9gDTwCKAn048_LYdOjwS23i87a90jQV4IINva4LzMPOev18nF0Orh9MrKVYbOw=@protonmail.com>
-References: <20261123041947.9411-1-rosenp@gmail.com> <Hxio4OISO4BpzufY_-NQWwSXJzWvlUG_t4VkubEIIcUHv9gDTwCKAn048_LYdOjwS23i87a90jQV4IINva4LzMPOev18nF0Orh9MrKVYbOw=@protonmail.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: b6f5f92deff11ce10dc50e4ae043b5290c90fe22
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYPBkFO3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E731F000D9;
+	Wed, 23 Dec 2026 11:31:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025479;
+	bh=iR5PCEADJpUp/Z/Me6vJojnRYp/ZiELfmnSKSHb/wFw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EYPBkFO356fv04VbnYPuCePLNY563c1MCuoXRxK2oqWZFggN1EYBjIdyGScpVjnSd
+	 gBvDXnSKFfPUMh6lBxH7PcUTed86eKhBSFMIkcBdBWtZHYUXDtcUa1imSXMPqh6Jap
+	 T5UOSCxpeb0JyQTcGex55rhzwq5BUDoD0ajKY7LK7qSqnwcu2dFm/EM6v+I89XycTJ
+	 +diJbqPvow+9KvZR/JW9N90Q3A/brjK0yTqpI7UAGefWlgQMhVRC1LJM9qX/EfmUB9
+	 xYA035tRqr05Ai7TVS1LybtexurtPVH26xpcpHbCE5sJRyMiz7dAHnnb6Emn7fenWp
+	 rZWgAzlX6ifyg==
+Date: Wed, 23 Dec 2026 12:31:15 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Mika Westerberg <mika.westerberg@linux.intel.com>, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] i2c: designware: preserve invalid SMBus block count
+Message-ID: <ayuw8NuyivXczmWD@zenone.zhora.eu>
+References: <20261107081108.1046163-1-pocj8ur4in@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -64,29 +56,33 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261107081108.1046163-1-pocj8ur4in@gmail.com>
 
-Hi Rosen,
+Hi Baek Kyu,
 
-I tested this patch on the Huawei MateBook 16 (AMD Cezanne, FCH SMBus
-[1022:790b]) with the Fedora 7.3.10 kernel, i2c-piix4 rebuilt with the
-patch and swapped in at runtime:
+On Sat, Nov 07, 2026 at 05:11:08PM +0900, Baek Kyu, Kim wrote:
+> When a slave reports an invalid SMBus block count, i2c_dw_read() uses
+> one extra read to reach STOP. It currently replaces the received count
+> with 1 for scheduling and also stores 1 in the message buffer. A count
+> above 32 is therefore exposed as a valid one-byte response.
+> 
+> Keep the received byte in the buffer and limit only the count passed to
+> i2c_dw_recv_len(). This preserves the extra read for STOP while retaining
+> the invalid count for the caller to reject.
+> 
+> The DesignWare receive functions were exercised with stubbed register
+> input for block counts 0, 1, 32, 33 and 255, with PEC both off and on.
+> The original code replaced invalid counts in the message buffer with 1;
+> v2 retains the received byte while scheduling the same extra read.
+> The arm64 i2c-designware-master.o build passed with W=1.
+> No physical controller or end-to-end SMBus result was measured.
+> 
+> Fixes: 69f035c480d7 ("i2c: designware: Handle invalid SMBus block data response length value")
+> Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-  stock:       ee1004 at 10-0050 and 10-0051 on the AUX adapter, all
-               512 bytes of both read as 0x00
-  patched:     no SPD devices on the AUX adapter; the SPD probe on
-               port 0 of the main adapter still runs as before
-  stock again: the two ee1004 devices come back
-
-Tested-by: Eren =C3=96zen <erenozen@protonmail.com>
-
-Jean, Andi: this fixes the same bug as my patch from 2026-11-12 [1],
-so please take Rosen's patch and drop mine.
-
-[1] https://lore.kernel.org/all/20261112-piix4-aux-spd-v1-1-5b23f779122e@pr=
-otonmail.com/
+pushed to i2c/i2c.
 
 Thanks,
-Eren
-
+Andi
