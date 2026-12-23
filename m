@@ -1,103 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798032267;
-	b=XGZ2ipVE9f9iruQvEi01ox8GpjZQ97GmwK1ksGf1cMJbJkPAF5fTJgMufsP7m5BVxuD1
-	 vKkgNUsmSjKaevy4JKIlSwJOgE/dUkPXEhAV0VEJTkfGwMx8j0k+E5tGQhHoi7EdOKxTS
-	 UtgQY0vWTyVlEyQzMv0LcwBSXnTyo4xYCDd2kAegZ6ovboSwvsj6UWiLqcYeZmVh1lFV1
-	 pPlaVfaWczsXwlUHOvB+vj/eaUpOt+5rT4ErOBnRy9WiwQZqjiuUmIGo6pG0gp+7W9EaE
-	 jpuxFxED6imznIPh/XxsRirblMKipzwKbMw9Xp3JjvVLWG8NvhMk4Hjlr6MjpDLxikQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798032267;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4as2O5KbyY7iQ7KtzCcX4WE9nzHYncHODBgZE4JKusA=;
-	b=ahS68fAPUKKB959/F476DDaKxwWj+KYk0JNu3ERGgmOrQGI1UAAK/u7PRapKq3VxlQxe
-	 xRcHPAjIBv5Sn8rTtw8mCp1C0d+pi9p8WcCZYu1KAd08eD1D8vVFUhDIt7hGoVknEXUSJ
-	 h0avW36NnahYlOXJH6eD3ZEAJivZnaJ5nAyK/oZjbBmuoiceqdkI3PIF7zbYDudHP/41Y
-	 Fys51OSXyAYoz9DaO2wpo5/C45oTZgS+d5dzs+k5Ht0gWjPZS4VriNFGgwqBhNzATomlD
-	 6CnYtD+m5xsGInC+8GINCvgCqOsG3KN9lZMCFSLwWVKRllBniCtNQiE/HluwQbMO61g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xd13sWRV;
-	arc=fail smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798035172;
+	b=h5AFO6WAdZHldRTf7mcIG1xEZxHBo1Y15T8haTuJFCkIXnnMby5grO7JdheCkPqmEw8t
+	 Aa2p8RN3ZOw2d735rkpXJb/XAQq6ik6xw2I7gPqOzIAqbDwrEiTubpw3LureoH7QKiwNb
+	 VOTLzxz5rLfxjG84VCfREoJ9crhCXVzsYDl5yrbWsFeGN7VycH5q5FPnnQed4MI0HHb2z
+	 JlTeJKimInRkwenmO8ICQA2ouxphcQJGyImgSDG03fJHE6Sp6a6Plv+fzWgIKDORp5/n3
+	 tSnN27e6Iba7B+0wgjqaBm220N/EsPhHj6JfKkWf6OGSqIr2lsqKrDxjxVlupHgVtsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035172;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=XFcSb0AhXNHOhra+YQMpk4pOZOy4bc0pA8y3BJmyx+s=;
+	b=RbI3KXSVs1CDyIoLejpEuIUvyRgWjdB+SY/hlNlxsR3Uq1PS6gq0LdPkLW84aTK+IOIL
+	 RRchakKnwdn4SIv4e+OQO4pA5E4lsTezhw2TOSiFsLJ7hF6kCBHK2hSzWVGnauNEpm2jD
+	 6IzmrjuimHLrNzA7TD7uVjFKW1riloTKlXLG021CnToefQR8GBVLDrJu/ftxnDmJCeV5v
+	 9sM+cfBs3W11KIyuFYCUVrDuPlImypGsn2RtWHyG1KwlmhgxW0pXOdG8cvh+nLvq3/FiA
+	 vdCzvDbc4aSwqHplqtpOBy7quAvsQKSDhfVaxRz4IlhvMsg8jyufSQR0Ix7FbGmxJ5w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=x2CmyUzH;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CDD606A31F
-	for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 13:24:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5CDD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64117606A31A
+	for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 14:12:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64117606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xd13sWRV
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-681f81f3580so1568724d50.1
-        for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 05:24:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798032266; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z4BFEUVy8geevToZyz4NqwDoyVklOOZ1PlubkCQ018IN1VFGEinKWY37Qk6QUum5ES
-         NeMXM1aEshmJmkFxi99IWl3TxfGm916awOxAS6ts9PGaG+bioCvkksA+iMmwF+YhFQsn
-         Ek/uf/8EJBZVK+lmZ/HZs8RpqMuG9NUFyX3pjHcNz0ARSRaiqOF6RWRzLT+bk7UsXR+V
-         3r63eB6zU4w2MYQ20bBKKgQJaVnHctEZQs+8mW2DeyDkUPzLxXR4es0UFgTUSK+Gat8H
-         7UsgAgYkA9AZgIdEFypnRK5mhEmxlxonGwk6bF5jw/cJWDwfXrY9Ahe5SHzWRNQmPwg4
-         Htww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4as2O5KbyY7iQ7KtzCcX4WE9nzHYncHODBgZE4JKusA=;
-        fh=ISl7InH+2s5otu3TlTyhNsEiGw9fgKRWA2LxK1GTsls=;
-        b=j5YF7uOzAIexTxe7yuQuYxViEHob+iaLGtBroRFx6bW73gV++zTl6cMz+LbLU1IugD
-         cFtivgnHQQ+d7PKni5Mn7VPW27xxyhaysnLZECSsuYKpf+/qSYwEcufdtMWRalpHXQTZ
-         DdQjIjYjJWI6ybJyIlgC4bVExLUWN7k8u9kcTGnnLS2vyf2BOr2UQYhcjfxvfnk3hyom
-         T1o17aGWACgOZ4Z3VuDGdD5rr8cwlANXo2Qv9JydQaHFWHzLukRgPI7YW+IHiecICczy
-         6p7x6fbIq5UWoBSZmWJSQeu0cB9w5KD/zSRO3ylHryj584hLryOrYv4OtOVTEFmRFUi/
-         aH1Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798032266; x=1798637066; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4as2O5KbyY7iQ7KtzCcX4WE9nzHYncHODBgZE4JKusA=;
-        b=xd13sWRVwBfPFBLlKb13F5jIowd2+hhWgBDgJKaGQ/xgzf/Xl9MmPbxFvykTITvKR+
-         xTnJwkQ4Ts79nxygc+yxn86w0WGaXdKUoMSCyx6fDD3o1HJHyoKcIUITUBSI3Ez9F4Sk
-         X4lmJZ3ibTZH6bwc/Eb5F9I4xSVAxu4gyiHF27D6STq5iTN4BZ1R0bzRoA7DpSuLKGxC
-         P0oyzwkzXrBrVPCt8it7Us3ivBfEQaBhlsaGwfktdUAtr+ijJaTFVF4VfHOawHb1VRUd
-         DI4u1Px9rSIuxBiUIqmg/xQZ321pus0ysWgO30nC+KmlZsoiYCYRy+cLFge4lfEMl5Xq
-         CjZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798032266; x=1798637066;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4as2O5KbyY7iQ7KtzCcX4WE9nzHYncHODBgZE4JKusA=;
-        b=xK3MoOXlvDy5jQl6qXZPL1kinHsxC5N9wTo3Xamg125C80TwgN46ycIYAO0uBDGYFl
-         Q2kYqTBpe3b/kUDP3mhvMkH6yUvPE6axFZgY8NkpiUWv0jPaMoKgzVNygqzy0S8XghI0
-         fxZGYc88i0pEXf7Te/5/ASCHx+n2E6NGv9JvhMCNmuew2evJg9rAKZCXpPKJg3GB6Wj8
-         BZJs7m4OSkrFy9jmqsNePjAFQFjbJk8o6ShqE2sk1rdKH3Oco6arxV3XPVf/d1BUV+5Q
-         ec+PY624A0YzfseIuUu8r+X9X1p4KKOA0ruMI49AcXWC8yN0QPYvjSXIl25vWHC0X7Ee
-         OR3g==
-X-Forwarded-Encrypted: i=1; AL+hErEwKStkq7VQxyDAghDclQgMZvfxjI/G0m1xNTlx/ZNs7mVAA4iwShZgvPBr60tVi9xIITN/FG7M8y8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+KymNAis/FBtwZ/+QlNqKN6bG+urc/nOYEGwo+2nKUXYemSeM
-	AFTs7PiZsYuqT1dMLE8gGsBsUWb3+CrFl2ku6lUTazD2g30geemZHJOQ2ESdODnlOaCrEbgA9UG
-	0RKsrBdS8Vfj+gfxArzCNzGwjm51QOwSPJB/r8tDtYg==
-X-Gm-Gg: AZFdTZe8GSitfJv3/zRxHgliFJlud1ockyvFwOrzSaupAymh2TQNLxQNoMJ8jDZh1mT
-	9kihWueydoFokcGyjPTQ+AI0WaV8kRl0G1paUet9+rjzihcWewM3bHPIyStZCklaoU1KbqnWBMX
-	5TedZXM/NvdaSZ5HDDHgsF/1eRv6qDIKcYTx6YKNT3lAo1koACiItF5Z0ZWsa9GzZMLn74FIqb2
-	v8zLNjNskvFS5W19+DumNJhB9sFsYuofhrBqbWtNfNE8+8tPSyC0F2uTDYLMHN48MTkWM47Rnja
-	6a5IFHuqPXGYf3LYKrDdvgOlNRWAlc7LhBVRVMeDYTxigCOfJeh+YdbZOGtGMlO0gZVvmgLWEWt
-	Crp06FpUVpoB+7ZsB+lxcb2mALYDh5oWSTqnwxAsu6keybzT7VpJSYCqQY9LOxy3El04VEGIalG
-	2VfcIcjc/rqjAubI2/79OPO/lNffLWCBh03t4v4ozdiWMSIylnO8sPP/ofv6Qq6fo+aBS9ycl/I
-	VqqftN8ZyZMYWipE1jqadsV9chgR55KVKSbMKBPKh47kL0F98etvLBruIV5OZbgJSg/6bLOVEjK
-	mneUrsiA
-X-Received: by 2002:a05:690e:4889:10b0:67c:1ebe:3850 with SMTP id
- 956f58d0204a3-6820e999b02mr1527310d50.12.1798032265575; Wed, 23 Dec 2026
- 05:24:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=x2CmyUzH
+Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	by cmsmtp with ESMTPS
+	id gN1mxBLvUOOJngN5AxASXu; Wed, 23 Dec 2026 14:12:44 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id gN59xUQjhxnYNgN59xfRN2; Wed, 23 Dec 2026 14:12:43 +0000
+X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b2bd6db
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
+ a=VwQbUJbxAAAA:8 a=uXr2pFykAAAA:8 a=_jlGtV7tAAAA:8 a=rYcX4yNjqigS34pvtQsA:9
+ a=CjuIK1q_8ugA:10 a=SWyyoErbo0gKLHo3W8FU:22 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=XFcSb0AhXNHOhra+YQMpk4pOZOy4bc0pA8y3BJmyx+s=; b=x2CmyUzH7trd1wlrAOVCU8Dkox
+	S7XuTYmpbpH1He+smNC0FnEUaq/s91OuMlrOXMBQy+azKey3axzbjcoSjYLwijYFLwcrFYT/bNNL7
+	lt5nzOB4tjMSlyex2sjsaEBxyB1X9s00Ih9KkcGEdh3iq8uFLZnHDHEHhBOUy2g9oXiaeRDkY1XUE
+	oSnpZtOnY6qfFtqpTvd2OfV7rnBGwvOFjUTCraRQabvJUiqb0LT3tXfaOf0eANfngMb0bvRtWr4nF
+	8qswPlnxI4GpHk6s0iiLi5yU6Ci0JUs3Vqct72cVH5NwLZmBJUJ1L39jw/9wl60ecFWOnHOgWF2Fp
+	50AWy6xQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53064 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xgN59-000000047rK-0oNE;
+	Wed, 23 Dec 2026 19:42:43 +0530
+Date: Wed, 23 Dec 2026 06:12:42 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: james@jamessawyer.co.uk
+Cc: Srinivas Kandagatla <srini@kernel.org>, Jean Delvare <jdelvare@suse.de>,
+	Armin Wolf <W_Armin@gmx.de>, Heiner Kallweit <hkallweit1@gmail.com>,
+	Eddie James <eajames@linux.ibm.com>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, 1110749@bugs.debian.org
+Subject: Re: [PATCH] nvmem: ee1004: Fail probe when page select is not
+ acknowledged
+Message-ID: <fdba9223-fd5a-4a1e-b2cf-25726e1b6ab9@roeck-us.net>
+References: <20261223-b4-ee1004-page-select-v1-1-850ca6f35dcd@jamessawyer.co.uk>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -107,81 +86,78 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CABA-fbg0QyfjAxXbdDu3gFkFrZ4=6Ah5TVjkS7hz3Pu3DCDV6g@mail.gmail.com>
-In-Reply-To: <CABA-fbg0QyfjAxXbdDu3gFkFrZ4=6Ah5TVjkS7hz3Pu3DCDV6g@mail.gmail.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Wed, 23 Dec 2026 15:23:48 +0200
-X-Gm-Features: Aa3M54oR1oPWuJltk6kMBqhUWXrtQMwbIlqaZ9fu35MiJ1Dw3qTdA9bLOtUMRpo
-Message-ID: <CAHp75VfqMhs0c0hvMnzMNsxUoffTV3Nu1X+6zRbnYm-v1o0Jmw@mail.gmail.com>
-Subject: Re: [BUG] ipu-bridge: camera sensor loses its fwnode graph when its
- I2C client is re-created (LJCA, hibernation)
-To: Robert Fleming <fleminra@gmail.com>
-Cc: linux-media@vger.kernel.org, Johan Hovold <johan@kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	linux-acpi@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	Dan Scally <dan.scally@ideasonboard.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-b4-ee1004-page-select-v1-1-850ca6f35dcd@jamessawyer.co.uk>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xgN59-000000047rK-0oNE
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:53064
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGx5p0p86rjF2A7ASfoFSfvoxpTkHY//7baBtS4SfNl86ZTM/Daq+8sxe4bEQ3nGTJh5iE+JlyuWhqXVXnFk+FINrND/Cs7vlWoIipYCTf6p9xYIaj3i
+ KKWsQTegdTcfBNn6/sGRr6ynj+DOwdHT+ENg6goUY/uqIBZeuoDg+7wpTS+OfIHcLCDRz6jP19KWe7cLZNN6stMV9vQPwO7XEMu5yRaQCtJJgXnM+MEVGxwl
 
-On Wed, Dec 23, 2026 at 2:44=E2=80=AFPM Robert Fleming <fleminra@gmail.com>=
- wrote:
->
-> On my ThinkPad X1 Carbon Gen 10 the built-in camera (IPU6, ov2740 on the
-> I2C adapter of the Intel LJCA USB bridge) is gone after every resume
-> from hibernation, until a reboot:
->
->   ov2740 i2c-INT3474:01: waiting for fwnode graph endpoint
->
-> The LJCA USB device is reset on resume ("usb 3-8: reset full-speed USB
-> device"); usb-ljca has no .reset_resume, so it is unbound and bound
-> again, and its I2C clients are removed and created again. The same
-> happens without hibernation by unbinding and binding the LJCA interface:
->
->   echo -n 3-8:1.0 > /sys/bus/usb/drivers/ljca/unbind
->   echo -n 3-8:1.0 > /sys/bus/usb/drivers/ljca/bind
->
-> ipu-bridge sets the sensor's graph as the secondary of the sensor's ACPI
-> firmware node once, at IPU probe. I found two places that clear that
-> pointer when the sensor's I2C client is removed (confirmed with bpftrace
-> on 7.3.4; the code is the same in mainline as of 204d9a62039b):
->
-> 1. i2c_unregister_device() -> device_remove_software_node():
->    dev_to_swnode() finds ipu-bridge's node through the shared ACPI node,
->    so it is "removed" (secondary cleared, plus a swnode_put() for a
->    reference the client never took):
->
->      set_secondary_fwnode dev=3Di2c-INT3474:01 fwnode=3D(nil)
->        device_remove_software_node+100
->        i2c_unregister_device+85
->        __unregister_client
->        i2c_deregister_clients
->
-> 2. Even with 1 avoided, device_del() -> acpi_unbind_one() ->
->    set_primary_fwnode(dev, NULL) clears fn->secondary of the ACPI node:
->
->      set_primary_fwnode dev=3Di2c-INT3474:01 new=3D(nil)
->        acpi_unbind_one+266
->        device_del+384
->        device_unregister+23
->        __unregister_client+72
->
-> ipu_bridge_init() won't rebuild the graph either, since the IPU device
-> still has its part (related to Fernando Rimoli's report from July about
-> module reloads: https://lkml.iu.edu/2607.1/13508.html).
+On Wed, Dec 23, 2026 at 09:10:30AM +0000, James Sawyer via B4 Relay wrote:
+> From: James Sawyer <james@jamessawyer.co.uk>
+> 
+> ee1004_get_current_page() reads from the page 0 select address (0x36)
+> and takes a nack to mean that page 1 is selected. A nack is also what
+> the driver gets when nothing on the bus answers page select commands at
+> all, and the driver does not tell the two cases apart.
+> 
+> i2c_register_spd() instantiates ee1004 devices for whatever answers at
+> 0x50-0x57 when DMI reports DDR4 memory. On an HP ProLiant ML350 Gen9
+> (two-socket Haswell-EP, 12 DDR4 RDIMMs) four devices at 0x50-0x53 on the
+> i801 SMBus answer a receive byte, so they pass the chip check added by
+> commit d9406677428e ("eeprom: ee1004: Check chip before probing"), but
+> the page 0 select address 0x36 acknowledges neither a read nor a write.
+> The driver concludes that page 1 is selected and registers four 512-byte
+> EEPROMs. Every page 0 access then fails:
+> 
+>   ee1004 0-0050: Failed to select page 0 (-6)
+>   ee1004 0-0050: 512 byte EE1004-compliant SPD EEPROM, read-only
+> 
+> The temperature sensor probe hits this at boot, and every later read of
+> the nvmem file logs the error again and returns -ENXIO.
+> 
+> The same failure has been reported on an ASUS WS C422 PRO/SE, where a
+> device at 0x56 that is not an SPD EEPROM gets bound and 0x36/0x37 do not
+> respond, and it was suggested there that ee1004 detection be made more
+> reliable.
+> 
+> When the first device on a bus finds page 1 selected, select page 0
+> once, using the existing logic that accepts a select that took effect
+> without an ack. If that fails, return -ENODEV instead of registering an
+> EEPROM that cannot be read. On a working EE1004 bus page 0 can always
+> be selected, so only buses whose page 0 reads already failed are
+> affected.
+> 
+> Split the page select itself out of ee1004_set_current_page() so the
+> probe path can use it without logging an error for each address that
+> is tried.
+> 
+> Tested on the ProLiant: the four dead EEPROMs are no longer registered,
+> the page select dummies are released, and repeated module reloads leave
+> nothing behind.
+> 
+> Link: https://bugs.debian.org/1110749
+> Link: https://lore.kernel.org/all/20260911135604.6c2451e7@endymion/
+> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 
-I believe this was already reported and should be fixed in some
-published series.
-Can you try to compile a kernel from linux-next repository (it might
-be that your distro even have a nightly build for those)
+Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/
-
-and test if it has the same issues? (Note, you may first drop unneeded
-modules from the default configuration to drastically reduce the build
-time: make localmodconfig or use
-script directly, read more here
-https://www.marcusfolkesson.se/blog/streamline-your-kernel-config/.)
-
---=20
-With Best Regards,
-Andy Shevchenko
+Thanks,
+Guenter
