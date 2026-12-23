@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020924;
-	b=WO0L5gUv63gO2QDvxlITKG/7b6E8Ezci85ahPPeijOfWLRPCfR/YEuEhG5ysORMQBCE9
-	 wLDNP38IRY5RnscGjXFGjmGot1/NO1g+Flhz7R1v6ypIMOhulz+57qqYLgzB8ltVuwaoz
-	 VGt9U5fVOjZ2I/s+4tVP2cMohSnB9JfdYdf/A35XdQ4v3fkWIlIpL1XSF3qeBlcD3+C5I
-	 DDBNwCpSwb4lZml1J+TgIONR6ii6T51Wgi1N/Ws/OfBKo6ldqMQrBDqaBLAgNsKTIVFeV
-	 JLCTMbKpqOy6FfiX9ZWo+vu9Ef+WD+iFZNf+WextT3vDiKFRsw+Dt3aFtVl/7wMg8Nw==
+	t=1798021849;
+	b=HuOGjy0tMtBFqggXBp5IQnJehLSiCshez35Oj3tKncpSPHGgEWx02wfAlfbY4HI+IC1Y
+	 7qC0bnpaqYPChEPefoq5HMvVEQA66rALnH865PjQ0jx5MOF/epZmFqgb7o/YoPaPQwHZA
+	 DgRmXtZzuM0EJc/6W9o+QEAy6Q8TXSMH58IDxqQSD2tyLaFAysvnzPrMQz1Gox45sekqz
+	 02ld106HDpe+Nv0U4FiRV0OFae1Ryot0io3qMrO0yvbu5Frb8sl3znUcYLfhI/hi71cdq
+	 3JPf4skHxwkJkWcEeODmFP6bKtNEoi6ffm3B6k7oADR1bdYvDQEjio60P9oAgMvuuKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021849;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qs1es/VuxmKX+KS/FWyW3EitTBLS4wwSr8PWuYUw+vg=;
-	b=C/oP/jaCfrutSeiOsbseVPgeP3O9WEgog21dbwpoHS8MfuYHuHrjetd4mveXuoBQhyor
-	 ZPH8eazbV/W1Ji2Wtp/UkeyxIOohNktEuvYQpzYBKEcoUMuUG/S3jBtiOl19PYYXloF1f
-	 9HAKocdZz+LRy3/cg7ORnPg///HS6KOha02YyTcBGY/1s2xzXE1hsG9jifkU7/13JcCNF
-	 zPds9nzyVeTBde1sdsnsZp2pSbDbPAfKn3SqzED8IiiBK9uBCdhxyVCPBeQosvhIyW6hP
-	 q3O+0w/X6BtzpswFb8VLEe2VWzm4SW2T6VGgwpX5+HfB60quYPTBhzPp/7iRjKy3Inw==
+	bh=PtMbAUJ9U7jxfX946mpmfOOO4zuolFjPqvxWlg2NRQc=;
+	b=e3+FEHTnKEW3tnbYjvyhNNJot/+wkfaCHe7vrSriVo8TAaZa42lsf3FYiQhpEhh1CPa3
+	 nvBjcFq0g2ISkFlALPhTjiBuf/0KPsUlAoG8ox2tvGiVBpBR+I4aodpZTsYwvSANhltZn
+	 zDs/V/X0iCDsY4idWX+g02Tud/ZB07HyvwmrY0Cn+EXW5RF7S/6WoHBbtQThpNzY+Sc4y
+	 kDN4k9Iqhw4yxuWBuAVzIcg9lfAdx82vcL0eVfuna4Utdx5hHI0JmmYp/BWnt9e+br3Fw
+	 l9T6zrbLfggsMRgdqzpWkZO3ETO7V05FyNpgmcqwVszFPOjt2Lv9CxS0NgrDuVDYYUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmEoibVF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQ+wFH9h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA9B606A31A;
-	Wed, 23 Dec 2026 10:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE0D606A31A;
+	Wed, 23 Dec 2026 10:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmEoibVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0879A1F000DA;
-	Wed, 23 Dec 2026 10:15:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQ+wFH9h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB53F1F000DA;
+	Wed, 23 Dec 2026 10:30:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798020923;
-	bh=qs1es/VuxmKX+KS/FWyW3EitTBLS4wwSr8PWuYUw+vg=;
+	s=k20260515; t=1798021848;
+	bh=PtMbAUJ9U7jxfX946mpmfOOO4zuolFjPqvxWlg2NRQc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZmEoibVFUiE/PBG2VXqZLYTTCtOfS6Z54xO/m8n6sN7SVnHbtzzAGSY6B6gVIuTXH
-	 h4nueb6uWKq0Udq2NtKeORjd/j3/3HMZHN7pJGJF6q08WuPtp2/Pl50bpwrkQFtbe3
-	 oNtcmmz6jtKAHxgtMh2btY2xofxmhO1cdbqWIahBLdDusS31zmm7YnM8qSYC/m9HKw
-	 swi6oFRVDnESKOqEEjbqcwrt+vaT1asNC3RQZyU8NGiDHMqRN8TUALeuVpdHk5suBk
-	 GDrZMG/OBCrapSuBNERaVitzSKc3Do2G8Z0aW11hyHZqyfxDCTVkw0x9ow2W82MoH4
-	 4nmoqaUADdrMg==
-Date: Wed, 23 Dec 2026 11:15:20 +0100
+	b=QQ+wFH9hAcSN6SgHyQHYorbVJF8R2qyByqAS7BZWc2Gvtx6/qKvlcawAhOmBLa6Mq
+	 B/mnHaFEf5AoFf3fazXFpa76iKm9olgw+1/B7YPpc+MRAekxqIPIXX9izlhgJ2D01S
+	 mJyTn3RvvhfAb90Q7t0g+xU/fhkqaf8NVtAsv48NPxNKpCl+5k2jW96w2529NpNvrD
+	 ndh8GapAYwNwF610yKFCBbZtgOpyw8F18wbj4okDQQOK+Uv6MpVfg7VHqACw/O3W9O
+	 H6raooFkHUrVZbFQAqkgcJjPIRvy93HrHXQ0ciltr29QiaaOcApd0hFR2VWZIFgISO
+	 PvxerOxgXuFoA==
+Date: Wed, 23 Dec 2026 11:30:45 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
 To: Mehmet Fide <mehmet.fide@gmail.com>
 Cc: Oleksij Rempel <o.rempel@pengutronix.de>, 
 	Pengutronix Kernel Team <kernel@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
 	Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>, Stefan Eichenberger <eichest@gmail.com>, 
-	linux-i2c@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH] i2c: imx: acknowledge the count byte of an atomic block
- read
-Message-ID: <ayuektpNqIPK-pIA@zenone.zhora.eu>
-References: <20261116122707.1349139-1-mehmet.fide@gmail.com>
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>, linux-i2c@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: imx: test the block read flag of the message that
+ is read
+Message-ID: <ayuipd31_81sS4wP@zenone.zhora.eu>
+References: <20261113110501.1142036-1-mehmet.fide@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -63,29 +62,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261116122707.1349139-1-mehmet.fide@gmail.com>
+In-Reply-To: <20261113110501.1142036-1-mehmet.fide@gmail.com>
 
 Hi Mehmet,
 
-On Mon, Nov 16, 2026 at 01:27:06PM +0100, Mehmet Fide wrote:
-> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
-> 
-> i2c_smbus_xfer_emulated() sends the read message of an SMBus block read
-> with a length of 1 and I2C_M_RECV_LEN. i2c_imx_prepare_read() clears
-> I2CR_TXAK only for a message longer than one byte, so the atomic read
-> does not acknowledge the count byte. The target stops sending, the rest
-> of the block is read as 0xff and the transfer reports success.
-> 
-> The test for I2C_M_RECV_LEN was dropped when the read was split into
-> i2c_imx_prepare_read() and its callers. Commit a5d0b9e32745 ("i2c: imx:
-> fix emulated smbus block read") added it back to the interrupt driven
-> read only. The DMA read never gets an I2C_M_RECV_LEN message.
+On Fri, Nov 13, 2026 at 12:05:01PM +0100, Mehmet Fide wrote:
+> i2c_imx_xfer_common() decides between the DMA and the interrupt driven
+> read with I2C_M_RECV_LEN of the first message of the transfer instead of
+> the message at hand. A block read of DMA_THRESHOLD bytes or more that
+> follows another message is therefore done with DMA, which reads the
+> initial length and does not look at the count byte.
 
-I rephrased the commit log a bit. It was mainly missing an
-imperative sentence describing what you actually did.
+I rephrased here a bit as it's missing the imperative fix.
 
 > Fixes: b460b15b3cc2 ("i2c: imx: separate atomic, dma and non-dma use case")
-> Cc: stable@vger.kernel.org # v6.13+
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
 pushed to i2c/i2c.
