@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011788;
-	b=ZbXRwYXn3BC4U6bcH92LmfZyc2MoEWJ4bLsC+cnMnVJaBESu044AY6m+rY6rPhtBb2+i
-	 LyF0SqWVvAF/EO6SsuFB3lVr4k0SS52yd53b+W0qGDT4x9/iZiIMxSthU7N+gvwYbM17X
-	 zp29CElrt/+3D+tdjO5ULzx9lWbCzlV06lkRJlbiDku7XHtJxR9tXj42HIXpovDl+CYCp
-	 Dc+qoZAuK1oXVDpt9yCh2XD6lc28+OBBQwNAn/XA7MtyBtsFtLcxdInZt1+tBcge7mwyF
-	 XOrjJm66/qz+gDs+ynXZyPkv0rtQX9HtdAl5W/5s2axnkjKEOcUBDfd2bE2E8OFIrGQ==
+	t=1798013053;
+	b=QspETwL3lFP+OEAIv+UHmLx/emBtsHpjCaYvpHI2Z6LuhvisW5BFu0/tMxmSiV1xy8cb
+	 +a6Jp5InHZaJXerm0lxfkevuKuW2BcszttFP23yNi7usalseNsvXjp6ONOZ59tlLYR0zx
+	 M1Bidzpi4qPcNsC9/zy/Lh+6NBiHiw3OjbiVxMU+zGMoaKGNsfkFiArKQ8BAfUN/LK/j/
+	 SQuCR+RO+5Yghf9SzB/eDsmCBPn8FauvpiTU6iBVIY3nTdDPeC0BeFqOVk35pCWfQXRN2
+	 1hwvms9Pbq24Ra3Z3FNeDdh58Qq+fHdOy5vHLt0WL6ofXfmd9AK9ehFnerBorjd0p/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013053;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EtDvk7PkS18MQf5cajSSuGFwGcGy0CTJ7cYEVoZdYtg=;
-	b=H6TwZ96Wc0R6ws5+n62aJk/whxPqJBc7nQZnodp3e9gDOeHQjcI1t9zlL+fn3CeF7ETA
-	 4B3r9sDNz0ec53pjoiDjeRY5YAobIOPRbuP5rvUKTsoqatFoqracKLljkPxoPDyqxuStQ
-	 InA6qh8kQyIgE8sR7aJn4Oh/hUdzsJ+nad5DQbZia3ZdJ07YQT9aH5ZMHK4GTqhrfQM8M
-	 rkyStL5W1Xprrmwr20vAG6Sr90l++XWC3acyXHe5lGWN04z2ZHrL0J1bJERH03uNQgIcq
-	 hfQgYCpufxUNfB/TpasnIw1nS+L/WkBIqTYbPptwYIcG5UuYUWwGM4P5YYcFIelIMiw==
+	bh=gsP2lZIfUCvCZRftsIYXs4YxwvNmajc1h2LFotjJu24=;
+	b=vzAH7dsXQzjMOpKt28Bbh8YRP5BU8mllcGoMsSkk0RtM34Ja2hVaG55ci0O8kO8KXm4I
+	 bgUKneFscHrtLVR31h9WTx0Vx8+L5j4LwRNGOHXAJnA9n2Qn9g2oQX3iq2kFtMQtzft39
+	 QHzG0BsvEc1WDUqbNyrqTHhrU5iWPOwkmnw+TfG7zCoE7gxU9v1ypIJkMokJlqfh2X8mn
+	 aTOQNhxp39xBc+RzShcGokec/qgr+7tO20pSfvZd8lKB77mDxc0Ts2gAr3uj6Qa/5yKlH
+	 W0v/DQftSBRchUGxN017fvz6YUEAu6XuD7QMSzf0r6rs39jAARM4wm+wXir+3fF0N4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqEZkfJC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePAkd7Ds;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A4C606A31A;
-	Wed, 23 Dec 2026 07:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6DE606A31A;
+	Wed, 23 Dec 2026 08:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqEZkfJC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CEB01F000D9;
-	Wed, 23 Dec 2026 07:43:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePAkd7Ds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED0C1F000D9;
+	Wed, 23 Dec 2026 08:04:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798011788;
-	bh=EtDvk7PkS18MQf5cajSSuGFwGcGy0CTJ7cYEVoZdYtg=;
+	s=k20260515; t=1798013053;
+	bh=gsP2lZIfUCvCZRftsIYXs4YxwvNmajc1h2LFotjJu24=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bqEZkfJCbe0AFeqcTpHYhVBNLMAIsYp6J4A+AOMZUZLleyi/zLZI3+NcfIzH2ngeE
-	 EriCBAbFBCJ90lds48JxWUp4uvav0Apkh3/zdJnr9ei8ZmStiecKtfg/cP/pPR53lg
-	 M0UaLU/4AFwpFFzOLtCuI6bqCZanD2fgFhkkcscfS3cPQRX3l+yPw1hSIxm8+ffJGZ
-	 MeOGzFPLII0cljv6zWBaygcTRpjLWaNP1F2d/crDjVgi7d7myPgz5mVQO1l2U0oQgp
-	 sfTF/uoVxy1wqhKLTNOoHZIKTB42Mr0p45qZIAZ4RQGGUDMZQ2AQAovogynklLw5GF
-	 ZricXXcA31R9g==
-Date: Wed, 23 Dec 2026 08:43:03 +0100
+	b=ePAkd7DsLjh4QZuSo2msNiwprFA/xJOey0OXCp5jjoLXkq87qSjGqKUWOBzwGgT2J
+	 OgQ07fyv6tyGRy4sJ6FL6UDw5aJU7AAVvcYtQorOYXzOfO1USgtksoWpzssCH5UURJ
+	 PN8OL0Bx5GfBhRbyQE++43kij8geZ1S7MWDKoX8ZBEoCi7dbt/jgMJQWI1k88PvMVk
+	 ZVoTiWYTcUTTII0Yq2IBr4Gx3Z+X6ggiW03MvO4yQ8cvQEnSPAiCH3lWpQ6BOfovT1
+	 tTYd25qCF7NjNZVjs/avssDQK6DWhkn6t9q+ctmlIVEpU0BHWrWIzAVcof4ibFSxkR
+	 fw0H2+NnDg4Xg==
+Date: Wed, 23 Dec 2026 09:04:09 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Khalil Blaiech <kblaiech@nvidia.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: mlxbf: return error code from mlxbf_i2c_reg_slave()
-Message-ID: <ayt7dG1MxsMj6nJ9@zenone.zhora.eu>
-References: <20261202110348.1641432-1-zihengw03@163.com>
+To: Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, 
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>, Stefan Eichenberger <eichest@gmail.com>, 
+	linux-i2c@vger.kernel.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH] i2c: imx: keep the error of a failed read
+Message-ID: <ayt8_a0UDoGJroBl@zenone.zhora.eu>
+References: <20261116125940.1368194-1-mehmet.fide@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -58,26 +62,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202110348.1641432-1-zihengw03@163.com>
+In-Reply-To: <20261116125940.1368194-1-mehmet.fide@gmail.com>
 
-Hi Ziheng,
+Hi Mehmet,
 
-On Wed, Dec 02, 2026 at 07:03:48PM +0800, Ziheng Wei wrote:
-> In mlxbf_i2c_reg_slave(), if mlxbf_i2c_slave_enable() fails (for example,
-> returning -EBUSY when all hardware slave address slots are in use), the
-> driver logs an error message but still returns 0. As a result,
-> i2c_slave_register() believes registration succeeded and leaves
-> client->slave_cb installed for a slave that was never enabled in hardware.
+On Mon, Nov 16, 2026 at 01:59:40PM +0100, Mehmet Fide wrote:
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 > 
-> Return ret from mlxbf_i2c_reg_slave(), matching mlxbf_i2c_unreg_slave().
+> When the count byte of an SMBus block read is larger than
+> I2C_SMBUS_BLOCK_MAX, i2c_imx_isr_read_block_data_len() sets -EPROTO and
+> fails the read. The read of I2DR that took the count byte has started
+> the reception of one more byte, and its interrupt comes in while the
+> state is IMX_I2C_STATE_FAILED. i2c_imx_master_isr() has no case for
+> that state, so the default case replaces -EPROTO with -EINVAL.
 > 
-> Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> Ignore interrupts in IMX_I2C_STATE_FAILED so that the first error is
+> returned.
 > 
-> Fixes: bdc4af281b70 ("i2c: mlxbf: add multi slave functionality")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> Fixes: 5f5c2d4579ca ("i2c: imx: prevent rescheduling in non dma mode")
+> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-pushed to i2c/i2c.
+this issue became visible only after b126097b0327 ("i2c: imx:
+preserve error state in block data length handler"), as the error
+state is now preserved and the next interrupt ends up in the
+default case, hence your patch.
+
+Please let me know if I'm missing something. For now, I've pushed
+your patch to i2c/i2c with the new Fixes reference.
 
 Thanks,
 Andi
