@@ -1,82 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044999;
-	b=tB3kk9rbztKIHOSSvvQfPNrxR80MXN1FuH+v0qIcbcI7g/X6nXTMPSBAKUSOZq52TB2z
-	 pPsjJ9RZQrI8GGfdqf/Um6N/rTEq5xNqX5PzhpSlR3Bm5OrvV42D/qrksz7goBGjCGLDZ
-	 AI/ANyYPKTNiRnzRR+dfKRC9m/GAVEeeivMdNBmVyd7xOQSjtZ9vjFVhWK7hFA/eSpzj+
-	 7BmsNVrBiNdAYRzHuhvBKeCqyD8fi1cI09Z+Mq5piQ+ZQBzPlC1ZzYzgGrvK5rIpdOFu7
-	 r/onXeV9bbBkPM52Ivi+ezPzrsMjBK0dcb811VQGEzHSrSXLntldVEa/rmuyszY4+QA==
+	t=1798052746;
+	b=KFgEzzCnNf4icD127gjLOTHhYw/4Af+XtenBNUHVy4RHZ8pKHNY/FuleXoRb0ZEs988P
+	 Z5IhgYHjjT0vlS7am+mJdFVp8OQu22rFZrvBtjYqyBSWpNdaKn8kqdAU+Nk0p1wVRB01X
+	 qKS2u/6ccnDq/xGIJvW5vyorRa/8vZDLGWL8UUQYMWU5opKvRVFcjwcEGS/QcWamXb/6G
+	 0be/XPhAItk7rQNE9UcPmLJUZbWkYYRjzS3+zmU6iIB7N2jP9WuMWgJEDr+2CM/LLyLd5
+	 68LiWbrHOVTgbvXmjWvsnaHhMZKx2Gvl4t/isza/qqvd8p+10L+1WWAmwxAjcVqygKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044999;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=eFCQv7NPmEblY/7SfOCvpsQhIYCAt9GP13MJYTcmy2w=;
-	b=faH+hy/jvHFC9pJq+AJ6jx1fAELKQMB+eHYHqWMD8i+8x93vXl/IvcV8n8bQ5eqJytM4
-	 BSOUzbtrRRxDZ0zqQES/O+GFvazKXPYuHbM9mQo5r+Kgumd9aH5lsvnyn9veGQYNpqawz
-	 kIu/OFPLesvdkc4dsPSmbRH8Tf1E1wycJ6LIlpGsWYmylQm9/sfb2didiUKNISaJcxLiY
-	 hfEUNQaUzdoVEgIeAkaJIe2+xlI00J5OgCky1UPCy02CWj8FgwZr6kJ5xTI0jLFPkT1w9
-	 hRPIU2VSvUQgad9SRB5dnw8Zl+zE6Ui4HnDOeAguXBazTiF4bGikVmRNauFgFtk/LyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052746;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
+	bh=ZjHgcUEkh+lSgfD5nwqBbw0HDUAQQCnpk6E3DgKRfY8=;
+	b=gj9Mg0jp8mFZD5FeDtAQXhkhlrmtE7b4zdBUjUeUqzBrYhO44Yq5pKvHsc09oUiDDOU0
+	 jK2bomJDtnO4+Y93BXNcNKfwydjqdkLCZgdxzrwqUAR7v0+BrlJWRZKEFiiopG/nHWf1s
+	 D3sCYF0sz6QOEI40OdO2QVe+dcYtI2Qz7AfpdhiVcIEQGVC5MujThEW2qm9dfXDczzVSn
+	 mbagmj69Qwp9Bus92u7H+dK4GxbEPxnbMJtrIVb5DeFaddGt5WEiE4unlq9M8uG9/kfjD
+	 slfrY/ebhOOFNQq7LH+pu7SyUNHfbaMqo1PfZLMyMgYbKLrLZdUOV8DuZyVz0pmddlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOWln4q4;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HGGRKlwj;
+	arc=none smtp.remote-ip=95.215.58.128
+Received: from out-128.mta1.migadu.com (out-128.mta1.migadu.com [95.215.58.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDDC606A333;
-	Wed, 23 Dec 2026 16:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDDDC606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0C0606A31A
+	for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 19:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0C0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOWln4q4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798044998; x=1829580998;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=eFCQv7NPmEblY/7SfOCvpsQhIYCAt9GP13MJYTcmy2w=;
-  b=kOWln4q4EM/zxj9VQUNupR4zf62WkyFS5TFDhk2LGGRSoo1lS/76Hm20
-   1VJjy6fjzbqNi9mPJ0OwVk9MzFqI3pDBwHS0SG4SMdVg6+42XfYx1jEER
-   t4+ewrgCXWCYkFxZTnmIfNCgBZu21H2X6a8KADbEk7sJIA2FA6qUfT1yU
-   5oz7YpqlCu8A3abr6M+ErRY45i0LUL7VFpUYoR9MzLQGBBCWzLdYtx+49
-   +X8H1d3P06jNgfcHo7UUEkg+CF+XGRZo/R7QHZt1PKbbR3chAjdOEs9xV
-   bTIOUlHVSK2vAG1U6WC62AQ6PxpRum9HD9Mxf8jQIUQ0tffouMn6OmUMt
-   Q==;
-X-CSE-ConnectionGUID: a1Qvval0RjuHHo9ucwmGBA==
-X-CSE-MsgGUID: iRGUck+nStSnCLIpgrVBFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7026046"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7026046"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:56:37 -0800
-X-CSE-ConnectionGUID: NxguXEopSrC48z0B9TCrZA==
-X-CSE-MsgGUID: xxYqysGaTwql1ccDxsNhpw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19441580"
-Received: from zzombora-mobl1 (HELO localhost) ([10.245.244.189])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:56:35 -0800
-Date: Wed, 23 Dec 2026 18:56:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Javier MV <javiermv@gmail.com>
-Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	Lee Jones <lee@kernel.org>, correctmost <cmlists@sent.com>,
-	stable@vger.kernel.org,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH v1 1/1] mfd: =?iso-8859-1?Q?int?=
- =?iso-8859-1?Q?el-lpss=3A_Register_dummy_IRQ_handler_for_I=B2?=
- =?iso-8859-1?Q?C?= host controllers
-Message-ID: <ayv9QFb3CzeRGSgf@ashevche-desk.local>
-References: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
- <179804363943.12974.15589846603640101168@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HGGRKlwj
+X-Envelope-To: linux-i2c@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=15HOpKOEcKeTbGRsGjshBKqnLHIyLmBZ93F96uZFdHw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798052742; v=1; x=1798657542;
+ b=HGGRKlwj1KWJJyf4SL1SfrMiXX5DHAh5i93EYM76ddDRCibJu10Yc9U0zSeFOTUA8zM0ftPY
+ oCj4h3lJFFy8P6FH5/h6imT13cvf62z20v5nuJc7/Glh2CwhS/UjbwdET1fbHSdZ1K1uWZke5dl
+ Ea+doq71rpvIvfBOlR1vlOJc=
+X-Envelope-To: linux-i2c@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 30fe8835a14aa4fd;
+	Wed, 23 Dec 2026 19:05:27 +0000
+X-Mizu-Trace-ID: 30fe8835a14aa4fd
+X-Migadu-Flow: FLOW_OUT
+From: Igor Korotin <igor.korotin@linux.dev>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
+ Miguel Ojeda <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>,
+ Andrew Davis <afd@ti.com>, Priya Bala Govindasamy <pgovind2@uci.edu>,
+ Nicol√°s Antinori <nico.antinori.7@gmail.com>
+Subject: [GIT PULL] rust-i2c-next for 7.5
+Message-ID: <1798052726366.513dea7f90274605b77907918f0a1b6f@linux.dev>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -86,76 +66,45 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179804363943.12974.15589846603640101168@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Wed, 23 Dec 2026 19:05:27 +0000
 
-On Wed, Dec 23, 2026 at 01:33:59PM -0300, Javier MV wrote:
-> On Sat, Dec 19, 2026 at 10:39:32AM +0200, Andy Shevchenko wrote:
-> > Work around this by registering a dummy shared IRQ handler for the LPSS
-> > I≤C host controllers before adding the MFD child devices, so the line is
-> > never disabled.
-> 
-> This fixes the touchpad on a Lenovo ThinkBook 14 G4 IAP (21DH, BIOS
-> JFCN51WW, Alder Lake-P, FocalTech FTCS0038). I tested it on vanilla
-> 7.3.8 plus this patch, without my local initramfs workaround.
-> 
-> Boot 1, stock Arch initramfs (intel_lpss and idma64 in it,
-> pinctrl_tigerlake and i2c_hid_acpi loaded from disk): the dummy handler
-> was registered at 1.010 s and i2c_hid_acpi bound at about 2.89 s. IRQ 27
-> took about 118,000 interrupts in between and was not disabled. The
-> touchpad works normally.
-> 
-> Boot 2, pinctrl_tigerlake in the initramfs and i2c_hid_acpi
-> blacklisted, so nothing clears the routing of the touchpad's pad: IRQ 27
-> kept firing at about 18,600/s and was never disabled. Loading
-> i2c_hid_acpi at 187 s cleared GPIROUTIOXAPIC on pad 82, the storm
-> stopped and the touchpad worked.
-> 
-> Tested-by: Javier MV <javiermv@gmail.com>
+Hi Andi,
 
-Thank you for testing!
+Two fixes for this window:
 
-> Two side effects I noticed, in case they matter:
+- Removes the last Rust use of bindings::i2c_match_id(), which is
+  being removed kernel-wide; switches to i2c_get_match_data() like
+  every C driver already does.
+- Fixes a refcount underflow / UAF in I2cAdapter::inc_ref() when
+  i2c_get_adapter() races a concurrent i2c_del_adapter() and returns
+  NULL (found via static analysis, confirmed with a KASAN reproducer).
 
-Of course, the same state of affairs as before the commit against idma64.
-Note, Heikki and I fully aware that this is *not* a solution. This is just
-a quick hack fix, because too many users are suffered with it.
+Merry Christmas and happy new year, if you're taking time off over
+the holidays -- no rush on this either way.
 
-> - When no driver ever claims the pad (blacklisted or not installed), the
->   storm never ends. In boot 2 it took about 65% of one core. Before, the
->   kernel disabled the line instead.
-> - The handler stays registered after the consumer driver has bound, and
->   claims every interrupt on its line. Here it was registered on IRQs 27,
->   29 and 43 (00:15.0, 00:15.2 and 00:15.3), so a stuck interrupt on any
->   of them would no longer be caught. Lines 29 and 43 saw no interrupts,
->   even though pad 84 is also in Direct IRQ mode, to line 29.
+Thanks
+Igor
 
-> Would it make sense to release the handler once the line has gone quiet,
-> or to limit it to the controllers that actually have a GpioInt() pad in
-> Direct IRQ mode on their line?
+The following changes since commit d72f2068d52e58cb0f74326e53c05a5d2f1fa023:
 
-I believe this text is written with help of LLM, so if you have time, energy,
-and tokens to spent, you can try to play with it to propose a PoC of the fix.
+  i2c: piix4: don't register SPDs on the AUX adapter (2026-12-23 13:41:43 +01=
+00)
 
-The proper one should lie somewhere in the ACPI and/or IOxAPIC drivers, not
-here. The idea is to get a list of the present devices (_STA = 15) that are
-rely on GpioInt() resources and hence disable Direct IRQ mode for the pads
-listed in the GpioInt() resources (this is ACPI level of mitigation).
-Alternative idea is to ask pin control driver each time IOxAPIC is about
-to unmask/enable interrupt to go through all pads and if there is any pad
-that is in GPIO mode and Direct IRQ, disable it. In this case we also need
-to be sure that this won't disable BIOS programmed valid Direct IRQ cases.
+are available in the Git repository at:
 
-In any case do it only at boot time once.
+  https://github.com/ikrtn/linux.git tags/rust-i2c-for-7.5
 
-Any other ideas are also welcome.
+for you to fetch changes up to 21a792f2689543ccf766a31c7396c721a99df3a3:
 
--- 
-With Best Regards,
-Andy Shevchenko
+  rust: i2c: fix adapter refcounting during unregistration (2026-12-23 18:51:=
+07 +0000)
 
+----------------------------------------------------------------
+Andrew Davis (1):
+      rust: i2c: Remove use of bindings::i2c_match_id
 
+Priya Bala Govindasamy (1):
+      rust: i2c: fix adapter refcounting during unregistration
+
+ rust/kernel/i2c.rs | 57 ++++++++++++++++++++++---------------------
+ 1 file changed, 23 insertions(+), 34 deletions(-)
