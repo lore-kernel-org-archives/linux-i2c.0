@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798052746;
-	b=KFgEzzCnNf4icD127gjLOTHhYw/4Af+XtenBNUHVy4RHZ8pKHNY/FuleXoRb0ZEs988P
-	 Z5IhgYHjjT0vlS7am+mJdFVp8OQu22rFZrvBtjYqyBSWpNdaKn8kqdAU+Nk0p1wVRB01X
-	 qKS2u/6ccnDq/xGIJvW5vyorRa/8vZDLGWL8UUQYMWU5opKvRVFcjwcEGS/QcWamXb/6G
-	 0be/XPhAItk7rQNE9UcPmLJUZbWkYYRjzS3+zmU6iIB7N2jP9WuMWgJEDr+2CM/LLyLd5
-	 68LiWbrHOVTgbvXmjWvsnaHhMZKx2Gvl4t/isza/qqvd8p+10L+1WWAmwxAjcVqygKg==
+	t=1798067079;
+	b=W8ZiF0A2rOl/yyhrT586XWfT/1loHcHEmJlbDXJM8NFDKkWKXfX5iaeASIwh3YNvRLZP
+	 T2FSeOIhsT0o4rNXEQpLk2R2nx6b6kG60cojBjpX27/F/gKt8rG7taGjUPqSemf8xk7nO
+	 IKi+t/6Ss5GKoGhRU2UPC7RiQbOhInVj191fWD2LQswwn6KdnU5LztERsCdF2uZibGrn8
+	 Ens6MdRH/rkqGWsapQqTHLo0l95gu0pFW7G/ZDEMxxnKOztgZwPLYhyFY2cWl6a7jN6nW
+	 tT7cqIe8lXNbzZoo3oIuYZ5a1SuzX01X+w+QMU2GulfMjoHa6UhtctsZ+JUntwl+zAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798052746;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:Date;
-	bh=ZjHgcUEkh+lSgfD5nwqBbw0HDUAQQCnpk6E3DgKRfY8=;
-	b=gj9Mg0jp8mFZD5FeDtAQXhkhlrmtE7b4zdBUjUeUqzBrYhO44Yq5pKvHsc09oUiDDOU0
-	 jK2bomJDtnO4+Y93BXNcNKfwydjqdkLCZgdxzrwqUAR7v0+BrlJWRZKEFiiopG/nHWf1s
-	 D3sCYF0sz6QOEI40OdO2QVe+dcYtI2Qz7AfpdhiVcIEQGVC5MujThEW2qm9dfXDczzVSn
-	 mbagmj69Qwp9Bus92u7H+dK4GxbEPxnbMJtrIVb5DeFaddGt5WEiE4unlq9M8uG9/kfjD
-	 slfrY/ebhOOFNQq7LH+pu7SyUNHfbaMqo1PfZLMyMgYbKLrLZdUOV8DuZyVz0pmddlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798067079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hIh/ND6PlAm6MbYrqBPyUrlQHErzl7+vyk8EWendMb8=;
+	b=hC13aLeE7FDcRXflAdi+VLv+439nJnd24+tZfRmQR0bIHIWuykn4/JuvOt+3MyoFM+Zs
+	 7cEwkrRp2JM3c+hiRlOWz911Dq+H04TEjP55DXOgYNuV9Q2i9+Tr1733FvB658QuyJRZY
+	 nR3efSwyy506l/SI7Aj89cQiDvGOuFSahxRmzykTcIopy3uTZjqirwosrAGg0lZ6TmPf8
+	 6fpiA0+/qE9BOWTtoV9Rwb8SYjpcpl/4NOV1PuNikPSRihh98PHNh6fihJJOff+fUckcM
+	 W5T2CyB46mYCLt+ay2uDmW50eAneZdDdumqgw9jAYw6B+T9kC0S1HHmA9j77uWa0A0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HGGRKlwj;
-	arc=none smtp.remote-ip=95.215.58.128
-Received: from out-128.mta1.migadu.com (out-128.mta1.migadu.com [95.215.58.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFrGZhO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0C0606A31A
-	for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 19:05:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46ED0606A31A;
+	Wed, 23 Dec 2026 23:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HGGRKlwj
-X-Envelope-To: linux-i2c@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=15HOpKOEcKeTbGRsGjshBKqnLHIyLmBZ93F96uZFdHw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798052742; v=1; x=1798657542;
- b=HGGRKlwj1KWJJyf4SL1SfrMiXX5DHAh5i93EYM76ddDRCibJu10Yc9U0zSeFOTUA8zM0ftPY
- oCj4h3lJFFy8P6FH5/h6imT13cvf62z20v5nuJc7/Glh2CwhS/UjbwdET1fbHSdZ1K1uWZke5dl
- Ea+doq71rpvIvfBOlR1vlOJc=
-X-Envelope-To: linux-i2c@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 30fe8835a14aa4fd;
-	Wed, 23 Dec 2026 19:05:27 +0000
-X-Mizu-Trace-ID: 30fe8835a14aa4fd
-X-Migadu-Flow: FLOW_OUT
-From: Igor Korotin <igor.korotin@linux.dev>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
- Miguel Ojeda <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>,
- Andrew Davis <afd@ti.com>, Priya Bala Govindasamy <pgovind2@uci.edu>,
- Nicolás Antinori <nico.antinori.7@gmail.com>
-Subject: [GIT PULL] rust-i2c-next for 7.5
-Message-ID: <1798052726366.513dea7f90274605b77907918f0a1b6f@linux.dev>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdFrGZhO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAB441F000DA;
+	Wed, 23 Dec 2026 23:04:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798067079;
+	bh=hIh/ND6PlAm6MbYrqBPyUrlQHErzl7+vyk8EWendMb8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MdFrGZhO0dUQMiX9A0zVXXv5EFUHhkgZ+15EJWTVdXHtzXIi1/IcnDnFYPq1KdNnV
+	 VQ/umxKkX63LzkgQuHa5wPPuAGGEEFlTDq/URD/tU2JT+7eH9o9Gny6/NuGcXgeFoL
+	 BzuFCx49iZSpwBqFya0DHyjReg9SkWtUKhdYYfmU9cu2Nk1c6NgX7v8EKRP9LcBZQK
+	 m4TYwPpmZpD4KVhjE6KY3PzbWjvmcWhx0iK82Y6olg607UGQgYLtvyHQiPgB/66CkC
+	 oPT7SjMFpWbj3f4uFEFqG0lkFw77/bv3wJoGPdBashZkmgy+n8VFB/yd6o7iOwdXcS
+	 xrkK29R9dxdlg==
+Date: Wed, 23 Dec 2026 23:04:34 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus
+ bridge
+Message-ID: <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
+References: <20261222234237.4193143-1-johannes.schneider@leica-geosystems.com>
+ <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -66,45 +63,161 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 19:05:27 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ucKqqBLmm/Y3mRs3"
+Content-Disposition: inline
+In-Reply-To: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com>
 
-Hi Andi,
+--ucKqqBLmm/Y3mRs3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Two fixes for this window:
+On Tue, Dec 22, 2026 at 11:42:35PM +0000, Johannes Schneider wrote:
+> The SC18IM704 is an I2C bus controller that a host drives over a UART
+> with an ASCII command protocol, and has eight GPIOs, described as a GPIO
+> controller. It is a child of the UART it is connected to.
+>=20
+> max-speed is the baud rate the driver switches the bridge to after
+> reset; without it the bridge stays at its reset rate of 9600 baud.
+> clock-frequency is bounded by the bridge's divider range, 7.4 kHz to
+> 375 kHz.
+>=20
+> Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.co=
+m>
+> ---
+>  .../bindings/i2c/nxp,sc18im704.yaml           | 75 +++++++++++++++++++
+>  MAINTAINERS                                   |  6 ++
+>  2 files changed, 81 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/i2c/nxp,sc18im704.y=
+aml
+>=20
+> diff --git a/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml b/D=
+ocumentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> new file mode 100644
+> index 000000000000..1fe86978e57e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> @@ -0,0 +1,75 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/i2c/nxp,sc18im704.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: NXP SC18IM704 UART to I2C bus bridge
+> +
+> +maintainers:
+> +  - Johannes Schneider <johannes.schneider@leica-geosystems.com>
+> +
+> +description:
+> +  I2C bus controller with eight GPIOs, driven through an ASCII command
+> +  protocol over a UART. The bridge is a child node of the UART it is
+> +  connected to.
+> +
+> +allOf:
+> +  - $ref: /schemas/i2c/i2c-controller.yaml#
+> +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: nxp,sc18im704
+> +
+> +  clock-frequency:
+> +    minimum: 7353
+> +    maximum: 400000
+> +    default: 100000
+> +
+> +  max-speed:
+> +    description:
+> +      UART baud rate to switch the bridge to. Without it the bridge stay=
+s at
+> +      its reset rate of 9600 baud.
+> +    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
 
-- Removes the last Rust use of bindings::i2c_match_id(), which is
-  being removed kernel-wide; switches to i2c_get_match_data() like
-  every C driver already does.
-- Fixes a refcount underflow / UAF in I2cAdapter::inc_ref() when
-  i2c_get_adapter() races a concurrent i2c_del_adapter() and returns
-  NULL (found via static analysis, confirmed with a KASAN reproducer).
+Missing default I think?
 
-Merry Christmas and happy new year, if you're taking time off over
-the holidays -- no rush on this either way.
+> +
+> +  reset-gpios:
+> +    maxItems: 1
+> +
+> +  gpio-controller: true
+> +
+> +  '#gpio-cells':
+> +    const: 2
+> +
+> +  gpio-line-names:
+> +    minItems: 1
+> +    maxItems: 8
+> +
+> +required:
+> +  - compatible
 
-Thanks
-Igor
+The device is pointless without gpio-controller/gpios-cells, no?
 
-The following changes since commit d72f2068d52e58cb0f74326e53c05a5d2f1fa023:
+Also missing supplies for vdd and vss, which should also be required.
 
-  i2c: piix4: don't register SPDs on the AUX adapter (2026-12-23 13:41:43 +01=
-00)
+pw-bot: changes-requested
 
-are available in the Git repository at:
+Thanks,
+Conor.
 
-  https://github.com/ikrtn/linux.git tags/rust-i2c-for-7.5
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    serial {
+> +        i2c {
+> +            compatible =3D "nxp,sc18im704";
+> +            max-speed =3D <115200>;
+> +            clock-frequency =3D <100000>;
+> +            reset-gpios =3D <&gpio1 5 GPIO_ACTIVE_LOW>;
+> +            gpio-controller;
+> +            #gpio-cells =3D <2>;
+> +            gpio-line-names =3D "OC_FAULT", "AL_PWR_EN", "LED",
+> +                              "HW_VER2", "HW_VER1", "HW_VER0";
+> +            #address-cells =3D <1>;
+> +            #size-cells =3D <0>;
+> +
+> +            eeprom@50 {
+> +                compatible =3D "atmel,24c02";
+> +                reg =3D <0x50>;
+> +            };
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e73a0dd44097..b4374d8cf786 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -20487,6 +20487,12 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
+>  F:	drivers/extcon/extcon-ptn5150.c
+> =20
+> +NXP SC18IM704 UART TO I2C BUS BRIDGE DRIVER
+> +M:	Johannes Schneider <johannes.schneider@leica-geosystems.com>
+> +L:	linux-i2c@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> +
+>  NXP SGTL5000 DRIVER
+>  M:	Fabio Estevam <festevam@gmail.com>
+>  L:	linux-sound@vger.kernel.org
+> --=20
+> 2.53.0
+>=20
 
-for you to fetch changes up to 21a792f2689543ccf766a31c7396c721a99df3a3:
+--ucKqqBLmm/Y3mRs3
+Content-Type: application/pgp-signature; name=signature.asc
 
-  rust: i2c: fix adapter refcounting during unregistration (2026-12-23 18:51:=
-07 +0000)
+-----BEGIN PGP SIGNATURE-----
 
-----------------------------------------------------------------
-Andrew Davis (1):
-      rust: i2c: Remove use of bindings::i2c_match_id
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayxTggAKCRB4tDGHoIJi
+0pxjAP9afziIXSgs2ryCJ1CL5obFipIkpheKEmJVNZljjVG2CgD8D3wlI2n9hVMk
+kJa9WYW8HAUkHetkDQDqr7KWKPEdUg8=
+=17yF
+-----END PGP SIGNATURE-----
 
-Priya Bala Govindasamy (1):
-      rust: i2c: fix adapter refcounting during unregistration
-
- rust/kernel/i2c.rs | 57 ++++++++++++++++++++++---------------------
- 1 file changed, 23 insertions(+), 34 deletions(-)
+--ucKqqBLmm/Y3mRs3--
