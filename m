@@ -1,103 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115408;
-	b=MzLokgbmTVXClwZLRaGc0uZK4SDKLKIcK7fY81daaZji3n4Lufw1cGHC/fbSgyb7zPkc
-	 6CSbJJFQz+6gi1QEA2dOBejbouV9Th4YRldh5JnVK8jV0hhoP+ZfgaEvFVnRQPk/XR4le
-	 Su9XbnXMjO6XqhK1UQKxtWrvIKCDeg81BP7Uie3Dp+flS/QZxVKQWqBznnNTHoero9Mg1
-	 k6JEIna+/Ns2NZuPcNO3VEtjwwWSNsz2ZTewMlck/mNUF8lRFfVejaKvqbaAFK1S7jsbH
-	 wObTkdCmJAbJNE7YuTch6t5mGxpGvMAncWmOUQxbAVSMHC5sTp+jJFKlaEM1PFzM2ow==
+	t=1798115598;
+	b=Ijxpw6SQJCC31VpkO8CtYH886eZ3odLYa4d1LOzfvy/UBs2WYaJrVoTc+3YYyp6lAQEt
+	 qnGkxoQ4Z79RZElOOSW/1IZUEhTP0zt1nARpn26Dq88x8s9zqUEMjUZBBPBVq8JFelaK2
+	 sLWh/MpicywebTp42m8K9SSToZ0M9EiwnSCWEc1Rkf+7jqzlt0+M2WhgsrXP5EA+5zfcQ
+	 NL/YbEpjGKvj0CGal9quuV+kagOVMpq9mwT28Dw5oVN40kFVRLod/QHxgN2GSLgTW0UPK
+	 cPcT63Cfw6quL3mF/kkOvninbjvf8PgalYCT8up+Ggk1r6vR0A/2BveAKQcBtiuUl+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115408;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-	b=zC+HEsnwMkVF9kQax//A4E0EB64UrLr9Ks+xXeddbQapcE+MgE7iXP41PrE0NAInYd9j
-	 ajOPnbmBcZafk2oCNhF13g1fU7JD84OJu9S15X+eKUVglch/4vf5ncDF50j46AQj5JQro
-	 9W+JfYfdsNmjJjkQYtoygwevlTaGXt7thZmfWgh10F7JZ4Iar0J8ATWzAYzVIt9S81u8x
-	 9KlT9f+B4Z3MIKZYtn7k80+Bk/9HROGb2eAhq8zS60UF1Z+0/yFXsrEQN/seJjoyuxCH9
-	 4bLoAtksV9b/lhOvmnGBrbcJucgmNN56QX3s/GCF7Eqp8RoaGBFiIVXqMJAmyv/+WMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115598;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qUiYSFRDelwn9bR24PhonFpnv0yVk3HgbcIXVLvyVHY=;
+	b=rK4CNAR7CEa69QjJH7+bGQZd3o7ZvsCkOCpTTY+1KkBdaPZkjJVHKsaGaV0lhmkapQVr
+	 dVCCRUZK/pj9gbt3ppBtAWSLV+w5TOAGAl3S4Jo96LKmD9pFbqaIzzCbrRRJYFA1szM0X
+	 a3cpUP3oQ/uaF0x10kjKTVomtS3KYRgfvI8DbjFU8H2bdQ2Qg7gwQL3si0mxrMddRupL8
+	 a/ytcnWiTlnXtwTR23wO2POmtDSlkMTwFA98EX0FryGX98+GYK8BFQJKjXDYiaevWTa3k
+	 Ygp7mI1bjg2dw739sGrGqDGfIKerrcD704XDqKIu+6baFlWUWbCn+pbeZ97GuKyqgNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAfBSLv9;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VeKhcxNm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D32606A32A
-	for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 12:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D32606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62617606A31A;
+	Thu, 24 Dec 2026 12:33:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAfBSLv9
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f14dee8137so525267f8f.0
-        for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 04:30:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798115406; x=1798720206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-        b=EAfBSLv9qoPEgX6PUF014SB/drP3Tc0mLo0ZG9qZ1gIMbmbAqdKtvUWyQLDvMEH6p1
-         Ty1BLRhGol7X2W8gVThqKFcOk+b8ghpQD3jRMRm2+mcukAO/E5ZDxm0cLYpMHA+e1YEE
-         MA5tNBVNNiE3uC0WKpBUu4WQOEIznIpIrAyuH+D+8ED/2EpxgvqddBW5N/wVHImZE988
-         vBySCxDPkKZWs3pgqGDtI4EHuHEmMrN2jgtFQElsxrPue8l9sV40rKgcb06gecuBKec6
-         xb0TTBByGqPKh8kFBn/V3khmZ+dKLce/1NFIQV2UldOTFnAaDj3hqB5BV+tU2mhm7Pam
-         147w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798115406; x=1798720206;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-        b=IARXKo/sEQSRU1VYYx4UVnElhvqTG2cKMxr8o/SGIxK3coJO1MCTLoRww9pyGoriBn
-         DLciH5VwN5nJOXK63kq6UGWP9D5m39ezFKfzoMmI6tgyaj0LPO7rTmV3l0tqdBzR5z5a
-         R4wfIjlpcDBq+6fzcug8aqu3uq7A7JMk8f3TW7gHYs9nU+03MKyR6WdFT097kyovXdyi
-         urnHfHRcL4sglWOn7ILwm98Kf4ngsxLbQgB4+orMXTLTyw5MNwqsQZFL74ZW85v3eL9y
-         NVuGYyoR83Pn84XBskAvtmaGFWuqglH5H4eWtPxD9ARlsR3j4a3a7gG2PxkYrOjuY132
-         YD3A==
-X-Forwarded-Encrypted: i=1; AL+hErHc02wCJ8jwvOV2zJaDFmsfKMjLyrUOnDbYTemPLrZvbZUMMJ4+6Mrv3QR5E0qB1MwKLVuWCZzam24=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGiZuZNY0HLmlzRuEXtrYY/Ob5/0jMA01FLMuQugXoo3mVWAlPq
-	oc+rQ6xFP7S1JiMsVvAqNo+XE66l5TTLOYChW5aF+XIRkNzApTee8L4Y
-X-Gm-Gg: AZFdTZe/O4j4dlvaeQcV45u44e/iXdXLjQ0oM5L8ss5xvVZz7ZbYif5Tm8cRbZSZpRV
-	zsHofxhgmRdrxZpwqSLKaoQfPn4IerSrZ725p30u+boyAs/JoBg1t4tx1u+zz5MlcmcsRhHZBYZ
-	GFmjSdnEJuVMEC2fdS5FSiyh8HZ9+td5QaOJn+IHs3KPZFVXSoESxOl3Iv6NTyN6SCZYlxpp7Af
-	ZQRAWcfe82C2PzTl2M2muI26JUtTGgCIqgz0SlQNCXLQ8x72I/72+GJ66TqgnDzSKd5eL64ltyu
-	NsCNJPbfybUvyL0lDQduXe8caJd9p1JSIR7d1wPYEsT4HpSwFbCY2Ht5OYu0svk2DFy/ASZhzFI
-	+8Khgs2lfmm/5fIcLVlLqbL8oNX89gdsjDwizEV2p3C1a2agjYVRzr1YsOc7rbjgsdYCprTbQ43
-	/LGKuscTnB3Jh2qRF1sp5dJLHv4zvBBWIstsxfSSkJWqfoBqjOtREcRetZVKkBfEeqwrNuYQM6e
-	FkOPXs4sZASsNzTt7/qULlSz3z5cBFcgQ7vJRuVkVf8Kb14JIqCkSaKzo5fSJIwPVM7rgjlXn4u
-	4dD2YeVLLwovdrRHE6vC4doD20EGqDxrgUgI9jSaKT186x5yUEfVztfA
-X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id ffacd0b85a97d-4f00e1d50f6mr13788478f8f.41.1798115405823;
-        Thu, 24 Dec 2026 04:30:05 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm15501991f8f.10.2026.12.24.04.30.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:30:04 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH] i2c: imx: keep the error of a failed read
-Date: Thu, 24 Dec 2026 13:30:03 +0100
-Message-ID: <20261224123003.221478-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <ayt8_a0UDoGJroBl@zenone.zhora.eu>
-References: <20261116125940.1368194-1-mehmet.fide@gmail.com> <ayt8_a0UDoGJroBl@zenone.zhora.eu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VeKhcxNm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561411F000D9;
+	Thu, 24 Dec 2026 12:33:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798115598;
+	bh=qUiYSFRDelwn9bR24PhonFpnv0yVk3HgbcIXVLvyVHY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VeKhcxNm3fSeoHf3pxZ5X+PCB8slNME/YNLDqBJcqkZPDoH1HElcFB0AeZPuS2Omc
+	 tZEkXQ9nOhMs5dsI6ea8FeKmG6Yxx4w1zvUqD4lkqHsJGDhQPT3ghjxYiHRO5Gfu5E
+	 +oSFFh0cqzH9MC7njJra2NryBI55jw4Sgb63+GK/P37WZo/TYuPPD3Fw1K3LzT0Zer
+	 JjEhHjhtuGMiIkoYguYuOEwod3iMQTTR4zRT+2sT8bIW3xvg22/fqI4+HoF0TYVO5X
+	 /1vhSd8X0FoExMzwK02iHAOohOHsPUEY282okw46RsYdzabql4KnwZWBSHeKqd5Lgf
+	 oD3/GMD9GMfXQ==
+Date: Thu, 24 Dec 2026 13:33:14 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Michael Walle <mwalle@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Carlos Song <carlos.song@nxp.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, linux-i2c@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] i2c: imx-lpi2c: fix SMBus block read with PEC
+Message-ID: <ay0PeeBrJJnEk-eE@zenone.zhora.eu>
+References: <20261104121108.659820-1-mwalle@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -107,15 +59,56 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261104121108.659820-1-mwalle@kernel.org>
 
-Hi Andi,
+Hi Michael,
 
-> this issue became visible only after b126097b0327 ("i2c: imx:
-> preserve error state in block data length handler"), as the error
-> state is now preserved and the next interrupt ends up in the
-> default case, hence your patch.
+sorry for the late reply.
 
-Right, before b126097b0327 the state went to READ_CONTINUE. Thanks.
+...
 
-Mehmet
+> @@ -612,9 +612,13 @@ static int lpi2c_imx_read_init(struct lpi2c_imx_struct *lpi2c_imx,
+>  		 * keep MTDR non-empty and ensuring continuous ACKs. Only update command register
+>  		 * here. All block bytes will be read out at IRQ handler or lpi2c_imx_read_atomic()
+>  		 * function.
+> +		 *
+> +		 * msgs->len is 1 - or if PEC enabled msgs->len is 2. Two bytes
+> +		 * have already been requested.
+>  		 */
+> -		if (block_len > 1)
+> -			writel((RECV_DATA << 8) | (block_len - 2), lpi2c_imx->base + LPI2C_MTDR);
+> +		remaining = msgs->len + block_len - 2;
+> +		if (remaining)
+> +			writel((RECV_DATA << 8) | (remaining - 1), lpi2c_imx->base + LPI2C_MTDR);
+
+I added one little change at the comment above
+
+@@ -586,9 +586,8 @@ static int lpi2c_imx_read_init(struct lpi2c_imx_struct *lpi2c_imx,
+                 * controller immediately updates MTDR with the next read command, ensuring
+                 * continuous ACK instead of NACK.
+                 *
+-                * The second byte is the first block data byte. Therefore, the subsequent
+-                * read command should request (block_len - 1) bytes, since one data byte
+-                * has already been read.
++                * The second byte is the first block data byte. Request the
++                * remaining data bytes and the PEC byte, if enabled.
+                 */
+
+As the existing comment becomes the inaccurate when PEC is
+enabled, as the controller must request one additional byte.
+
+Please, double-check.
+
+I applied both patches in i2c/i2c.
+
+Thanks,
+Andi
+
+>  
+>  		lpi2c_imx->msglen += block_len;
+>  		msgs->len += block_len;
+> -- 
+> 2.47.3
+> 
