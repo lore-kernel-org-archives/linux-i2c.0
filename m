@@ -1,95 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087614;
-	b=A3C8TRxVdKRZsg8xDFvKapQYQWLnFy1MQOzOKc8Fcz5R0Y7JtBvsZqqo1Y4HdFXq7/5x
-	 OMoiLV0FrVb5LDq8BiCaOVa0j/BLGzc8DUfudxF+vXla4AZEFpIfPEwCVIzkkTSBL3LlI
-	 Pq1wNprVKqP2p9mo05pcYkepDS7zzmjDCfcjpAlNXKom5DKUnBa8+ZtTr6tp3drKIARcP
-	 7KhlQOE2VfJs0pYsS+qB0zWoiJIsg+HU6rAZJpQ7vBVvBiTt4yuY8iVGWTXpVwUCaPM4n
-	 2rv7nKStWjFMSHaIUer/+dNfnkfqvoH1wa7h93umC8Zdb4Eb/nQDEKLehG0bB1kjhdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087614;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=trGAJURB8q3W1EWAGfzuM+L1y7VFmAz2CMmYlOCje2s=;
-	b=NZv41Pf/KI7NtoN6P5BiFyobnFUFX7hSWcDdlsB+RNbi57qbMjwkkhzURx4tmABDEOrW
-	 BFK+DFz+YXnX96QqkBAmkV9DMy/VVq63/nln6dw4HkX9eMhjeRPRCyuicx54qcGYCw63t
-	 O/tq/6NFp4LZWzRiAazibYibSOp3yAdT/GbggodBZGfN5QhYEzk88mXmAIbvqPW3B+LQU
-	 O2XVc6XbHLl+7q+PfMM1ElywIwRcjW3OUoaa+CkX7W8PEtBJR9EMyuPvyA6gTiKsAEbn3
-	 4VAs3GDNPD02gVbvSBSMwesdAaXyLll7ecAQpW0dAVg1ASflhakz5l6QHHMBxhGTkxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMdQyLRj;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798090988;
+	b=TALtoTrA35F0n2NiZzs/2xlBva4C/NWk1CJW9lrCNm/YSDm/p1FfciRmnLnOVAh7gjIw
+	 GzWzvhubdCY6aRPRpXkAfVq4tZdhCgz9nseLXiQWkUFpDCR3f+bGXu0V/gGvNdvPtufhJ
+	 KtiaOpXjqXqT3urlNcZmaRyWgCX8v4AXw1s8JlysLZsPhVqD3oEDlMtKMwf/1CJukHenc
+	 TS0QwzoFv4zgXAx7Wca1OJlN/b5bLGGZ+FC4kaW/cq3dk/6s2BL+LmZE9ljIuvsc0K21N
+	 msHQQaU14KrfmQwxUDgi8a9wLw9nFevCOcJ2Z7zHEgCG8KzR+Lvaj3eYUX4NIg9yXWw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090988;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-OriginalArrivalTime:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
+	b=uFqe1zbhyUXKpxDfrOaj1babuSKEn5kZMW9yPsnLkQCweMaqFCAiWuiu/SM3GvcLBNgc
+	 vHDzVe6jpw26DIF1gjNjiKzMKYumYvgHXjLb7fpqKCm1wV0taMKwCV2rDJBKIEzZM5BfX
+	 uxhP1qn0h6FoU1l77XwsHF77aNBQHGgRJ7x7O1WjE/0xVNzp98LqsgkZmhYp3W1Qve9W/
+	 aI2+C17psxi2rMKb67wFHeb9f/qeUjDImNgCBjNuKw51aDHByxukTDIcDGcnSJ54Cloee
+	 feSCNo/gBk56YQ1hPjbE1D6xM/S9syMsgVhIOKZz0gBoiFOF2y64iWjvY5puubkbTtQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leica-geosystems.com;
+	spf=fail smtp.mailfrom=leica-geosystems.com;
+	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010060.outbound.protection.outlook.com [52.101.84.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D035606A339
-	for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 04:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D035606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6AE606A31A;
+	Thu, 24 Dec 2026 05:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMdQyLRj
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-33e48934fa8so903162eec.0
-        for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 20:46:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798087613; x=1798692413; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=trGAJURB8q3W1EWAGfzuM+L1y7VFmAz2CMmYlOCje2s=;
-        b=FMdQyLRjoIR4/Z6/6swRWXZ7gdU8j0U2WWh3bNsi1pnd2CTIVr2dHWQ8v4gJlMS2Ji
-         eY/Bld7HHIaQ4FxTZzMW4VDU+V8TpHhBvyu8Mo25G3RAwK/vZ+5N4ps25vYfGFsAR93R
-         wyOQgIEnddHTyIkqALd3P4GrtbBbMTXh0WyI3jIpt8G618+04ZPbKB4HVx9b4+Be3VM5
-         tkPpGYbKcR+ryHE/rXUQI4nBGDzGk+ClCnHS7SnCqNXeoM1jj40mnQQrklPfE0D0ga4B
-         z5J/X3UhHQ7LW2EkO5bezmhaeINs+imZcaY2KxIzCUYJ2/GukaAROzlffMIsb7hWf8+Z
-         txRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798087613; x=1798692413;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=trGAJURB8q3W1EWAGfzuM+L1y7VFmAz2CMmYlOCje2s=;
-        b=XLoyFg8pGocNmlgR86QkQSXtTfSwhMKiv+mPLdzWGxGASRf7EyPt6pPBekHn8kGo7X
-         dZ4XEIDA1dxK9PEHyzr8/9tOwMhoVtYufgFNpHVevJKm2cCYYu6+9/lsjam3336ITaWp
-         x930RKsQ8ZztgCCR8obOzncirgQkBMIJp7lNukHVNfM0hAetigx8xTiUo0FXdxN67eUt
-         +V7yQJ1wVtpOtXXRwCoER0ORLF5a+2Ff6CW/ssDu134tjqDcyOMBvgRcFB83cE5lcn5X
-         SRdQko1rOa5BJPyynxhgOwTOP+in92Mu3ePlIjEWDGRPRiVWxVpA79GCXVo3JZPIj5ss
-         TSZA==
-X-Gm-Message-State: AB4q+uHR8JZZraAXwBUYsjjLIPXzVw+ADZb0V5yPwgT9K/BKNDvScytC
-	DFL7pUy2N9ehlGbZjy5qZCK/vvGjV0zova/0T7V3UVtRpLaqLcG1BvxV
-X-Gm-Gg: AZFdTZePx3A/Ds0ApzVewaXmGa7G6Ynd+PF5lhO2N2JlceNvE1DMC6WJQrO9GAjY6Hr
-	wFGYjBSJpU66rfyG5SHS8RE/q+JfTcSw8k4W7M9tjKD889mS6W0duE8m6rYO2ESKLXyM6eVdHW5
-	8vyRV0BYSgchYw4+Twg6yhWzBzDQA1NI9E16ELa9cLqMjxFV87qIT1N/Lue+TVwEyYmtAVVZdcu
-	hWocGB/PvcGxNHbHqZ/Cl8FZfV5mJvWKIVaZzbfnIcGlrVWwc4VBcmfvjh2ps2KesFKZzFjIKFv
-	7hysQ8C542RaWgjKtwOkeU2l76a12HvxXokdB3ch+gE5vOXM9pEFI3ZkUcWUUzFJOaRruD+ni0l
-	U95BXAb2so54HvGtP5ZYF3/RUGp9f7wUE9H/6giXuJ2lJVI7mobhab2qfwY/UID5kUbwI9rfPS3
-	x7oV8ikH0Y7p1c14O6p+atEY8r68F28h2u9ImEwF9Mv/JDIraAPWEXDEODwns81E53HmhenvKxz
-	5DDHDjuJErHlHm+AXLMflI7QcTay46tkHPYVuBoW6cBTyTF9lemUUnFCQ5slKxNqSlGh/kRPErO
-	JwO3kGLQFam7nLIcrgDJcPmIOy8KtdwdwRTME9/UQp2Z1esHrDX4AeFPSQ==
-X-Received: by 2002:a05:7300:80d6:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-38b18345007mr10009134eec.8.1798087613161;
-        Wed, 23 Dec 2026 20:46:53 -0800 (PST)
-Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm22867004eec.15.2026.12.23.20.46.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 20:46:52 -0800 (PST)
-From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=heZ+mZmrJJhsmRqbuxvpNiyCefnXUeWWVYfoLwdGDz9iIjdSebhzXvbFqK2BDgVGy4ui3N1IqbL4Gx84v6MaF6NJBIuhYP8MZkUWl3OeQN0QZcLY2ZcJJg2mQr8anLq5l6nQ+kryU04TgVdhWgiFSEWByYMXg6hlEasAHYlRljquuTHfEww6Of6d3zm0FKJlpLeBgObNXwXZl0ugDhziZ3G9GpBbtC2re+HHL7mmAiEPZIVq96igoDAjDkoAHYBjiIorSIzO24mxFchqycBNqanCGZ6Ax8d2x2oLgxe3ujMwRFYf0MpCMKDrcJwK7RN5I7ZUm/OFX13767iXuZG4dw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
+ b=cD3hf+4CA+JLxqigOo3yBW88QLKpOV8c/KL3Y2FUcng3x16223dt8jXfaDsWe1AG7yDheKwL3WRQAQ2jdN869vO5qQ6Bbm9KYXTuEGveUh3whkPwVIJGdqwO7CBcZ0aRen44pJXQ3Ct3G2inT4NzycfQPV+ZJ1kpSeQPQutgWr1WoFo65M15wcAnncqyysjIMjsJCTCFXZtegH8gn391ZgUfzlgPXoOlOtr8gYarfFp3xicTTMNXmk91L4DDqIz+2tLLul4DVmgAzf/IwM8YWG9YOVtLZ3qpkFvAJKgOrn05z7/lr7gmfQQ7JGyQOT6yAZygB9ycDqfaRKcy0LkBZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
+ smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=leica-geosystems.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
+ b=ErQx9FxVCDpnCa06Xnjn9gPc+GWo0HsdEi9ozGRmmEmyN2frwXYg2fDoKb4dgh34QmCR+ZwMQPveOn0CzfW8LQ2JERLlAv1sKO9QS965kkU4bGXkCexJQbUXTpD+LhOTjDVNrbcXQRM8EKScOz2rKgTJcMWnTxXmhxIzAH0GpBQ=
+Received: from FR0P281CA0092.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:a9::13)
+ by GVXPR06MB9679.eurprd06.prod.outlook.com (2603:10a6:150:1e3::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 05:43:05 +0000
+Received: from AMS1EPF0000008D.eurprd05.prod.outlook.com
+ (2603:10a6:d10:a9:cafe::8d) by FR0P281CA0092.outlook.office365.com
+ (2603:10a6:d10:a9::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.4 via Frontend Transport; Thu, 24
+ Dec 2026 05:43:04 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
+ signed) header.d=none;dmarc=pass action=none
+ header.from=leica-geosystems.com;
+Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
+ designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
+ client-ip=193.8.40.99; helo=hexagon.com; pr=C
+Received: from hexagon.com (193.8.40.99) by
+ AMS1EPF0000008D.mail.protection.outlook.com (10.167.242.84) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 05:43:03 +0000
+Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Thu, 24 Dec 2026 06:43:03 +0100
+From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Rahul Bedarkar <rahulbedarkar89@gmail.com>
-Cc: linux-i2c@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	linux-i2c@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v2] dt-bindings: i2c: img,scb-i2c: Convert to DT schema
-Date: Thu, 24 Dec 2026 10:16:34 +0530
-Message-ID: <20261224044634.40757-1-ankitkhushwaha.linux@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus bridge
+Date: Thu, 24 Dec 2026 05:43:03 +0000
+Message-ID: <20261224054303.1351127-1-johannes.schneider@leica-geosystems.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
+References: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com> <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -100,127 +117,59 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-OriginalArrivalTime: 24 Dec 2026 05:43:03.0419 (UTC) FILETIME=[A4A63CB0:01DD9369]
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS1EPF0000008D:EE_|GVXPR06MB9679:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: ab27e190-706f-4bef-63b6-08df6180c743
+X-SET-LOWER-SCL-SCANNER: YES
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|261223233116899003|36860700016|4143699003|56012099006|11063799006|18002099003|22082099003|261026121527099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	gb0sMRFyPJLB1ACVIPbPsAPlmOf/MUW2BmQWTBC7s4fJT6YRbyeRLfQE8bbQC9noj0TL4jdUdXF40Go1mOarGp+ikF5eqXbWUBiJnnZBm5ut7Wm2LTFKpaNgzKvqbMFLA/PtcOIerbxzeFAzCFQgQLT23xwVzUcKVYIhogOKVAmTo6Z+3QyUgXen8CSGdq88foCXsKbtreVAA5m3kRsgDGWFfDvx7fiAKUf7i1EqH1Q0+wBQ4EablJaLf3xiLgxIKn9oUBuHMF3iRdBYvLtyilc3X7ECFcncyw+t2OsxiZMWsxNIF9PbHNYcED+ZLUPSrEh6ycdh/9yOEMEf1C6jcvFnBbFcrrOa14LeQthWPXP6er3khBFHtSQ/edVX4TUtODH0AdPn8+CQCVaTG7KEZuKidTlCgmm6Q6TZnSY7tLPzRf+9fDPNuvAQjMHnyqJVvXqTHr2EycKvPFhVX39PsdYf4FOGwZ6Qfpm0+zSJsbS5symFF9Q40pV2CoLv+gVGUXYktPBhdC3R8UiiVFoc87IyYYZCBDRq6UarrJ0TPnarUqgLMpugV8y8YG5NXMhUCxaLrN9R+1aVUWBbBYmfMzQ8QYfEQbqXIzFxU6BtHp60WVCn0qMm0E8r3cQOk2V1VECWgH/7vH/wtHShgV8KQ0pwKsHlOjS20SVkzD/mQTS1QP94th4DPAbh/XK64zNkPibasPpkwyNLMHTg4oRDYQ==
+X-Forefront-Antispam-Report:
+	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(261223233116899003)(36860700016)(4143699003)(56012099006)(11063799006)(18002099003)(22082099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	cksN90ntIcZirhHJElO714YUMw4lwMx99DB6O2QWXuGReqU+7336HQE2onxxqZ5y9L1R3iqA+vJW/C5/RAszHLi8AJ2x64ud4kQWIUuqvv1ALInj7IQT8QmihhppLguav5MFeRYsLZ1J9kWN+VUSERQV0JgUu5ZMoD0yWWLi7ulazkdnt4FHG8/nQ6mEJXewAdKJIoL12FeAjgSza5Xo67Aw6pU8XYo6uLWLDPUl246rYsvu89jLc4soRg04Md+uIFAdsg4DVDBElE4HmNbLMX/7rCCR7lr9RB2xy1/mxfrcsQXhMNm0ed+gdR12GjPzkYKfqkVTEhi+mYAuxYPzyKgyhuF7p0ylnNxwm1IVwjELKsTLtlVN8RWB59gMKEtiTBGdwG2h1d8Eb4Ti0k78Pa0zuZhybxcrS9XDeUJ/f6Jd2m73YC4lh5PTzmff5g48
+X-OriginatorOrg: leica-geosystems.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 05:43:03.5750
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab27e190-706f-4bef-63b6-08df6180c743
+X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS1EPF0000008D.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR06MB9679
 
-Convert the IMG Serial Control Bus (SCB) I2C controller bindings
-from legacy text format to dt-schema (YAML).
+On Wed, Dec 23, 2026 at 11:04:34PM +0000, Conor Dooley wrote:
+>> +  max-speed:
+>> +    description:
+>> +      UART baud rate to switch the bridge to. Without it the bridge stays at
+>> +      its reset rate of 9600 baud.
+>> +    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
+>
+> Missing default I think?
 
-The clock-frequency property was listed as required in the text
-binding, but the driver(i2c-img-scb.c) treats it as optional and
-sets to default bitrate when it is absent, so it is not
-marked as required in the schema.
+v2 adds one. max-speed is now a cap with a default of 460800, the
+bridge's maximum.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
----
-Changes in v2:
-- update property order in properties, required and example node
-- add Rahul Bedarkar as maintainer (maintains Pistachio DTS, which uses this binding)
-- Link to v1: https://lore.kernel.org/all/20261211122116.279507-1-ankitkhushwaha.linux@gmail.com/
----
- .../devicetree/bindings/i2c/i2c-img-scb.txt   | 26 --------
- .../devicetree/bindings/i2c/img,scb-i2c.yaml  | 60 +++++++++++++++++++
- 2 files changed, 60 insertions(+), 26 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/i2c/i2c-img-scb.txt
- create mode 100644 Documentation/devicetree/bindings/i2c/img,scb-i2c.yaml
+>> +required:
+>> +  - compatible
+>
+> The device is pointless without gpio-controller/gpios-cells, no?
 
-diff --git a/Documentation/devicetree/bindings/i2c/i2c-img-scb.txt b/Documentation/devicetree/bindings/i2c/i2c-img-scb.txt
-deleted file mode 100644
-index b6461602dca5..000000000000
---- a/Documentation/devicetree/bindings/i2c/i2c-img-scb.txt
-+++ /dev/null
-@@ -1,26 +0,0 @@
--IMG Serial Control Bus (SCB) I2C Controller
--
--Required Properties:
--- compatible: "img,scb-i2c"
--- reg: Physical base address and length of controller registers
--- interrupts: Interrupt number used by the controller
--- clocks : Should contain a clock specifier for each entry in clock-names
--- clock-names : Should contain the following entries:
--                "scb", for the SCB core clock.
--                "sys", for the system clock.
--- clock-frequency: The I2C bus frequency in Hz
--- #address-cells: Should be <1>
--- #size-cells: Should be <0>
--
--Example:
--
--i2c@18100000 {
--	compatible = "img,scb-i2c";
--	reg = <0x18100000 0x200>;
--	interrupts = <GIC_SHARED 2 IRQ_TYPE_LEVEL_HIGH>;
--	clocks = <&i2c0_clk>, <&system_clk>;
--	clock-names = "scb", "sys";
--	clock-frequency = <400000>;
--	#address-cells = <1>;
--	#size-cells = <0>;
--};
-diff --git a/Documentation/devicetree/bindings/i2c/img,scb-i2c.yaml b/Documentation/devicetree/bindings/i2c/img,scb-i2c.yaml
-new file mode 100644
-index 000000000000..457c5cf0dacf
---- /dev/null
-+++ b/Documentation/devicetree/bindings/i2c/img,scb-i2c.yaml
-@@ -0,0 +1,60 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i2c/img,scb-i2c.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: IMG Serial Control Bus (SCB) I2C Controller
-+
-+maintainers:
-+  - Rahul Bedarkar <rahulbedarkar89@gmail.com>
-+
-+allOf:
-+  - $ref: /schemas/i2c/i2c-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: img,scb-i2c
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: SCB core clock
-+      - description: System clock
-+
-+  clock-names:
-+    items:
-+      - const: scb
-+      - const: sys
-+
-+  interrupts:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - interrupts
-+  - '#address-cells'
-+  - '#size-cells'
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/mips-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    i2c@18100000 {
-+        compatible = "img,scb-i2c";
-+        reg = <0x18100000 0x200>;
-+        clocks = <&i2c0_clk>, <&system_clk>;
-+        clock-names = "scb", "sys";
-+        clock-frequency = <400000>;
-+        interrupts = <GIC_SHARED 2 IRQ_TYPE_LEVEL_HIGH>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+    };
---
-2.56.1
+The GPIOs are always there in hardware, so v3 makes both properties
+required.
 
+> Also missing supplies for vdd and vss, which should also be required.
+
+v3 adds vdd-supply as a required property. VSS is the ground pin, so
+there is no supply to describe for it.
+
+Johannes
