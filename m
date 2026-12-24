@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798090988;
-	b=TALtoTrA35F0n2NiZzs/2xlBva4C/NWk1CJW9lrCNm/YSDm/p1FfciRmnLnOVAh7gjIw
-	 GzWzvhubdCY6aRPRpXkAfVq4tZdhCgz9nseLXiQWkUFpDCR3f+bGXu0V/gGvNdvPtufhJ
-	 KtiaOpXjqXqT3urlNcZmaRyWgCX8v4AXw1s8JlysLZsPhVqD3oEDlMtKMwf/1CJukHenc
-	 TS0QwzoFv4zgXAx7Wca1OJlN/b5bLGGZ+FC4kaW/cq3dk/6s2BL+LmZE9ljIuvsc0K21N
-	 msHQQaU14KrfmQwxUDgi8a9wLw9nFevCOcJ2Z7zHEgCG8KzR+Lvaj3eYUX4NIg9yXWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090988;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-OriginalArrivalTime:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
-	b=uFqe1zbhyUXKpxDfrOaj1babuSKEn5kZMW9yPsnLkQCweMaqFCAiWuiu/SM3GvcLBNgc
-	 vHDzVe6jpw26DIF1gjNjiKzMKYumYvgHXjLb7fpqKCm1wV0taMKwCV2rDJBKIEzZM5BfX
-	 uxhP1qn0h6FoU1l77XwsHF77aNBQHGgRJ7x7O1WjE/0xVNzp98LqsgkZmhYp3W1Qve9W/
-	 aI2+C17psxi2rMKb67wFHeb9f/qeUjDImNgCBjNuKw51aDHByxukTDIcDGcnSJ54Cloee
-	 feSCNo/gBk56YQ1hPjbE1D6xM/S9syMsgVhIOKZz0gBoiFOF2y64iWjvY5puubkbTtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leica-geosystems.com;
-	spf=fail smtp.mailfrom=leica-geosystems.com;
-	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.60
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010060.outbound.protection.outlook.com [52.101.84.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798098003;
+	b=oRz31ywwdec4soTeLggN76irGrIr1CVA/xH6c8R+HQjjv+KcTLucGKZMEmyWRStxCb1J
+	 gRqFsfMlsWESNrxUj9dSjlAp7f+5i9eD87+e24KaFztpFn/9kq2Ex+o6HWL06APUWmpkx
+	 Q3Y5Rom5Tp/57Nx5MlZi1JgHamqkcRzvMGN00ZFl6DdjSVlsVX4JkFKlxe8DBP0lJIXFM
+	 EgopHFXBSg+F4A+6TPQV3sclkFus3DBzmiVGm8Clsy2zoPr0owQpZp8dyYDuFBUExRn3j
+	 Cb9OYRojBlzeZcmieTv9nCPF8UgAg2P0KBKnOCrzgezzUgi40IOus9I0wODaGTROxXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098003;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dquvR6AfU9Hl8JV2999nL2vV7fILrd851Cm4MBUPy2Q=;
+	b=CIJfOOX7kGmeRoYfdi4M7wG+lgJKwChAlfSnEUAjWdlMgB4If4OZgPkr6m1cJgJh9AmZ
+	 ZsSuC6JExliQ/23lQsjlnO98INAcc2VDwemgBoWXXAIb/XEm4OVNp4UzkCxhr01wZGkxo
+	 dwlSLtnOVwVoTtTq/G4h+5tU+nS/5PLQCbaOO6MbHMjH6lGpIlE7D75o6r/nu9Bmt08Cc
+	 oirszSJOyffmr9xcqBFMQH95wq4FfmHJfoCKTSAStbDQuRuLQGjqpZXi9K6AY/WrBBQx9
+	 P9oXbQ/HxWiBMrTvhaErzYifQsI/NXA7SZttb2l7bdabKzUKiDCleafQiTUyI1kNQpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uh74aVqm;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6AE606A31A;
-	Thu, 24 Dec 2026 05:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F3A606A31A
+	for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 07:40:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=ErQx9FxV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=heZ+mZmrJJhsmRqbuxvpNiyCefnXUeWWVYfoLwdGDz9iIjdSebhzXvbFqK2BDgVGy4ui3N1IqbL4Gx84v6MaF6NJBIuhYP8MZkUWl3OeQN0QZcLY2ZcJJg2mQr8anLq5l6nQ+kryU04TgVdhWgiFSEWByYMXg6hlEasAHYlRljquuTHfEww6Of6d3zm0FKJlpLeBgObNXwXZl0ugDhziZ3G9GpBbtC2re+HHL7mmAiEPZIVq96igoDAjDkoAHYBjiIorSIzO24mxFchqycBNqanCGZ6Ax8d2x2oLgxe3ujMwRFYf0MpCMKDrcJwK7RN5I7ZUm/OFX13767iXuZG4dw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
- b=cD3hf+4CA+JLxqigOo3yBW88QLKpOV8c/KL3Y2FUcng3x16223dt8jXfaDsWe1AG7yDheKwL3WRQAQ2jdN869vO5qQ6Bbm9KYXTuEGveUh3whkPwVIJGdqwO7CBcZ0aRen44pJXQ3Ct3G2inT4NzycfQPV+ZJ1kpSeQPQutgWr1WoFo65M15wcAnncqyysjIMjsJCTCFXZtegH8gn391ZgUfzlgPXoOlOtr8gYarfFp3xicTTMNXmk91L4DDqIz+2tLLul4DVmgAzf/IwM8YWG9YOVtLZ3qpkFvAJKgOrn05z7/lr7gmfQQ7JGyQOT6yAZygB9ycDqfaRKcy0LkBZA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
- smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=leica-geosystems.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3xvXATO58BxjVIAiYDDK2qwrYUioD66X8eC7Z+AWG6E=;
- b=ErQx9FxVCDpnCa06Xnjn9gPc+GWo0HsdEi9ozGRmmEmyN2frwXYg2fDoKb4dgh34QmCR+ZwMQPveOn0CzfW8LQ2JERLlAv1sKO9QS965kkU4bGXkCexJQbUXTpD+LhOTjDVNrbcXQRM8EKScOz2rKgTJcMWnTxXmhxIzAH0GpBQ=
-Received: from FR0P281CA0092.DEUP281.PROD.OUTLOOK.COM (2603:10a6:d10:a9::13)
- by GVXPR06MB9679.eurprd06.prod.outlook.com (2603:10a6:150:1e3::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 05:43:05 +0000
-Received: from AMS1EPF0000008D.eurprd05.prod.outlook.com
- (2603:10a6:d10:a9:cafe::8d) by FR0P281CA0092.outlook.office365.com
- (2603:10a6:d10:a9::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.4 via Frontend Transport; Thu, 24
- Dec 2026 05:43:04 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
- signed) header.d=none;dmarc=pass action=none
- header.from=leica-geosystems.com;
-Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
- designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
- client-ip=193.8.40.99; helo=hexagon.com; pr=C
-Received: from hexagon.com (193.8.40.99) by
- AMS1EPF0000008D.mail.protection.outlook.com (10.167.242.84) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 05:43:03 +0000
-Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
-	 Thu, 24 Dec 2026 06:43:03 +0100
-From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uh74aVqm
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ee4098b973so1577645f8f.2
+        for <linux-i2c@vger.kernel.org>; Wed, 23 Dec 2026 23:40:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798098002; x=1798702802; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dquvR6AfU9Hl8JV2999nL2vV7fILrd851Cm4MBUPy2Q=;
+        b=Uh74aVqm5a4hwHw/gSIlIaLvGV15CFJWnklpB4mTUot7i0pb6Du2staOLQe6Cn6+59
+         kqrRxxkCU6nOli/zL38dUBATXTuZBjxCMGSVGT7QmK+5evTKHtpKaI3fT2Bf1wM2bFv+
+         gFu9KmeXw5P+lIXL+g551tNbT4871vOJHwxFAxEJiI22axJMBcCAdYPZJVA9xuWyDYi6
+         LzbL6wn+N/UDfBW0YFkxW64pnVo9E2cnfDEUIJ+8LybUOxdgCcHFg7Nt1dj4jh9Ul0JR
+         KaL4o/xKJDPTlOa4jWYtihttrMtxPen4IELIJwY3rFr27p7XbRxJMdFB6Rcr7Nh/NNqA
+         v5PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798098002; x=1798702802;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dquvR6AfU9Hl8JV2999nL2vV7fILrd851Cm4MBUPy2Q=;
+        b=xRw+zJ7gCLL5RKB23xOwnF45fJ7YftkBNJMrVOCqVksdeSMyx4ZCIyV6i8kWj4pmjC
+         BX2MsWN2kKbL4voJA6/GfbYYL7aA0NRp3TMNY2r/gyruXaO7WhWCLGmyR8EdzLocrpv3
+         Ti+BxWpmmkyDKN9/YZJJzL/RTq/vZU1uJe2u3JsLUH2Iw4ygns+8PzCPuuTozCakYkC4
+         e+GWvz/8gaTzkyxn1b1X1CoL1mAV75u9I//VNt99Pn0VP0h+01U/B3U24IrWd//It7yA
+         lPTY1Ki30HGwL4N8Y5qY7U9PY458I83TqMZ2mYjlvPSWOqT13BlBUDyH4Lg2kYH5UbX4
+         79+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFCmw2EOhv83n8xrIs7+WMSZgaoL5OkXDy7pXKKRzqnnDBrPbCLfE10Shktjm8hcxMbjzqhRebw86U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWTKcNNU+/7u8yAprMMGyeanEFyxGY/rjgTWvPgimCSEUIKQHd
+	HV9bbEED7GI1YAxuN3P3IEe6aMJ/bX63KwV+SzCEOeeIaRdtXQHqZZ/0
+X-Gm-Gg: AZFdTZdc0rdwJYOO+b+6wT8thocxVn2f3TYZZ0U/SmzhgDu5JeRX7T6KHK4L8676Uzf
+	gqBGbilYb3EmN8I8RpBCQCm8GUytgcRxZ8Z/Z99ZEm6fFhVgaJuEJ5IB4kpGsurFIQkoSL/pR/r
+	V/szWoZZej02EmS3vNsmX0jjJ9w1KPpQqlkbyrIuBkwXmnQJ881rvPZu9ga0U/2DNiaaJWyFoVb
+	xiydyGj5SG6mNbVAKrKTFyK3O5Ekj3Ldn5mbWxQqKTTI3n2LuIqrDuyh7q2I+cpfrlJL3STuzQL
+	PGkV9rGLQmau5k33gnFYX6xZUpDKjSpv/LWkyLRoy3SPFD0IaDpNFaiyF2ptdPcvRY/ieo8WusQ
+	rN+rhDLKbyLlhIDqdCAaOZVLgjTjEb0E8inHOcpsm2QS9T9DQvkvubhIU4gg+0hVa+uuVvPGPvx
+	Cn8Fz4SGEbEechO+Yc9wqAWlTLn7tI7+KZghZsgCjP/z/Z8zNBaQvrc8wl7NJXN5YR3qi8Itdmq
+	XPn1VD8TCscOKbPqPNxW7oK/aAyaCJUpAdGW1Hw4NcyZrIjdWrbdvb2/dJrYP+6/gLUvZBjwDqy
+	1U3c79Yt7itKvZPOvILXnrzSWXQ2WVkTzVoK+X6mwni5y901aVAptafDGMlkk3sRGLofQy+sJwm
+	Ic4kRKALA1brE6vhV3Pda
+X-Received: by 2002:a05:600c:34d3:b0:4bd:96c1:5643 with SMTP id 5b1f17b1804b1-4bdcf8b9583mr136671345e9.29.1798098001585;
+        Wed, 23 Dec 2026 23:40:01 -0800 (PST)
+Received: from laptop.internal (p4feedfe1.dip0.t-ipconnect.de. [79.238.223.225])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm304458765e9.4.2026.12.23.23.40.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:40:01 -0800 (PST)
+From: Fabian Lippold <fabianlippold1184@gmail.com>
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Fabian Lippold <fabianlippold1184@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
 	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C bus bridge
-Date: Thu, 24 Dec 2026 05:43:03 +0000
-Message-ID: <20261224054303.1351127-1-johannes.schneider@leica-geosystems.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
-References: <20261222234237.4193143-2-johannes.schneider@leica-geosystems.com> <20261223-facecloth-delusion-eb7d3a69f4a3@spud>
+Subject: [BUG] i2c: designware: default SDA hold time hangs camera bus on HP Dragonfly Folio G3
+Date: Thu, 24 Dec 2026 08:39:51 +0100
+Message-ID: <20261224073952.31740-1-fabianlippold1184@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -117,59 +99,146 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-OriginalArrivalTime: 24 Dec 2026 05:43:03.0419 (UTC) FILETIME=[A4A63CB0:01DD9369]
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000008D:EE_|GVXPR06MB9679:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: ab27e190-706f-4bef-63b6-08df6180c743
-X-SET-LOWER-SCL-SCANNER: YES
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|261223233116899003|36860700016|4143699003|56012099006|11063799006|18002099003|22082099003|261026121527099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	gb0sMRFyPJLB1ACVIPbPsAPlmOf/MUW2BmQWTBC7s4fJT6YRbyeRLfQE8bbQC9noj0TL4jdUdXF40Go1mOarGp+ikF5eqXbWUBiJnnZBm5ut7Wm2LTFKpaNgzKvqbMFLA/PtcOIerbxzeFAzCFQgQLT23xwVzUcKVYIhogOKVAmTo6Z+3QyUgXen8CSGdq88foCXsKbtreVAA5m3kRsgDGWFfDvx7fiAKUf7i1EqH1Q0+wBQ4EablJaLf3xiLgxIKn9oUBuHMF3iRdBYvLtyilc3X7ECFcncyw+t2OsxiZMWsxNIF9PbHNYcED+ZLUPSrEh6ycdh/9yOEMEf1C6jcvFnBbFcrrOa14LeQthWPXP6er3khBFHtSQ/edVX4TUtODH0AdPn8+CQCVaTG7KEZuKidTlCgmm6Q6TZnSY7tLPzRf+9fDPNuvAQjMHnyqJVvXqTHr2EycKvPFhVX39PsdYf4FOGwZ6Qfpm0+zSJsbS5symFF9Q40pV2CoLv+gVGUXYktPBhdC3R8UiiVFoc87IyYYZCBDRq6UarrJ0TPnarUqgLMpugV8y8YG5NXMhUCxaLrN9R+1aVUWBbBYmfMzQ8QYfEQbqXIzFxU6BtHp60WVCn0qMm0E8r3cQOk2V1VECWgH/7vH/wtHShgV8KQ0pwKsHlOjS20SVkzD/mQTS1QP94th4DPAbh/XK64zNkPibasPpkwyNLMHTg4oRDYQ==
-X-Forefront-Antispam-Report:
-	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(261223233116899003)(36860700016)(4143699003)(56012099006)(11063799006)(18002099003)(22082099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	cksN90ntIcZirhHJElO714YUMw4lwMx99DB6O2QWXuGReqU+7336HQE2onxxqZ5y9L1R3iqA+vJW/C5/RAszHLi8AJ2x64ud4kQWIUuqvv1ALInj7IQT8QmihhppLguav5MFeRYsLZ1J9kWN+VUSERQV0JgUu5ZMoD0yWWLi7ulazkdnt4FHG8/nQ6mEJXewAdKJIoL12FeAjgSza5Xo67Aw6pU8XYo6uLWLDPUl246rYsvu89jLc4soRg04Md+uIFAdsg4DVDBElE4HmNbLMX/7rCCR7lr9RB2xy1/mxfrcsQXhMNm0ed+gdR12GjPzkYKfqkVTEhi+mYAuxYPzyKgyhuF7p0ylnNxwm1IVwjELKsTLtlVN8RWB59gMKEtiTBGdwG2h1d8Eb4Ti0k78Pa0zuZhybxcrS9XDeUJ/f6Jd2m73YC4lh5PTzmff5g48
-X-OriginatorOrg: leica-geosystems.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 05:43:03.5750
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ab27e190-706f-4bef-63b6-08df6180c743
-X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AMS1EPF0000008D.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR06MB9679
 
-On Wed, Dec 23, 2026 at 11:04:34PM +0000, Conor Dooley wrote:
->> +  max-speed:
->> +    description:
->> +      UART baud rate to switch the bridge to. Without it the bridge stays at
->> +      its reset rate of 9600 baud.
->> +    enum: [9600, 19200, 38400, 57600, 115200, 230400, 460800]
->
-> Missing default I think?
+Hi,
 
-v2 adds one. max-speed is now a cap with a default of 460800, the
-bridge's maximum.
+on an HP Dragonfly Folio 13.5 inch G3 the I2C bus of the front camera
+sensor locks up on register reads when the controller runs with the
+SDA hold time Linux picks by default. A longer hold time fixes it
+completely. I am reporting this to ask how you would like it handled; I
+do not have a patch because I do not know where a fix belongs.
 
->> +required:
->> +  - compatible
->
-> The device is pointless without gpio-controller/gpios-cells, no?
+Hardware
+--------
 
-The GPIOs are always there in hardware, so v3 makes both properties
-required.
+  HP Dragonfly Folio 13.5 inch G3 2-in-1, board 8A05, BIOS U93 01.17.00
+  Controller: 00:10.1 Alder Lake-P Serial IO I2C #3 [8086:51d9],
+              \_SB.PC00.I2C7, intel-lpss -> i2c_designware
+  Device:     OmniVision OV08A10 camera sensor (ACPI OVTI08A1) at 0x36,
+              400 kHz, the only device Linux enumerates on this bus
+  Kernel:     7.3.10-arch1-1 (Arch Linux distribution kernel, not a
+              vanilla build). The 51d9 entry in intel-lpss-pci.c is
+              the same in 7.4-rc1 (bxt_i2c_info).
+  Sensor:     the driver is not upstream yet, posted here:
+              https://lore.kernel.org/linux-media/20261224071222.29042-1-fabianlippold1184@gmail.com/
 
-> Also missing supplies for vdd and vss, which should also be required.
+What happens
+------------
 
-v3 adds vdd-supply as a required property. VSS is the ground pin, so
-there is no supply to describe for it.
+A plain 2-message register read (write 2 address bytes, repeated start,
+read 3 bytes) sometimes never completes:
 
-Johannes
+  i2c_designware i2c_designware.1: controller timed out
+  i2c_designware i2c_designware.1: timeout in disabling adapter
+
+After that one of the two bus lines stays low and every further transfer
+times out. At that point the controller shows IC_STATUS 0x27 (master
+active, FIFOs empty), IC_ENABLE 0, IC_ENABLE_STATUS 1. The line is not
+released by resetting the controller (unbind/bind of intel-lpss) or by
+asserting the sensor's reset GPIO and stopping its clock. A 10 second
+suspend-to-idle releases it. I have only seen reads fail, never writes
+(the sensor driver writes about 230 registers at every stream start).
+
+How to reproduce
+----------------
+
+1. Load the sensor driver (it supplies clock and reset to the sensor)
+   and keep the sensor powered:
+     echo on > /sys/bus/i2c/devices/i2c-OVTI08A1:00/power/control
+2. Read the chip ID in a loop through i2c-dev with I2C_RDWR, the
+   equivalent of
+     i2ctransfer -f -y 15 w2@0x36 0x30 0x0a r3
+   With the default timing this hangs within the first ten reads. The
+   driver itself only reads once, at probe, so in normal use it shows
+   up as an occasional probe failure with -ETIMEDOUT.
+
+Notes on the setup: the kernel is tainted (O, E) by the out-of-tree
+sensor driver, which is needed to power the sensor, and by my register
+test module. The hang was first seen before that test module existed.
+As far as I know this is not a regression: there was no driver for this
+sensor before, so the bus was unused.
+
+Cause
+-----
+
+The controller is set up with
+
+  IC_FS_SCL_HCNT 100, IC_FS_SCL_LCNT 200, IC_SDA_HOLD 0x10006
+
+i.e. a TX hold time of 6 ticks of the 133 MHz clock, 45 ns, from
+"i2c-sda-hold-time-ns" = 42 in bxt_i2c_properties.
+
+The firmware has its own values for this controller in NVS (FMH7 = 110,
+FML7 = 207, FMD7 = 30, read back at runtime), but the DSDT only has an
+FMCN method for I2C0. There is no SSCN/FMCN/FPCN/HSCN for I2C7 in any
+table and FMD7 is not referenced anywhere, so i2c_dw_acpi_configure()
+finds nothing.
+
+Measurements
+------------
+
+Only the timing registers were changed, at runtime, with the controller
+held runtime-active. Each trial reads the sensor's 3-byte chip ID
+register until a transfer fails, up to the given number of reads. All on
+one boot of one machine.
+
+  HCNT/LCNT  hold (ticks / ns)  result
+  100/200     6 / 45            8 of 8 trials hang, after 1-9 reads
+  110/207     6 / 45            5 of 5 trials hang, after 0-2 reads
+  100/200     7 / 53            5 of 5 trials hang, after 1-11 reads
+  100/200     8 / 60            5 of 5 trials hang, after 11-54 reads
+  100/200     9 / 68            5 x 400 and 1 x 15000 reads, no failure
+  100/200    10 / 75            5 x 400 and 1 x 15000 reads, no failure
+  100/200    11 / 83            5 x 400 reads, no failure
+  100/200    12 / 90            3000 reads, no failure
+  100/200    30 / 226           3000 and 15000 reads, no failure
+  110/207    30 / 226           3000 reads, no failure
+
+So it depends on the hold time and not on the SCL counts, with a sharp
+edge between 8 and 9 ticks.
+
+Workaround
+----------
+
+An SSDT overlay that adds the missing method, written like the
+firmware's own I2C0 one:
+
+  Scope (\_SB.PC00.I2C7)
+  {
+      Method (FMCN, 0, NotSerialized)
+      {
+          Return (\PKG3 (\FMH7, \FML7, \FMD7))
+      }
+  }
+
+With it the driver programs 110/207/30 by itself. Since then (one day
+so far) I have seen no failure: 1300 reads, 10 stream and driver
+reload cycles, normal camera use.
+
+What I do not know
+------------------
+
+- What happens electrically. I have no scope on the bus; I can only
+  read the pad state, which shows one line held low from outside the
+  controller. My guess is that the sensor sees SDA change too close to
+  the SCL edge, but that is a guess.
+- Why a sensor reset does not release the line while s2idle does.
+- Whether other Alder Lake-P machines with a camera on this controller
+  are affected, or what timing Windows uses here.
+- I have not run a mainline kernel on this machine.
+
+Question
+--------
+
+Is this something you would want a quirk for (and where: DMI match in
+intel-lpss, or in the designware ACPI code), or is the 42 ns default
+for these controllers worth revisiting? I am happy to test patches and
+can provide the full ACPI dump, the test module and the sweep script.
+
+Disclosure: the analysis and the test tools were done with an AI
+coding assistant (Claude Code, model Claude Fable 5.2) on my laptop
+under my direction. I have gone through the results and can rerun any
+of the tests.
+
+Thanks,
+Fabian
