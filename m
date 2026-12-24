@@ -1,54 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114357;
-	b=eIP6emVrlQwGl77nSl4QZM4sT+HiaTpBKK3pNhfvosR3BvJZzEYbBWgDHFu/GEHzJnfd
-	 MXBjAoYr8Q/Uekiw59Cz1zqg2phCi8UDHIhW8myIYDrq2ocR5GMoyCSsP07sleCQTn4rt
-	 akUiq87ZkXlpUCnlcvRDaM9ngG7QqQAhuFdyhrPaKnTyk+KVsoZMFE2hr2H44xsN8N3fI
-	 hlcK2jgHlOkRoypbYTJhIjybck6jR0cXRBiKOCkG8oIzf8iPM+r3rkpD+jzANB5Zmn6ug
-	 eH3qx6ZoVwK/ShuSXLUIiYBuQKXU3U593d08dYRuC/7yppe525ZfQt4pHOGt/2RvDGQ==
+	t=1798115408;
+	b=MzLokgbmTVXClwZLRaGc0uZK4SDKLKIcK7fY81daaZji3n4Lufw1cGHC/fbSgyb7zPkc
+	 6CSbJJFQz+6gi1QEA2dOBejbouV9Th4YRldh5JnVK8jV0hhoP+ZfgaEvFVnRQPk/XR4le
+	 Su9XbnXMjO6XqhK1UQKxtWrvIKCDeg81BP7Uie3Dp+flS/QZxVKQWqBznnNTHoero9Mg1
+	 k6JEIna+/Ns2NZuPcNO3VEtjwwWSNsz2ZTewMlck/mNUF8lRFfVejaKvqbaAFK1S7jsbH
+	 wObTkdCmJAbJNE7YuTch6t5mGxpGvMAncWmOUQxbAVSMHC5sTp+jJFKlaEM1PFzM2ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114357;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OlOsVEHgnLWqSnFtF6SnZUt0AkH4PdaLOOXJbjW2NNA=;
-	b=n7ErOIKWRCOy2cbnUKn3ZJQ/AYRr+JAad8xAWQv0siysZia1mM4XQEkfWkwPNCPH68f8
-	 9yHZc/W47ftyZRPe3H9ypcLEJC6mHUGqQA2TwfYt93YoZOUw6PFE4Ezow3vt2Hje28Hw/
-	 +DKNtlv5HM1aF3eczQXXELBYLNfPDJFjpNUHYYOczUBD6uJPTaqgmADMkWrUnGOH8C24P
-	 pbXT2WYH8nfdlr4n/HyKaDFdlY2t9kbJTLb1dbVCcMUBo/OTAhe2tbvd4LBl45+vVTyVg
-	 9RTjulozeNC3A3v8kfLNu6rRHPTmGCdrPrJ+fhsoKkHhlh7SvoTICucAnnyNVWdiXKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115408;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
+	b=zC+HEsnwMkVF9kQax//A4E0EB64UrLr9Ks+xXeddbQapcE+MgE7iXP41PrE0NAInYd9j
+	 ajOPnbmBcZafk2oCNhF13g1fU7JD84OJu9S15X+eKUVglch/4vf5ncDF50j46AQj5JQro
+	 9W+JfYfdsNmjJjkQYtoygwevlTaGXt7thZmfWgh10F7JZ4Iar0J8ATWzAYzVIt9S81u8x
+	 9KlT9f+B4Z3MIKZYtn7k80+Bk/9HROGb2eAhq8zS60UF1Z+0/yFXsrEQN/seJjoyuxCH9
+	 4bLoAtksV9b/lhOvmnGBrbcJucgmNN56QX3s/GCF7Eqp8RoaGBFiIVXqMJAmyv/+WMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8u63njp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAfBSLv9;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9C0606A31A;
-	Thu, 24 Dec 2026 12:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D32606A32A
+	for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 12:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D32606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8u63njp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292591F000D9;
-	Thu, 24 Dec 2026 12:12:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114357;
-	bh=OlOsVEHgnLWqSnFtF6SnZUt0AkH4PdaLOOXJbjW2NNA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U8u63njpN9nU0vhgaHOLm3xlfY/Da5RQfTm7r3u+zkwVMRfjkaiQEG0bi7Z6dpmeE
-	 m8tN9gJIA15UquvG7kVUdgmMNafBQJQQ9l40A6zCiRD6DYAopSCLsNmkAfdgi4LoEI
-	 cdvXGegibckQxtMiz959iUMNnjiMCsoqh4g8UxLBkFwC6o5UeFmwOPPMa7RUxp1eTk
-	 guMamLacsyMudDuqZkbU1iOi7tHi+bLyZuqKh62aB9YUb4IDSMQ3BjTAdxL8Hqy+kA
-	 WupVLQw52GbRggQolW9cLgjVf7lmZdyXEYtsZGIfQ/t6kWTGjMWQ574KDVOirSSSyP
-	 0LYYjOF1i4jIw==
-Date: Thu, 24 Dec 2026 13:12:32 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: ldewangan@nvidia.com, digetx@gmail.com, thierry.reding@kernel.org, 
-	jonathanh@nvidia.com, akhilrajeev@nvidia.com, kkartik@nvidia.com, 
-	linux-i2c@vger.kernel.org, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH v2] i2c: tegra: Fix HS mode clock calculations
-Message-ID: <ay0IFWs-WAvxpvJ5@zenone.zhora.eu>
-References: <20261126051207.3099199-1-jiangtianfeng@linux.alibaba.com>
- <20261127014842.412581-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAfBSLv9
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f14dee8137so525267f8f.0
+        for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 04:30:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798115406; x=1798720206; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
+        b=EAfBSLv9qoPEgX6PUF014SB/drP3Tc0mLo0ZG9qZ1gIMbmbAqdKtvUWyQLDvMEH6p1
+         Ty1BLRhGol7X2W8gVThqKFcOk+b8ghpQD3jRMRm2+mcukAO/E5ZDxm0cLYpMHA+e1YEE
+         MA5tNBVNNiE3uC0WKpBUu4WQOEIznIpIrAyuH+D+8ED/2EpxgvqddBW5N/wVHImZE988
+         vBySCxDPkKZWs3pgqGDtI4EHuHEmMrN2jgtFQElsxrPue8l9sV40rKgcb06gecuBKec6
+         xb0TTBByGqPKh8kFBn/V3khmZ+dKLce/1NFIQV2UldOTFnAaDj3hqB5BV+tU2mhm7Pam
+         147w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798115406; x=1798720206;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
+        b=IARXKo/sEQSRU1VYYx4UVnElhvqTG2cKMxr8o/SGIxK3coJO1MCTLoRww9pyGoriBn
+         DLciH5VwN5nJOXK63kq6UGWP9D5m39ezFKfzoMmI6tgyaj0LPO7rTmV3l0tqdBzR5z5a
+         R4wfIjlpcDBq+6fzcug8aqu3uq7A7JMk8f3TW7gHYs9nU+03MKyR6WdFT097kyovXdyi
+         urnHfHRcL4sglWOn7ILwm98Kf4ngsxLbQgB4+orMXTLTyw5MNwqsQZFL74ZW85v3eL9y
+         NVuGYyoR83Pn84XBskAvtmaGFWuqglH5H4eWtPxD9ARlsR3j4a3a7gG2PxkYrOjuY132
+         YD3A==
+X-Forwarded-Encrypted: i=1; AL+hErHc02wCJ8jwvOV2zJaDFmsfKMjLyrUOnDbYTemPLrZvbZUMMJ4+6Mrv3QR5E0qB1MwKLVuWCZzam24=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiZuZNY0HLmlzRuEXtrYY/Ob5/0jMA01FLMuQugXoo3mVWAlPq
+	oc+rQ6xFP7S1JiMsVvAqNo+XE66l5TTLOYChW5aF+XIRkNzApTee8L4Y
+X-Gm-Gg: AZFdTZe/O4j4dlvaeQcV45u44e/iXdXLjQ0oM5L8ss5xvVZz7ZbYif5Tm8cRbZSZpRV
+	zsHofxhgmRdrxZpwqSLKaoQfPn4IerSrZ725p30u+boyAs/JoBg1t4tx1u+zz5MlcmcsRhHZBYZ
+	GFmjSdnEJuVMEC2fdS5FSiyh8HZ9+td5QaOJn+IHs3KPZFVXSoESxOl3Iv6NTyN6SCZYlxpp7Af
+	ZQRAWcfe82C2PzTl2M2muI26JUtTGgCIqgz0SlQNCXLQ8x72I/72+GJ66TqgnDzSKd5eL64ltyu
+	NsCNJPbfybUvyL0lDQduXe8caJd9p1JSIR7d1wPYEsT4HpSwFbCY2Ht5OYu0svk2DFy/ASZhzFI
+	+8Khgs2lfmm/5fIcLVlLqbL8oNX89gdsjDwizEV2p3C1a2agjYVRzr1YsOc7rbjgsdYCprTbQ43
+	/LGKuscTnB3Jh2qRF1sp5dJLHv4zvBBWIstsxfSSkJWqfoBqjOtREcRetZVKkBfEeqwrNuYQM6e
+	FkOPXs4sZASsNzTt7/qULlSz3z5cBFcgQ7vJRuVkVf8Kb14JIqCkSaKzo5fSJIwPVM7rgjlXn4u
+	4dD2YeVLLwovdrRHE6vC4doD20EGqDxrgUgI9jSaKT186x5yUEfVztfA
+X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id ffacd0b85a97d-4f00e1d50f6mr13788478f8f.41.1798115405823;
+        Thu, 24 Dec 2026 04:30:05 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm15501991f8f.10.2026.12.24.04.30.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 04:30:04 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH] i2c: imx: keep the error of a failed read
+Date: Thu, 24 Dec 2026 13:30:03 +0100
+Message-ID: <20261224123003.221478-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <ayt8_a0UDoGJroBl@zenone.zhora.eu>
+References: <20261116125940.1368194-1-mehmet.fide@gmail.com> <ayt8_a0UDoGJroBl@zenone.zhora.eu>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -58,110 +107,15 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127014842.412581-1-jiangtianfeng@linux.alibaba.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Jiangtian,
+Hi Andi,
 
-Sorry for the late reply and thanks for the changelog you sent in
-your next reply.
+> this issue became visible only after b126097b0327 ("i2c: imx:
+> preserve error state in block data length handler"), as the error
+> state is now preserved and the next interrupt ends up in the
+> default case, hence your patch.
 
-First of all, please don't send subsequent versions using
---in-reply-to to reference the previous version. Otherwise, there
-is a good chance the patch will be missed.
+Right, before b126097b0327 the state went to READ_CONTINUE. Thanks.
 
-On Fri, Nov 27, 2026 at 09:48:33AM +0800, Jiangtian Feng wrote:
-> The HS mode support overwrites the selected non-HS tlow/thigh values with
-> HS timing before calculating clk_multiplier. This makes Standard, Fast and
-> Fast+ modes use HS timing with a non-HS divisor, while HS mode still uses
-> the non-HS divisor. The resulting div-clk is incorrect and can produce an
-> out-of-spec SCL frequency or make clk_set_rate() fail.
-> 
-> Calculate the non-HS multiplier before writing the HS registers. For an
-> actual HS request, use the HS timing and clk_divisor_hs_mode; other modes
-> retain their calibrated timing and divisors.
-> 
-> Keep non_hs_mode unchanged. Akhil provided the intended clock
-> configurations which keep the master code within the Fast-mode limit:
-> Tegra256 uses a fixed 208MHz clock, resulting in 400kHz with the default
-> Fast divisor, and Tegra264 uses 202.5MHz/3 = 50.625MHz, resulting in
-> about 383.5kHz. These are platform configuration values, not measurements
-> from this submission.
-
-
-Please just write something like:
-
-Keep the non_hs_mode divisor unchanged, as it is calibrated to
-ensure that the master code is transmitted within the Fast-mode
-frequency limit.
-
-> Suggested-by: Akhil R <akhilrajeev@nvidia.com>
-> Qoder, an AI coding assistant, helped analyze the issue, develop the fix
-> and arithmetic model, and draft this description.
-> Fixes: 978b3ccbbac3 ("i2c: tegra: Add HS mode support")
-> Link: https://lore.kernel.org/linux-i2c/20261126121713.57082-1-akhilrajeev@nvidia.com/
-> 
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-
-The tag section is a bit messy. Let's get it right:
-
-1. Don't leave blank lines between tags.
-2. Remove the Link: tag. It points to a reply. If there is
-   anything relevant in that reply, mention it in the commit log
-   instead.
-3. Don't credit AI in the tag section anymore.
-
-On top of that, I need an Ack from Akhil, considering that this
-patch supersedes his original submission[*].
-
-[*] https://patchwork.ozlabs.org/project/linux-i2c/patch/20261110162300.3834584-1-akhilrajeev@nvidia.com/
-
-> ---
->  drivers/i2c/busses/i2c-tegra.c | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/i2c/busses/i2c-tegra.c b/drivers/i2c/busses/i2c-tegra.c
-> index a81ff2c339f2..a63beb06fa10 100644
-> --- a/drivers/i2c/busses/i2c-tegra.c
-> +++ b/drivers/i2c/busses/i2c-tegra.c
-> @@ -976,8 +976,11 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
->  	if (i2c_dev->hw->has_interface_timing_reg && tsu_thd)
->  		i2c_writel(i2c_dev, tsu_thd, i2c_dev->hw->regs->interface_timing_1);
->  
-> +	clk_multiplier = (tlow + thigh + 2) * (non_hs_mode + 1);
-> +
->  	/* Write HS mode registers. These will get used only for HS mode*/
-> -	if (i2c_dev->hw->enable_hs_mode_support) {
-> +	if (i2c_dev->hw->enable_hs_mode_support &&
-> +	    t->bus_freq_hz > I2C_MAX_FAST_MODE_PLUS_FREQ) {
-
-With this second condition, the first one becomes redundant,
-because t->bus_freq_hz can only exceed
-I2C_MAX_FAST_MODE_PLUS_FREQ when
-i2c_dev->hw->enable_hs_mode_support is true.
-
-Perhaps you could clarify this in a comment above the condition.
-
-Thanks,
-Andi
-
->  		tlow = i2c_dev->hw->tlow_hs_mode;
->  		thigh = i2c_dev->hw->thigh_hs_mode;
->  		tsu_thd = i2c_dev->hw->setup_hold_time_hs_mode;
-> @@ -986,9 +989,10 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
->  			FIELD_PREP(I2C_HS_INTERFACE_TIMING_TLOW, tlow);
->  		i2c_writel(i2c_dev, val, i2c_dev->hw->regs->hs_interface_timing_0);
->  		i2c_writel(i2c_dev, tsu_thd, i2c_dev->hw->regs->hs_interface_timing_1);
-> -	}
->  
-> -	clk_multiplier = (tlow + thigh + 2) * (non_hs_mode + 1);
-> +		clk_multiplier = (tlow + thigh + 2) *
-> +				 (i2c_dev->hw->clk_divisor_hs_mode + 1);
-> +	}
->  
->  	err = clk_set_rate(i2c_dev->div_clk,
->  			   t->bus_freq_hz * clk_multiplier);
-> -- 
-> 2.47.3
-> 
+Mehmet
