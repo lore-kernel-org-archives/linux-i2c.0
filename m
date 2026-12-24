@@ -1,85 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101313;
-	b=qpEvwOiZO/hg10yMLXLCGgKUDoFL/xeO5yn/0PTqI3HGdfxD/ljo78PHyx7Jm798qp9i
-	 53Mp5n0XWCKFvJTrbb8s48ymd4gCKclUAazSdlsLzIpI0mHp2U3A+BcAbjw/9VV23Jhq5
-	 t7UZDSD1tpHYpT6FoKGb9SYpi6a6IqSYlV0xeFg9aWAWsvoJEeO/XI+sJrqB0hPbNCWwM
-	 aX909lBZ+s5zQejNAIqe14RQQgFIXVJ9vBUeRjrbvq+5J+veFLQy6iHyIntvnJODfXhCb
-	 wV3/Q0OIs4zmJhqEyal/Re91zPMJts/qmJ7U/LBFCPaOKv0jmgu1UG6Ucl+vGDVZ+ng==
+	t=1798101363;
+	b=EKxFXOK29IKKtb1AAiSf5MsUkKDlcX9pHABtL4zm0U4z/jwRdGLPUGX2JsNbdbawCaoy
+	 kQuU5tbQOSRp7+r3tLGQBEvY3hqWAYfQf78cU+NbatUplpWAlIYmoc12kJpzwfasjid4a
+	 f2fr69ZsObY1C1IpSaMG5Sfr74FncRUdoxzRZWerGV1+kWiorF04iS/rQDQc7LdNIFL9J
+	 tdW1OZauiCBNAKYUBnt35dM99TCu61CfWf6LwqJuBUriK8EEl2V79XYgaS/OLmKF1hPVm
+	 b43noHX7zjeeb1KibIQsjPKHpYiIJqtD3oEyfdDPjdtg1hobrXuboR2igxMbz729HkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101363;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
 	 Date:Message-ID;
-	bh=7qfNSGmaa3tcIcp9eAlbv4lcIvaIhv1JmLPcmgZvC8Y=;
-	b=lX+0nJWmISIun8autB3dZHrz0GZZrJENM/xaA/E902CQgjXKUyeWr67r8mVOLWGG6ub5
-	 zhPnSy13l2DjJgTHXRw+5vzdDPa4YbRWjTmzKzUG5R9iM8ZPVjWDw8+wmvJmYJABYFh4w
-	 LkNh4Uv+MCeEFAFFkye6LLEndKMSfWAX5FmPwK/mIhqZpTOrMQ0/EyaJ4A1sYoQGUQW0S
-	 FK0RANNwkM9f5xtXYpkg32akoRqu+AQtl7vB/WVrqXD0fR0+74CTTaq0bOi5Gxo0pBd3I
-	 FdVKHlQA1DgHEfyMnBjTei5JQkuDITn23p9vMs5cNbBaeEjtxZ89NAvfbYfu715XxPw==
+	bh=JXpE4g2xNJUlCEHoSx2Rr3oCA5kZjDWMcjHPaGWRToM=;
+	b=tjXJcL6QH30xbkEBH9ZR4V5AoLHgvewCfuGLVYUHXVyXmY/AbAyGgSvFKCfQOVJI8Kj2
+	 jo8eh9YRTJJ/G5lPdL3UJawFpBG0Xkdj8KT8Efl1E+5nlsD2CxHE/2+lyfY9rFksJBvnw
+	 HQjot92tcdtBuQN673rvJqK4EOp8G5vN75RKJfFp07iM4amJnflsxukuXg6gw9BatfQoX
+	 VFIlmKg1wWXlLXY+Wm834tZrBFbA4BUh+k6Sl1O7fRQwQ28FyMKvif+cIU+Exu3y1N5uS
+	 e/9lBXLtLWzynY8hb2knoSsaqRL5caOcJjQa+Tb3H0oAWMsJ0jdW1Xiw9cmmHzEnLYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vSBbMQR4;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="sC/y6O6V";
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33588606A31A
-	for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 08:35:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33588606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FEF3606A31A
+	for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 08:36:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FEF3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vSBbMQR4
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b9c2ca9474so1285222a91.0
-        for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 00:35:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sC/y6O6V
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b9c5e97dbfso1606604a91.0
+        for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 00:36:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798101312; x=1798706112; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798101362; x=1798706162; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7qfNSGmaa3tcIcp9eAlbv4lcIvaIhv1JmLPcmgZvC8Y=;
-        b=vSBbMQR4mTq28AAi/J60PDufveJnVGfvi5Yccu2jyqqMqkGUOKXuaf9589fb14e5I0
-         IeO4knarcEIj24FNlaO0cIUv5gXxYoSzF3NhdT/TG0XprGkzTWNWoYG1xYIn5yOihFkS
-         sL8P0e9TC+sybiKdcrc2IyI24j8c2hNx6p1vSa1qd1crLUdfuy57ilhCdoyH4MX12lab
-         uaBV1DGdQZjowxP9GzYmO124cmZN+zE5lMsPl+rjcvja2XconakdSlKu62KsJr/hK2zQ
-         ks3XLZ7E1JxMmi0bQGDilHgu086RoeuGydjKw+EicsMsshCPs+DIhu4S//QZFPsG57Hm
-         Bv/w==
+        bh=JXpE4g2xNJUlCEHoSx2Rr3oCA5kZjDWMcjHPaGWRToM=;
+        b=sC/y6O6Ve3pYkauG5bbNA51qSSqEUVxZI+6gqdvLCs5Ps6i2T0gf6/qZC/uketCIrw
+         mC4qcuwrYjpIpVTyQgTKxYNNFPfuWu8VpDe1myebRht9cIUIRcdjGlO011ixImhZnKtw
+         C4TXC+L76fJ/Cxjtf/Bf5vSxnG59o3Ih7FJm7CrGuSVGDRHGMjj1xkvwlCuG/K3iVCVN
+         lU9mqOZ9xDlrEd/Hn0coqUbD4MXP7KJ9zLS6MF6jcnA0mg2c5j0L3FtYwvpJYER5bgut
+         4Eev48NWSqGYsmGBnqXwGcIXvqxNzriTwkjbu/wF9rhIzCv9B8AmbnN7P1ZeA7aUR1yI
+         UMsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798101312; x=1798706112;
+        d=1e100.net; s=20260707; t=1798101362; x=1798706162;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7qfNSGmaa3tcIcp9eAlbv4lcIvaIhv1JmLPcmgZvC8Y=;
-        b=XmwnNI3/JGKT6snqlMyKLyobEo6pawi1AW+5JXvC+/ZZv3pQ5e4qoR/aFtjkdrKENq
-         3zMTdRAHB/zuyLVQBE4bu1T4Dv28QQDkp5XeUPAeLzosWxaKee2ck+Ce+F5EvEoMML3y
-         cK2b6gsfEmzyIEn2e9DaEeAQvjAJoy6V08UdJBXiwCyJzTb5QQa9GDGUrRKXL7tWCfaP
-         9UDy1SBonb3sOoJvsvZlE9ONt1Bvl0b+5ZyX0KMrKx/okapuRs5+e6WhbPwW9ppCo96u
-         6Lz+4qdD3y02Q2aEB9Q4HLLuIK57Eipg1mmGpingqSE05dPpSBj9+bnHDw6itAcsxTg7
-         QuoA==
-X-Gm-Message-State: AB4q+uFHZY6o8UuhIfB1/11gFttH3EL7S+iT4E5BInKa5Oxc5MB7dQMn
-	XdrJqoQ2i2sGasrP/ygROtrBBr9jv5MXsUD38ibvvHNAVgv1fVG9qfpn
-X-Gm-Gg: AZFdTZeyW+FV9tIyCZuw93bfWwNIQ/DNeXVtsjn6U2nz9SLX9m4GVOppppovQVHmTIH
-	f8BPAQAJn82nKec3kMdDInYMi6c4ROUfIPcGnf7MX1RNzVif9MOLl+JN30LDXKBYMU/PxWlamzQ
-	hDj1kMfNls/gdCbDpyC8s9BZoNoYeP0Vw3Bv2SoOFEOb8TForP5jLsP9TiI3bd9cWzPp8tEyxCl
-	RFXjvwvXek11gZRkLV1dKSdyrG0hi1KnQv8frNzSDcasoaOk3gdFAvoycUGMQJiCuRnf3wrB2AH
-	EvJ6FBJ1nK1GITkVwqTgXPHljKUAUB4s05+nUzVgIakCui3xL7W9ask/qJOJ56Dr970hyy908lF
-	MvSM5qDURT2DmFyMyuTeDc9ZFqZeiw4mn/czot724tp64EIEd49qAtw2omMU6eed2grSEpm+HF0
-	t6lJLd1z6qZU6F+rSDg1eCkaYer10PgHa3810iyEczzeA5AY41hjhzTC1h/jjiv67X6YU9pY+6J
-	hb8L+zsVWhdqx0/oqz1eA5SvAHacDbAnMfqYJLbqWoN4I5fMGahB50zXlAdAHYs8DXorVRPdOY1
-	1y++M1+r3NR9SL4T0vd66mwTCM9lWFmvbo11RlsPZOeGZAuhNFdBrP7iZ6rVgA==
-X-Received: by 2002:a17:90b:2d81:b0:3bb:af15:1bcd with SMTP id 98e67ed59e1d1-3bbbb7bffaamr6505570a91.34.1798101312456;
-        Thu, 24 Dec 2026 00:35:12 -0800 (PST)
+        bh=JXpE4g2xNJUlCEHoSx2Rr3oCA5kZjDWMcjHPaGWRToM=;
+        b=MDXkg0VZK3mK1C1fIfFmg57c+GUTU2JtR3fi73TUc7ItpMULcAmSm9Zt4A9WRUgq9B
+         O1/tDBDckmx6wVr8Hr/rj3E0xfYqSmtk+/sNEMEAnZlqeUkoJ6WidjnUNWaJWlnN/mKX
+         XQznmSFOttRttY+R+3yqKrzu9lfCckdiKv/SFchfRs4peb59HFCXyw9GpKZ2xOsHGYAa
+         Vk+7sik1C+qx/a/1vgkaf34hdQUlfFftmnQ/02CTkQjw88Cx53GzcvYi/5jMX4+DlLmC
+         gNplHhLwCDaUghGlH+vJKFkM+TddSMez3k/jrLwQPS5UrPFA0TtQTS1u8CFM6ojKYSvN
+         pdew==
+X-Gm-Message-State: AB4q+uFZ1rLgCE0OrBIFEUl+pLavUDNwnyXJVkY12eb27DEVEbgILLTa
+	4KHYWI74gbmsFVXCxxyrdRyMXcoDoLye7DB/0ZXp0jowwSK3gbH82sr3
+X-Gm-Gg: AZFdTZeYWdu5bCOP4Owkfp6S3jgS4Ybnxpv60j43KdG83q4StfDHubBVIVn6vcSELsu
+	0bBmC8Q0n/+ldEJl6Te3aKhJpzm0vMV8LnK5mtHDaXkSu5hDm480G1faLfrPQ0cj66wCcxWIrpq
+	U5A3axxKTOPhyg53j8kZ0Bm5PDTK8Gsx7qkqCbp3VEqeKQe0VVmISjMvaAcclwZVYdrhR606BMb
+	oC2j6Qd6+z/Cp5FInQO43wIYWivU0c7FPGAi8/tkR10FuHkdZK99cd1uw+FPmK+Iq/QIG84gS71
+	sGPzrPeznjsQqtk2D5TX9VXvqWBWKMLAVECcJnG3LFR9kgFb4DGIBnwZaXoCMI/RuUJFHozMwy8
+	G+C+vHJvasAW+BLh53tX8fwrdmmvGiV0iLdhXxEr1LuopK+zjODtCJn/9ceXqE5HEvfKPon8kn+
+	t6rUqGUYeotv4lqqBbuNfgRNiPoB1ByQyhhXEtJ/P4mivTkBo9mmoaK3Ps9feqhHpsDUCiarXRI
+	D8k3boYO/+cfYpB9KrRwamVNN+r4MLyFav1ZGS+sglZjtmHgoN/qgTX2D8666LeILs7NH2LNmKf
+	+tnDziqbKBq3r9CS0BW/sQNGt8Ec1+9TInJvJ2Mod7619HllXAYSK4tgRl7NMg==
+X-Received: by 2002:a17:90b:390d:b0:3b3:c4dd:5437 with SMTP id 98e67ed59e1d1-3bbbaebaecamr7778874a91.5.1798101361940;
+        Thu, 24 Dec 2026 00:36:01 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm26535159a91.1.2026.12.24.00.35.11
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm26539327a91.1.2026.12.24.00.35.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:35:12 -0800 (PST)
-Subject: [PATCH] i2c: algo: pca: Reset the controller after a transfer timeout
+        Thu, 24 Dec 2026 00:36:01 -0800 (PST)
+Subject: [PATCH] i2c: mxs: do not lose the PIO write timeout error
 From: Alex Guo <alexguo1023@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 08:35:07 +0000
-Message-ID: <179810130797.3851008.2987742061596346944@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>
+Cc: linux-i2c@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 08:35:46 +0000
+Message-ID: <179810134672.3851652.11375953707023840426@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -89,46 +93,33 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 
-pca_xfer() drives the PCA9564/PCA9665 state machine and checks the
-result of pca_wait() after each step. When the wait times out, it just
-does "goto out" and returns an error. By then a START, slave address,
-data byte or ACK command has already been written, and no STOP or reset
-is issued, so the controller is left in the middle of the transfer.
+In the PIO write loop of mxs_i2c_pio_setup_xfer(), a failure of
+mxs_i2c_pio_wait_xfer_end() only breaks out of the loop. The code after
+the loop then sets ret = mxs_i2c_pio_check_error_state(), which returns
+i2c->cmd_err. For a plain timeout (CTRL0_RUN still set after one
+second, e.g. a target stretching SCL or a stuck bus) no error IRQ bit
+is set, cmd_err is still 0, and the -ETIMEDOUT is replaced by 0.
 
-This happens when the SI flag is not set within adap->timeout, e.g. a
-slave stretches SCL for too long, holds the bus, or an interrupt is
-lost. The next pca_xfer() only waits for the idle state 0xf8 and then
-returns -EBUSY, and pca_reset() is otherwise only called at init and for
-bus error states, so the bus stays unusable until the next probe.
+mxs_i2c_xfer_msg() then reports the failed write as successful and
+skips the mxs_i2c_reset() it does for PIO errors, so the next message
+is started on a controller that is still running the old command.
 
-Call pca_reset() on the timeout path, as the bus error cases of the
-same state machine already do.
+Jump to the cleanup label instead, as the PIO read path already does
+for the same failure, so that the error is returned and the controller
+is reset.
 
-Fixes: 2378bc09b91b ("i2c-algo-pca: Use timeout for checking the state machine")
+Fixes: 29faeb388a1a ("i2c: mxs: Rework the PIO mode operation")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-
-    Evidence that the bug can trigger:
-    - i2c_transfer() -> pca_xfer() (drivers/i2c/algos/i2c-algo-pca.c:182)
-      -> state step, e.g. pca_start()/pca_address()/pca_tx_byte()/pca_rx_ack()
-      (:71-75, :126-129, :143-146, :173-179) -> pca_wait() returns 0
-      -> "if (!completed) goto out" (:344-345) -> return -EIO with no STOP and
-      no reset.
-    - pca_wait() = adap->wait_for_completion_cb: i2c-pca-platform.c:83-98 and
-      i2c-pca-isa.c:65-80 return 0 when SI is not set within adap.timeout
-      (HZ by default).
-    - Next transfer: pca_xfer() polls for 0xf8 (:195) and returns -EBUSY
-      (:201); pca_reset() is only called for bus error states (:329, :334,
-      :338) and from pca_init().
     
     Similar fixes:
     - f8160d3b35fc ("i2c: ocores: generate stop condition after timeout in
-      polling mode"): same bug, the timeout path of an I2C master did not end
-      the transfer, so SCL stayed low and the bus was blocked.
-    - In the same driver, the "SCL stuck low" (0x78/0x90) and bus error
-      states call pca_reset(); the timeout is handled the same way here.
+      polling mode"): timeout in polling-mode transfer path left the
+      controller/bus in the transfer state.
+    - In this driver the PIO read path (:428, :440) already uses
+      "goto cleanup" on the same wait_xfer_end() failure.
 
-    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/algos/i2c-algo-pca.c.
+    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-mxs.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -136,25 +127,22 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/i2c/algos/i2c-algo-pca.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-mxs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/algos/i2c-algo-pca.c b/drivers/i2c/algos/i2c-algo-pca.c
-index ee86df4cff4b..98133fb50568 100644
---- a/drivers/i2c/algos/i2c-algo-pca.c
-+++ b/drivers/i2c/algos/i2c-algo-pca.c
-@@ -342,8 +342,10 @@ static int pca_xfer(struct i2c_adapter *i2c_adap,
- 			break;
- 		}
+diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
+index 0e634c23919b..e3bb12dcee35 100644
+--- a/drivers/i2c/busses/i2c-mxs.c
++++ b/drivers/i2c/busses/i2c-mxs.c
+@@ -533,7 +533,7 @@ static int mxs_i2c_pio_setup_xfer(struct i2c_adapter *adap,
+ 			if (ret) {
+ 				dev_dbg(i2c->dev,
+ 					"PIO: Failed to finish WRITE cmd!\n");
+-				break;
++				goto cleanup;
+ 			}
  
--		if (!completed)
-+		if (!completed) {
-+			pca_reset(adap);
- 			goto out;
-+		}
- 	}
- 
- 	ret = curmsg;
+ 			/* Check NAK here. */
 -- 
 2.43.0
 
