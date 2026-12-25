@@ -1,65 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798179681;
-	b=Du4gp8beZbKZtvRbAdehWQbIOaGfOVE9zBzs4FbSp2X5UEaFsOCVpKTQZ4ZwlyTE+7hA
-	 mPcviTtywrXRC8GmgKYIFUoXYJUZLczmsVl1GpDcpgiuWxk8cEfV3JzagYob41r38BN6Q
-	 8CaJJfAGg7UVt1XR9Y2gIGD9AdP0TilhgmwzumJrqR/6po76E/OVM0fKNKQrI9/NsEwy0
-	 VJRXs26yE8EwODiNohr7d1K5K+aW6wERn1YIxT0TyWWHHd5tjObOesHGNVQJRFrW7kBj9
-	 KA6DVXtyRfCTt7UUgBb7FAyMV88dSlB1kQ0CQB0QwVp3VW2+Eii2TniSWXQHpkJgnGg==
+	t=1798182013;
+	b=xJxijPkIVHpFKWgt1Njhet6rlB7Vg3FkTASQ6/aAic027OV3ebSzK9/53V/UKJQa++IQ
+	 jIKVuT4s+ZxBinftLb0wACQ+KGON5ghfwpk4X/XQzsbubzBXdxPilngqp+clfimoXI7l1
+	 M6w/5sRFuHc4H1FicLbmjhoDrR1P8DoeocFe4N8ukV57MnJQvMiyBo1qVrc03RvMRoP8E
+	 GgiSvC4a/kIVounw225TLEU8ffAXIF9g+R0mahQb5kCgnN1wojNeprTD1Uyy9N8Td84Ta
+	 3GTG8Z2Y1tIglyQtfnUQqJHSVavolaJhw1BY/hvY3p4MH+iXHia/dXpzQYJPiFHoG9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798179681;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=R6xNv8RpZwMa60AP0O3dQ8xTxYMGB405XRHlT6Cg/nM=;
-	b=3X+8sEPZmi3/+ZYK1F0sF2O/WZaxlis9Fo2MOLZHLR+NO5Y9bavMAg1QOg1GNUe5Fs4Z
-	 q9rngmvwzZ9XGGBK03mZF9GjN9agX0RmT5dUwg+ZhUF+rdFBUvROV5j6kMZiCGul8Wp6W
-	 a/rmcedC6l4F1awZNEt7E+D1euCXMo0gVKNI3aWrrTcCwCafotPDcw5MSPgnLaaqADF/3
-	 Giw1+d76kdxCLZ2FxZGE54M6a9gH4seF2RFqKL8/6A9M+vm5eotYnFy1gAbXiLzI03GwM
-	 xh+on0XlvuygMjw7AmPn9zr2P+bt0Kqq1BS4vC4jhU9vdpNNzSgp1bthRbKrH1WuWmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798182013;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Juuoh+a26EKFISOfQbAsNOsWBxFeoYkEAPzIrK2/Jho=;
+	b=yZ5R2+G+1pa1ycItTNP/DlE7GXwUORMxW3AqEl+0Y5m/Fls5GNH0ki/7o+sUtLnydCuu
+	 /Wi6dkQfqqII5tRDC4YBIwBP9t7gGwriQIFyNRUdRgrSfqwkwst/wPc3MMYUBNqH23aFE
+	 Hki/JiK0KEfSAbr7H7wVukBjBunViCPiyqfzCd9oz4WbL22crg1cB+9nTQlZpmSkPXPuZ
+	 stGaebzcQyPRItT9qiJrvQnekr9KiFHQ4F009BfREZgOREXkfHtvE6x3gNAMQ/U1cVsYY
+	 mN2sHeuqOgIq9DDW5v3Pgx5csAgMNtj4QEsPPuCjH0RAXxL1ycvSaLWGN3KPdHj+1vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RZ3PKDBN;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhYh1Dmo;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD91606A320;
-	Fri, 25 Dec 2026 06:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DD91606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD23606A324
+	for <linux-i2c@vger.kernel.org>; Fri, 25 Dec 2026 07:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD23606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RZ3PKDBN
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798179670; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=R6xNv8RpZwMa60AP0O3dQ8xTxYMGB405XRHlT6Cg/nM=;
-	b=RZ3PKDBNAehkvUiKdHlZBz7vCMZQVOV7cB+NecQFGBFzKniAJU3V7K+H1E3BYX4DUPWopLAaigB5Uo6+Y5fLLTimS1e4aFe74EYUqWDLRQyeTcpSpmMJOCfMoL6AAau+0D6Ey5a3cFkH+ymlnYRD0dA2w+eKTWzOt/Zh81VsA90=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R861e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XIaw8Oe_1798179667;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIaw8Oe_1798179667 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 14:21:09 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Laxman Dewangan <ldewangan@nvidia.com>
-Cc: Dmitry Osipenko <digetx@gmail.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Akhil R <akhilrajeev@nvidia.com>,
-	Kartik Rajput <kkartik@nvidia.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	linux-i2c@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: Re: [PATCH v2] i2c: tegra: Fix HS mode clock calculations
-Date: Fri, 25 Dec 2026 14:21:06 +0800
-Message-ID: <20261225062106.112710-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <ay0IFWs-WAvxpvJ5@zenone.zhora.eu>
-References: <ay0IFWs-WAvxpvJ5@zenone.zhora.eu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhYh1Dmo
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a2a394335so4532312eec.1
+        for <linux-i2c@vger.kernel.org>; Thu, 24 Dec 2026 23:00:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798182007; x=1798786807; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Juuoh+a26EKFISOfQbAsNOsWBxFeoYkEAPzIrK2/Jho=;
+        b=nhYh1DmoHwICATdJYxKCfgXt4vFjE7GoGaE6n8/oR9ijI4uVGTykhvGcByTwKEkGA5
+         bx4atz0LnDOoeprp9ICBW1Uow2a+i9PudnnzJFDngT61nLdl//0EdMBgatSzOr7KzHhB
+         PVIMZNeMKJeGhuD5x8vl4o+DreKVT1TIhCyuUhdQKy0zAO78/O2YIdeDMb5nMQ6qlk5x
+         ZWDLnKZbs63oT5HE2yDH+e5rAFO3V50UOiul9ScCXVmtSqLF/3W1xhC9q9PWEtLsy2D3
+         2OrdftMtMLu7ss3+ZfQ68tHRxNXt3q4lbhr00fkjeHZCB718FECxeuiGlE2RfF1AcJhd
+         0fMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798182007; x=1798786807;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Juuoh+a26EKFISOfQbAsNOsWBxFeoYkEAPzIrK2/Jho=;
+        b=Nvmdqw4tqFefbylz0bslEwKC8Zr8U/TEDb8YqdINBPRe21Xb2/zyDh7pHrQYaPC6go
+         vsMDd9FYH8+H1Zxt944tXW/s9tIkacC0sDOZiHF1+fSNPy8S/ZtnCofzwaS50sjysj7t
+         XM3tXAvF9vsEs7wjkQ5i6Y9FHGK7Db+HsNHva/EYiKv0Uur+XDjnkKZMQzpx0LI5e2yv
+         m5RlXxfBoBl3oK2NqR9/cmRvCc+Xf/oDOI2IJVwDY2XXhlshYmikxFpUdKgQRph5LZ6i
+         4EKaL/ufUao9nIURriMglX2qMOfSmxXmazDxdUSO/d+gpzMs3ByjOn706ujIk96ABIPd
+         6D7g==
+X-Gm-Message-State: AB4q+uGfsOxnjT+UZqOLscUoR+UUbaJbcMnwJ0dEP6fvR0UE74N2qy12
+	tX2a0wOjEscQCpfI5Ksy516Mb9JFj5sw2H6YeJMbEqZSq3PC6WQwlzA3
+X-Gm-Gg: AZFdTZc/KBBXeVQP/oTQc7f7hCRY0iR/3iVT6omDty3dOnapbpRAmQn5ALCe1V98ayH
+	DUsNLt7QpYXi9iuQNNuG4Gs7qPa2hdmx2ojBI6yf53+IfHw/OFlURNUih6PXj8UWesH6cuRXe8c
+	xQgo5lqwB4PVayTpGZETnVmdpUesTBfKIg7Wo42zyVE1xGkOQemHBxHy7rG19YZPJFuoeCVz4Js
+	97lbxMUCsN6kXhBmUJDA9teoFsXz+mpadnAtSHYp/v2vuC3B1YfsfS+JG+1DXjU0dpNJASMF0pA
+	r64hIgrGTNE+EkhPm/reYHmZf1kXjCMSiME2omqqG1vUjUUJBwwTI7dhidooIlEsDAC5VWQalCj
+	rMx/nJLE/OAvCENwMB5m86Uf3WUPQ0PagK1FYKYWeQAWuvlZB6dfV2Xa1qUhnaoAl4zqFCcCAPu
+	l4r9EuqYyVTWzYgzMZABczMNoerjH2L0JoA7Ws8pOVylwSZ6EKtfX0WSnoZY3xP++37XtcADLrF
+	8tiLgIDUTa4vrixSYNFmBfLyKJZ7warkBI2t3/kQhJf39KQPwMZhQTyWVbsP4H6kAVM1NXJhnA7
+	sTxbDMVtnYsc+ue7u126cuFqijqJOatXupUErU4WcTfg0g==
+X-Received: by 2002:a05:7300:5b88:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38b182a9d4amr14812874eec.14.1798182007383;
+        Thu, 24 Dec 2026 23:00:07 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm57548181eec.10.2026.12.24.23.00.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:00:07 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] i2c: hix5hd2: fix clock disable underflow in remove()
+Date: Fri, 25 Dec 2026 14:00:01 +0700
+Message-Id: <20261225070001.190721-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -71,21 +94,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Andi,
+hix5hd2_i2c_probe() enables priv->clk with devm_clk_get_enabled(), while
+hix5hd2_i2c_runtime_suspend() disables and unprepares the same clock.
+hix5hd2_i2c_remove() does not hold a runtime PM reference across adapter
+removal and pm_runtime_disable(). If the device runtime-suspends before
+pm_runtime_disable() (for example with a zero autosuspend delay), the
+devm cleanup disables an already-disabled clock.
 
-Thanks for the review. I have sent v3 as a new thread rather than in
-reply to previous versions, with Message-ID: <20261225062052.112463-1-jiangtianfeng@linux.alibaba.com>
+Resume the device in remove(), disable autosuspend, delete the adapter,
+then disable runtime PM and drop the usage count with
+pm_runtime_put_noidle() so the devm cleanup runs with the clock enabled.
 
-It addresses all your comments:
-- the redundant enable_hs_mode_support check is dropped and explained in
-  a comment;
-- the non_hs_mode paragraph uses your suggested wording;
-- Link: is removed, the AI assistance note is moved out of the tag block,
-  and all tags are contiguous.
+Fixes: e1b9f99ff8c4 ("i2c: hix5hd2: add missed clk_disable_unprepare in remove")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/i2c/busses/i2c-hix5hd2.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-I have also cc'd Akhil on v3 and asked for his Acked-by, since v3
-supersedes his November 10 patch ("i2c: tegra: Use non-HS timings for
-clock divisor").
+diff --git a/drivers/i2c/busses/i2c-hix5hd2.c b/drivers/i2c/busses/i2c-hix5hd2.c
+index 95ab910b80c0..73fbab783ba9 100644
+--- a/drivers/i2c/busses/i2c-hix5hd2.c
++++ b/drivers/i2c/busses/i2c-hix5hd2.c
+@@ -468,9 +468,18 @@ static int hix5hd2_i2c_probe(struct platform_device *pdev)
+ static void hix5hd2_i2c_remove(struct platform_device *pdev)
+ {
+ 	struct hix5hd2_i2c_priv *priv = platform_get_drvdata(pdev);
++	int ret;
++
++	ret = pm_runtime_get_sync(priv->dev);
++	if (ret < 0)
++		dev_err(priv->dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
++
++	pm_runtime_dont_use_autosuspend(priv->dev);
+ 
+ 	i2c_del_adapter(&priv->adap);
++
+ 	pm_runtime_disable(priv->dev);
++	pm_runtime_put_noidle(priv->dev);
+ 	pm_runtime_set_suspended(priv->dev);
+ }
+ 
+-- 
+2.25.1
 
-Best regards,
-Jiangtian
