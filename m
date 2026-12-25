@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798234337;
-	b=Bd5nlTJs/Pj4jZB//jqk1q7Y9FSmYPB9VJJHZTHO6dxKe/l2gPB7/QgTJn6Ou/3UC+Mn
-	 d5YVdgyVSazWZ4SMV/D/WmbloCnMwSTaa77cIAK7lcnGhUpLj0aJmRsiV6et8vh9xwlV0
-	 48S3+rrYLwsqbMuaj6Ixkn9fVppUgg+2IHtxxN4qsP9j2efIGclCX+broXwNliIAKScSR
-	 IoPcHUs9KtI7oyZhfB0IUSJhmVSQIPjfttRq1SCmecKogrHjjAaFmflFPP8ZK0anMZ9Aw
-	 XCWxnslz0rE3OC2Ln7/Fud2+pd6brsceugDDkU/LyWHS+NUIgyWGEtGvUyjZp4eO/GQ==
+	t=1798235022;
+	b=HRkxMRTduTxh8x/sVT6pMipCByG1YQQzhwKajXVAtI8ZsZBArvbS53Mg1M9/I3hCChV7
+	 mWYleOMQzTwMcJfNmfBoNvuy0qby3p2yIcsLeC0xbANhsAdcf4YzPlIhB50C5753AxLvq
+	 fZ8SKwI/CyF+JOp2nq33PNQMH6NqfJbfA49Vv4SPObcriD39WfV3BGHt4VvPNIMP/kSfZ
+	 mEign9KvwU6RhN/1+/+qZa2EDEv5k0/PTaFcVri4pFuoycSIImEfbkgSpAN2SEF2nId1f
+	 s4cDqjRdnE0t8QSw7+uzKY73BUhyYTZchJXGd0zPDNyRevNxRgnPnonrjItocahFOhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798234337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235022;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ds4/rlXArMunv+Rz0jJM8f4MJXxwjXZH+XVuBHlqYnA=;
-	b=F5JSkIIpUCpuqv2Uo8qMNvMtUUv+dcigxiKKYoiGTSdV/D4UyNLPNl0TojSD9Qbkho9w
-	 Pcwrm6PzxS3Z/+tGxFHzZ+BJzGi2gq8WnQYhK8JTkMGpCXI4xqd3WgsmllOdXPKQ236hu
-	 cbOUrHO9pjZ8LEkdfypJpx/XT83mK//kXO9YTbqN1eHEXHjnxM0sRAJAjZdc1O0hwugPG
-	 WNXKaCKUBhoob+adhbwlT5ywkzR1zo5mRp8Gzknr/iLatyc4rVI2WqCRpdaw5E0rBWJTu
-	 Y+E86R81y5thaRsY88DolFfLN8XL3oX8+fMjX0c4sMgJdeBHzhAjddq7mmkCIeJcgbQ==
+	bh=SCjGU0m5cEV/XnPFFE1UPVbBvKT4eEcOrWJCjXyl84k=;
+	b=CDbJVboweCGEbdvXaDYj2q3LW8mNBPbx95fzsPTZbZ3rb02kmTr+Xc4AKjq7uXiBjnaO
+	 UUWh20RIrD8maBiy1qrV05iMtaByko8q2Tt93FZVxgqHkvhM7XmCYKxaIRzGZwEB5dA5u
+	 DHa5MeGphq21dLmT/+rD4IEyGAdWw1bTjEuIsBsBCDSKg1q5f5wUtoO8lgtV1mwNTw4Ej
+	 M6xtlRNVL/77VnVr2a36WLOsJqYEhKFG+GGKuYpke5EYKcr79JGxOUznMf3Co3itsqO/i
+	 /INcEfmdBBHeROjwky8LW+7NrF/X0tzf9IcWCrDTZaeUaF4IAqP3IDH/0bE9WyZv8Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0d0kFLe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrUQAan3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F05606A323;
-	Fri, 25 Dec 2026 21:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E37606A33C;
+	Fri, 25 Dec 2026 21:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0d0kFLe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1C71F000E7;
-	Fri, 25 Dec 2026 21:32:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrUQAan3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FC0D1F000D9;
+	Fri, 25 Dec 2026 21:43:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798234337;
-	bh=ds4/rlXArMunv+Rz0jJM8f4MJXxwjXZH+XVuBHlqYnA=;
+	s=k20260515; t=1798235022;
+	bh=SCjGU0m5cEV/XnPFFE1UPVbBvKT4eEcOrWJCjXyl84k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e0d0kFLeZ8Je1DgbigWX36s5s5F2ogyKVDJtMGuQs6/RIo409rqXwIU2GRLd+g3JI
-	 GSRAB3P05VAYaX/W4tWY4YPtcRN13A7ZnmeKAwuGr06rK6piEXwoefbuOBqWaqzWOK
-	 419bRtJzyd2sK+tNvba+M2/TzLvQ+wKKuVtl/vR2RXsQJjGnk35ChULPm+PHKRnf2U
-	 n1JkupEIvNSfETJ403PKoi01mIZeC/G48BLDVptONzLeNNBVbOpD8utXsiBVqX2X+u
-	 586mRdva6cyPuM4cJzEVpCIGRdr7dhZwGZVMQnZEphnE8R7TGT0hPwK27xYPR5kcx3
-	 PlbqojnVtCEtg==
-Date: Fri, 25 Dec 2026 22:32:13 +0100
+	b=QrUQAan3splvW9AEMAjgOU2+uQO/iSSaue4w24Agen1/sIO+SUYh/aXmJwGNcs7ac
+	 N7SxEZPtAU9jEnIFhmde+s1q1MS30uNIVZe+rbyOiuR6YNpAmQ6WedTPXC24KZEA8b
+	 BBe4jXxBYUaq51rx9pJahgCtQyXveRrWHAudKgzFqVftIv8wT+iF1KvxAOfpWcueD+
+	 Ielx1ceQYWNQOCbnYbmeF4AhjrD5MqzuIRR8DNfL1l+zIV+J3OIj+DdFiz6VyL73/f
+	 wC0Sy0NDIKf1e7z4OB4aXg2cCQhezLsyCSClA7jpuJMLFOylZJUkhALckxP8DWSe8k
+	 TQnsty1cGFpLg==
+Date: Fri, 25 Dec 2026 22:43:37 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
-Message-ID: <ay7gzOT9XeRRsyKb@zenone.zhora.eu>
-References: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
+To: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v6 0/2] Add Qualcomm I2C target controller driver
+Message-ID: <ay7jW8BXZ85KhQpO@zenone.zhora.eu>
+References: <20261209-i2c-qcom-slave-v6-0-95a3a3b5d8bd@oss.qualcomm.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -60,17 +61,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
+In-Reply-To: <20261209-i2c-qcom-slave-v6-0-95a3a3b5d8bd@oss.qualcomm.com>
 
-Hi Ankit,
+Hi Viken,
 
-On Thu, Dec 10, 2026 at 04:31:04PM +0530, Ankit Khushwaha wrote:
-> Convert the Nokia CBUS GPIO controller bindings from legacy text
-> format to modern dt-schema (YAML).
-> 
-> Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+> Viken Dadhaniya (2):
+>       dt-bindings: i2c: Add Qualcomm I2C target controller
+>       i2c: qcom-target: Add driver for Qualcomm I2C target controller
 
-pushed to i2c/i2c-2.
+can you please check Sashiko's comments? They make sense to me.
 
 Thanks,
 Andi
