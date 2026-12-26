@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798240620;
-	b=FWimfZcYGqBat5zHCbYEig/ojY+jN8uYmAUfhyXyat1drbpH+Gx4RrnughniY4d/Fu9M
-	 LpfWV573bnwjtWfAqzcDJrX2bPgiVu12WMzKluGynMSuJmVBlSfuacdp0RLDf3OvOGSI4
-	 iHOcKuqCYCbAWlCN+BTXTXskW3w8i3S5Dkybd7Eu6jS1H9yVAymFge2Q0ESjGFErfhfLR
-	 k9C0OL2KaxUVkAoH/V9poqQKz0taSlX1X5QqO/+O8sUIvECNworTQBhhPJ2KL1dSis+AS
-	 KgYCe96zKVS9cv9jKC2jM1To+au7eZ0pt0xvmhpswyDVad+Qcz5Qbh3XkIzlwkJLBQQ==
+	t=1798243564;
+	b=jBpxOf9H2hFvhUdVbNoieoIihbZIKmlNcBT21JAUD4HSjJJ3dsRbGkog1rLVyzAaBodB
+	 kBzo1wFFmWcn8TOgGjWQPAHzZogxKVYxu1lJasb1moAX1/k2GbiJw2tezZcMnPLSg3UmS
+	 40Wf05iGjMiChN+MwJ6fNsL2eTU76w8cr/hnUBigc4Ji6QTgq2o5uSvGQYCXq81epLb5D
+	 68vmT2MqfZlYkDVmvKTc4Ah60tTv/wR4BT2nnhcoG4wEkhwYg2Rk8+H+mz+OL+oOUmqFV
+	 WY/XiFwvdtjjt8GjbEPbTg7Jaw7DVmcYVCXKXFL0ggmaeNoC+Wjgkd3ntrGrdkhGlpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798240620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798243564;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TOEtwh4Fsd76tJ95mqHPciTsyHNTk7BRo6YOb6P/EGo=;
-	b=0x6PUB1bNiG43uIF+mtKssiuSVhD/gve7G+iFIB8DsYBdPZFtisb0hRRVBhHwTaHBS86
-	 LN9XC5SsY0YEKhjNhBeCConsTQx2wm57exfsnsAYMVjA0l79eoCOXhuQ2GSszAnBzLfuP
-	 XKNqWfa27LYAvFSqpGQ6TkwsjmnxKo64oey8kiJpu4TtqswKk0NfAm9O7UERdIxVEwaAh
-	 4xGoJBb3l4xWfDkiZUrVeIw6lXeFWshghp8Gk6IQG4VJQUK2Dh9m16CPGPwkbKP0G/tif
-	 45zPL3jtyGiEXNB5ZjeTJc61yT1R2L6/qADSxvJfSiVoulzAJRi3e3P27eah2eJTecA==
+	bh=X657adRbS0jQFy2hWz/M4RuYCOmi/96ejcIno2WqLkE=;
+	b=cxLgmHL5Kls/NFY7tDVcQlWPM/g9bhEmW4Cm5v0Za89KhsnPcvb1t7Htcdvo01qnJnTO
+	 L8k+5iYYdbd/vbspuB/F/UiX/njpgU+g8Z3FP/eTxJulG0CuwWqWmYeDHCB8ppbbxMSd+
+	 W3jxjUQTGNzY8jmWkpIjhFxeyA+nVzvbpsGoZZK7MpCllVbB0HzVIRLaXp1aKuRdL7Kca
+	 4I9xe8L5oc2a1AuvsWAECEcVfBCb+bCpzCyypM+zhbU61kg31UhiUrj7IsVb1gXuo3gFb
+	 2RnbBSpBn+41uZ1fMPaDF/bt48+gzh6a8EEtGJVujP3woiOqr+POTQdJ8zIp70JM0lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKtipcFZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eQ/yvHre";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE5B606A320;
-	Fri, 25 Dec 2026 23:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C6B1606A31A;
+	Sat, 26 Dec 2026 00:06:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKtipcFZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFAAA1F000DC;
-	Fri, 25 Dec 2026 23:16:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQ/yvHre
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54CFB1F000DA;
+	Sat, 26 Dec 2026 00:06:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798240620;
-	bh=TOEtwh4Fsd76tJ95mqHPciTsyHNTk7BRo6YOb6P/EGo=;
+	s=k20260515; t=1798243563;
+	bh=X657adRbS0jQFy2hWz/M4RuYCOmi/96ejcIno2WqLkE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bKtipcFZhmuBl60XSJB2adl+fKy8Q72faqZCJ851oa5V55F+KuRwkNJ7Gz6oib9jh
-	 7MG1uiiGhhlDJa6DNQ155Naptrd1GHTNM+OH/MTU/N2LOWiaNk0oMwPvRgJH8y7ozZ
-	 xh00AEKDraikFonq1jbhxkTRPW3SRZaZfKUhHpX52019B9oY/ibc+74Es4+o3v3DrH
-	 iFS3tRaG/lJF9H2NvgNzcOIo4M06r+w6rlm2SU8DlhaxrwCPGHgXQzSBypdr6lCaJx
-	 vNUUsW/faCo+b8iPFti2eBDFoXu+4hxxCwgV6WvF7vZKzik4sIOic18FYJ0PO45/DB
-	 4yeQc0o3WZuaA==
-Date: Sat, 26 Dec 2026 00:16:57 +0100
+	b=eQ/yvHre7qjsrX0UJ1L+NNQng+xGJt3HmbuWB/FSexuy9ok3+vxJ/PPs/Y3IR+KCv
+	 /P1WIKpaBmk1ipwNRZLWmgY5QyLEGsaEjc40tyYPEva+/fhnP13RzBf+mR8hpPlmab
+	 kJpvprbldMgSgUBiUigdbeyKIqgW1tlMUSUSJc5alHW1Bl8QPiPNW4qX20rout8/1P
+	 K5E/Zu5lKQ1JvLt/Xs9NXV6JVHHATtF2DfwmdVtu8FrAly8Zqw9Gj81kG5D3qOPmC0
+	 9stfucZGkTcATFEjR2cFKzZ7S739zf3dj2o3j6CG82pcizZR2GPdYSBYFxQhBKBNA4
+	 YEb1BxYnpvHnQ==
+Date: Sat, 26 Dec 2026 01:06:01 +0100
 From: Andi Shyti <andi.shyti@kernel.org>
-To: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Cc: Mika Westerberg <mika.westerberg@linux.intel.com>, 
-	"Rafael J . Wysocki" <rafael@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Len Brown <lenb@kernel.org>, linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, apais@microsoft.com, rlmenge@gmail.com, 
-	hargar@linux.microsoft.com, Jarred White <jarredwhite@linux.microsoft.com>, 
-	Jeff Kirsher <jeff.kirsher@microsoft.com>
-Subject: Re: [PATCH v2 1/1] i2c: designware: Add ACPI ID MSFT0006 for
- Microsoft Cobalt SoCs
-Message-ID: <ay75ULcA5Hil4Mt_@zenone.zhora.eu>
-References: <20261109210146.57766-1-sidchintamaneni@gmail.com>
+To: Aniket Randive <aniket.randive@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
+	naresh.maramaina@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v4 0/3] i2c: qcom-geni: Add I2C bus recovery support
+Message-ID: <ay8ErYDfiDGTUWmI@zenone.zhora.eu>
+References: <20261103-20260826_aniket_randive_oss_qualcomm_com-v4-0-59b3ce96dc4b@oss.qualcomm.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -63,24 +60,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261109210146.57766-1-sidchintamaneni@gmail.com>
+In-Reply-To: <20261103-20260826_aniket_randive_oss_qualcomm_com-v4-0-59b3ce96dc4b@oss.qualcomm.com>
 
-Hi Siddharth,
+Hi Aniket,
 
-On Mon, Nov 09, 2026 at 09:01:46PM +0000, Siddharth Chintamaneni wrote:
-> Add the MSFT0006 ACPI ID for the DesignWare I2C controller integrated
-> on Microsoft Cobalt SoCs, along with its 300 MHz input clock description
-> in acpi_apd.c.
-> 
-> Without an explicit MSFT0006 entry, ACPI device matching falls back to
-> its _CID (APMC0D0F), which configures a 100 MHz input clock instead of
-> the controller's actual 300 MHz clock.
-> 
-> Acked-by: Jarred White <jarredwhite@linux.microsoft.com>
-> Acked-by: Jeff Kirsher <jeff.kirsher@microsoft.com>
-> Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+> Aniket Randive (3):
+>       dmaengine: qcom: gpi: Add I2C bus recovery opcode support
+>       i2c: qcom-geni: Add bus recovery support for FIFO mode
+>       i2c: qcom-geni: Add bus recovery support for GPI DMA mode
 
-pushed to i2c/i2c-2.
+I'm holding on these until Sashiko's and Frank's reviews are
+addressed.
+
+For patch 1 I need an ack from Vinod.
 
 Thanks,
 Andi
