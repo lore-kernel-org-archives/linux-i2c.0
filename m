@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323054;
-	b=CCuXnS4b65Bz8VGs/qAro67w+1TKszCYqtjLB7XoF5QUpgLbNiGsxGtAQqEa1zXB0WY6
-	 /CZey3Fdr3l7tJOKZhyO0br3152W6JJjHPWX3+GyBoZ9d3yjlq4kZqNcomoxVS5iHk/42
-	 KZ3jmn29TeIyB25o+tTg8RHppZ8EBpoug1VrE8hN2b4U75+5wH5W4a3xj2Xgu1exBzxaB
-	 +RgRja27V5QQz0ZatKC1bsBSFKnDJfl4GJRKRMYvS+rKGxBoy+XgvwSNJUShUgOXmCOgW
-	 9/+wG02sJ7auQGP4h12hL5icBUF4lWXNb5vD8SxIjI+WcFhc6TzXkUXbxiRSr77zQAA==
+	t=1798327986;
+	b=Yk33bO3QOSl2ktNDxHPNB08/GZjrgBMYnCFrj5Jk5ItVwgkySJ6Z2tjbBIvUecczKtlI
+	 YAg6DliTp4MQV82iSOj8QOWa70rRyh4RL5BqUzmrvvgz+B27Jq4FHFYAqxI8kaJo1eNT4
+	 tiO0hj9XZb5IA/bXFjxRf3FtVHrjdQzOrPzhFA3yBHSmkkzAaMMX25qPj0shqDx8JCvSQ
+	 QEZWdqBZh9ZDCU+vUdGYvLHIQF5er2GiO+hmxG+L8Kn4J9F+8X/qZsr6CmcXWsttCzIHo
+	 IypQhdkRhj/iv4XSxWAQ9BlX27voaM2FhMDPsCPHmWisn0/EArVPm1mQ/pCDLAUiI2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323054;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HwSPQRSyK8ZcIlmzgjZjccbSw4eTsH2umI/IWbrOEsM=;
-	b=LcgrIV3QgYav04qAppMgweZrFd+oN0fsysFHPks3tBzMXWlyJn8t7zRxcfcHutuWCpaa
-	 hItQJbuTIAgUUWGk9aUtrCIm0BJ9Y0QpPTMHAvNoZ3J6kEef4F53SKrOTwqFc0RkbuLPF
-	 XQLagYlB/mhYbhYLts6s9Js8q+OgSoegEG67oeksIoxID4g1LSLMCcx3jmOha3lhQlFhn
-	 f5GE9cPwaK1P8FHq1je2Kog9OT1gYjE7Z3hUrQQay3iuoyCHFYn8o426RWqm1J4LQH9nv
-	 Pc5Lxy6/WxA5diSQiayiCtNL88ap6WY/sErq+UtUOJlQfKfG3PUuBw0yMMfEdU8Snzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798327986;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=oL7Ed7QXpv6LLBAZVW62yNL3RcBEJCogW+Z5hp0x4hw=;
+	b=UunxTESf5tfAdSFib+oT6mA/4Zm+/sQLddLxBB/f4CWwoRsIQTj1NlgzuDedn+Azl2LY
+	 80IHwcqaWtTgVLrMPeds0eT9gNsuxM2p44gvNGDWKgF3s1gONSXlG2rkDCsBBp+E9eDLP
+	 gik+l3QPO9EAJcjDQ9oP2aB9m/C2BCqu/aWGLUODad0Ytp8JTk5BRunkSECsq9ycvHGpR
+	 Ie89YskjC5aTS/9vI91K9QXMkxRLV8wpt+5G0OWFzHQzPUTzFyd9xYLkO02iLgREqDy7i
+	 M024A+Gd/bi02aZBV0k6S9c+PuSCfuR8vDwAhFrFlNwsjvMLUvNvnAaqLHSXfUUoM2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=dT3TojFf;
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=weIQdx+J;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DF9606A31A;
-	Sat, 26 Dec 2026 22:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DF9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD5C606A31A
+	for <linux-i2c@vger.kernel.org>; Sat, 26 Dec 2026 23:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD5C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=dT3TojFf
-Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id C1D6B6000096;
-	Sat, 26 Dec 2026 23:10:45 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WBTrlqcH295M; Sat, 26 Dec 2026 23:10:45 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id 0FC3B6000092;
-	Sat, 26 Dec 2026 23:10:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 0FC3B6000092
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1798323045;
-	bh=HwSPQRSyK8ZcIlmzgjZjccbSw4eTsH2umI/IWbrOEsM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=dT3TojFfYs2KTaR96y/svLP+1hMC1c2eE1QHZw+tuZFn46K66msMvyacBa28erYnq
-	 wylEryE/HSTsmGqBZ0zuYKQTj88rpmkvtzYbjiM55WIKz1Zdsy24AFSMv1YowXAXgj
-	 0SCvCL4rSEwssNt1fiFr6+TmPTbKttpRCOJZgw4pHNF/sCYLPXljOR5XzVpoIDfULi
-	 U2xSh8fVX5Zdeo+m/CfK9HUDrSDhu/HMmvDVfeMSYykfaecoc7jQlzG36ERhTVoadu
-	 4JfLwzij6hxCjCnSfk4BUewt3wNuDaaRqtNEND8z/RvQm7k8A77MKJeZta0uq7jjR8
-	 4PnZo+7f/JsMw==
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 7DB9C18000AD;
-	Sun, 27 Dec 2026 06:10:42 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: andi.shyti@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peda@lysator.liu.se,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v5 0/2] Add NXP PCA9641 I2C bus master arbiter support
-Date: Sun, 27 Dec 2026 03:40:36 +0530
-Message-Id: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=weIQdx+J
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=oL7Ed7QXpv6LLBAZVW62yNL3RcBEJCogW+Z5hp0x4hw=; b=weIQdx+J6AGAXuRTul62gw7+Mp
+	SXkEWU+/hgwStWV1Orhdv3DPsKyS8AcyDXerDJUMqFrVV4UwKV5v6p2CuXSpLQr4OIhvqkXO/6rN1
+	BWXoaKQGOvutGwx5sC2sree+vmDnWAa+oOUghgBaypNDLJhm99uPV+DDVnK3QUYt1mjzxUXXofrsP
+	D9kS30P75b7dA9usvdjd8uANab3N5c89gy9LH2V/dcth+Y+B53jMSdps8KWHXWyIKUff+Y1yCqsqT
+	IUsQuKWhkTOQUM2GLmolmovJph1iQ71/ivw0sdcTLDjcZ72UYbL2cIMhdHvjcCAX7u0Kn1AdsloOA
+	kwV/646A==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Andi Shyti <andi.shyti@kernel.org>, Li Ruijian <li.richking@gmail.com>
+Cc: Wolfram Sang <wsa@kernel.org>, Max Schwarz <max.schwarz@online.de>,
+ linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] i2c: rk3x: Only combine messages to the same address
+Date: Sun, 27 Dec 2026 00:33:00 +0100
+Message-ID: <0iFyiRsBSpGHYcVG45eh0g@sntech.de>
+In-Reply-To: <20261225102556.1689374-1-li.richking@gmail.com>
+References: <20261225102556.1689374-1-li.richking@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -82,95 +61,58 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-This series adds a device tree binding and an I2C mux driver for the NXP
-PCA9641 2-to-1 I2C bus master arbiter. The PCA9641 lets two upstream I2C
-masters share a single downstream slave bus using a lock/grant protocol:
-a master sets LOCK_REQ, waits for LOCK_GRANT, sets BUS_CONNECT to close
-the switch, performs its transactions and then clears LOCK_REQ to release
-the bus. The driver plugs into the i2c-mux core as an I2C_MUX_ARBITRATOR.
-Ownership is awaited by polling or, when an interrupt is described and
-its provider is suitable, with the INT0/INT1 output.
+Am Freitag, 25. Dezember 2026, 11:25:56 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Li Ruijian:
+> rk3x_i2c_setup() combines a write of up to three bytes and a read
+> into a register read. This mode uses the address in MRXADDR for
+> both messages.
+>=20
+> On RK3588, writing a register number to an RTC at 0x68 and reading
+> from the unused address 0x69 returned RTC data without error.
+>=20
+> Only combine messages with matching addresses. Otherwise process
+> them one at a time so the read uses its own address.
+>=20
+> Fixes: c41aa3ce938b ("i2c: rk3x: add driver for Rockchip RK3xxx SoC I2C a=
+dapter")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Ruijian <li.richking@gmail.com>
+> ---
+> Tested on RK3588 (TL3588-EVM).
 
-Changes in v5:
-- Binding: describe the hardware rather than the driver: INT0/INT1 is an
-  active-low output; add optional reset-gpios, vdd-supply,
-  interrupt-controller and #interrupt-cells for the INT_IN input.
-- Binding: use IRQ_TYPE_LEVEL_LOW in the interrupt example.
-- Binding: drop the Acked-by from Conor Dooley because the binding
-  changed; a fresh review is requested.
-- Driver: set IRQ_DISABLE_UNLAZY so a level-low interrupt is masked in
-  the hard handler. The handler disables only a level-triggered line;
-  an edge line stays enabled so a stale replayed edge cannot hide the
-  next genuine grant.
-- Driver: mask and acknowledge the device interrupt before disabling the
-  Linux IRQ, and clear any stale arbitration status before unmasking.
-- Driver: request ownership first and arm the interrupt only when the
-  bus is not granted immediately; mask repair is done only when a
-  previous cleanup failed.
-- Driver: back off failed release/cleanup retries from 100 ms up to
-  30 s instead of retrying every 100 ms.
-- Driver: use irq_get_chip() on the leaf chip instead of walking
-  parent_data, after the IRQ is requested disabled. Free the IRQ and
-  poll if the chip has bus-lock callbacks or no mask/disable callback.
-- Driver: the INT_IN interrupt controller, RESET and VDD are described
-  in the binding but not handled by the driver in this series.
+While that is true, how much of this is a constructed problem?
+I.e. where does this actually happen in the kernel?
 
-Changes in v4:
-- Address review comments from Andi Shyti <andi.shyti@kernel.org>:
-- Driver: use GENMASK() for PCA9641_MSK_ALL.
-- Driver: drop the stop_irq label in pca9641_select_chan() and request
-  ownership only when the preceding setup succeeded.
-- Driver: drop the -EPROBE_DEFER check on client->irq in probe; the I2C
-  core already defers probing in that case.
+Both i2c_smbus_transfer as well as i2c_transfer lock the bus before
+adding a block of messages to get processed, so a driver would need
+to willingly misrepresent the addresses in this 2 messages.
 
-Changes in v3:
-- Binding: unchanged, the Acked-by from Conor Dooley is retained.
-- Driver: the interrupt is now an exclusive hard IRQ that is disabled
-  while idle and armed only during select. The handler does not access
-  the bus; it disables the line and wakes the waiter, which masks and
-  acknowledges the sticky status under the parent adapter lock.
-- Driver: unmask only LOCK_GRANT and always verify LOCK_GRANT in CONTR,
-  so a spurious or missing interrupt only causes bounded polling.
-- Driver: use polling when the interrupt provider needs bus locking, when
-  the trigger is neither level low nor falling edge, or when the request
-  fails.
-- Driver: return -EOPNOTSUPP from select and deselect in atomic context;
-  atomic transfers are not supported.
-- Driver: cancel pending lock requests on failed acquisition and retry
-  failed bus releases and interrupt cleanup from delayed work while the
-  device remains bound.
-- Driver: set the Reserve Time register to 0.
-- Kconfig: describe only the implemented functionality.
-- MAINTAINERS: move the entry to its alphabetical position.
+Nevertheless, I guess
 
-Changes in v2:
-- Binding: add Acked-by from Conor Dooley; no functional changes.
-- Driver: drop IRQF_SHARED from the IRQ request.
-- Driver: clear the latched LOCK_REQ on every timeout path in
-  pca9641_select_chan() so a master that gives up does not block the
-  peer master.
-- Driver: reorder probe interrupt setup: mask all sources and clear
-  stale INT_STATUS before requesting the IRQ.
-- Driver: re-mask interrupts if i2c_mux_add_adapter() fails.
-- Driver: unregister the child adapter before masking interrupts in
-  pca9641_remove().
-- Driver: use a named initializer for the i2c_device_id table.
+Acked-by: Heiko Stuebner <heiko@sntech.de>
 
-Shiv Prakash Gupta (2):
-  dt-bindings: i2c: Add NXP PCA9641 I2C bus master arbiter
-  i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
+>=20
+>  drivers/i2c/busses/i2c-rk3x.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
+> index 773cbab8c85e..6eeab2aa2fb8 100644
+> --- a/drivers/i2c/busses/i2c-rk3x.c
+> +++ b/drivers/i2c/busses/i2c-rk3x.c
+> @@ -982,6 +982,7 @@ static int rk3x_i2c_setup(struct rk3x_i2c *i2c, struc=
+t i2c_msg *msgs, int num)
+>  	 */
+> =20
+>  	if (num >=3D 2 && msgs[0].len < 4 &&
+> +	    msgs[0].addr =3D=3D msgs[1].addr &&
+>  	    !(msgs[0].flags & I2C_M_RD) && (msgs[1].flags & I2C_M_RD)) {
+>  		u32 reg_addr =3D 0;
+>  		int i;
+>=20
 
- .../devicetree/bindings/i2c/nxp,pca9641.yaml  | 119 ++++
- MAINTAINERS                                   |   7 +
- drivers/i2c/muxes/Kconfig                     |  15 +
- drivers/i2c/muxes/Makefile                    |   1 +
- drivers/i2c/muxes/i2c-mux-pca9641.c           | 515 ++++++++++++++++++
- 5 files changed, 657 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
- create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
 
--- 
-2.34.1
+
 
