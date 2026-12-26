@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323056;
-	b=n8xmytRHrbIdbzRam0s3vV/0+mYuZXBCNjiujThWmBb/8k89NvZk9EjK724BZla8YJLI
-	 PWStSrXHnj2HZaUdjwNlcdlP/ZfLFkSbFt/kXKCeFJzyzyHRNKEueIgRuAptmwnQj7AHY
-	 zTLEzxoJ92Pkys7iP7MrRtTN4Ok8R7E35VLNAFSYndzfLkvxpQGtHNJeWMhnf0Ta+bK7d
-	 xbjJdosDBExARwd4s57waV2R5Ex5hYpRwiaZfCaVN2K3ZcDQTNpNzQEWRMcI4VSepgWJ6
-	 kqCuNuiBsBpWNdfjf0cW8iGymtBrqos9AOloaxg5exzpc4vqaQ0hO0w/qbU5/fGtIPA==
+	t=1798323059;
+	b=eWpLOHIVV9lyqJGOZk8jHI0zzABcTsDMQM9gamBqj8bOyjWrFBlM2rer6islxjCOLv87
+	 l0IzjnB3F2Q9YfPdKYh03DEfDkYKMkXj2K4kJ4txeqTlpc0sLoMPrawbc5Bmu3e3+iGaI
+	 jjhhhpsZU2lPrdaC9+5oCMGD7k5BRlsw9W0xFAtkKA0SrpuITBW2GubeeTtdUDzUaDSgq
+	 fU46AQZEmMZIyvvVm9qCMKFCeREb80WHIXjFB9XxFIXeFp0aitUh1oS/AIb4mKKM+iBUr
+	 3G2wVMGQKbnKIXEf9cZTNH2gVFjil6JW/DyxoEyUd/110GhpjcR8BJ1uP9ikQbuK9aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323059;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6nl9hZFyUXrQWnjaVjrkjGdnpALI3BsoiiNsP8acZv8=;
-	b=E6qgQlarGJ+AaAt+O5+kbi0j7c54/VS2kT1kd8lXTTBqPoHABuQUUYe6f0McWUPTNabo
-	 rkYtXc7lR854eHlo4rXG8ZLcHadq31I828KqcilQk9OD+jLT4XQz3uIsTOuhjr4EdJboT
-	 pKBJZhYQpAzEewx0sdlDQd6QJ4aXvfEHKMfZAfYvZvyjI15gRI3hGcfdXP6ErGL5M0JnI
-	 fI2XjaYfscDM/QDZXgoF7pZm8cp7CiFlMhW2cD6lZxGzxbGFBPOihJgUt9M/XyY6HRkkE
-	 81ostMg/iAY+vnuXmNZLInCV+vgBvYBgwRsBgQV1FavF3sYEE6+6KdKZz7IcFCA9qmw==
+	bh=UIwCSp77rz2XozPl/UGpzO+sHMOk+2MNoBMj8wai5TU=;
+	b=QIaQ7tK665XqQoS4SiCz7F+CVYzunm6dqc0+nxb2jIWjyjwFmIK2tOKZ6qeAEmWXSE2W
+	 q4TMVnrzxnZd7lH5e+5KHg/6C8dMfZ0Wd9/wjplY9J3HcdXLRpq9C6CI6gLXZAguKFEui
+	 wDDCFF21PXcPlyyxO4B8PaJ9kcntwZAhBVbjkb3zN6LvNs1q3LZlWVaQFRZot85gnfFVO
+	 eSlO/LyqqjOC02xubAP0MyvKxkWOr+/qQkGTNo/Xk3izhYcTQ/X7vL4uTSRnNaIh38S1o
+	 aaih4+8JSH1OiMj9s9tO4TVQxs3BDiCo8CPKii+bmiXzLgNeml5XW6C3+v9p5vs6HTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b="j/4zcg54";
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=soqUyCy8;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979AC606A32E;
-	Sat, 26 Dec 2026 22:10:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979AC606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCB6606A32D;
+	Sat, 26 Dec 2026 22:10:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCB6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=j/4zcg54
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=soqUyCy8
 Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 4429D6000098;
-	Sat, 26 Dec 2026 23:10:48 +0100 (CET)
+	by inva130.nxp.com (Postfix) with ESMTP id 7D13F600009C;
+	Sat, 26 Dec 2026 23:10:51 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id H9f2MuUcatJ1; Sat, 26 Dec 2026 23:10:47 +0100 (CET)
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id E4GIyb-Stupg; Sat, 26 Dec 2026 23:10:50 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id 4CCDC600008D;
-	Sat, 26 Dec 2026 23:10:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 4CCDC600008D
+	by inva130.nxp.com (Postfix) with ESMTP id B766360000A0;
+	Sat, 26 Dec 2026 23:10:49 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com B766360000A0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1798323047;
-	bh=6nl9hZFyUXrQWnjaVjrkjGdnpALI3BsoiiNsP8acZv8=;
+	s=nselector2; t=1798323050;
+	bh=UIwCSp77rz2XozPl/UGpzO+sHMOk+2MNoBMj8wai5TU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=j/4zcg54o3jzyxEk6zQR7+c5tlkvS3A1wT7RuXBYoSkK2ulJDPexa485SFcD04bBl
-	 GY4hPPWN7iduiZ4K/bAId5WP8nQzmnvh1Q7sVQckYV1kwKs9pJ+hwFL0zoXz16hubm
-	 Xp9mHnLes1/lV3OjcZS3DwNLPquE6Z87a0A4du6OhJ6MqB+Lc08E7sq9QpzEgsA9rO
-	 Q7PQjP+wiWBqyLXpBUCmgOZhrDRbXrPIvc6OZrA5Jinx4ANWiL2nl4rF9mbls87PkK
-	 5udcPwNpMn9yqcaHBP0ZDK9DT7NEXMKgUHWVCHHaEWZW91JqZ0Oh6HSeNb/bFL8qze
-	 t4MtTBwOaQdRQ==
+	b=soqUyCy8Ch87yiylevNA98QETb7J9oDvnkjfb0pkcsMKPGYsx4M5pO6SGndQnjE6y
+	 zQxJtcdSqWNcZanrh697U976iG0o2OD/u2HvnKvbHk1LnQ9nBfH9PcEo/Ut5B4iANk
+	 4MWBCUlGZ0bd2RYFoox9rwJYnKUBM4gnFeROE+PxTzFaZ1Oo5j9RHIKa/8am1N1KnY
+	 W6x2Jno8Ikd4r8ElTIxSuly0zLm/lQxWO3ey1+5elP2fD1C73iL8L0ZU3vpwR/JmzO
+	 5ChGS8SRN/me6cMbaDKPmI5OdZTtt6r+HmUId8ZKfPLHwgZ6CTZ4ouEnknOzGHs2AK
+	 mMwUULo7bfwhg==
 Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id BB6D118000B7;
-	Sun, 27 Dec 2026 06:10:44 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 047DB18000B5;
+	Sun, 27 Dec 2026 06:10:46 +0800 (+08)
 From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 To: andi.shyti@kernel.org,
 	robh@kernel.org,
@@ -69,9 +69,9 @@ To: andi.shyti@kernel.org,
 Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v5 1/2] dt-bindings: i2c: Add NXP PCA9641 I2C bus master arbiter
-Date: Sun, 27 Dec 2026 03:40:37 +0530
-Message-Id: <20261226221038.4069835-2-shivprakash.gupta@nxp.com>
+Subject: [PATCH v5 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
+Date: Sun, 27 Dec 2026 03:40:38 +0530
+Message-Id: <20261226221038.4069835-3-shivprakash.gupta@nxp.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
 References: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
@@ -86,145 +86,607 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add device tree binding schema for the NXP PCA9641 2-to-1 I2C bus
-master arbiter.
+Add a driver for the NXP PCA9641 2-to-1 I2C bus master arbiter.
 
-The PCA9641 arbitrates between two upstream I2C masters competing for a
-single downstream slave bus using a lock/grant ownership model. The
-binding describes the optional INT0/INT1 interrupt output, the shared
-RESET and VDD pins, and the INT_IN interrupt input.
+The PCA9641 allows two upstream I2C masters to share a single downstream
+slave bus using a lock/grant protocol: a master asserts LOCK_REQ, waits
+for LOCK_GRANT, sets BUS_CONNECT to close the switch, performs
+transactions, then clears LOCK_REQ to release the bus.
+
+The driver supports interrupt-assisted arbitration when INT0/INT1 is
+connected to a GPIO. The interrupt is requested as an exclusive hard IRQ
+that is disabled while idle and armed in select_chan() only when the bus
+is not granted immediately. The handler wakes the waiter, which always
+re-reads LOCK_GRANT; a level-triggered line is also disabled until the
+grant source is masked. Polling mode is used when no usable interrupt is
+configured.
 
 Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
 ---
- .../devicetree/bindings/i2c/nxp,pca9641.yaml  | 119 ++++++++++++++++++
- 1 file changed, 119 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
+ MAINTAINERS                         |   7 +
+ drivers/i2c/muxes/Kconfig           |  15 +
+ drivers/i2c/muxes/Makefile          |   1 +
+ drivers/i2c/muxes/i2c-mux-pca9641.c | 515 ++++++++++++++++++++++++++++
+ 4 files changed, 538 insertions(+)
+ create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
 
-diff --git a/Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml b/Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7985b68b7ac0..1e83dc5bebed 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20562,6 +20562,13 @@ L:	linux-i3c@lists.infradead.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
+ 
++NXP PCA9641 I2C BUS MASTER ARBITER DRIVER
++M:	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
++L:	linux-i2c@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
++F:	drivers/i2c/muxes/i2c-mux-pca9641.c
++
+ NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
+ M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
+ S:	Maintained
+diff --git a/drivers/i2c/muxes/Kconfig b/drivers/i2c/muxes/Kconfig
+index 6d2f66810cdc..57d2ae8b30f7 100644
+--- a/drivers/i2c/muxes/Kconfig
++++ b/drivers/i2c/muxes/Kconfig
+@@ -64,6 +64,21 @@ config I2C_MUX_PCA9541
+ 	  This driver can also be built as a module.  If so, the module
+ 	  will be called i2c-mux-pca9541.
+ 
++config I2C_MUX_PCA9641
++	tristate "NXP PCA9641 I2C Master Arbiter"
++	help
++	  If you say yes here you get support for the NXP PCA9641
++	  2-to-1 I2C bus master arbiter.
++
++	  The PCA9641 arbitrates between two upstream I2C masters competing
++	  for a single downstream slave bus using a lock/grant ownership
++	  model. The driver waits for ownership by polling or, when an
++	  interrupt line is described and usable, by using the INT0/INT1
++	  output. Atomic I2C transfers are not supported.
++
++	  This driver can also be built as a module.  If so, the module
++	  will be called i2c-mux-pca9641.
++
+ config I2C_MUX_PCA954x
+ 	tristate "NXP PCA954x/PCA984x and Maxim MAX735x/MAX736x I2C Mux/switches"
+ 	depends on GPIOLIB || COMPILE_TEST
+diff --git a/drivers/i2c/muxes/Makefile b/drivers/i2c/muxes/Makefile
+index 4b24f49515a7..a50df4013224 100644
+--- a/drivers/i2c/muxes/Makefile
++++ b/drivers/i2c/muxes/Makefile
+@@ -12,6 +12,7 @@ obj-$(CONFIG_I2C_MUX_LTC4306)	+= i2c-mux-ltc4306.o
+ obj-$(CONFIG_I2C_MUX_MLXCPLD)	+= i2c-mux-mlxcpld.o
+ obj-$(CONFIG_I2C_MUX_MULE)	+= i2c-mux-mule.o
+ obj-$(CONFIG_I2C_MUX_PCA9541)	+= i2c-mux-pca9541.o
++obj-$(CONFIG_I2C_MUX_PCA9641)	+= i2c-mux-pca9641.o
+ obj-$(CONFIG_I2C_MUX_PCA954x)	+= i2c-mux-pca954x.o
+ obj-$(CONFIG_I2C_MUX_PINCTRL)	+= i2c-mux-pinctrl.o
+ obj-$(CONFIG_I2C_MUX_REG)	+= i2c-mux-reg.o
+diff --git a/drivers/i2c/muxes/i2c-mux-pca9641.c b/drivers/i2c/muxes/i2c-mux-pca9641.c
 new file mode 100644
-index 000000000000..586ce15db07d
+index 000000000000..4ebfdda0e283
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
-@@ -0,0 +1,119 @@
-+# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i2c/nxp,pca9641.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/i2c/muxes/i2c-mux-pca9641.c
+@@ -0,0 +1,515 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * I2C bus master arbiter driver for the NXP PCA9641
++ *
++ * Copyright (C) 2026 Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
++ * Based on i2c-mux-pca9541.c by Guenter Roeck <linux@roeck-us.net>
++ *
++ * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCA9641.pdf
++ */
 +
-+title: NXP PCA9641 2-to-1 I2C bus master arbiter
++#include <linux/atomic.h>
++#include <linux/bitops.h>
++#include <linux/completion.h>
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/i2c.h>
++#include <linux/i2c-mux.h>
++#include <linux/interrupt.h>
++#include <linux/irq.h>
++#include <linux/jiffies.h>
++#include <linux/ktime.h>
++#include <linux/module.h>
++#include <linux/preempt.h>
++#include <linux/workqueue.h>
 +
-+maintainers:
-+  - Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
++#define PCA9641_ID		0x00
++#define PCA9641_CONTR		0x01
++#define PCA9641_RT		0x03
++#define PCA9641_INT_STATUS	0x04
++#define PCA9641_INT_MSK		0x05
 +
-+description: |
-+  The PCA9641 is a 2-to-1 I2C bus master arbiter that lets two upstream
-+  masters share a single downstream slave bus. Each upstream port has its
-+  own lock/grant control registers and active-low interrupt output (INT0
-+  or INT1). The active-low interrupt input INT_IN can propagate a
-+  downstream interrupt to either upstream port. RESET and VDD are shared
-+  by both ports.
++#define PCA9641_CTL_LOCK_REQ	BIT(0)
++#define PCA9641_CTL_LOCK_GRANT	BIT(1)
++#define PCA9641_CTL_BUS_CONNECT	BIT(2)
 +
-+properties:
-+  compatible:
-+    const: nxp,pca9641
++#define PCA9641_INTS_BUS_LOST	BIT(1)
++#define PCA9641_INTS_LOCK_GRANT	BIT(2)
++#define PCA9641_INTS_ARB	(PCA9641_INTS_BUS_LOST | PCA9641_INTS_LOCK_GRANT)
++#define PCA9641_MSK_ALL		GENMASK(6, 0)
++#define PCA9641_MSK_GRANT_ONLY	(PCA9641_MSK_ALL & ~PCA9641_INTS_LOCK_GRANT)
 +
-+  reg:
-+    maxItems: 1
-+    description:
-+      7-bit I2C slave address of the PCA9641 on the upstream bus. The address
-+      is set by hardware pins AD0-AD3 at power-on or hardware reset.
++#define PCA9641_ID_MAGIC	0x38
++#define PCA9641_POLL_US		1000
++#define PCA9641_IRQ_CHECK_MS	50
++#define PCA9641_RECOVERY_MIN_MS	100
++#define PCA9641_RECOVERY_MAX_MS	30000
 +
-+  interrupts:
-+    maxItems: 1
-+    description:
-+      Active-low, open-drain interrupt output INT0 or INT1 corresponding
-+      to the upstream master port. The output can signal bus arbitration,
-+      mailbox events and the downstream INT_IN input.
++struct pca9641 {
++	struct i2c_client *client;
++	struct completion grant;
++	struct delayed_work recovery_work;
++	atomic_t irq_fired;
++	int irq;
++	unsigned int recovery_ms;
++	bool irq_level;
++	bool selected;
++	bool release_pending;
++	bool irq_cleanup_pending;
++};
 +
-+  reset-gpios:
-+    maxItems: 1
-+    description:
-+      Active-low RESET input, shared by both upstream ports.
++/* The mux core holds the parent adapter lock around select and deselect. */
++static int pca9641_reg_write(struct i2c_client *client, u8 reg, u8 val)
++{
++	union i2c_smbus_data data = { .byte = val };
 +
-+  vdd-supply:
-+    description: Supply for the shared VDD pin.
++	return __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
++				I2C_SMBUS_WRITE, reg, I2C_SMBUS_BYTE_DATA,
++				&data);
++}
 +
-+  interrupt-controller: true
++static int pca9641_reg_read(struct i2c_client *client, u8 reg)
++{
++	union i2c_smbus_data data;
++	int ret;
 +
-+  "#interrupt-cells":
-+    const: 2
-+    description:
-+      The first cell is the interrupt input number (0 for INT_IN).
-+      The second cell contains the standard interrupt trigger flags.
++	ret = __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
++			       I2C_SMBUS_READ, reg, I2C_SMBUS_BYTE_DATA,
++			       &data);
++	return ret ?: data.byte;
++}
 +
-+  i2c-arb:
-+    type: object
-+    $ref: /schemas/i2c/i2c-controller.yaml
-+    unevaluatedProperties: false
-+    description:
-+      I2C bus node representing the downstream slave bus controlled by the
-+      PCA9641. Downstream slave devices are declared as child nodes here.
++/* No atomic transfers: the arbiter can wait for an external master. */
++static bool pca9641_cannot_sleep(void)
++{
++	return irqs_disabled() ||
++	       (IS_ENABLED(CONFIG_PREEMPT_COUNT) && !preemptible());
++}
 +
-+required:
-+  - compatible
-+  - reg
-+  - i2c-arb
++/* Retain failure state because the mux core may discard deselect errors. */
++static int pca9641_release_bus(struct pca9641 *data, bool retry)
++{
++	struct i2c_client *client = data->client;
++	int ret;
 +
-+dependencies:
-+  interrupt-controller: ["#interrupt-cells", interrupts]
-+  "#interrupt-cells": [interrupt-controller]
++	ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
++	if (ret && retry)
++		ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
++	data->release_pending = !!ret;
++	if (ret)
++		dev_err_ratelimited(&client->dev,
++				    "Failed to release bus: %d\n", ret);
++	return ret;
++}
 +
-+additionalProperties: false
++static int pca9641_mask_irqs(struct pca9641 *data)
++{
++	struct i2c_client *client = data->client;
++	int ret;
 +
-+examples:
-+  - |
-+    /* No interrupt output connected */
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++	data->irq_cleanup_pending = true;
++	ret = pca9641_reg_write(client, PCA9641_INT_MSK, PCA9641_MSK_ALL);
++	if (ret)
++		return ret;
 +
-+        i2c-arbiter@74 {
-+            compatible = "nxp,pca9641";
-+            reg = <0x74>;
++	ret = pca9641_reg_write(client, PCA9641_INT_STATUS, PCA9641_INTS_ARB);
++	if (!ret)
++		data->irq_cleanup_pending = false;
++	return ret;
++}
 +
-+            i2c-arb {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
++/*
++ * Keep trying to release the peer, but back off on persistent faults.
++ * All accesses to the pending flags and delay hold the parent bus lock.
++ */
++static void pca9641_schedule_recovery(struct pca9641 *data)
++{
++	if (!data->release_pending && !data->irq_cleanup_pending) {
++		if (data->recovery_ms != PCA9641_RECOVERY_MIN_MS) {
++			cancel_delayed_work(&data->recovery_work);
++			data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
++		}
++		return;
++	}
 +
-+                eeprom@50 {
-+                    compatible = "atmel,24c32";
-+                    reg = <0x50>;
-+                };
-+            };
-+        };
-+    };
++	if (queue_delayed_work(system_freezable_wq, &data->recovery_work,
++			       msecs_to_jiffies(data->recovery_ms)))
++		data->recovery_ms = min(data->recovery_ms * 2,
++					(unsigned int)PCA9641_RECOVERY_MAX_MS);
++}
 +
-+  - |
-+    /* INT0 wired to SoC GPIO */
-+    #include <dt-bindings/interrupt-controller/irq.h>
++static void pca9641_recovery_work(struct work_struct *work)
++{
++	struct pca9641 *data = container_of(to_delayed_work(work),
++					   struct pca9641, recovery_work);
++	struct i2c_client *client = data->client;
++	int ret;
 +
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
++	if (data->irq_cleanup_pending) {
++		ret = pca9641_mask_irqs(data);
++		if (ret)
++			dev_err_ratelimited(&client->dev,
++					    "Failed to mask/clear IRQ: %d\n", ret);
++	}
++	if (data->release_pending)
++		pca9641_release_bus(data, false);
++	pca9641_schedule_recovery(data);
++	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
++}
 +
-+        i2c-arbiter@70 {
-+            compatible = "nxp,pca9641";
-+            reg = <0x70>;
-+            interrupt-parent = <&gpio1>;
-+            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
++/*
++ * The waiter owns the I2C lock. Disable an asserted level IRQ until it
++ * masks the device source. An edge IRQ can remain enabled: a stale edge
++ * must not prevent a subsequent genuine grant from waking the waiter.
++ */
++static irqreturn_t pca9641_irq_handler(int irq, void *dev_id)
++{
++	struct pca9641 *data = dev_id;
 +
-+            i2c-arb {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
++	if (data->irq_level && !atomic_xchg(&data->irq_fired, 1))
++		disable_irq_nosync(irq);
++	complete(&data->grant);
 +
-+                temperature-sensor@48 {
-+                    compatible = "national,lm75";
-+                    reg = <0x48>;
-+                };
-+            };
-+        };
-+    };
++	return IRQ_HANDLED;
++}
++
++/*
++ * enable_irq() and disable_irq*() may call the leaf irqchip's bus-lock
++ * callbacks. They must not sleep or acquire the I2C lock held by select.
++ * There is no consumer API to distinguish sleeping bus-lock callbacks
++ * from non-sleeping ones, so conservatively use polling for those chips.
++ */
++static bool pca9641_irq_usable(unsigned int irq)
++{
++	unsigned int type = irq_get_trigger_type(irq);
++	const struct irq_chip *chip = irq_get_chip(irq);
++
++	if (type != IRQ_TYPE_LEVEL_LOW && type != IRQ_TYPE_EDGE_FALLING)
++		return false;
++
++	return chip && !chip->irq_bus_lock && !chip->irq_bus_sync_unlock &&
++	       (chip->irq_disable || chip->irq_mask);
++}
++
++static void pca9641_irq_start(struct pca9641 *data)
++{
++	reinit_completion(&data->grant);
++	atomic_set(&data->irq_fired, 0);
++	enable_irq(data->irq);
++}
++
++/* Leave one disable held; balance the level handler's disable if needed. */
++static void pca9641_irq_stop(struct pca9641 *data)
++{
++	disable_irq(data->irq);
++	if (atomic_xchg(&data->irq_fired, 0))
++		enable_irq(data->irq);
++}
++
++/* Wait for ownership; the hardware status, not the IRQ, is authoritative. */
++static int pca9641_wait_grant(struct pca9641 *data, ktime_t deadline,
++			      bool irq_armed)
++{
++	struct i2c_client *client = data->client;
++	unsigned long wait;
++	s64 remaining;
++	int ctrl;
++
++	for (;;) {
++		ctrl = pca9641_reg_read(client, PCA9641_CONTR);
++		if (ctrl < 0)
++			return ctrl;
++		if (ctrl & PCA9641_CTL_LOCK_GRANT)
++			return 0;
++
++		remaining = ktime_us_delta(deadline, ktime_get());
++		if (remaining <= 0)
++			return -ETIMEDOUT;
++
++		if (irq_armed && !atomic_read(&data->irq_fired)) {
++			/* Periodically check for a lost or miswired IRQ. */
++			wait = usecs_to_jiffies(min_t(s64, remaining,
++						      PCA9641_IRQ_CHECK_MS * 1000));
++			wait_for_completion_timeout(&data->grant, max(1UL, wait));
++		} else {
++			usleep_range(PCA9641_POLL_US, PCA9641_POLL_US + 500);
++		}
++	}
++}
++
++static int pca9641_select_chan(struct i2c_mux_core *muxc, u32 chan)
++{
++	struct pca9641 *data = i2c_mux_priv(muxc);
++	struct i2c_client *client = data->client;
++	int ret, cleanup_ret, ctrl;
++	bool irq_armed = false;
++	ktime_t deadline;
++
++	/* Deselect may run even when select fails; neither may sleep here. */
++	if (pca9641_cannot_sleep())
++		return -EOPNOTSUPP;
++
++	data->selected = false;
++	if (data->release_pending) {
++		ret = pca9641_release_bus(data, true);
++		if (ret) {
++			pca9641_schedule_recovery(data);
++			return ret;
++		}
++	}
++
++	if (data->irq_cleanup_pending) {
++		ret = pca9641_mask_irqs(data);
++		if (ret) {
++			pca9641_schedule_recovery(data);
++			return ret;
++		}
++	}
++	pca9641_schedule_recovery(data);
++
++	/* RT=0 disables the reserve timer; release explicitly after STOP. */
++	ret = pca9641_reg_write(client, PCA9641_RT, 0);
++	if (ret)
++		return ret;
++
++	deadline = ktime_add_ms(ktime_get(),
++				jiffies_to_msecs(max(1, client->adapter->timeout)));
++	/* Clear optional disconnect, priority and initialization controls. */
++	data->release_pending = true;
++	ret = pca9641_reg_write(client, PCA9641_CONTR, PCA9641_CTL_LOCK_REQ);
++	if (ret)
++		goto release;
++
++	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
++	if (ctrl < 0) {
++		ret = ctrl;
++		goto release;
++	}
++
++	/* An uncontended request needs neither IRQ setup nor IRQ cleanup. */
++	if (!(ctrl & PCA9641_CTL_LOCK_GRANT)) {
++		if (ktime_compare(ktime_get(), deadline) >= 0) {
++			ret = -ETIMEDOUT;
++			goto release;
++		}
++
++		if (data->irq > 0) {
++			/*
++			 * A masked grant from an earlier request may be sticky.
++			 * Clear it before unmasking. The wait loop rechecks CONTR
++			 * even if this write races with a new grant.
++			 */
++			ret = pca9641_reg_write(client, PCA9641_INT_STATUS,
++						PCA9641_INTS_ARB);
++			if (ret)
++				goto release;
++
++			pca9641_irq_start(data);
++			irq_armed = true;
++			data->irq_cleanup_pending = true;
++			ret = pca9641_reg_write(client, PCA9641_INT_MSK,
++						PCA9641_MSK_GRANT_ONLY);
++		}
++
++		if (!ret)
++			ret = pca9641_wait_grant(data, deadline, irq_armed);
++	}
++
++	if (irq_armed) {
++		/* Quiesce the chip before disabling the Linux IRQ. */
++		cleanup_ret = pca9641_mask_irqs(data);
++		pca9641_irq_stop(data);
++		if (cleanup_ret) {
++			dev_err_ratelimited(&client->dev,
++					    "Failed to mask/clear IRQ: %d\n", cleanup_ret);
++			if (!ret)
++				ret = cleanup_ret;
++		}
++	}
++	if (ret)
++		goto release;
++
++	ret = pca9641_reg_write(client, PCA9641_CONTR,
++				PCA9641_CTL_LOCK_REQ | PCA9641_CTL_BUS_CONNECT);
++	if (ret)
++		goto release;
++
++	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
++	if (ctrl < 0) {
++		ret = ctrl;
++		goto release;
++	}
++	if ((ctrl & (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
++		     PCA9641_CTL_BUS_CONNECT)) !=
++	    (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
++	     PCA9641_CTL_BUS_CONNECT)) {
++		ret = -EIO;
++		goto release;
++	}
++
++	data->selected = true;
++	return 0;
++
++release:
++	if (data->release_pending)
++		pca9641_release_bus(data, true);
++	pca9641_schedule_recovery(data);
++	return ret;
++}
++
++static int pca9641_release_chan(struct i2c_mux_core *muxc, u32 chan)
++{
++	struct pca9641 *data = i2c_mux_priv(muxc);
++	int ret;
++
++	if (pca9641_cannot_sleep())
++		return -EOPNOTSUPP;
++
++	/* The mux core calls deselect even after a failed select. */
++	if (!data->selected)
++		return 0;
++
++	data->selected = false;
++	ret = pca9641_release_bus(data, true);
++	pca9641_schedule_recovery(data);
++	return ret;
++}
++
++/* Called only when no downstream transfer can be in progress. */
++static void pca9641_cleanup(struct pca9641 *data)
++{
++	struct i2c_client *client = data->client;
++	int ret;
++
++	/* Cancel outside the parent lock: recovery may be waiting for it. */
++	cancel_delayed_work_sync(&data->recovery_work);
++
++	/* Linux IRQ is already disabled at idle. Never re-enable on removal. */
++	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
++	ret = pca9641_mask_irqs(data);
++	if (ret)
++		ret = pca9641_mask_irqs(data);
++	if (ret)
++		dev_warn(&client->dev, "Failed to mask/clear IRQ: %d\n", ret);
++	pca9641_release_bus(data, true);
++	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
++
++	if (data->irq > 0)
++		irq_clear_status_flags(data->irq, IRQ_DISABLE_UNLAZY);
++}
++
++static int pca9641_probe(struct i2c_client *client)
++{
++	struct i2c_adapter *adap = client->adapter;
++	struct i2c_mux_core *muxc;
++	int id, ret, release_ret;
++	struct pca9641 *data;
++
++	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_BYTE_DATA))
++		return -EOPNOTSUPP;
++
++	id = i2c_smbus_read_byte_data(client, PCA9641_ID);
++	if (id < 0)
++		return dev_err_probe(&client->dev, id, "Failed to read ID\n");
++	if (id != PCA9641_ID_MAGIC)
++		return dev_err_probe(&client->dev, -ENODEV,
++				     "Unexpected ID 0x%02x\n", id);
++
++	muxc = i2c_mux_alloc(adap, &client->dev, 1, sizeof(*data),
++			     I2C_MUX_ARBITRATOR, pca9641_select_chan,
++			     pca9641_release_chan);
++	if (!muxc)
++		return -ENOMEM;
++
++	data = i2c_mux_priv(muxc);
++	data->client = client;
++	data->irq = -1;
++	data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
++	init_completion(&data->grant);
++	INIT_DELAYED_WORK(&data->recovery_work, pca9641_recovery_work);
++	atomic_set(&data->irq_fired, 0);
++	i2c_set_clientdata(client, muxc);
++
++	i2c_lock_bus(adap, I2C_LOCK_SEGMENT);
++	ret = pca9641_mask_irqs(data);
++	release_ret = pca9641_release_bus(data, true);
++	if (!ret)
++		ret = release_ret;
++	if (!ret)
++		ret = pca9641_reg_write(client, PCA9641_RT, 0);
++	i2c_unlock_bus(adap, I2C_LOCK_SEGMENT);
++	if (ret) {
++		pca9641_cleanup(data);
++		return dev_err_probe(&client->dev, ret,
++				     "Failed to initialize arbiter\n");
++	}
++
++	if (client->irq > 0) {
++		ret = devm_request_irq(&client->dev, client->irq,
++				       pca9641_irq_handler,
++				       IRQF_NO_AUTOEN | IRQF_NO_THREAD,
++				       dev_name(&client->dev), data);
++		if (ret == -EPROBE_DEFER)
++			return ret;
++		if (ret) {
++			dev_warn(&client->dev,
++				 "Failed to request IRQ (%d), polling instead\n", ret);
++		} else if (!pca9641_irq_usable(client->irq)) {
++			/* The IRQ is still disabled and the parent lock is not held. */
++			devm_free_irq(&client->dev, client->irq, data);
++			dev_warn(&client->dev,
++				 "Unsupported IRQ provider or trigger, polling instead\n");
++		} else {
++			data->irq = client->irq;
++			data->irq_level = irq_get_trigger_type(data->irq) ==
++					  IRQ_TYPE_LEVEL_LOW;
++			/* A sticky level IRQ must be masked in hard IRQ context. */
++			irq_set_status_flags(data->irq, IRQ_DISABLE_UNLAZY);
++		}
++	}
++
++	ret = i2c_mux_add_adapter(muxc, 0, 0);
++	if (ret) {
++		pca9641_cleanup(data);
++		return ret;
++	}
++
++	return 0;
++}
++
++static void pca9641_remove(struct i2c_client *client)
++{
++	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
++	struct pca9641 *data = i2c_mux_priv(muxc);
++
++	i2c_mux_del_adapters(muxc);
++	pca9641_cleanup(data);
++}
++
++static const struct i2c_device_id pca9641_id[] = {
++	{ .name = "pca9641" },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, pca9641_id);
++
++static const struct of_device_id pca9641_of_match[] = {
++	{ .compatible = "nxp,pca9641" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, pca9641_of_match);
++
++static struct i2c_driver pca9641_driver = {
++	.driver = {
++		.name = "pca9641",
++		.of_match_table = pca9641_of_match,
++	},
++	.probe = pca9641_probe,
++	.remove = pca9641_remove,
++	.id_table = pca9641_id,
++};
++module_i2c_driver(pca9641_driver);
++
++MODULE_AUTHOR("Shiv Prakash Gupta <shivprakash.gupta@nxp.com>");
++MODULE_DESCRIPTION("NXP PCA9641 I2C bus master arbiter driver");
++MODULE_LICENSE("GPL");
 -- 
 2.34.1
 
