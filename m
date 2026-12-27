@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798374212;
-	b=1VzbFSosEp90egqKRvV1UXHeFyqDPdR05Ajl04BLxGA+LeRAOfK/fecW9k+m3CHSNO11
-	 YmGd86RDKlYe2jfsPlSSZDe4y2ZaLJ5CV/pAkX19cZD4naNj43fPNhM5T6JT5Rci7Nl/l
-	 QXyWyIB5zksVxSO1cR1EXBErBj06gbsl6oyRvWKDa2mIVqVOaKnNnglQJqVhZ0UcI3uoA
-	 QNp70B2Npxj4S75VrCoACO77Qulm3/X+4JbVfd9DH1w7MogwjvC+caVGk/qHvYJwQ2xnk
-	 1UN+3F6v8ObPF8L/wSwB3J61iMi0ye+VXxIbtF0f7+0Z8POqF1rXIJkZOu0oCbRME6g==
+	t=1798374213;
+	b=hkuyCIe1B6iZeLh9atxlhH74Y6/gkuAFu2PaC/7XDFcfAJl/54448uW8ZrzFBpFfgyxC
+	 5jQohcLF7nAgosPF+kfIfNX589E0w2Tw6CzqjShDp9jWrggqKS8qWeVjvqVfJ3kOEeasl
+	 ONMqE1cIWMb5nNd4HbvIlbNrBNMxj9eCA7gKD1WJeufYZ295nn0EqKKq/hUDr5Xakfxfd
+	 NR1cRiJCW/fY9XbpQhnWP5A7PoSbJ3sQAiqafdTGihmt7rIhPraLi1frg9iJ0je4VQrM9
+	 koUAKzFIFBxnNx/kuzPOBlHX9217tbtaAWQaX99B2RkxxwtjFyKaaNZXO3YgiPA/n8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374213;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mPKmpKYkSEI89KE2VViJaZsjXPbfkwANnrsFscAJ1+U=;
-	b=X9AeAnMvTfAEImPHNK7DXnrBfl9e2ZjN2egY7A4B1DzqW5ed/2urnNMFGl2aJ+XvBy7S
-	 qTvGZTjgqPXKF9SR8qrFwZfA47TV7BXZt8qEoBG6/Pu3IJY7fsyh3iHGfNuQtj93yDJIO
-	 wIP8/YmHfkXg4O78U2Ugk5//g/FMm5Lb1cR4LaxpbQ0mJQ3iI5ExG0llgaQAQ0yPtAIiU
-	 JOkuESsvC8P4g9Q8iOtnpevLBY5AKhbO4QB7cRfQtqfNezxFsQXK2WKuQXf5cP2NjL19F
-	 Ruvpg2DwSH4+OZu21i2aoJx8po2Ew4kQYmjtIGdNHEJBitKneqxhJzyFmfDOwnrLVrA==
+	bh=fenvi2w6weqKQXHwwE8f0SbXXJVZYDH+Lads5nIjqs4=;
+	b=xFSePBGjDxiuFDZ3VB4ug7Mb0RJG3fenpBhzq9BedcZC4c2mqEhfXtkuEL7+12CcE4h9
+	 hZZvkYbVWlr2JJ0YdYRGJpyOGYF3FkPQF/9xvE5lOsSFasbZCYDObSGxxPj8OJPMOdiv5
+	 QbSt+GfCYnwHqY4/yNHXROU6VSflvN5rUZVxBWhRq2uu4xNEp8xRw7fsgSb5C7xyzelmo
+	 1cbVzkwibiuDj9v9eceVlKg+HUhZ5G6oVW95M7y0EWO5RKtXgyBEM4MaIrmp5fi9suZT5
+	 F/PYKUwu6VRTmrXGYMRxttmGZ+pOIfiUVGgDaANSl4xbmgvWjbj44plZ22qRdCgjjog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHeioZtD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohadb8da;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFFA606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0036D606A327
 	for <linux-i2c@vger.kernel.org>; Sun, 27 Dec 2026 12:23:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHeioZtD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohadb8da
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798374212;
-	b=jnZqbbSYEGXaRI9RCgb2NIc8EmKqzTr/PbVSQ5VNaUVUqje3UslEnVHDqswphPtHD9cG
-	 K7hvpeIaCVrQIQwvv/fCavYP+DLjOf9Y8CDY8CPhvT1JAzB5ZCRU9yGhJoucYJjoFuUjH
-	 hVQYkVjG+m3XZxNs4WMp2aJS+niZR8PPIfeReh576NBPEZTas64lk2fmg3Ish73mc+Kqq
-	 uVOspJt1NkuXLkvwy82zq/vtFoOZZ1wqI9JGm3YUlMv7VpC7e3DKDnkTo6coZcfw12gfj
-	 evIBXLeLK8+600n0NqWbaN1uco46zY67H/AjO/MOjuGngTQlSn6/6Mtxmv5+nQvplfA==
+	b=oFoJ5/Qxw3SslotKpO89LBe17X13xae/Z5ob3z3yZa47W+InOh2SzPww3Q4ZMTkW7upg
+	 U99VblHQntjx7aCaNqasULn+W8uEH5U9Kd89LtKtXSNw0rw/BKFbrMCBJ/CMSYBpLmPfh
+	 550eeBl2n3l/36AB5lSGwYUqT9KoyYNnt8J6iCTz5xidix0JUttJJ6e0pp1Od4XjF1B12
+	 JfGl2r2m6BzfOem3mM5LsyFhuocYbkAegzd7sTpY81yEXvxme3+gp6nFlfZKRfzRfwUi6
+	 8MGc3m+/wnpLhBCdygjusPba1/G+0liQ1McBCHd52FLNxBYVcCJJxMSE2G+q1abE7JA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798374212;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mPKmpKYkSEI89KE2VViJaZsjXPbfkwANnrsFscAJ1+U=;
-	b=zcE8rTi4CguGPh6uNuPl8yZzZFaDxJGuyHngWR6jfnfAuhWfzdCFt44slcgd3+x0wUhY
-	 QuRcwWaTCZaO25GdET/rqtd44MoMpL3EgKXr//boS7tt2tdYvyC5hkHvH2+B5QRz4wJFX
-	 6OoRgU8kjZldYNITh6u77ix6kTcz612CqfnSYqGlguD/TkPlu82PLUz5/z0Ib+zPHXKmf
-	 9jcn5d48HzszLj42zEdLPN1Ieywxws7gE82lcjRW2twAZZp6wr03EvU9wKn3rmHG4d/GM
-	 ikQDHku2+Zbi45oiYDmYnD3fWkQn0z6V5uqqWgAo0foOTyCyEU6sIQ+Z5qP8Ate/uUQ==
+	bh=fenvi2w6weqKQXHwwE8f0SbXXJVZYDH+Lads5nIjqs4=;
+	b=F78k1x806lgySMK2e+CHnitXR72nImKqIR5TdMj4sbFL7qJwpXfdsM9tRpx7h2QGZiUv
+	 lwhp4dvs2NF3eLUAD9K5k0moKqYioXlgC9guB60L7kqO3XJ9WsWjTcjH/JjNC10aviC21
+	 KXs1YB/uFsbhqvBnN8rFDTHMEpYUFWCse4x6CuM32ow+ytXhp+AgcmP0KU7TxOHiHwBAW
+	 yfblldt0z5N8bP1I6O6bvuZr0k4P9ueUM22qWPSEEGCamen2y1UTs6s2FviXm/09OsWIQ
+	 RCkksOl2XsnNN6NH4RY62NJ2Pihh3fdujOxaQ1DcHWbxYNam38e+KZzVBuY+1PAuBvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 08FC01F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4E4051F000DD;
 	Sun, 27 Dec 2026 12:23:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798374212;
-	bh=mPKmpKYkSEI89KE2VViJaZsjXPbfkwANnrsFscAJ1+U=;
+	bh=fenvi2w6weqKQXHwwE8f0SbXXJVZYDH+Lads5nIjqs4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CHeioZtDkjru2QlwmkwqjWTne6EGfvo4v6UDcZfBE979OdU7w7MioUOVU/3IV2fFw
-	 PH4uzpEryfHCG2IOh3yjphNL7Fc8M8SP9QKarPkp0N1OMhCmnxNBkKxGugng+ZUnx7
-	 Cg0x+AdiJzvgshW0+3tC8tXiNHrpk5SBOZABpq5+NlRmUPDOnsoZcpmMA6yKfIPSIa
-	 tIU+Em1AueEUDV/B0ZLIR8DPDizEs4E1zCAm4YGQyv23Z/0HD456TQPMx501DJjYiS
-	 zAGgOOIxCSSMKmYIs5oM2cpo3IDTa6CQsDEIzADUouFCvxFtS2jTcbjOQqsTFiYA7y
-	 Talsv9LKWlxtg==
+	b=ohadb8dauZz6rePv4I6oOye9zRkidUEErRSyA3IK0an6eytktVrAhAmoA/3BY9H+w
+	 H8lXtd742BeBlTOh+ND8ek5hwQjJ7B3Oy+2jzRcxdaO6a5b+lkQB4R4F1KQXztpXJN
+	 bxntVkuNCAj2eIlZPQZmQTeBZhZE1dePaxzsPk7NF9ORH1akMYvf3TGVUw1imvuk/g
+	 ov5mAQ82fmRg7vP3LxZVGBM7ndnsRX5gmWcmSgmtb4d1JAgoANW8z3XUSNICV8HK87
+	 mKWoFVr6UHKARcJgIeHemwxJpSz1Z4XIL7seZJurItWXiFZFjCK9GpWta3uzBGGivI
+	 TEzXtuL3meuxA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 88B4058083;
+	by lkml.kernel.org (Postfix) with ESMTP id CE3A958087;
 	Sun, 27 Dec 2026 12:23:31 +0000 (UTC)
 From: Zachary Stubbs via B4 Relay <devnull+zachary.sf.stubbs.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 06:23:32 -0600
-Subject: [PATCH 2/3] i2c: algo: bit: Don't retry an address while a target
- holds the bus
+Date: Sun, 27 Dec 2026 06:23:33 -0600
+Subject: [PATCH 3/3] i2c: algo: bit: Report an SCL timeout of the address
+ phase as such
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,20 +84,20 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-i2c-scl-timeout-v1-2-b5f7b2cefbbe@gmail.com>
+Message-Id: <20261227-b4-i2c-scl-timeout-v1-3-b5f7b2cefbbe@gmail.com>
 References: <20261227-b4-i2c-scl-timeout-v1-0-b5f7b2cefbbe@gmail.com>
 In-Reply-To: <20261227-b4-i2c-scl-timeout-v1-0-b5f7b2cefbbe@gmail.com>
 To: Andi Shyti <andi.shyti@kernel.org>, 
  Wolfram Sang <wsa+renesas@sang-engineering.com>
 Cc: linux-i2c@vger.kernel.org, Jean Delvare <jdelvare@suse.com>, 
- Stanley Chong <ale.sarick@gmail.com>, Karel Kulhavy <clock@twibright.com>, 
+ Stanley Chong <ale.sarick@gmail.com>, 
  Zachary Stubbs <zachary.sf.stubbs@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798374210; l=2674;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798374210; l=3275;
  i=zachary.sf.stubbs@gmail.com; s=20261227; h=from:subject:message-id;
- bh=2IIqnHtL8zaSPT6JARsaSj9hfhtm9dywBN6Z0V6CsUc=;
- b=6oGwblkNio5myrdtWXRJ3/bWsk1E9g1mtPXDIq3/KjQ4xx76FkdvUbx40SF31rrQGIPaJrCNn
- AOMwVaARQ9gAHUs1FOEFzhxWfldYIkoq8EP0+93S+OteX3Umq4Dev79
+ bh=nIIbOcjzv/pVv6S+2kBQMn2OEbiru4NWzwEBVlr7FxE=;
+ b=FAH04yjsyL7NKar+LPbeRn5phKYghSQBfjojUfSt1hWKsS9aEcP2vZPt78RgFmj1p2FynHtuG
+ yyzM3EPG8MyBZDiG26DiMUBF0VYOo4N1I+v8J5lN2Ia0vVG9gUEHxhp
 X-Developer-Key: i=zachary.sf.stubbs@gmail.com; a=ed25519;
  pk=/xSfLmlnzgmjeZV88qPsX57heg8MrsCJas40kBLKkpU=
 X-Endpoint-Received: by B4 Relay for zachary.sf.stubbs@gmail.com/20261227
@@ -108,70 +108,91 @@ Content-Transfer-Encoding: 7bit
 
 From: Zachary Stubbs <zachary.sf.stubbs@gmail.com>
 
-If a target does not acknowledge its address, try_address() sends STOP,
-START and the address again. It does the same after an SCL timeout. But
-a target that still holds SCL or SDA then sees neither the STOP nor the
-START, and takes the second copy of the address for something else.
+If SCL stays low while an address is sent, bit_doAddress() returns
+-ENXIO, as if no device had answered. The comment above it and
+Documentation/i2c/fault-codes.rst ask for -ETIMEDOUT. For messages with
+I2C_M_IGNORE_NAK the timeout gets lost entirely, although
+Documentation/i2c/i2c-protocol.rst says that they "may still fail to SCL
+lo->hi timeout".
 
-This happens if a target stretched the clock before its ACK. When SCL
-finally rises during the STOP, the target is still sending that ACK. It
-takes the second copy of the address for the register address or, after
-a read address, sends its first data byte meanwhile. Either way, the
-transfer ends in success with wrong data. For example, reading 4 bytes
-at 0x6e from an EEPROM-like target with i2c-gpio (timeout 100 ms) and a
-stretch of 139 ms before the first ACK:
+Pass the error on.
 
-  before: success, wrong data, and 6e written to 0xa0
-  after:  error, nothing written
+drm_do_probe_ddc_edid() gives up on -ENXIO but retries other errors, so
+it now tries a DDC bus with a stuck SCL five times. That is about twice
+as long as before the previous patch, because each try takes three
+timeouts instead of eight.
 
-After a timeout, retry only if both lines are high. The target has seen
-the STOP then, and it will see the START.
-
-This also gives up on a stuck SCL after three timeouts instead of eight.
-Karel Kulhavy reported in 2005 that they added up to 90 seconds at boot
-when his adapter was unplugged.
-
-Reported-by: Karel Kulhavy <clock@twibright.com>
-Closes: https://lore.kernel.org/lm-sensors/20050611110823.GA21311@kestrel/
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Zachary Stubbs <zachary.sf.stubbs@gmail.com>
 ---
- drivers/i2c/algos/i2c-algo-bit.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/i2c/algos/i2c-algo-bit.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/i2c/algos/i2c-algo-bit.c b/drivers/i2c/algos/i2c-algo-bit.c
-index 2b5706f109..a282099bbd 100644
+index a282099bbd..c14a93cbcb 100644
 --- a/drivers/i2c/algos/i2c-algo-bit.c
 +++ b/drivers/i2c/algos/i2c-algo-bit.c
-@@ -113,6 +113,14 @@ static int sclhi(struct i2c_algo_bit_data *adap)
+@@ -502,6 +502,8 @@ static int bit_doAddress(struct i2c_adapter *i2c_adap, struct i2c_msg *msg)
+ 		bit_dbg(2, &i2c_adap->dev, "addr0: %d\n", addr);
+ 		/* try extended address code...*/
+ 		ret = try_address(i2c_adap, addr, retries);
++		if (ret < 0)
++			return ret;
+ 		if ((ret != 1) && !nak_ok)  {
+ 			dev_err(&i2c_adap->dev,
+ 				"died at extended address code\n");
+@@ -509,6 +511,8 @@ static int bit_doAddress(struct i2c_adapter *i2c_adap, struct i2c_msg *msg)
+ 		}
+ 		/* the remaining 8 bit address */
+ 		ret = i2c_outb(i2c_adap, msg->addr & 0xff);
++		if (ret < 0)
++			return ret;
+ 		if ((ret != 1) && !nak_ok) {
+ 			/* the chip did not ack / xmission error occurred */
+ 			dev_err(&i2c_adap->dev, "died at 2nd address code\n");
+@@ -523,6 +527,8 @@ static int bit_doAddress(struct i2c_adapter *i2c_adap, struct i2c_msg *msg)
+ 			/* okay, now switch into reading mode */
+ 			addr |= 0x01;
+ 			ret = try_address(i2c_adap, addr, retries);
++			if (ret < 0)
++				return ret;
+ 			if ((ret != 1) && !nak_ok) {
+ 				dev_err(&i2c_adap->dev,
+ 					"died at repeated address code\n");
+@@ -534,6 +540,8 @@ static int bit_doAddress(struct i2c_adapter *i2c_adap, struct i2c_msg *msg)
+ 		if (flags & I2C_M_REV_DIR_ADDR)
+ 			addr ^= 1;
+ 		ret = try_address(i2c_adap, addr, retries);
++		if (ret < 0)
++			return ret;
+ 		if ((ret != 1) && !nak_ok)
+ 			return -ENXIO;
+ 	}
+@@ -547,7 +555,6 @@ static int bit_xfer(struct i2c_adapter *i2c_adap,
+ 	struct i2c_msg *pmsg;
+ 	struct i2c_algo_bit_data *adap = i2c_adap->algo_data;
+ 	int i, ret;
+-	unsigned short nak_ok;
  
- 
- /* --- other auxiliary functions --------------------------------------	*/
-+
-+/* Are both lines high, as far as this adapter can tell? */
-+static bool bus_free(struct i2c_algo_bit_data *adap)
-+{
-+	return (!adap->getscl || getscl(adap)) &&
-+	       (!adap->getsda || getsda(adap));
-+}
-+
- static void i2c_start(struct i2c_algo_bit_data *adap)
- {
- 	/* assert: scl, sda are high */
-@@ -336,6 +344,13 @@ static int try_address(struct i2c_adapter *i2c_adap,
- 		bit_dbg(3, &i2c_adap->dev, "emitting stop condition\n");
- 		i2c_stop(adap);
- 		udelay(adap->udelay);
-+		/*
-+		 * A target that still holds a line after a timeout did not see
-+		 * the STOP. It would not see the START either, and take the
-+		 * address for something else.
-+		 */
-+		if (ret < 0 && !bus_free(adap))
-+			break;
- 		yield();
- 		bit_dbg(3, &i2c_adap->dev, "emitting start condition\n");
- 		i2c_start(adap);
+ 	if (adap->pre_xfer) {
+ 		ret = adap->pre_xfer(i2c_adap);
+@@ -559,7 +566,6 @@ static int bit_xfer(struct i2c_adapter *i2c_adap,
+ 	i2c_start(adap);
+ 	for (i = 0; i < num; i++) {
+ 		pmsg = &msgs[i];
+-		nak_ok = pmsg->flags & I2C_M_IGNORE_NAK;
+ 		if (!(pmsg->flags & I2C_M_NOSTART)) {
+ 			if (i) {
+ 				if (msgs[i - 1].flags & I2C_M_STOP) {
+@@ -576,7 +582,7 @@ static int bit_xfer(struct i2c_adapter *i2c_adap,
+ 				}
+ 			}
+ 			ret = bit_doAddress(i2c_adap, pmsg);
+-			if ((ret != 0) && !nak_ok) {
++			if (ret < 0) {
+ 				bit_dbg(1, &i2c_adap->dev,
+ 					"NAK from device addr 0x%02x msg #%d\n",
+ 					msgs[i].addr, i);
 
 -- 
 2.55.0
