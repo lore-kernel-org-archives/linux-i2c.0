@@ -1,105 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798394505;
-	b=flmHgZadEJmaDqhXi7O39bLuktvsuKy9xoCqxeat+s2ID3h2zlY49hghNE8nTqW8Udt3
-	 GI3jN1TSvpu8juv6NGIjRK4BFkryL6MVlIQdyYVEe+ruG5YSPTiSCnNoQUpNLixGkSKoO
-	 kBuJN+mHTKuUwMDQeTIgWEtnYk8vInWj0GXMwRoKzM9WlEvl1TLV7Etcv2Nlf55F1NgcX
-	 59k9+wrx8CMNgNtWWW4b97q5+s0TgaOLhVkD9/KUBqoZgkQElq2XjD8AQyYlSL2sUNFHq
-	 X5ri1r9tqA5ypmTvQqSh1sFJ0w3e87XN3ACXcyk4oGPMVbI4/WPQ+jp3LopzeApzsmA==
+	t=1798401595;
+	b=wu6TaZe8csy4R/snWfs8pBoDgWWLInzAKqOsRDEvU7+d0S12950q8xZmavca1T1aj2vE
+	 4awSC51LMysvDwH1Ux1G6N6dyCUogo0N8KxYCfvelkKr9ncq8Svk5KZmRed72T0zJEvmT
+	 iy9x4vOEgdLbOxSCMuS2P+DXp+a56S7kM3LuSPegyjv9BtBwPGzC3kufO922YaQWn4DUR
+	 Pd+QV2Oam/EVLt2z7SlnUwhAjkYLTgz0i1VkwCkbr/SrCMe5esxALV6hm9Q1OAQTSxZnV
+	 ML+0OiqLABLlxS0KZdHGuA8xmKqii8BM7JK4Fuywg697yqUCoJxUqAKUfv74zJ7QdSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394505;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=r0qkQvQlALq0/GUCK7Tr964fs0Y4NMkhW80N2p2y+b4=;
-	b=eLyMO8DAUFgfufXwNOrltgIklzPUy1prGGJU96N6x5QD2Fxj+czI6PnsS+TLtNqD4pUQ
-	 pZAk+FcVzFEIfQpsvVuRH1+nTh9UwDh+bitSfKML/ySdWCRPD3JB1oe45IEmGY+Umroc9
-	 /yek4DAIGsuAYFCbz+EhMNSPSNZUnePhLkhnwnGLEF/dSzuGcDWXhNSbXOJq175q13S2b
-	 NNv53Btw7o+tr2JGuLAqtHgwyCuzXryQeXVUa5gUrqZG0UCd5rEXouoLWMLe+TN/ec9LX
-	 1xqbI65TfjEHENHT1EgazcK4WAQYuCgHgpCbBhzOIcLbfCCXH7nl1tWlzBENi/TwtJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798401595;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zZFN2wXOkDl4jCz6+PVAR2eWjmjeZ9pPcConLfHmQ9Q=;
+	b=nYgeD7ebXp1PV6gvhWGdArYw+TsOTy/t51Xq7nZPRj/IYO6st5gluJRb8z3GiUxWofsn
+	 uxUqMQ9rE3lP14mJBD7egRT58HoaH1yqDoqEbkEYHiYWMGjFppiIspuwNeP9h494pmOF2
+	 xpa2zrn/gPIPkI9KtuwvEx3IYpufnPeNJz7nt7+55SQV0TItAlYSl3jLMpXyL9SSldczm
+	 yEP+Wo3S2chKBgznKul4ljZLUJLNSGljdTLpwP9euGHkyvT7/UBSJKq5gDg61ygxyyAmm
+	 JAWGR8R13IRBjVAPyEyKYn1ZQSlWZOQl63mcNFNrPMKmDyzpqoVspSR2lKoPqJCNuGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwEqGIOD;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx9B5pu9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8BF606A331
-	for <linux-i2c@vger.kernel.org>; Sun, 27 Dec 2026 18:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED8BF606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC5D606A31A;
+	Sun, 27 Dec 2026 19:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwEqGIOD
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so151255e9.2
-        for <linux-i2c@vger.kernel.org>; Sun, 27 Dec 2026 10:01:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798394503; x=1798999303; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r0qkQvQlALq0/GUCK7Tr964fs0Y4NMkhW80N2p2y+b4=;
-        b=hwEqGIODqGRYqW+zdmoqEzxn5iVw5hobfQctINHIdhZIMLXJYKHM6sXrJ2FIK6EKl/
-         aQMo0tDzeYtLHJCzWdCfj0tY2dYsiTTOfyhyL8TC+lk3tVPhkcn4Lu2XwZ63G0Uqp64t
-         LjCxHn5dOnADYEOnXePi9KGhEHJEhwoCG4LdTTyZQEG5WwYNicEivLGwxFt/k1Twb496
-         uqfhAKZPwMj30IfNTcRytQmrq5jlntJfJpJbmA4VBBF4Txso8XBdC0J3FSaoWcROKpju
-         T2OFvRhpMrwbqJCu1gKdXIQ+d3p1N339v2ji2Uee0YjtjynMC8iogXTMXGEu48HIglGF
-         eeZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798394503; x=1798999303;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r0qkQvQlALq0/GUCK7Tr964fs0Y4NMkhW80N2p2y+b4=;
-        b=JsuLSDo5PR/kq72ruxfJ8z6TICUXLy0kx+l2ScaiNp7V49QsczcPjjWla6HIP57WLZ
-         mmenU94FCxrOKN0v5RYDM+vGBh3AodKchK9UwKrtHuJ54t0xqU1EgjCR4fQcz7IbXSE4
-         dRzVlbf0mTGgFj76d6qhJ9miHxR7/mpM/tihVBJRRqVYNDxplo8vO2G6II5c8UFrF3eh
-         daYM1S3xZ6wi1bkdhunoCqCc/e3RISbVUcaIKWjuBOkq/s4ITuopz594kKT/t8VYIqeM
-         3EwpMPBHH/HhAkpJljmvgN3zg3UsIkPDBtafk4Te5VD5GL5HrHDuwdtD+Cf9lyAzcUtu
-         XsOg==
-X-Forwarded-Encrypted: i=1; AL+hErFxvLl8SRJU8Dgw9Tr2PnGtMBfGFabYLLE0P4WKIX72RFVLLp7VxOLMSeanL+VBnpZem/YdiMVU7Ig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9C2lIY25sZukiKay9uTM/BJIf4IyLeSwxw3kU6GZoGldBmBJS
-	Ak/SMqqYmX8ZLgDaDG+lyTDG+6uk6yY6hsplk0UGn5YbT/buwzG8fjAv
-X-Gm-Gg: AZFdTZerpsGAJuJiNvW1773hWfkyeUirZElW5paqDPMTyxqzn3c2FqVP8cFVhKA6a8w
-	GmRA9MLRtAKAxY5LtDCSjOWXeHZ5CJ4fSm4IV+3V0+XOhHxTo+4PshJyC2rxhogG5k1KLOgtwGC
-	Ta4yqOUFxZ+ZQfdDsEhPpDIhN0yRhnJ5FGQD4a+sDiiEkT4wXD5LLS+KTv67nSOeCIit4Tt7sDh
-	eMiGg+4EKn7X5ZyY3n1bnbU7S6YEulpbVknNSTo9fhBdljLbUHTXqzAeq6kulqcHj18W8XspnML
-	HpJg/9cs1JuiFsMCB2BPFVYQ70Bg16ZAbh8Vs2Fh39yURiTR5gQFxoOuLt2D5EAFr65xQltctZU
-	0H/DC6lr0d2vfVAnbKMmFaIADLEgES6kCu/5TGGheq8xWPklNQwVnbe9K5N2ZyTRQ9kY+6QnLfZ
-	AaQqXtrUbWHiwUGYALPfn69eM16mY0cIGWQqyJp+po0CWQynwdVoVAkWJKr1P4FtFJW924b3D6W
-	1hImVFlFWV1sfjnO6SW/OcqpKSlPyGRMFY3njLoxpWo75ZEeYr3a6KpFZQSKM78dbKDJvGxyWD1
-	OkHieXtevSgyV0P9IcqCiWaMxv/DGr0RsPQ4pvBOdDr/sRcTelaPz5aO11rbO7LHevXLWP4PpKH
-	z3A==
-X-Received: by 2002:a05:600c:4e86:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bdcf8aa528mr302877785e9.17.1798394502987;
-        Sun, 27 Dec 2026 10:01:42 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm36512791f8f.13.2026.12.27.10.01.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 10:01:42 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH v9 2/2] i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-Date: Sun, 27 Dec 2026 19:01:39 +0100
-Message-ID: <20261227180139.1786983-3-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261227180139.1786983-1-mehmet.fide@gmail.com>
-References: <20261227180139.1786983-1-mehmet.fide@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qx9B5pu9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBA0F1F000DC;
+	Sun, 27 Dec 2026 19:59:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798401595;
+	bh=zZFN2wXOkDl4jCz6+PVAR2eWjmjeZ9pPcConLfHmQ9Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Qx9B5pu9Rss/2CdidWsKyGhFGnIOkw47UIxh51vW7e2Z40D8W4FSL6KOSwRlwfiUn
+	 MAmpTT5r0SnTa9OBWt+ExKlj1G1AcWN7JYWke1pGI61FJwycnJqC/ZY8nToBAwMC+H
+	 AxHEKv5lq/Tz2HqgtuOZ09VrkbZ4ozy77qw78DafujVgDCFFje5dhwHzNtbiiA/0+t
+	 M7P7oARauJBElvtNLBaHrZhgoE5yW9NyOEdhXiDPFyk7CLnN3Bxlr+GayI9KazdtTv
+	 5IAWFJz1yuiAwjTlPjHhJB/3CBSV59iC1xlwYZLGSbklU9anP3XXkSUDMcbSsemFbw
+	 eYygMTRKls+hQ==
+Date: Sun, 27 Dec 2026 20:59:52 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: "Pino M." <piinostudios@gmail.com>
+Cc: aniket.randive@oss.qualcomm.com, mukesh.savaliya@oss.qualcomm.com, 
+	linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [REGRESSION] i2c: qcom-geni: 02d9f7b8324d breaks I2C-HID
+ keyboard/touchpad probe on Honor MagicBook Art 14 (X1E80100)
+Message-ID: <azFtwQ0_GJflnMJE@zenone.zhora.eu>
+References: <CAMSbv=78da4TBE-Sjn8wS-b+fNtrPFnRNWbQ9-Zc1GpO1c24TQ@mail.gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -109,85 +57,52 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAMSbv=78da4TBE-Sjn8wS-b+fNtrPFnRNWbQ9-Zc1GpO1c24TQ@mail.gmail.com>
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Hi Pino,
 
-A DMA write whose byte is not acknowledged gets no DMA request, so it
-waits DMA_TIMEOUT (1 s) and fails with -ETIMEDOUT, where the interrupt
-driven write fails with -ENXIO.
+thanks for reporting this.
 
-End the wait from the interrupt on a NACK while the DMA runs and check
-the acknowledge of the last DMA byte before the final byte is sent, so
-that the write returns -ENXIO at once.
+> Hi Aniket, Andi,
+> 
+> I just updated my Honor MagicBook Art 14 Snapdragon (X1E80100) from
+> 7.2.11 to 7.4.0-59.fc46.aarch64 and lost both the internal I2C-HID
+> keyboard (a84000.i2c, 1-003a) and touchpad (b84000.i2c, 2-005d).
+> 
+> Both time out during i2c_hid_probe_address() with -110:
+> 
+>  geni_i2c a84000.i2c: len:1, slv-addr:0x3a, RD/WR:1
+>  geni_i2c a84000.i2c: I2C TXN timed out
+>  i2c_hid_of 1-003a: nothing at this address: -110
+> 
+> Looking at the qcom_geni_i2c tracepoints, the 1-byte probe read hits
+> the new 300 ms floor from commit 02d9f7b8324d ("i2c: qcom-geni: Add
+> dynamic transfer timeout based on transfer length and frequency"),
+> while the device actually answers after ~496 ms:
+> 
+>  i2cget-6833 [009] ..... 524.783092: geni_i2c_bus_setup: a84000.i2c:
+> clk_freq=400000 clk_div=2 t_high=5 t_low=11 t_cycle=22
+>  i2cget-6833 [009] d..1. 525.091211: geni_i2c_err: a84000.i2c:
+> err=-110 msg=I2C TXN timed out
+>  <idle>-0    [000] d.h2. 525.279880: geni_i2c_irq: a84000.i2c:
+> m_stat=0x08000091 rx_st=0x90000001 dm_tx=0x00000000 dm_rx=0x00000000
+> 
+> Setting I2C_TIMEOUT back to 1000 ms via ioctl on /dev/i2c-1 and
+> /dev/i2c-2 fixes both immediately.
+> 
+> I also opened a Bugzilla entry with the full details:
+> https://bugzilla.kernel.org/show_bug.cgi?id=222489
 
-Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
----
- drivers/i2c/busses/i2c-imx.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+Can you please confirm that CONFIG_I2C_DYNAMIC_TIMEOUT is enabled
+in your kernel?
 
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index d541c4e4f7cb..5475ccf7670d 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -479,8 +479,13 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
- 	int result = 0;
- 
- 	if (!wait_for_completion_timeout(&dma->cmd_complete,
--					 msecs_to_jiffies(DMA_TIMEOUT)))
-+					 msecs_to_jiffies(DMA_TIMEOUT))) {
- 		result = -ETIMEDOUT;
-+	} else if (dma->dma_transfer_dir == DMA_MEM_TO_DEV) {
-+		guard(spinlock_irqsave)(&i2c_imx->slave_lock);
-+		if (i2c_imx->state == IMX_I2C_STATE_FAILED)
-+			result = -ENXIO;
-+	}
- 
- 	if (result)
- 		dmaengine_terminate_sync(dma->chan_using);
-@@ -1136,7 +1141,8 @@ static inline void i2c_imx_isr_read_block_data_len(struct imx_i2c_struct *i2c_im
- 	i2c_imx->msg->buf[i2c_imx->msg_buf_idx++] = len;
- }
- 
--static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned int status)
-+static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx,
-+				      unsigned int status, unsigned int ctl)
- {
- 	/*
- 	 * This state machine handles I2C reception and transmission in non-DMA
-@@ -1150,6 +1156,11 @@ static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned i
- 
- 	case IMX_I2C_STATE_DMA:
- 		i2c_imx->i2csr = status;
-+		if ((status & I2SR_RXAK) && (ctl & I2CR_DMAEN) &&
-+		    (ctl & I2CR_MTX)) {
-+			i2c_imx->state = IMX_I2C_STATE_FAILED;
-+			complete(&i2c_imx->dma->cmd_complete);
-+		}
- 		wake_up(&i2c_imx->queue);
- 		break;
- 
-@@ -1216,7 +1227,7 @@ static irqreturn_t i2c_imx_isr(int irq, void *dev_id)
- 		i2c_imx_slave_finish_op(i2c_imx);
- 	}
- 
--	return i2c_imx_master_isr(i2c_imx, status);
-+	return i2c_imx_master_isr(i2c_imx, status, ctl);
- }
- 
- static u8 i2c_imx_addr_byte(struct i2c_msg *msg)
-@@ -1274,6 +1285,9 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
- 		schedule();
- 	}
- 
-+	if (temp & I2SR_RXAK)
-+		return -ENXIO;
-+
- 	temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
- 	temp &= ~I2CR_DMAEN;
- 	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
--- 
-2.56.0
+Can you also share the exact sequence of commands you used to
+restore the keyboard and touchpad through the I2C_TIMEOUT ioctl?
 
+Finally, could you please test with commit 02d9f7b8324d reverted
+and confirm that both devices work again?
+
+Thanks,
+Andi
