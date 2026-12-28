@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798448467;
-	b=qQZaxYYXg4IKMia5ePKYe+pviYxsjo35tjSlVjS0DXdvTSiHukhgM0HV5TuMMYsKzBcB
-	 vCS4Rb348MjlKM3V+CK2YMfSpsQ4LQ1hghsEdmXfM2y+VPIwV+aG/PbZKrDGPNWY6UKY8
-	 msi3n384MgBANLpDMF3TMpsi6UOWk/5CEV34P/s1rCy5b9roSV5/cdhy7YOkWBZyrWY5z
-	 A1IpcWmuSyEmmCpU1xgB5mxLmbqJVwXLNG2H2VCWvTaYnkwd6UDNMOEpcypdBKPl8P9MM
-	 wkFpyAXGTTHKqV+3wJ1+a6EleDYHwgWFky71FlKkCNarq+WP3rFaT/3zjI54eHvS7KA==
+	t=1798448465;
+	b=x9228dIA44LM/tOK4JtgO4rMs7imZIQ38mMpPnfRc867CWBlpKPyjpjMdU+IjUieVMsz
+	 DStXVjgoaj96Br/62kiRzfsFpeVlxCUrNaPmtGaHecdsBSfhBDbpnIHBPcxYVDVJTdtBy
+	 ONM+dVeJOfZiMHVeLcEyery5wsS2p04t2CX5NVX+WfAgfjz+Se6SAjaNJXNF1ON+GPNcp
+	 c8ZlYoL2k10FuMsmugC4mbFYQf6AZGzNpK7WuqF0+Dyw/RcLMzXkrjyDdqCzx6GSRL9kc
+	 lxLHaV6w2XPCqoGurIs4DQTGvBIz//CiybYCo0LdFsBApOxcAcMmjLMBLFSK+077pJw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448467;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZVE6P3rlj3g6AkJ4g3AIqsV2rwtYWTN8z/BI+SL0DFY=;
-	b=unKRxVszjhnBPpqCgw5ecCSJWrVJ69j6h+EpQqTPsA2aoHEKLM3goyH0oul2U8PKs+Zx
-	 u1MEf3Oo2U1HEwzRO/tehv+DSMVIsrfG8hd5nBUkbnlqfbK4qkpW4rp7nQ/uWuUITkQed
-	 PnY0oAhnvHQL9EvlJZ0VmSnJlqVtZEnjlalajl676CcPl8PGI7ih3riMY+fqxk0tYp63v
-	 PKz0xHfH3ZQtTDmyGNksNHPmX8FOYHWAYYhdsHKmKR+uw4pa8wO8BM0Y88kT0B42eObQp
-	 cICzH5MeztvcBZoVocP7D0nzZcGhzkEIRebrCxVV89c+PgW/49pQic2Bk4ocjdCoaYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448465;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=cwtaet9/FXk+k3I/kvHZIh28sV6OEP/N/bboL6fi/IY=;
+	b=e5po/o72bAyHituQdo50XrUPuOYxz7NcxUVJqdSISkepglQ/0mLxtU+EQR3gX2EJx8YL
+	 TOjTOnN5fBQpoJHSnkH474+YoxhoshtcQXwh43589jGz67S7SeBleeg32LA4IDZL3K+M0
+	 NhGICjEfo1ohIomKWOIrOEnUeK6le27ZwlIhyEwLWLzsqfwWmGaDIHxoS7b8JgzPrvdEu
+	 Ds0CJHpaABvzVNp66mMZwWe5I+XC+iTb94fc2A1GjJoq6J/a+l9Szvrlh4BMlJcyKuAZk
+	 CCR9X9nUaoYOeghAyUZHhYAsKvyrrd1i/Yj8ZnuCZQgNASibvHweUOpyz4CEFAHP/NA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CBDX/zLH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BsjlQ/wc";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4FE606A68F;
-	Mon, 28 Dec 2026 09:01:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3214606A682;
+	Mon, 28 Dec 2026 09:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBDX/zLH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BsjlQ/wc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798448466;
-	b=DUJBVtggGGBJZgWN3su6rX2yIWpTY88yGGpDVZmSpQSdzAVPL79Ze0+F2k7oDZqIUGzO
-	 oYB7RH7LwqGinrsIfR56JD5l6i9zjIk79XuUk6JFUo/2HohimYUYU9bKkYW/UNJ+uuZzH
-	 Sabl0ochudHu2JSwVOJcgItinppOHcSJQwiDeVPljLN3DPWQGtB1J9j35Zn016/q/XQ7T
-	 CVR3j5BgyGzQZUmC5jO3mRkoKufv+SaCyAyYeYX5Edu+Pq3y/lhEOGzkbDEb3uyNJcFcs
-	 Tt0YR/sSfQTpavOwXSTG2FD0ZirGGWOn20mv9ul9RvJ0ustn9dcCaI8OGyVPjCYfOWQ==
+	t=1798448465;
+	b=UOyuT9OsKMbCFrIZhL3hBG4xXzQ4tRUrAIp/T64KbbwSW8edkiOgx76bi0ViTvuF4PlZ
+	 behaXmiH7gHEAqtGT93gjzO+jBm5e4K8ZiDzFkTDpQW3gsrY94XoT+vuJyJOEwCkW1sNM
+	 jSSARhg88fKYzcsvBJVFeUrQ7iSbA8S0xNL67qZ53ku+MbS9xsMPo2+lxfiB1Bm8fKhKs
+	 Bda3AveghWKMl0yeeiTCtjLG48Etlb0sNdR5SooivsS3E+efbrF2+B31bifwkuUSYtPuF
+	 ndiWZLUyv5SJn54dXJfFv0Q6kFfhQ/bCwX3x2HYuTe8JR9DOr3oeOfIMMqlt4qiOB6A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798448466;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZVE6P3rlj3g6AkJ4g3AIqsV2rwtYWTN8z/BI+SL0DFY=;
-	b=QNIo06UJ4Wx/mubcApA4amfbv4q73KHleEhhhmBU6yU6n4AQJuCgJwNSTfVxBFSKOzuJ
-	 acfnnZ2R+6+PIzvbQ1xLy0K1Jm7Oqd4cWiDlSpp2sOlKwjP1upEX+Fq8LoqZfMoVwz7Ac
-	 fft0ok0lZX9ABPSMevj1YY8fezzoVxC2zJAb0DuCisFPANi64UfZZc+BX9d4KUzvUaygo
-	 2G7sbVTXRMggbsSRJw6BqVS0WBwR9a7HMURBeO1+WV7syqce1el/lx8rTEtVniuMepQiI
-	 vQwCTcaCCxO/7Baz4EIyUgpAIjU8tXaP/D2FQfW97wi8pOxNzfxmUYYY+dyOlDiDtUg==
+	c=relaxed/relaxed; t=1798448465;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=cwtaet9/FXk+k3I/kvHZIh28sV6OEP/N/bboL6fi/IY=;
+	b=tnDCmEYHdrhLw6LillxsicqbgFqezgpkvJ1ODm+VXXOLnO02D/afCFrwu/8GMA8fgv+V
+	 AF4KqY/x4by53ScrsfrV1/PuEeoMDyEDcuTcYsWHy2AqUFB8Iy+oahlYmxoWJC7aiFimm
+	 AXEfF8DMKiV3G9RLZJcfxJaYqq8mONlStG2CuQ2uNiZ+rr0Hmjea0T2FacZVtL1jyDESw
+	 mVRJtrucB7DkUKxucC0SWZvplNJLxyFXQU1lE8eHg9fQA0qX3ZMj71JV+FXA0rVesj0eB
+	 m06xST0DpPMMvrQp/Frz3MdgA3eocrkTEHeblpYBQv9j4uUtV0bO1XNPUA6/qr04Mfw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 551171F000DB;
-	Mon, 28 Dec 2026 09:01:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CE2601F000D9;
+	Mon, 28 Dec 2026 09:01:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798448466;
-	bh=ZVE6P3rlj3g6AkJ4g3AIqsV2rwtYWTN8z/BI+SL0DFY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CBDX/zLHLt3PFB5EO39Kug2du/xrId6DQ+rGW/M7Z0kctCBOZMm09IXeaUjSeTI1F
-	 PnKYohFFRhHPK8WhwaAtPAQfgrNNZlVQmCarerSzD+tiMZdv6TubqQ8Y47ZOB7GHvY
-	 whQdukrgFD4jwYAV3Ztvtjjf+GluzdUAf+EhVfego8S1JomxP4B9FmN06XWt1lDeEX
-	 6EcCEjrrjjbRDDZ7KzE/6FffGeopxLb2j7W1lm7svUV/SbWafKxqLcVZR1/9CwGGtT
-	 tgd/onnq9AMng3nGLhaDGKK0mz8RLgCofHfzoODMQ4OHQHpO5Lx4WLMSnGEzEv7BQy
-	 y9v3PSqeEemyA==
+	s=k20260515; t=1798448465;
+	bh=cwtaet9/FXk+k3I/kvHZIh28sV6OEP/N/bboL6fi/IY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BsjlQ/wcnjTHUTxo4/CCOdo3JRlYGE1y5guHLi3I5UGgwu0nEPp0ROZpKHfkTS280
+	 ZT6iX9PO1ztLJg+rswfAGFi/yFVlPRB5CKaSZVflW1qYefUsufCQFvOScf6Vq9zRqU
+	 VbuiQ9V2Xi+d9ePN9W249EDyOrU9x+v9eyLUqJiR6tJH4tC5WnO5TD6MH6i23ZkSg1
+	 sEqhztMNWz9tGXZWsadXng85ZpWitk0jbq5SuYXT3ABFyjMH22SugdWDAILCnb4eZ7
+	 QjsXvdo2MC8P5MJ9umO0Q7/BNO+yjgfg0YBTUKo+TtJ4F1x64OhVkQsAqiHAmrvfbR
+	 Vt0tkU5r/1GaA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D8D71582F1;
+	by lkml.kernel.org (Postfix) with ESMTP id 31830582ED;
 	Mon, 28 Dec 2026 09:01:04 +0000 (UTC)
 From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 17:01:04 +0800
-Subject: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
- controller driver
+Subject: [PATCH 0/2] i2c: Add HiSilicon Hi3516CV610 I2C controller support
+Date: Mon, 28 Dec 2026 17:01:02 +0800
+Message-Id: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,616 +84,68 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
-References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
-In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAE4lMmsC/yWMQQ7CIBBFr9LM2kkAW2K8inHBwCDjAg3TNiZN7
+ 27R5fv5722g3IQVrsMGjVdRedUD7GmAWEJ9MEo6GJxx3jp3QRqxyHmyPq7eGhQX0WSaKJEPYw5
+ wiO/GWT6/6O3+Z13oyXHupf6goIzUQo2lT2lW2PcvwOK564wAAAA=
+X-Change-ID: 20261228-b4-hi3516cv610-i2c-0fb5bdb6a4fa
 To: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Liu Yufei <lyf98405@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798448463; l=16739;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798448463; l=1589;
  i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
- bh=Q6DqPchj+8+v0hjAKzvbpIPBTGpt1XKYcul01drM0QM=;
- b=5IN44VbP7yKQx40gKvl+LJSoRuiGJSgmgwA1G6vvZPLUe9J5h0sZmSqA5j2Kkif0yBMMrR4Z+
- RfIM3dWujC2B6h3UMEeFQ0HUrTAsjEjxEaRl2adYUxyPFkwQZc0DFFo
+ bh=LEVl2B2nulrnbUOSp6CpqBMzfhcpFXg3/IgEeoiq/oc=;
+ b=w2l/dnhMKaOLDMqniHoAKWn4ktRZB1SB7jTevdRukhHULCuAOBIAFxJrkeoB3z9nuZJL9hRFL
+ BAKJCSVyUZQAGKTEqB91DtevqkseZF+xuAx4U83JEXJn9PeU2bKhs/7
 X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
  pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
 X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
  auth_id=1873
 X-Original-From: Liu Yufei <lyf98405@gmail.com>
 Reply-To: lyf98405@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Liu Yufei <lyf98405@gmail.com>
+This series adds Devicetree bindings and a driver for the HiSilicon
+Hi3516CV610 I2C controller.
 
-Add driver for the HiSilicon Hi3516CV610 I2C controller.
+The controller implements a hardware timing command sequence engine with
+64-byte TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz)
+modes, single read/write transfers, and combined write-then-read transfers
+via repeated START.
 
-The controller uses a hardware timing command sequence engine with 64-byte
-TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz) modes, single
-read/write messages, and combined write-then-read transfers via repeated
-START.
+Tested on a HiSilicon Hi3516CV610 DEMB board against an on-panel Hynitron
+CST3530 touch controller (address 0x58 on I2C1), covering single-byte
+read/write, combined write-then-read (50 bytes and 72 bytes across FIFO
+watermarks and full FIFO depth), and NACK/arbitration-lost error handling.
 
 Public TRM: https://gitcode.com/HiSpark/Hi3516CV610
 
-Signed-off-by: Liu Yufei <lyf98405@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-i2c@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
 ---
- drivers/i2c/busses/Kconfig           |  10 +
- drivers/i2c/busses/Makefile          |   1 +
- drivers/i2c/busses/i2c-hi3516cv610.c | 529 +++++++++++++++++++++++++++++++++++
- 3 files changed, 540 insertions(+)
+Liu Yufei (2):
+      dt-bindings: i2c: Add HiSilicon Hi3516CV610 I2C controller
+      i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C controller driver
 
-diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
-index d7b895083..c6a5b16c9 100644
---- a/drivers/i2c/busses/Kconfig
-+++ b/drivers/i2c/busses/Kconfig
-@@ -706,6 +706,16 @@ config I2C_GXP
- 	  This enables support for GXP I2C interface. The I2C engines can be
- 	  either I2C master or I2C slaves.
- 
-+config I2C_HI3516CV610
-+	tristate "HiSilicon Hi3516CV610 I2C controller"
-+	depends on ARCH_HISI || COMPILE_TEST
-+	help
-+	  Say Y here to include support for the I2C controller used in
-+	  HiSilicon Hi3516CV610 SoCs.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called i2c-hi3516cv610.
-+
- config I2C_HIGHLANDER
- 	tristate "Highlander FPGA SMBus interface"
- 	depends on SH_HIGHLANDER || COMPILE_TEST
-diff --git a/drivers/i2c/busses/Makefile b/drivers/i2c/busses/Makefile
-index 3755c54b3..52398c2af 100644
---- a/drivers/i2c/busses/Makefile
-+++ b/drivers/i2c/busses/Makefile
-@@ -66,6 +66,7 @@ obj-$(CONFIG_I2C_EG20T)		+= i2c-eg20t.o
- obj-$(CONFIG_I2C_EMEV2)		+= i2c-emev2.o
- obj-$(CONFIG_I2C_EXYNOS5)	+= i2c-exynos5.o
- obj-$(CONFIG_I2C_GPIO)		+= i2c-gpio.o
-+obj-$(CONFIG_I2C_HI3516CV610)	+= i2c-hi3516cv610.o
- obj-$(CONFIG_I2C_HIGHLANDER)	+= i2c-highlander.o
- obj-$(CONFIG_I2C_HISI)		+= i2c-hisi.o
- obj-$(CONFIG_I2C_HIX5HD2)	+= i2c-hix5hd2.o
-diff --git a/drivers/i2c/busses/i2c-hi3516cv610.c b/drivers/i2c/busses/i2c-hi3516cv610.c
-new file mode 100644
-index 000000000..b2a02a778
---- /dev/null
-+++ b/drivers/i2c/busses/i2c-hi3516cv610.c
-@@ -0,0 +1,529 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * HiSilicon Hi3516CV610 I2C Controller Driver
-+ *
-+ * Copyright (C) 2026 Liu Yufei <lyf98405@gmail.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/completion.h>
-+#include <linux/i2c.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/math.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/reset.h>
-+
-+#define I2C_GLB				0x0000
-+#define I2C_GLB_EN_MASK			BIT(0)
-+#define I2C_GLB_SDA_HOLD_MASK		GENMASK(23, 8)
-+#define I2C_HCNT			0x0004
-+#define I2C_LCNT			0x0008
-+#define I2C_DEV_ADDR			0x0010
-+#define I2C_TX_FIFO			0x0020
-+#define I2C_RX_FIFO			0x0024
-+#define I2C_LOOP1			0x00b0
-+#define I2C_DST1			0x00b4
-+#define I2C_LOOP2			0x00b8
-+#define I2C_DST2			0x00bc
-+#define I2C_TX_WATERMARK		0x00c8
-+#define I2C_RX_WATERMARK		0x00cc
-+#define I2C_CTRL1			0x00d0
-+#define I2C_FIFO_STAT			0x00d8
-+#define I2C_TX_FIFO_NOT_FULL		BIT(19)
-+#define I2C_RX_FIFO_NOT_EMPTY		BIT(16)
-+#define I2C_INTR_RAW			0x00e0
-+#define I2C_INTR_EN			0x00e4
-+#define I2C_INTR_STAT			0x00e8
-+
-+#define I2C_INTR_ACK_UNMATCH		BIT(0)
-+#define I2C_INTR_RX_GT_WM		BIT(2)
-+#define I2C_INTR_TX_LT_WM		BIT(4)
-+#define I2C_INTR_ARB_LOST		BIT(11)
-+#define I2C_INTR_ALL_CMD_DONE		BIT(12)
-+#define I2C_INTR_ALL			GENMASK(12, 0)
-+
-+#define I2C_INTR_EN_RX			(I2C_INTR_ACK_UNMATCH | I2C_INTR_RX_GT_WM | \
-+					 I2C_INTR_ARB_LOST | I2C_INTR_ALL_CMD_DONE)
-+#define I2C_INTR_EN_TX			(I2C_INTR_ACK_UNMATCH | I2C_INTR_TX_LT_WM | \
-+					 I2C_INTR_ARB_LOST)
-+#define I2C_INTR_EN_TX_RX		(I2C_INTR_ACK_UNMATCH | I2C_INTR_RX_GT_WM | \
-+					 I2C_INTR_TX_LT_WM | I2C_INTR_ARB_LOST)
-+
-+#define HI_I2C_FIFO_DEPTH		64
-+#define HI_I2C_FIFO_WATERMARK		(HI_I2C_FIFO_DEPTH / 2)
-+#define HI_I2C_SDA_HOLD_TIME		0xa
-+#define I2C_CTRL1_START			BIT(0)
-+
-+#define I2C_TIMING_CMD(n)		(0x0030 + (n) * 4)
-+
-+#define I2C_CMD_EXIT			0x00
-+#define I2C_CMD_S			0x01
-+#define I2C_CMD_SDA2			0x04
-+#define I2C_CMD_SDA1			0x05
-+#define I2C_CMD_SDB1			0x09
-+#define I2C_CMD_RD			0x12
-+#define I2C_CMD_RACK			0x13
-+#define I2C_CMD_SACK			0x16
-+#define I2C_CMD_SNACK			0x17
-+#define I2C_CMD_JMPN1			0x18
-+#define I2C_CMD_JMPN2			0x19
-+#define I2C_CMD_UDB1			0x1d
-+#define I2C_CMD_SR			0x1e
-+#define I2C_CMD_P			0x1f
-+
-+struct hi3516cv610_i2c_data {
-+	void __iomem *base;
-+	struct device *dev;
-+	struct clk *clk;
-+	struct i2c_adapter adapter;
-+	int irq;
-+	struct completion cmd_complete;
-+	struct reset_control *reset;
-+	u32 bus_freq_hz;
-+
-+	struct i2c_msg *msgs;
-+	int msg_num;
-+	u32 xfer_err;
-+	u8 *tx_buf;
-+	u32 tx_len;
-+	u8 *rx_buf;
-+	u32 rx_len;
-+};
-+
-+static void hi3516cv610_i2c_disable_irq(struct hi3516cv610_i2c_data *data)
-+{
-+	writel(0, data->base + I2C_INTR_EN);
-+}
-+
-+static void hi3516cv610_i2c_add_cmd(struct hi3516cv610_i2c_data *data,
-+				    u32 *idx, u32 cmd)
-+{
-+	writel(cmd, data->base + I2C_TIMING_CMD((*idx)++));
-+}
-+
-+static int hi3516cv610_i2c_init(struct hi3516cv610_i2c_data *data)
-+{
-+	u32 total, hcnt, lcnt, freq = data->bus_freq_hz;
-+	unsigned long rate;
-+	u32 val;
-+	int ret;
-+
-+	ret = reset_control_reset(data->reset);
-+	if (ret < 0)
-+		return ret;
-+
-+	rate = clk_get_rate(data->clk);
-+	if (!rate)
-+		return -EINVAL;
-+
-+	if (freq == 0 || freq > I2C_MAX_FAST_MODE_FREQ) {
-+		dev_err(data->dev, "invalid clock-frequency %u\n", freq);
-+		return -EINVAL;
-+	} else if (freq <= I2C_MAX_STANDARD_MODE_FREQ) {
-+		total = DIV_ROUND_CLOSEST(rate, freq);
-+		hcnt = total / 2;
-+		lcnt = total - hcnt;
-+	} else {
-+		total = DIV_ROUND_CLOSEST(rate, freq);
-+		hcnt = (total * 36) / 100;
-+		lcnt = total - hcnt;
-+	}
-+	writel(hcnt, data->base + I2C_HCNT);
-+	writel(lcnt, data->base + I2C_LCNT);
-+
-+	writel(HI_I2C_FIFO_WATERMARK, data->base + I2C_TX_WATERMARK);
-+	writel(HI_I2C_FIFO_WATERMARK, data->base + I2C_RX_WATERMARK);
-+
-+	val = FIELD_PREP(I2C_GLB_EN_MASK, 1);
-+	val |= FIELD_PREP(I2C_GLB_SDA_HOLD_MASK, HI_I2C_SDA_HOLD_TIME);
-+
-+	writel(val, data->base + I2C_GLB);
-+
-+	return 0;
-+}
-+
-+static void hi3516cv610_i2c_setup_dev_addr(struct hi3516cv610_i2c_data *data)
-+{
-+	u32 addr = i2c_8bit_addr_from_msg(&data->msgs[0]);
-+
-+	if (data->msg_num == 2)
-+		addr |= i2c_8bit_addr_from_msg(&data->msgs[1]) << 8;
-+
-+	writel(addr, data->base + I2C_DEV_ADDR);
-+}
-+
-+static void hi3516cv610_i2c_append_write(struct hi3516cv610_i2c_data *data,
-+					 u32 *idx, u32 len)
-+{
-+	u32 dst;
-+
-+	if (!len)
-+		return;
-+
-+	dst = *idx;
-+	hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_UDB1);
-+	hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_SDB1);
-+	hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_RACK);
-+
-+	if (len > 1) {
-+		writel(len - 1, data->base + I2C_LOOP1);
-+		writel(dst, data->base + I2C_DST1);
-+		hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_JMPN1);
-+	}
-+}
-+
-+static void hi3516cv610_i2c_append_read(struct hi3516cv610_i2c_data *data,
-+					u32 *idx, u32 len, bool use_loop2)
-+{
-+	u32 dst;
-+
-+	if (!len)
-+		return;
-+
-+	if (len > 1) {
-+		dst = *idx;
-+		hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_RD);
-+		hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_SACK);
-+
-+		if (len > 2) {
-+			if (use_loop2) {
-+				writel(len - 2, data->base + I2C_LOOP2);
-+				writel(dst, data->base + I2C_DST2);
-+				hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_JMPN2);
-+			} else {
-+				writel(len - 2, data->base + I2C_LOOP1);
-+				writel(dst, data->base + I2C_DST1);
-+				hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_JMPN1);
-+			}
-+		}
-+	}
-+
-+	hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_RD);
-+	hi3516cv610_i2c_add_cmd(data, idx, I2C_CMD_SNACK);
-+}
-+
-+static int hi3516cv610_i2c_build_timing_cmd(struct hi3516cv610_i2c_data *data)
-+{
-+	struct i2c_msg *msgs = data->msgs;
-+	u32 idx = 0;
-+
-+	if (data->msg_num == 1) {
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_S);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_SDA1);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_RACK);
-+
-+		if (msgs[0].flags & I2C_M_RD) {
-+			hi3516cv610_i2c_append_read(data, &idx, msgs[0].len, false);
-+			data->rx_buf = msgs[0].buf;
-+			data->rx_len = msgs[0].len;
-+		} else {
-+			hi3516cv610_i2c_append_write(data, &idx, msgs[0].len);
-+			data->tx_buf = msgs[0].buf;
-+			data->tx_len = msgs[0].len;
-+		}
-+
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_P);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_EXIT);
-+		return 0;
-+	}
-+
-+	if (data->msg_num == 2 &&
-+	    !(msgs[0].flags & I2C_M_RD) &&
-+	    (msgs[1].flags & I2C_M_RD)) {
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_S);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_SDA1);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_RACK);
-+		hi3516cv610_i2c_append_write(data, &idx, msgs[0].len);
-+
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_SR);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_SDA2);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_RACK);
-+		hi3516cv610_i2c_append_read(data, &idx, msgs[1].len, true);
-+
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_P);
-+		hi3516cv610_i2c_add_cmd(data, &idx, I2C_CMD_EXIT);
-+
-+		data->tx_buf = msgs[0].buf;
-+		data->tx_len = msgs[0].len;
-+		data->rx_buf = msgs[1].buf;
-+		data->rx_len = msgs[1].len;
-+
-+		return 0;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static void hi3516cv610_i2c_enable_irq(struct hi3516cv610_i2c_data *data)
-+{
-+	struct i2c_msg *msgs = data->msgs;
-+
-+	if (data->msg_num == 1) {
-+		if (msgs[0].flags & I2C_M_RD)
-+			writel(I2C_INTR_EN_RX, data->base + I2C_INTR_EN);
-+		else
-+			writel(I2C_INTR_EN_TX, data->base + I2C_INTR_EN);
-+	}
-+	if (data->msg_num == 2 &&
-+	    !(msgs[0].flags & I2C_M_RD) &&
-+	    (msgs[1].flags & I2C_M_RD)) {
-+		writel(I2C_INTR_EN_TX_RX, data->base + I2C_INTR_EN);
-+	}
-+}
-+
-+static int hi3516cv610_i2c_start_xfer(struct hi3516cv610_i2c_data *data)
-+{
-+	int ret;
-+
-+	hi3516cv610_i2c_disable_irq(data);
-+	writel(I2C_INTR_ALL, data->base + I2C_INTR_RAW);
-+
-+	hi3516cv610_i2c_setup_dev_addr(data);
-+	ret = hi3516cv610_i2c_build_timing_cmd(data);
-+	if (ret < 0)
-+		return ret;
-+
-+	writel(I2C_CTRL1_START, data->base + I2C_CTRL1);
-+
-+	hi3516cv610_i2c_enable_irq(data);
-+
-+	return 0;
-+}
-+
-+static void hi3516cv610_i2c_reset_xfer(struct hi3516cv610_i2c_data *data)
-+{
-+	data->msgs = NULL;
-+	data->msg_num = 0;
-+	data->xfer_err = 0;
-+	data->rx_len = 0;
-+	data->rx_buf = NULL;
-+	data->tx_len = 0;
-+	data->tx_buf = NULL;
-+}
-+
-+static irqreturn_t hi3516cv610_i2c_isr(int irq, void *dev_id)
-+{
-+	struct hi3516cv610_i2c_data *data = dev_id;
-+	u32 stat, en;
-+
-+	stat = readl(data->base + I2C_INTR_STAT);
-+	if (!stat)
-+		return IRQ_NONE;
-+
-+	if (stat & (I2C_INTR_ARB_LOST | I2C_INTR_ACK_UNMATCH)) {
-+		data->xfer_err = stat;
-+		writel(0, data->base + I2C_INTR_EN);
-+		writel(I2C_INTR_ALL, data->base + I2C_INTR_RAW);
-+		complete(&data->cmd_complete);
-+		return IRQ_HANDLED;
-+	}
-+
-+	if (stat & I2C_INTR_TX_LT_WM) {
-+		while (data->tx_len > 0 &&
-+		       (readl(data->base + I2C_FIFO_STAT) & I2C_TX_FIFO_NOT_FULL)) {
-+			writel(*data->tx_buf++, data->base + I2C_TX_FIFO);
-+			data->tx_len--;
-+		}
-+
-+		writel(I2C_INTR_TX_LT_WM, data->base + I2C_INTR_RAW);
-+
-+		if (data->tx_len == 0) {
-+			en = readl(data->base + I2C_INTR_EN);
-+			en &= ~I2C_INTR_TX_LT_WM;
-+			en |= I2C_INTR_ALL_CMD_DONE;
-+			writel(en, data->base + I2C_INTR_EN);
-+		}
-+	}
-+
-+	if ((stat & (I2C_INTR_RX_GT_WM | I2C_INTR_ALL_CMD_DONE)) &&
-+	    data->rx_len > 0) {
-+		while (data->rx_len > 0 &&
-+		       (readl(data->base + I2C_FIFO_STAT) & I2C_RX_FIFO_NOT_EMPTY)) {
-+			*data->rx_buf++ = readl(data->base + I2C_RX_FIFO);
-+			data->rx_len--;
-+		}
-+
-+		if (stat & I2C_INTR_RX_GT_WM)
-+			writel(I2C_INTR_RX_GT_WM, data->base + I2C_INTR_RAW);
-+	}
-+
-+	if (stat & I2C_INTR_ALL_CMD_DONE) {
-+		writel(0, data->base + I2C_INTR_EN);
-+		writel(I2C_INTR_ALL, data->base + I2C_INTR_RAW);
-+		complete(&data->cmd_complete);
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void hi3516cv610_i2c_clear_fifo(struct hi3516cv610_i2c_data *data)
-+{
-+	u32 val = readl(data->base + I2C_GLB);
-+
-+	writel(val & ~I2C_GLB_EN_MASK, data->base + I2C_GLB);
-+
-+	writel(0, data->base + I2C_INTR_EN);
-+	writel(I2C_INTR_ALL, data->base + I2C_INTR_RAW);
-+
-+	writel(val | I2C_GLB_EN_MASK, data->base + I2C_GLB);
-+}
-+
-+static int hi3516cv610_i2c_handle_errors(struct hi3516cv610_i2c_data *data)
-+{
-+	u32 err = data->xfer_err;
-+
-+	hi3516cv610_i2c_clear_fifo(data);
-+
-+	if (err & I2C_INTR_ARB_LOST) {
-+		dev_dbg(data->dev, "arbitration lost\n");
-+		return -EAGAIN;
-+	}
-+
-+	if (err & I2C_INTR_ACK_UNMATCH) {
-+		dev_dbg(data->dev, "no ack from slave\n");
-+		return -ENXIO;
-+	}
-+
-+	return -EIO;
-+}
-+
-+static int hi3516cv610_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
-+				int num)
-+{
-+	struct hi3516cv610_i2c_data *data = i2c_get_adapdata(adap);
-+	int ret;
-+
-+	hi3516cv610_i2c_reset_xfer(data);
-+	reinit_completion(&data->cmd_complete);
-+	data->msg_num = num;
-+	data->msgs = msgs;
-+
-+	ret = hi3516cv610_i2c_start_xfer(data);
-+	if (ret < 0)
-+		goto out;
-+
-+	if (!wait_for_completion_timeout(&data->cmd_complete, adap->timeout)) {
-+		hi3516cv610_i2c_disable_irq(data);
-+		synchronize_irq(data->irq);
-+		hi3516cv610_i2c_clear_fifo(data);
-+		dev_err(data->dev, "bus transfer timeout\n");
-+		ret = -ETIMEDOUT;
-+		goto out;
-+	}
-+
-+	if (data->xfer_err) {
-+		ret = hi3516cv610_i2c_handle_errors(data);
-+		goto out;
-+	}
-+
-+	if (data->tx_len || data->rx_len) {
-+		hi3516cv610_i2c_clear_fifo(data);
-+		dev_err(data->dev, "incomplete transfer (tx=%u, rx=%u)\n",
-+			data->tx_len, data->rx_len);
-+		ret = -EIO;
-+		goto out;
-+	}
-+
-+	ret = num;
-+
-+out:
-+	hi3516cv610_i2c_reset_xfer(data);
-+	return ret;
-+}
-+
-+static u32 hi3516cv610_i2c_func(struct i2c_adapter *adap)
-+{
-+	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL;
-+}
-+
-+static const struct i2c_adapter_quirks hi3516cv610_i2c_quirks = {
-+	.flags = I2C_AQ_COMB | I2C_AQ_COMB_WRITE_FIRST | I2C_AQ_COMB_READ_SECOND,
-+};
-+
-+static const struct i2c_algorithm hi3516cv610_i2c_algo = {
-+	.xfer		= hi3516cv610_i2c_xfer,
-+	.functionality	= hi3516cv610_i2c_func,
-+};
-+
-+static int hi3516cv610_i2c_probe(struct platform_device *pdev)
-+{
-+	struct hi3516cv610_i2c_data *data;
-+	struct device *dev = &pdev->dev;
-+	struct i2c_adapter *adapter;
-+	struct i2c_timings t;
-+	int ret;
-+
-+	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->dev = dev;
-+
-+	data->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(data->base))
-+		return PTR_ERR(data->base);
-+
-+	data->irq = platform_get_irq(pdev, 0);
-+	if (data->irq < 0)
-+		return data->irq;
-+
-+	data->clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(data->clk))
-+		return dev_err_probe(dev, PTR_ERR(data->clk), "failed to enable clock\n");
-+
-+	data->reset = devm_reset_control_get_exclusive(dev, NULL);
-+	if (IS_ERR(data->reset))
-+		return dev_err_probe(dev, PTR_ERR(data->reset), "failed to get reset\n");
-+
-+	i2c_parse_fw_timings(data->dev, &t, true);
-+	data->bus_freq_hz = t.bus_freq_hz;
-+
-+	adapter = &data->adapter;
-+	adapter->dev.parent = dev;
-+	adapter->owner = THIS_MODULE;
-+	adapter->algo = &hi3516cv610_i2c_algo;
-+	adapter->timeout = 2 * HZ;
-+	adapter->quirks = &hi3516cv610_i2c_quirks;
-+
-+	device_set_node(&adapter->dev, dev_fwnode(dev));
-+
-+	strscpy(adapter->name, dev_name(dev));
-+	i2c_set_adapdata(adapter, data);
-+	init_completion(&data->cmd_complete);
-+
-+	ret = hi3516cv610_i2c_init(data);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to init i2c\n");
-+
-+	ret = devm_request_irq(dev, data->irq, hi3516cv610_i2c_isr, 0, dev_name(dev),
-+			       data);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to request irq\n");
-+
-+	return devm_i2c_add_adapter(dev, adapter);
-+}
-+
-+static const struct of_device_id hi3516cv610_i2c_id_table[] = {
-+	{ .compatible = "hisilicon,hi3516cv610-i2c", },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, hi3516cv610_i2c_id_table);
-+
-+static struct platform_driver hi3516cv610_i2c_driver = {
-+	.probe		= hi3516cv610_i2c_probe,
-+	.driver		= {
-+		.name	= "hi3516cv610-i2c",
-+		.of_match_table = hi3516cv610_i2c_id_table,
-+	},
-+};
-+module_platform_driver(hi3516cv610_i2c_driver);
-+
-+MODULE_AUTHOR("Liu Yufei <lyf98405@gmail.com>");
-+MODULE_DESCRIPTION("HiSilicon Hi3516CV610 I2C Controller Driver");
-+MODULE_LICENSE("GPL");
+ .../bindings/i2c/hisilicon,hi3516cv610-i2c.yaml    |  58 +++
+ drivers/i2c/busses/Kconfig                         |  10 +
+ drivers/i2c/busses/Makefile                        |   1 +
+ drivers/i2c/busses/i2c-hi3516cv610.c               | 529 +++++++++++++++++++++
+ 4 files changed, 598 insertions(+)
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261228-b4-hi3516cv610-i2c-0fb5bdb6a4fa
 
--- 
-2.53.0
+Best regards,
+--  
+Liu Yufei <lyf98405@gmail.com>
 
 
