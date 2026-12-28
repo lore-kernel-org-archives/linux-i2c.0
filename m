@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.229.118.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441526;
-	b=l29NRejobtFXg0poPrIxjoygwucagX7sd/3ioO5nnoP/OvcfO0qGAnn4bXKHuWPsMAiC
-	 lVyoXzuIGZP3FQWg9qN9/RLzegzBKx5Vsc3qYPvJaBv5gMXLnAqu9QuIJhALxwicG1lve
-	 yFQmJ/E9pP6okxl4TLys9F00kPFxZWm4hnemApAETPi7q2XvYs/Q8Y92WeFD2CouwY/SN
-	 okT2js08L0R7DKBk4FQ4LtbrU9XV4tduz0xJqgVtxBZB7vH+UAUF1kPT85kzbUAo4hOiI
-	 1MhP//Ze7X+CfoH4Nl8zKKV+9q49SeDat/qdoFUpH9quLoy5J92JnTPDf/SW1kq8VzA==
+	t=1798441630;
+	b=xdaFSumrEJ72x4dwqkDpWxMelVPRPtbZMn7wa5ZqUYFXafRW1uJHBgEMyBNmqcW7O2DH
+	 Ik0mggz5u3mq3fRiynhul1gBLeBRzt1mc9KYpQkv70jVrL8OjRcREXMHaQvas91RqLkcX
+	 /9vCsS13ds/rHiq5WYvbKZXstYdmdkY1fg2IXWvFFtvD1rrEoGIamgNct9fC76puokiDM
+	 rveGllds+JypcnvrG1OkDrXGjyxxOEDRakfyZar0dHN54NAEyoGzbI6u4R5t3SjLLvev2
+	 7BXMjB/w8Cs9zlxJPHF0o1xAcR6Crrwa8mu7nDADflVedrncadmD6w34z7I0Hcmr4nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441526;
-	h=DMARC-Filter:Received:Received:X-Append-Disclaimer:Received:
-	 X-Eyou-Smtpauth:X-Eyou-EnvelopeSender:X-Eyou-From:From:To:Cc:
-	 References:In-Reply-To:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:Expiry-Date:
-	 Thread-Index:Content-Language:X-Eyou-Sender:X-Vid;
-	bh=5szcoD0rkGPOG7z1RU9uXU/yVZWXbXfiyJ0ynkAPDSs=;
-	b=4czRSczyEeY+1ePgDIZVEvZ+KKo1wD9OMoBIlYJ/nx+HyukjBE8ttZ3gvkRPEb0u2l/7
-	 d+sS4/gkBty9YDjrd6VOLyiOqag9vxMsD4TQL0RkmUWWxRbY5/5CrBkXe9fjt881E+jtb
-	 fXDIPcMfZSny0CS1aJ7cbCTB1ADw0ZIYbD138XRlC3rp25rjmdV8LaBoLhXqCODBax6id
-	 CA0x9r9jeAjbQLXc8HglKIvqYDThv5b3LHTHqTkN3fIOdEZg2TXHUzfyvzmszHg3d/Cr7
-	 6TDPJqrNeEgNhWWOPGBT9S8VblNHkCNfuBIN5RDhCfoKdKyrIQo6qfhAixNwijcqHYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441630;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Aj2iGh3+4DZX3igFM1rWCrG2p5QLI6P7OLP0P1sIwVM=;
+	b=hJDZ85pBhvM7V8h1K9Q+W63VKPaUnIQcw1UVL0wTx0rrCLnKyJk2CZLztzItbbQyhXUh
+	 jkmOrHbCHHtenX4MU4YWww84cO2aTRVXfklzCwYDcfr7LcH1LWiV+6eFoPm9m88go4uBd
+	 r4VO9ogyQktBuII+hMdMr9Y392/1uC06g9OxHWtooVMpMavwIrg1NJFeIQkBGDGQge5Ts
+	 zEoMRUCM0eXmorjeUzAlPlmSNSUVqe9FdZWky4vVsyKHBNj45J+vszOqDMeoAAwbp04VH
+	 qhkp5J8ggZyRdGhGRQOC8yE//fLWwl4ZJcLGJmh6cogWv5LcxxNZDHCPXPVoZpxVbWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=zhaoxin.com;
-	spf=pass smtp.mailfrom=zhaoxin.com;
-	arc=none smtp.remote-ip=43.229.118.13
-Received: from mx.zhaoxin.com (mx.zhaoxin.com [43.229.118.13])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A9C9606A31F;
-	Mon, 28 Dec 2026 07:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A9C9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=zhaoxin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zhaoxin.com
-Received: from zhaoxin.com (unknown [127.0.0.1])
-	by mx.zhaoxin.com (MTA) with ESMTP id 4jyS5l0HMYzb0pTb;
-	Mon, 28 Dec 2026 15:05:15 +0800 (CST)
-Received: from zhaoxin.com (unknown [10.28.140.201])
-	by mx.zhaoxin.com (MTA) with ESMTP id 4jyS5j194wzb0tj7;
-	Mon, 28 Dec 2026 15:05:13 +0800 (CST)
-X-Append-Disclaimer: 1
-Received: from hanshuwin10 (hanshuwin10 [10.28.44.2])
-	by zhaoxin.com (8.30) with ESMTP452011aec67ab650ceb8ffa7cde2514f
-	Mon, 28 Dec 2026 15:05:12 +0800
-X-Eyou-Smtpauth: HansHu@zhaoxin.com
-X-Eyou-EnvelopeSender: HansHu@zhaoxin.com
-X-Eyou-From: <HansHu@zhaoxin.com>
-From: "=?UTF-8?B?6IOh6L+FKFNILVJEKQ==?=" <HansHu@zhaoxin.com>
-To: "'Alex Guo'" <alexguo1023@gmail.com>,
-	"'Andi Shyti'" <andi.shyti@kernel.org>
-Cc: <linux-i2c@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>,
-	=?utf-8?B?J+W8oOi1hOasoyc=?= <maddonzhang@zhaoxin.com>
-References: <179811243231.3895161.2239576132741644856@gmail.com>
-In-Reply-To: <179811243231.3895161.2239576132741644856@gmail.com>
-Subject: =?utf-8?Q?=E5=9B=9E=E5=A4=8D:_=5B=E6=AD=A4=E4=B8=BA=E5=A4=96=E9=83=A8?=
-	=?utf-8?Q?=E9=82=AE=E4=BB=B6_=E8=B0=A8=E9=98=B2=E9=A3=8E=E9=99=A9=5D__=5B?=
-	=?utf-8?Q?PATCH=5D_i2c:_viai2c-zhaoxin:_Stop?=
-	=?utf-8?Q?_the_transfer_on_FIFO_mode_timeo?=
-	=?utf-8?Q?ut?=
-Date: Mon, 28 Dec 2026 15:05:12 +0800
-Message-ID: <000801dd9699$c844d5e0$58ce81a0$@zhaoxin.com>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fp0pHfhI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B562E606A682;
+	Mon, 28 Dec 2026 07:07:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fp0pHfhI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8C81F000DA;
+	Mon, 28 Dec 2026 07:07:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798441630;
+	bh=Aj2iGh3+4DZX3igFM1rWCrG2p5QLI6P7OLP0P1sIwVM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fp0pHfhIN0VtVdCfTPzB+fqIWH0BPM0o6s40L/a/P1bQOyYWBkhH0dOughuFK5c26
+	 ud3w5IeUwBSH4r5zbF84QhbqMJ6zJyOYesUtD8GB8PEqYO5arjdpWL1Ei14urJ2xsv
+	 PfaAdhQLjmJUEOZTqfbyhqVBtLxhDu7v0zaOeyVBLLQ5jHQMCGlZOWSSmgVjGyk9iA
+	 8qBioHVA/jWaadKKo8RA4EyIZhtpguBEBqWpvIe324plEyLhVYvFHWw/KKC3RKBv9N
+	 fA0comEYTK/xIx4MwRlhoiBCNtX33KyiGxytgjagu3yEydZi/Jm0XYO0jDT89UGOn+
+	 YJOobuhrHWLDA==
+Date: Mon, 28 Dec 2026 08:07:05 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Markus Probst <markus.probst@posteo.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: i2c: add NXP SC18IM704 UART to I2C
+ bus bridge
+Message-ID: <20261228-inquisitive-emerald-ladybug-0a3fae@quoll>
+References: <20261225092235.1647033-1-johannes.schneider@leica-geosystems.com>
+ <20261225092235.1647033-2-johannes.schneider@leica-geosystems.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -66,98 +63,39 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-X-Mailer: Microsoft Outlook 16.0
-Expiry-Date: Sat, 26 Jun 2027 00:00:00 +0800
-Thread-Index: AQJT1+cdiwy73b1dxbRX1bSMjJhhdraFcpDg
-Content-Language: zh-cn
-X-Eyou-Sender: <hanshu@zhaoxin.com>
-X-Vid: 6c43781434952ce5e650c1df069cf1a600@zhaoxin.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225092235.1647033-2-johannes.schneider@leica-geosystems.com>
 
-SGkgQWxleCwKClRoYW5rcyBmb3IgeW91ciBzdWdnZXN0aW9uIGFuZCBhbmFseXNpcy4g
-QWZ0ZXIgcmV2aWV3LCBJIHRoaW5rIHRoZSBkaXJlY3Rpb24gaXMgcmVhc29uYWJsZSDi
-gJQgbWVyZ2luZyBpb3dyaXRlMTYodG1wIHwgVklBSTJDX0NSX0VORF9NQVNLLCBiYXNl
-ICsgVklBSTJDX1JFR19DUik7IGludG8gdGhlIGZpZm8gbW9kZSBlcnJvciBoYW5kbGlu
-ZyBwYXRoIGlzIGxvZ2ljYWxseSBzb3VuZCwgYW5kIEkgYWdyZWUgd2l0aCB0aGlzIGNo
-YW5nZSBvbiBteSBzaWRlLgoKQEFuZGksIGNvdWxkIHlvdSBwbGVhc2UgdGFrZSBhbm90
-aGVyIGxvb2sgZnJvbSB0aGUgc3Vic3lzdGVtIHBlcnNwZWN0aXZlIGFuZCBjb25maXJt
-IHdoZXRoZXIgaXQgY2FuIGJlIG1lcmdlZD8gRm9yIGNvbnRleHQ6IHRoZXJlIGlzIGN1
-cnJlbnRseSBubyByZXByb2R1Y2libGUgY2FzZSBvciB0ZXN0IGNvdmVyYWdlIGZvciB0
-aGUgZmlmbyBtb2RlIGVycm9yIHBhdGg7IHRoaXMgY2hhbmdlIGlzIGJhc2VkIG9uIGxv
-Z2ljYWwgYW5hbHlzaXMuCgoKLS0tLS3pgq7ku7bljp/ku7YtLS0tLQrlj5Hku7bkuro6
-IEFsZXggR3VvIDxhbGV4Z3VvMTAyM0BnbWFpbC5jb20+IArlj5HpgIHml7bpl7Q6IDIw
-MjblubQxMuaciDI05pelIDE5OjQxCuaUtuS7tuS6ujogSGFucyBIdSA8aGFuc2h1QHpo
-YW94aW4uY29tPjsgQW5kaSBTaHl0aSA8YW5kaS5zaHl0aUBrZXJuZWwub3JnPgrmioTp
-gIE6IGxpbnV4LWkyY0B2Z2VyLmtlcm5lbC5vcmc7IGxpbnV4LWtlcm5lbEB2Z2VyLmtl
-cm5lbC5vcmcK5Li76aKYOiBb5q2k5Li65aSW6YOo6YKu5Lu2IOiwqOmYsumjjumZqV0g
-W1BBVENIXSBpMmM6IHZpYWkyYy16aGFveGluOiBTdG9wIHRoZSB0cmFuc2ZlciBvbiBG
-SUZPIG1vZGUgdGltZW91dAoKSW4genhpMmNfeGZlcigpLCB3aGVuIHRoZSBGSUZPIG1v
-ZGUgdHJhbnNmZXIgZG9lcyBub3QgY29tcGxldGUgd2l0aGluIFZJQUkyQ19USU1FT1VU
-LCB0aGUgZnVuY3Rpb24gcmV0dXJucyAtRVRJTUVET1VUIHJpZ2h0IGF3YXkuIEl0IG5l
-aXRoZXIgd3JpdGVzIFZJQUkyQ19DUl9FTkRfTUFTSyB0byBtYWtlIHRoZSBjb250cm9s
-bGVyIGVuZCB0aGUgdHJhbnNmZXIgbm9yIGNsZWFycyBWSUFJMkNfUkVHX0lNUiwgdW5s
-aWtlIHRoZSBieXRlIG1vZGUgYnJhbmNoIG9mIHRoZSBzYW1lIGZ1bmN0aW9uLCB3aGlj
-aCBkb2VzIGJvdGggb24gLUVUSU1FRE9VVC4KCkEgc2xhdmUgdGhhdCBzdGFsbHMgdGhl
-IHRyYW5zZmVyIG9yIGEgbG9zdCBpbnRlcnJ1cHQgdGhlbiBsZWF2ZXMgdGhlIGNvbnRy
-b2xsZXIgaW4gdGhlIHN0YXJ0ZWQgRklGTyB0cmFuc2ZlciB3aXRoIHRoZSBGSUZPIGFu
-ZCBOQUNLIGludGVycnVwdHMgc3RpbGwgZW5hYmxlZC4gVGhlIG5leHQgdHJhbnNmZXIg
-Y2FuIGZhaWwgd2l0aCAtRUJVU1kgaW4gdmlhaTJjX3dhaXRfYnVzX25vdF9idXN5KCks
-IGFuZCBhIGxhdGUgaW50ZXJydXB0IGNhbiBydW4KdmlhaTJjX2ZpZm9faXJxX3hmZXIo
-KSBvbiB0aGUgbWVzc2FnZSBidWZmZXIgb2YgdGhlIHRyYW5zZmVyIHRoYXQgYWxyZWFk
-eSByZXR1cm5lZC4KCkxldCB0aGUgRklGTyB0aW1lb3V0IGZhbGwgdGhyb3VnaCB0byB0
-aGUgY29tbW9uIGV4aXQsIGFuZCBpc3N1ZSB0aGUgRU5EX01BU0sgd3JpdGUgZm9yIC1F
-VElNRURPVVQgZnJvbSBib3RoIG1vZGVzLCBzbyB0aGUgdGltZW91dCBpcyBoYW5kbGVk
-IHRoZSBzYW1lIHdheSBhcyBpbiBieXRlIG1vZGUuCgpGaXhlczogYTA2YjgwZTgzMDEx
-ICgiaTJjOiBhZGQgemhhb3hpbiBpMmMgY29udHJvbGxlciBkcml2ZXIiKQpTaWduZWQt
-b2ZmLWJ5OiBBbGV4IEd1byA8YWxleGd1bzEwMjNAZ21haWwuY29tPgotLS0KCiAgICBT
-aW1pbGFyIGZpeGVzOgogICAgICBmODE2MGQzYjM1ZmMgaTJjOiBvY29yZXM6IGdlbmVy
-YXRlIHN0b3AgY29uZGl0aW9uIGFmdGVyIHRpbWVvdXQgaW4gcG9sbGluZyBtb2RlCiAg
-ICAgICAgLSBzYW1lIHNoYXBlOiBvbmUgdGltZW91dCBwYXRoIGRpZCBub3QgZ2VuZXJh
-dGUgYSBzdG9wIGNvbmRpdGlvbiwKICAgICAgICAgIGxlYXZpbmcgdGhlIGJ1cyBibG9j
-a2VkOyBmaXhlZCBieSBzZW5kaW5nIHRoZSB0aW1lb3V0IHRocm91Z2ggdGhlCiAgICAg
-ICAgICBzYW1lIHN0b3AvY2xlYW51cCBhcyB0aGUgb3RoZXIgcGF0aC4KICAgICAgVGhl
-IGJ5dGUgbW9kZSBwYXRoIG9mIHp4aTJjX3hmZXIoKSBpdHNlbGYgaXMgdGhlIGluLWRy
-aXZlciByZWZlcmVuY2UuCiAgICAKICAgIEJ1aWxkOiBDb21waWxlLXRlc3RlZCB3aXRo
-IHg4NmQgYWxsbW9kY29uZmlnOiBkcml2ZXJzL2kyYy9idXNzZXMvaTJjLXZpYWkyYy16
-aGFveGluLmMuCiAgICAKICAgIEhvdyBpdCB3YXMgZm91bmQ6IGJ5IGFuIExMTS1iYXNl
-ZCBzdGF0aWMgYW5hbHlzaXMgdG9vbCB0aGF0IHN0YXJ0cyBmcm9tCiAgICBleGlzdGlu
-ZyBidWcgZml4ZXMgYW5kIGxvb2tzIGZvciBvdGhlciBjb2RlIHdpdGggYSBzaW1pbGFy
-IGJ1ZyBwYXR0ZXJuLAogICAgdGhlbiBjb25maXJtZWQgYnkgcmVhZGluZyB0aGUgY29k
-ZS4gSXQgaGFzIG5vdCBiZWVuIHJlcHJvZHVjZWQgYXQKICAgIHJ1bnRpbWUuIENvbXBp
-bGUtdGVzdGVkIG9ubHkgKHg4NmQgYWxsbW9kY29uZmlnKTsgbm90IHRlc3RlZCBvbiBy
-ZWFsCiAgICBoYXJkd2FyZS4KCiBkcml2ZXJzL2kyYy9idXNzZXMvaTJjLXZpYWkyYy16
-aGFveGluLmMgfCAxMiArKysrKysrLS0tLS0KIDEgZmlsZSBjaGFuZ2VkLCA3IGluc2Vy
-dGlvbnMoKyksIDUgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9pMmMv
-YnVzc2VzL2kyYy12aWFpMmMtemhhb3hpbi5jIGIvZHJpdmVycy9pMmMvYnVzc2VzL2ky
-Yy12aWFpMmMtemhhb3hpbi5jCmluZGV4IDliYTM3YThmMWFhMS4uOThlOWY2NGEzYjEx
-IDEwMDY0NAotLS0gYS9kcml2ZXJzL2kyYy9idXNzZXMvaTJjLXZpYWkyYy16aGFveGlu
-LmMKKysrIGIvZHJpdmVycy9pMmMvYnVzc2VzL2kyYy12aWFpMmMtemhhb3hpbi5jCkBA
-IC0xNjcsOSArMTY3LDkgQEAgc3RhdGljIGludCB6eGkyY194ZmVyKHN0cnVjdCBpMmOt
-YXB0ZXIgKmFkYXAsIHN0cnVjdCBpMmNfbXNnICptc2dzLCBpbnQgbnVtKQogCQl2aWFp
-MmNfZmlmb194ZmVyKGkyYyk7CiAKIAkJaWYgKCF3YWl0X2Zvcl9jb21wbGV0aW9uX3Rp
-bWVvdXQoJmkyYy0+Y29tcGxldGUsIFZJQUkyQ19USU1FT1VUKSkKLQkJCXJldHVybiAt
-RVRJTUVET1VUOwotCi0JCXJldCA9IGkyYy0+cmV0OworCQkJcmV0ID0gLUVUSU1FRE9V
-VDsKKwkJZWxzZQorCQkJcmV0ID0gaTJjLT5yZXQ7CiAJfSBlbHNlIHsKIAkJLyogZW5h
-YmxlIGJ5dGUgbW9kZSAqLwogCQlpb3dyaXRlMTYodG1wLCBiYXNlICsgVklBSTJDX1JF
-R19DUik7IEBAIC0xNzksOSArMTc5LDExIEBAIHN0YXRpYyBpbnQgenhpMmNfeGZlcihz
-dHJ1Y3QgaTJjrWFwdGVyICphZGFwLCBzdHJ1Y3QgaTJjX21zZyAqbXNncywgaW50IG51
-bSkKIAkJaW93cml0ZTgoVklBSTJDX0lTUl9OQUNLrURSIHwgVklBSTJDX0lNUl9CWVRF
-LCBiYXNlICsgVklBSTJDX1JFR19JTVIpOwogCiAJCXJldCA9IHZpYWkyY194ZmVyKGFk
-YXAsIG1zZ3MsIG51bSk7Ci0JCWlmIChyZXQgPT0gLUVUSU1FRE9VVCkKLQkJCWlvd3Jp
-dGUxNih0bXAgfCBWSUFJMkNfQ1JfRU5EX01BU0ssIGJhc2UgKyBWSUFJMkNfUkVHX0NS
-KTsKIAl9CisKKwlpZiAocmV0ID09IC1FVElNRURPVVQpCisJCWlvd3JpdGUxNih0bXAg
-fCBWSUFJMkNfQ1JfRU5EX01BU0ssIGJhc2UgKyBWSUFJMkNfUkVHX0NSKTsKKwogCS8q
-IGRpcyBpbnRlcnJ1cHQgKi8KIAlpb3dyaXRlOCgwLCBiYXNlICsgVklBSTJDX1JFR19J
-TVIpOwogCi0tCjIuNDMuMAoKCgoKCgoKCuS/neWvhuWjsOaYjgrmnKzpgq7ku7blkKvm
-nInkv53lr4bmiJbkuJPmnInkv6Hmga/vvIzku4XkvpvmjIflrprmlLbku7bkurrkvb/n
-lKjjgILkuKXnpoHlr7nmnKzpgq7ku7bmiJblhbblhoXlrrnlgZrku7vkvZXmnKrnu4/m
-jojmnYPnmoTmn6XpmIXjgIHkvb/nlKjjgIHlpI3liLbmiJbovazlj5HjgIIKClRoaXMg
-ZW1haWwgY29udGFpbnMgY29uZmlkZW50aWFsIG9yIGxlZ2FsbHkgcHJpdmlsZWdlZCBp
-bmZvcm1hdGlvbiBhbmQgaXMgZm9yIHRoZSBzb2xlIHVzZSBvZiBpdHMgaW50ZW5kZWQg
-cmVjaXBpZW50LiBBbnkgdW5hdXRob3JpemVkIHJldmlldywgdXNlLCBjb3B5aW5nIG9y
-IGZvcndhcmRpbmcgb2YgdGhpcyBlbWFpbCBvciB0aGUgY29udGVudCBvZiB0aGlzIGVt
-YWlsIGlzIHN0cmljdGx5IHByb2hpYml0ZWQu
+
+On Fri, 25 Dec 2026 09:22:33 +0000, Johannes Schneider wrote:
+> The SC18IM704 is an I2C bus controller that a host drives over a UART
+> with an ASCII command protocol, and has eight GPIOs, described as a GPIO
+> controller. The GPIOs are always there, so the GPIO controller
+> properties are required, as is the vdd supply. The bridge is a child of
+> the UART it is connected to, so serial.yaml accepts a child node named
+> i2c, as for any other I2C controller.
+> 
+> max-speed caps the baud rate as for any serial device: the bridge is
+> switched to the fastest standard rate its baud rate generator divides
+> exactly, from 9600 up to its maximum of 460800 baud. clock-frequency
+> takes the usual I2C rates up to 400 kHz; the bridge runs at most at
+> 375 kHz, which is used for anything above.
+> 
+> Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+> ---
+>  .../bindings/i2c/nxp,sc18im704.yaml           | 85 +++++++++++++++++++
+>  .../devicetree/bindings/serial/serial.yaml    |  2 +-
+>  MAINTAINERS                                   |  6 ++
+>  3 files changed, 92 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/devicetree/bindings/i2c/nxp,sc18im704.yaml
+> [...]
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+
 
 
