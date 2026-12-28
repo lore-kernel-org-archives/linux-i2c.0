@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451321;
-	b=Do+66lSmDt4tjkW6G/XTHuV3F4x2868x7tad6DPTZqa3lQBxROZAuVqTizcRSwnfvNau
-	 bR3D/aJ91qcNLaJy2pjEBBdRrpS31nH+M1PGHCoCavSM7JBgBZM9Kn++sOmnKTW6A8qjE
-	 hWhX0sYthrhV1ssxI6BQOY7iJE6RfF7hrxuA7asf1gUGb80+gCGQE+65wwrG39O57bpKX
-	 +M3bxc5u3HdcqUxdtVG3bl8k+R1VQto4Ph7g7ShjPwiOiXzklZZNCQszs77v3eEATg+Hs
-	 n+iPl64lEAGNWD5061TiK4mXp2O6e0RLZU8ebDGY1PhBFp9/QEE7AG4h/90JmFA4jtg==
+	t=1798465316;
+	b=rwYrCX2TUBBC4cAvhoxAoto7AQ8RhlTGwy/taUXtXXJNCxoLwgMYiQWDRcOSCzsWqI2p
+	 9cF5H6k0R0CWqEEfadtxendPCS5bxQXDCh0taut12kLaIWnPyeYIuzZgTg6FV6F+NHlV+
+	 1TAedPvtJCvudOR5XQoX+jqXQ+SkdsJs/y+l+2mX6FUNmh+YOOQ/omHfUAXz1A9nyQNpF
+	 TjP6GZPFHD2iSIUdguQJiSTjI9iT8gy1ZjFFWmiDuUOhGhR1Rr2bjPA81MCKpIt3A/1ls
+	 9x7l0KC3k8M8azMvNyEXBa5FcxkdI934lIEoIXVRA2eXx09yp1hjaC9cBgv+3hhyylQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451321;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=;
-	b=JoV6keVEB1uQqFrhRAhUxOTvJpK/JqteLuFqsW1pnTH2s9hjdMncNwdgry0h1nW/6jtQ
-	 8WxWKMBKU0PCsUJhP/LAmbPSlD3FAFYn7L/crpLWu3fhL5EeOxLt0kctkGdmsXBm10KXH
-	 U1HVzQIwfU7qvNmKzmXHkuFQ5KY8B7KK5zXGdx/bzdUz4BfNqknfbla6aptnkh4jXmAdD
-	 vZBjnNCvjOmXWBxX/+8/hKgKoybkNBJNugwfLtmH7rZpZ6KQB4iurWK08jpXudgmJeyk4
-	 Ej5O2zwFp3fuQ1JBJz9Y2NKnPtumsvMmK1cIa693VeWNFBkT92LP/VOb75An0vBpdlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465316;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=z8gnHr8IWCo6YExvI5stZ2KDnIuK19tVv7b83oj7ZzI=;
+	b=UuVSBF4lTlHiHp1JrlxQcnAfrcLTn1imzGMI0RJvqW2snFIE3Ei/Cwwy83+Gc0dsIqKy
+	 BdVH4+zhGObLm+L+PfTEd0vG28VrAp995qHNWuL2jlzTClofV7HxLptcsZg7Tm0awMib4
+	 h3gCxv8MV3xEzxBhksuhcvMKLx/DoLC+DE5J+UgJw+DSkwyiH2vnQwEuNzTdg/zJrLbgD
+	 TUB4YssdSTPzdZG2BnSN7TCCSx/1s7byTyqrQBJb3lWl7h3XutSZy0qk46lY+EKHpq7yi
+	 RVKlxMGHWjI5M7r4LLSy+3fHP4tZQO3boWmfDSwGpUGl2YkE+KI2mpXs0OzxbIOI0NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="K4njb/Yq";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j+lpEk5l;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUIAgcFU;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F62F606A31F
-	for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 09:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F62F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9728606A31F
+	for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 13:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9728606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K4njb/Yq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j+lpEk5l
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7pO1N3597112
-	for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 09:48:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=; b=K4njb/YqMAjHoacf
-	5um0DxowHXnKjHv7Kat7KA+1Xvw+NLAWwv8sWrSyH9N3SC4E/DtjByHDmXV9T+o8
-	4LPS+WQR+Q+xT/bwd/6OYGS/abQ3ywS9RuLddDGyN64VX2vvljGEmarZZU1kZIao
-	s8NFaRLlbfaQ7SHjYAnz7ESZrnuPTwPedT90aCHYJnW2hS78jGcUFiAaN/z0q5Zx
-	CRYfsxOt+Ru4xHFO7oOZb3zlP9OW8ug4OLfgSuorGsaZNaZozrtuo8QMPS7lESOk
-	PRb7Wj285dzQOvup93MIDon3VPpILnZticn9TpMsncgo6FlBE5zMs3haX+rXvOYl
-	NPe5Jw==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k6cut2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 09:48:39 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc1569e8fbso2607986a91.2
-        for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 01:48:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUIAgcFU
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so3223793a91.3
+        for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 05:41:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798451318; x=1799056118; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=;
-        b=j+lpEk5lsLx4bhAQvAuLsp6ozBXkwwwNPmByYioDdcV0LvRsAMsKMQbGCNW2+mRwk3
-         X8l99PD1LS13+dzVbFYmcbnY3gV82MISOCSweRZWaDifFn7wz80TA9M7Hwc2QP7z8Aaz
-         iq2VxMwMrseixdZH+d7WkmOQ9HW0irUuNHJDzKauhe2v+7OEwSQTJsCBLu5eSMCHzahO
-         11f2NZyImifYqgfjhDc4rF2XHSroGAW2MDx+CmV5cAH5DuMhQBiYSL86ziQaf4DbnjgI
-         VmznJ2hveI5NMZyVDy3L/DvlZMFvnqz2NiU8daYbCZXjRMD3v7k07Rp5VGEmnJIUx6T/
-         NJzw==
+        d=gmail.com; s=20260707; t=1798465315; x=1799070115; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z8gnHr8IWCo6YExvI5stZ2KDnIuK19tVv7b83oj7ZzI=;
+        b=CUIAgcFU3616+CRO1NkTuasqvE0td/ymJry0an806gfmi91Za9FleiUg1ndH2GNXAS
+         fLyjLbQhFhVpPN5qSuSRAperIoutLtnVIGrxXIzrRQ0DRGMpVScjsRovPX+oqx+XK12v
+         8CxOF/4+YVZZ5ymdQe+NYQ1zIHNJ68tBdtYXM7BQWR8wP+kTWW/7WXGpttgxizbD9udd
+         aEGB4uUIrG9KuycAJVBGX+vWolb/r5eGrQyc5VlON1cUZXSVsjqRQ+rMM/u0TuCtOItg
+         0/Jj15kPTRxdwZdpthy+65JeCeJxChsFhoiEGKCkltc9E7jQTqxP5xiadVrawkzgSAKS
+         ZN2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798451318; x=1799056118;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798465315; x=1799070115;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=;
-        b=aYkHgz8iZSdGrYy9JqDGr8NJppLTlcj7Exa+hLs6NqQpd0Q5epGiaablh0mNpY5uOl
-         M8ern6wumzZPNeVsSrrjEVIB64+QFj1dnBXk3GfNvtHxwLx/AmKG3QFh9ptf+ci9vh/H
-         yWDezV8UEMm6Zb8p+Baz+uF4RiypRHs4YlKUWw9onQMN/woPosdf1jk0jZC3HgJH5p2l
-         OLMAo9/7LEUbUyP+a27FdiYtkRLsO5MxpLoHkEm8L4S9VVEHtm9LT986adhzJswHF5Md
-         +2MPCImcVnO39IUabgLVZqIz+mPVScdNGVoypZmuogyGxZzJ+mP4WHKzRk0TkMik0w8R
-         +r5Q==
-X-Forwarded-Encrypted: i=1; AL+hErGyezq0h2eXpioZWxaciPsm8ZDDuJebACvbF0QXExBZwI8DjG8M46E3XzMdvS0eMeaE29VKr7x7NXI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9uN3UPq75liHv8RLk386HSotvoGEQc8fEBu3zgtsdqNtD8lMe
-	8EBCq3VtO+qzoMJhpQMn9u36eIAmjFqPNgo0ofdZW3JtkBzj9DWO6BnJnTiUsm1lp52d/IDELqk
-	ZiTezlkQA1eObefZafypNMRRfXJCkVxLTXxS8nXyqcTm2BADRJq23Eo3mUa2xHEg=
-X-Gm-Gg: AZFdTZcAx3JRrpiTCGG0OGcxUwr1Fu5ppo1PtaXrh8BMN3F2juOK/XQcfSRxizow/bM
-	K6IWhjZN2EBtwA1xJv4n9zJm4nxhhzlEPFdptsnuJGqeryJZ3H4sJvVoHXzJBcptMpWmOM8sQY6
-	gbm4kEugqY1zAi4Z7ein+nN4opinI+VSfr2mmTRckdUPk6VfTFnfeAH18iRflgQRnukrQwKNo2d
-	B+KA5C102Qi3Q7BMmfvnwFwDkInT7wRIXim1Dyn0ZM3Z8VIvCm/Z5f37VNAARwfPgdY2EHkkQ+X
-	UWS8f6vrN+5Y2cF7h2J3lujC+4+rzbd7X4/Q1LoBAkfSVTbnD2bmS+7UejCdK+5S7xC8HLGWg78
-	SQAka82DxNwiUly39fdBpgdv5Bn0JS04cMJ5WAl9SEgET5blg7BlEuaJoDO79JOk1XdGHHBkpnU
-	PxSB4xoF0VI4n2NQ==
-X-Received: by 2002:a17:90b:2692:b0:3bc:7653:5524 with SMTP id 98e67ed59e1d1-3bc7653a622mr2808038a91.49.1798451318446;
-        Mon, 28 Dec 2026 01:48:38 -0800 (PST)
-X-Received: by 2002:a17:90b:2692:b0:3bc:7653:5524 with SMTP id 98e67ed59e1d1-3bc7653a622mr2808018a91.49.1798451317956;
-        Mon, 28 Dec 2026 01:48:37 -0800 (PST)
-Received: from [10.218.4.26] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm40029097a91.15.2026.12.28.01.48.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 01:48:37 -0800 (PST)
-Message-ID: <dcfae5ec-0b71-4109-ac7b-118487bb9d09@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 15:18:33 +0530
+        bh=z8gnHr8IWCo6YExvI5stZ2KDnIuK19tVv7b83oj7ZzI=;
+        b=jLbK30gsdId2MZmkJ8CAIFLFJ/WX4WxlzQzMrjLYNF4XUU/+Khclzk5hALKWU89UMV
+         pDZWmnFZR4BDaQ9fP71qPuR/EbxBV5d7BGhu3ODC66nxLEk52wI0VkwHQ/h1O+m8920q
+         6hE+cdZv6qhcGTE4cXEJNZRS2GMYHUly6piqsEOQUI3eb+Zn+OWa2GOwq3ISb++dJFNc
+         c668o9e3gvFA/tA4rU6/oyKwiTv2j0SIgTVpoe+YAp7bhMGLDjRv0TdG4dM2KPJ5qNr8
+         CqtGrZ0xYAaO9THyIjDRC1zUoT6ohg775lGdDw2xd6Lj7gp5QIEN7SMQVyytUzhzE2q8
+         AN1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEAejyPac37dCsjSALhA/y0f2d9k0s/wJyY2pmlmRG+ksMqZgMkm+nEUaypmGBdq/aLPyw+F2JkZEA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpyiPA9jgd15RB14/6O65gHHf2A6qa6r+YVFb5EwdtGNH8Rqxp
+	ZjY3p6pQkq/Rky6ts17ZOSlNbakpJcO8K53u9jy9/aat5Z97M44IPZijwJqmEw==
+X-Gm-Gg: AZFdTZec7bqHT1RHDjFVLZdbXBdl+DkAMwRTaF5FpZbZooSwjaAE3HKmBM+c9abV51a
+	MoT3w3lBf/gApJQblxA/ydtfr41AW6BMlYetLlTirvc7FLL61gxTj1aL1rbEkA9tBvCLOwdqjsM
+	9GWYrBLCeo4wu4NYFhE1dNmsVYYAKboXsg4do3DBQ11Nf/wkp/2uvZTtoHlT7xZ/K1QinIJUtDh
+	BridJmT1CrtlOtqXNY2ktzMSt6CJTpMAX7kY+576xv0sy2u+OVGeXpIVN2M5cpT4+cY3AFSIMRL
+	WRAelmLZMKFgwnQpx+DIt7mSgx8Zt+oN+0l6MPWL/stgeT0TXCoo50Jozt9S/PDgDVpwoAG8Dtz
+	qxYvE18h/Rd4SxmkEwY4/7iyPuQVR+8EPKO1BcnJP/74rIzIVoWnn3ZLnChFZIuVPWQW3hc/OZO
+	q5mLsqvPmUoSutDlbGtpFg5Wd3pE1p6RAVoL4PCwdUwN3nPWFWOCgVS1rPZjQD5gsJkiqf9anGe
+	mb3S0qgZYJwPyHjkUDffauMkhXobj25CxdG9HX1smk2fA70sU6dcCCWUOo2b29WqAuKbxgbepHH
+	/eC1iC3PJsoFWcQNUX2j45kCBC52OKP4mFoLi4MskBT9mGw0lMUYlnvjWW0bbbsWmOXe8ehRi4A
+	Gfw==
+X-Received: by 2002:a17:90b:3ec3:b0:3bc:368:cdd7 with SMTP id 98e67ed59e1d1-3bc0368cfffmr10349870a91.28.1798465315127;
+        Mon, 28 Dec 2026 05:41:55 -0800 (PST)
+Received: from Notebook.taile1203d.ts.net ([2406:7400:51:8808:626:2845:c148:b4b0])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm38010828a91.4.2026.12.28.05.41.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 05:41:54 -0800 (PST)
+From: Dheeraj Reddy Jonnalagadda <dheeraj.linuxdev@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>
+Cc: Rustam Adilov <adilov@disroot.org>,
+	linux-i2c@vger.kernel.org,
+	Dheeraj Reddy Jonnalagadda <dheeraj.linuxdev@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] i2c: rtl9300: fix lost NACK on RTL9607C
+Date: Mon, 28 Dec 2026 19:11:34 +0530
+Message-ID: <20261228134134.2873864-1-dheeraj.linuxdev@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -116,69 +98,161 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/2] Add Qualcomm I2C target controller driver
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261209-i2c-qcom-slave-v6-0-95a3a3b5d8bd@oss.qualcomm.com>
- <ay7jW8BXZ85KhQpO@zenone.zhora.eu>
-Content-Language: en-US
-From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-In-Reply-To: <ay7jW8BXZ85KhQpO@zenone.zhora.eu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: cfID3XT0BoLc6Hm1BSC0Q7KO5IFOnHzj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNyBTYWx0ZWRfX1sbYvWF2Oi7F
- nsBlFV86yigcy+zoVJwPwuH25hD4mB3bAnfplJlH7LSi4ogGoxS2iF14UYgrfNFJxKvgcyzV+lE
- xjPJrW/99Z4/VECGh39syj5TAKPmTvM=
-X-Proofpoint-GUID: cfID3XT0BoLc6Hm1BSC0Q7KO5IFOnHzj
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNyBTYWx0ZWRfX86OdULhirNLd
- /Dv6K904YWeCb8H1P7/SVzSMuI0x5AyY1/fJsnNU+aG96DCSm5GV4bIg2/EcCkvT8pIa40zmLtL
- 8BsUH1rqzb5T5w22ZFV0hEfgMziHqLT1+5vQJFI0swaZhpLk8QHwtZPPTsDx04HK8vTHW6J42OP
- sEHLQ0g3NYNTgsNtJ6HnwogbOXtubtkUiURuVBYeyFcQ1psQn6UWrE6NNBzxX3nkioWUrdEdH4t
- N6owA9CZkVe3WIhykMsMyHDCdjieeeAKaSUh/F8hL1U53DzjjJ5tGFst1TVQkAf+qZbYVqib+4+
- zlUr87sIMY3HwcomTQYu1wroFt7ZIarLW9bwPjSz7IxolAuzPk9lSQoa09HdrzBqs+73QGpoAym
- 6Z6mmHLGtkjywgyn2dJx1y0OBzCHZrRp5orPOv0+VPlu2hmobV7LS5PksgTe02nl7Rvnzn6ulvc
- paignXPlU4wA1bViy4w==
-X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b323077 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=TtE7i8I6neXHbxci5zQA:9 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612280037
+Content-Transfer-Encoding: 8bit
 
+On the RTL9607C, a transfer to an address where no chip is present is
+reported as successful. Reads return the byte left over from the
+previous transfer and i2cdetect shows a device present at every address.
 
+The NACK flag (SLV_NACK) is in the same register as BUSY and any read
+of that register clears it. The driver was polling the register to check
+for BUSY and clearing the NACK flag in the process. By the time it
+checks for a failure, the flag is always 0.
 
-On 12/26/2026 3:13 AM, Andi Shyti wrote:
-> Hi Viken,
-> 
->> Viken Dadhaniya (2):
->>       dt-bindings: i2c: Add Qualcomm I2C target controller
->>       i2c: qcom-target: Add driver for Qualcomm I2C target controller
-> 
-> can you please check Sashiko's comments? They make sense to me.
-> 
-> Thanks,
-> Andi
+Add an optional wait_xfer callback and use it on RTL9607C to check
+SLV_NACK on every read of the register, returning -ENXIO if it was ever
+set. RTL9300 and RTL9310 do not set the callback and keep the existing
+behavior.
 
-Hi Andi,
+Tested on Alphion ASEE-1447 (RTL9607C) with kernel 6.18. Reading a
+register on this device where a chip is present at 0x50 but not at 0x30:
 
-I have addressed them in v7.
+Before:
+    $ i2cget -y 0 0x50 0x00 b
+    0x02
+    $ i2cget -y 0 0x30 0x00 b
+    0x02
 
-Thanks
-Viken
+After:
+    $ i2cget -y 0 0x50 0x00 b
+    0x02
+    $ i2cget -y 0 0x30 0x00 b
+    i2cget: read failed: No such device or address
+
+i2cdetect now shows only the two devices that are present.
+
+Before:
+    $ i2cdetect -y -r 0
+         0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+    00:          03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f
+    10: 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e 1f
+    20: 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f
+    30: 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d 3e 3f
+    40: 40 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f
+    50: 50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d 5e 5f
+    60: 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f
+    70: 70 71 72 73 74 75 76 77
+
+After:
+    $ i2cdetect -y -r 0
+         0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+    00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+    10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    50: 50 51 -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+    70: -- -- -- -- -- -- -- --
+
+Not tested on RTL9300 or RTL9310.
+
+Fixes: 40890b5fe72b ("i2c: rtl9300: add RTL9607C i2c controller support")
+Cc: <stable@vger.kernel.org> # v7.1+
+Signed-off-by: Dheeraj Reddy Jonnalagadda <dheeraj.linuxdev@gmail.com>
+---
+Claude Code was used to help design the fix. I tested the patch on
+the router and reviewed it.
+
+ drivers/i2c/busses/i2c-rtl9300.c | 38 +++++++++++++++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/i2c/busses/i2c-rtl9300.c b/drivers/i2c/busses/i2c-rtl9300.c
+index 1130d241aeda..4a06873afc15 100644
+--- a/drivers/i2c/busses/i2c-rtl9300.c
++++ b/drivers/i2c/busses/i2c-rtl9300.c
+@@ -2,6 +2,7 @@
+ 
+ #include <linux/bits.h>
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/i2c.h>
+ #include <linux/i2c-mux.h>
+ #include <linux/mfd/syscon.h>
+@@ -68,6 +69,7 @@ struct rtl9300_i2c_drv_data {
+ 	int (*config_chan)(struct rtl9300_i2c *i2c, struct rtl9300_i2c_chan *chan);
+ 	void (*config_clock)(u32 clock_freq, struct rtl9300_i2c_chan *chan);
+ 	int (*misc_init)(struct rtl9300_i2c *i2c);
++	int (*wait_xfer)(struct rtl9300_i2c *i2c);
+ 	u32 rd_reg;
+ 	u32 wd_reg;
+ 	u8 max_nchan;
+@@ -134,6 +136,8 @@ struct rtl9300_i2c_xfer {
+ #define RTL9607_I2C_IND_WD				0x0
+ #define RTL9607_I2C_IND_ADR				0x8
+ #define RTL9607_I2C_IND_CMD				0x10
++#define RTL9607_I2C_IND_CMD_BUSY			BIT(2)
++#define RTL9607_I2C_IND_CMD_NACK			BIT(3)
+ #define RTL9607_I2C_IND_RD				0x18
+ #define RTL9607_REG_ADDR_8BIT_LEN			0
+ 
+@@ -325,16 +329,47 @@ static int rtl9300_i2c_prepare_xfer(struct rtl9300_i2c *i2c, struct rtl9300_i2c_
+ 	return ret;
+ }
+ 
++/*
++ * Any read of IND_CMD clears SLV_NACK, so check it on every read while
++ * waiting for BUSY to clear.
++ */
++static int rtl9607_i2c_wait_xfer(struct rtl9300_i2c *i2c)
++{
++	u32 val, nack = 0;
++	int i, ret;
++
++	for (i = 0; i < 1000; i++) {
++		ret = regmap_read(i2c->regmap, i2c->reg_base + RTL9607_I2C_IND_CMD, &val);
++		if (ret)
++			return ret;
++
++		nack |= val & RTL9607_I2C_IND_CMD_NACK;
++		if (!(val & RTL9607_I2C_IND_CMD_BUSY))
++			return nack ? -ENXIO : 0;
++
++		usleep_range(100, 200);
++	}
++
++	return -ETIMEDOUT;
++}
++
+ static int rtl9300_i2c_do_xfer(struct rtl9300_i2c *i2c, struct rtl9300_i2c_xfer *xfer)
+ {
++	const struct rtl9300_i2c_drv_data *drv_data;
+ 	u32 val;
+ 	int ret;
+ 
++	drv_data = device_get_match_data(i2c->dev);
++
+ 	ret = regmap_field_write(i2c->fields[F_I2C_TRIG], 1);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = regmap_field_read_poll_timeout(i2c->fields[F_BUSY], val, !val, 100, 100000);
++	if (drv_data->wait_xfer)
++		ret = drv_data->wait_xfer(i2c);
++	else
++		ret = regmap_field_read_poll_timeout(i2c->fields[F_BUSY], val, !val,
++						     100, 100000);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -640,6 +675,7 @@ static const struct rtl9300_i2c_drv_data rtl9607_i2c_drv_data = {
+ 	.config_chan = rtl9607_i2c_config_chan,
+ 	.config_clock = rtl9607_i2c_config_clock,
+ 	.misc_init = rtl9607_i2c_init,
++	.wait_xfer = rtl9607_i2c_wait_xfer,
+ 	.rd_reg = RTL9607_I2C_IND_RD,
+ 	.wd_reg = RTL9607_I2C_IND_WD,
+ 	.max_nchan = RTL9607_I2C_MUX_NCHAN,
+-- 
+2.43.0
 
