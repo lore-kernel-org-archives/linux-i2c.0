@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798489893;
-	b=CuyLNv/n9IzIV+S45OZ8ccOpDIg6lRQwkhRTHdFIr0aFmFvOx/aIJgffw52/Uw7tptHr
-	 KsWJwA5ZKqjjRZzNWCCW17vq9ixs6gO9G+/ee+2zXFTsl5YZ8jQatdN9KUJBjKreaPg4/
-	 +Y3KNGPi7jHDK5dy1l2KM+f88r2awW0zZnykSfQvfC/N0kRjPHbsnlEXiQMAZBZvst3ZX
-	 E7R1IsqyqMy1EPimjGJyyfb9I2rVw5UtyGNcE/RjrKgV4AKa6c8XhKND4CsQMRqv91zC4
-	 ShuLpneqYay6FjsHeZPx8l5kIccY8/Fg5mNsGxqwCH6byw5HMdbHvPadhCGJcA1ehVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798489893;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=CwO0yqgSp9PiQbaQ8NCYYElhzwlwDeXf1tYONvkm+/Y=;
-	b=kzF4W//FGbb+v/BsGbdl/MyRTnf6oe9O2q0BWTduRzwM6qByLUHVNf5ZtZC6IJGeVkH4
-	 jpbC3e3Y5u9I1MBqSV2SE4E+Bx/AzDsJXizybie1Zw1Z40jL6ApKF3WxSo6m+bfj3/Igp
-	 81kawFK1aeXduWSzIwptB1CoOJ2Ec2rZ1ZSOiLR2ZjLq/XZQMZCUubB0Nh4a6ZvUBRDDe
-	 ++oKHKkpsr3Qh2JWwz9ARlfh4BOxwgkV4j9uh7QgYc6jK7z/hE9IXptbwWraLNkjiLZfH
-	 AJIoVPvk5qabCphpWloATE0zPrwOB0VweJPnw9KvJMr7xOxkLQrUQtHHgbrWMePEiyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=SQw0V4El;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798492496;
+	b=4zqx8DGGxCoxQj7FaPtL2bmv4lbf5pmQ936zbk1YjY3XjdnI0yc6o125PtMXO+6y5D2i
+	 TPxy7tazZZXDwghAf78WIOnegG5e+XYKce0Waosy/xzyMzqiZHF6VMpoRJ6/urnFNpiRC
+	 3ZWE/n+vkXFOBgCB+0exEmm89XEFoq4al1ignkgozjdjw6tUkjhpl8oJyFSlI3TGrptO4
+	 7phSRieyCIcSWKcd+nczxmso/LYZLpuwZsoQ4+Rd4gvLInj9g7WES4tAMgUYzFT1OC3E8
+	 ZgshTpCstk0bBkmjT73Wu1FuT6HpmwFcmdLxegJ7gbw3xBicKiKZqY86BnbngSGFwYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+	b=zaELur1KU1unOW/oFu83nAmdpmsqHEM1yG/hQow5J8vQ8tEFCiHVmaLyEzSuGreC6IIy
+	 zxy/yGFKLPnWHOqvf/SvrAAoQcsMG9vzCAKQMznSgbIUPhJ8JLQtY5DEAkKrs+F/gYZuw
+	 Omfo/ti7ESxBjFvkkuy8yYyewxzbbbp/zgXnZnIuJmLGFI5b5CRPfk2f3yVFu63w04oM7
+	 lApp/Y+K52R5mzEDbnOAqBwjIk7fEotFnUBskio6rAVlvawdpVCVIVxHRl130gcuAEBQH
+	 U4wpJX2nWXsm02tB+bGF1rPrq/GuPJbvwqfDbtyzO7fxm8+6YU9tjhQvBV42FliamOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ndMfEqah;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC71606A31F
-	for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 20:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC71606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4C0606A335
+	for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 21:14:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B4C0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=SQw0V4El
-DKIM2-Signature:  i=1; m=1; t=1798489890;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWkyY0B2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:mgCUk+RB0MZtVqhjZEjYwynDE191
-   LoXIqBZaxS7V8x9801MTmdwYZ09M+krYyTU5b35tpoTUmxdOMpIxtZUoP/ilE5xW2Nfw/NxNYLp
-   bIfD7uIy2ceqjrfpZKmlvsWa3pTfw+ztO/4/XwOPIcWrtQGFYyRJDyOmZtkLw5cs+MJu0hxrBr7
-   nhxNqHaCupZDKjFo063g9z1TIVpj+OzqY4GCFkvf9iFelyMYXp//I+i+U86+fhlWohdu79NObCC
-   5fbKZ7kSoPfaDohZBqdoDe5sAIja1drJ899oTLVUq9k6fvqJpnEYEhCHPUyt3oV3vXXH3EV4Nxw
-   QBLiMwfSLWunig==;
-Message-Instance:  m=1;
- h=sha256:
-   Jnuiyys/ah4f5gYQ6Fh5hNer1U0vD3y1M1ZqBhtBv3g=:
-   ed/3XOW9PQDJA+H4TV+3McMhFQ5y9K/EAMtSEvhQT5M=,
-  sha512:
-   6iktfm5ikZBNg0X3tZGBxdHigmcMfmk77MwvWR4AysCVR/Vs7zPqy0Ea1IDWm8zIF5id6etEUsZCEqoLMGDtOA==:
-   e7MCF+EwNZJFDOJnRR9ruAmUtATvtRogqq4+02N8NgCZEz0dbakn8vWspHTT9TrKS02Bw5tV0MPLunJO4F0DtQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798489878; x=1799094678; i=w_armin@gmx.de;
-	bh=CwO0yqgSp9PiQbaQ8NCYYElhzwlwDeXf1tYONvkm+/Y=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=SQw0V4El/UIh/KWhTWehxE7q6KoRd/GKseB+rph4jFkweTlW9Bz3fNkPRGynheJ4
-	 cNWMAyOeLS8JOvGLPPqDTwl4o91E2yNoK5Z4nQ/ByYp1GB7vvoHte4jfPl3JUcsRT
-	 3H9+zbjzPOxq/sax+e8bTlfxodw8e8vj1Caz/mMQIPuugZRpArDaaou+XJ4a5T0au
-	 3co7Cl/IhyJ6mXnUXKJHgIeyBr1g87ZjYri72+PvuQ/RdXHsDCAtY6GGl0DgpfYLa
-	 SNi5bwPi/DXnSLBrqdYpTTq3PTpHKoiRvM1Zpa6/59tTeUyLcDx4Z39422Btrmobv
-	 4jNGHeqx1BPXJpIOGQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N3siA-1yQ6bM3zvs-012fzO; Mon, 28
- Dec 2026 21:31:17 +0100
-Message-ID: <bc42878a-204c-40b7-a191-7e8169ae185c@gmx.de>
-Date: Mon, 28 Dec 2026 21:31:15 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ndMfEqah
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ffcf1681so7444048c88.1
+        for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 13:14:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798492495; cv=none;
+        d=google.com; s=arc-20260327;
+        b=noqPD09r28MqARsUpUFkhljUOxPWjRKZ1PtV0FxV+lX4DQeif8bWgswkSFwShb781V
+         l78OE5xuvfw7loMYydT9SK2p2+Kdzv+sjlO1xkzF/l0jmg4VdYj4Iu7Wg4Qd4jaq2tRK
+         juyowR5I+D+hXKK8qas/PNZ5umJPq2DeICHvnqCFnGJ40W2pvpPJdyX5r9UT57AuswNq
+         FQ4xYT4wFGKuDwaQOnYm199UxDZz+hdKpYS+MJY9SOuDD8yJ8oS0m7kbOiEmopSx4YPP
+         kmCwzSIqiC+c0Gs+t+Zq+p4NiVw1ndORaiT349Vbb9q5FJdz8YIrngPtd9FVaWq9hiiW
+         jBng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+        fh=PYQ/GGIODMRwnvbqIiCqHI/KTdpoO158FmnaMd+XYgM=;
+        b=T8j2UxLsWs5est5KGxxnFeiZvBZ9cZaU/WtNWFPms9T6QnfD7lpRthLFu428r1TO3r
+         UGpNYRiaGTsMlKzhiH+S5R0rha64DKjMnLX07PsMzmCr8B5yWOAd00dRSyEYG8+brY83
+         P3SH8VBMxfBq6pMqozQYr6U9ubXqK0uK9L+jGqV7FK6/IQVUD1voCbagZZyM+4bQIJ81
+         2X5OvIY3mr15ueWb+RJ1yPbJZYK9HQjkLVZVOpw5o54ItxOulxluIFpQMfVu9FiWB+yI
+         Hg+8gyBQdNdnF+eALPUQQkBtF/mLJ9c2EL4jGsO6i50esGb9aR5Sc26qVEplcRGl7jVJ
+         r3Mg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798492495; x=1799097295; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+        b=ndMfEqahkKIkE0ISOgMwpgdneJYkDv1BxPyKwpD2pmymabLZ2DPjH+ZE59NVXzvNea
+         t9JhHT2dbBXIgwXlyvpl5JuSy3fBA086PAdHgOOAyiPNFokv2TMAV4MrglX7S3MmpKXi
+         2o9gcDBOs/cThD/WWr3NB9no69mTvLa++t0ffcgDhUeiD88lJsMb/pVUeXYtRk5VB702
+         DqhROnsPlcArcZ05fTfWSjy/3UqNAv/iGyNmFhBlvFa3zS6Hm/rjz4z2toGr3yjdJe2C
+         aW2a4dWGLyG0wcuYIzPIX3XM+8oUGXxLkcMFS7oaM+xIJwuu5NV1K/oQk3ixCiAbNOFS
+         D+Mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798492495; x=1799097295;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+        b=O+tmnNt5IWWG4ugB9gfvcdT/a9fS2fYbWjw5tfXMazRN8+kdE7J/vlkP3hAO9cPLUy
+         qpDiQo/sZUqY+z15Jb7uPTOTmk28axN/AuQKBcsaG3fChYazvUCf5ZIewuvTGXKOyePi
+         OKbWYXtWpPlIgW18vC49ZukkOCd608D91gBOtrWqHT24Hq3G+4UD/c9e20Lb88BffQji
+         zVCWYMuY092CPX0dJxH8RcW+FRVR3WxoqiBDGqW1Npt+pwayDKOkCDcV6UVb57PsTnQB
+         NxM84s5A71dJ2oxxUjR/JrUxVRUINf+oCFDk9J0iuE/3zObMhPBmYiOXr6d1FYFAl8yn
+         IekQ==
+X-Forwarded-Encrypted: i=1; AL+hErGat/GywYoEeybDCM2ax86jpKsOlK5ZKBa6jFPIb1kPXK4+o2Zmzdcc3V/bkeGStw2z5X8zVfFVsLc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9Lovxtnywh89MUbmeq4Qspo5Ma4s5KkCXdL9kHYi3R1gmBufN
+	nGwUZa59ITbPT7qE0pORv1GG+uSCxc/v/WHmBqjizAdTo7qNHCkU4HFZY4Jz9axegcDrrIUOrqA
+	xXOD6S0Q7kbgQ9R04p6u15KWx2m4n+Zc=
+X-Gm-Gg: AZFdTZeqU5T7yiDYjvodp4Vjz0GNi6qEXrZg0V5AVdih05otlQw18DaPNKsE8lGzV+9
+	ibxinaKQnw5eX6FBQca637D8T5fzJISdC1UPWhETVgUvaolQRggFMdfPwIZ7VqRh/CWu3kpKXXz
+	Xkx3vHZukXCxseBHphpYi3gyvHPwFWShCac19VaSNv4I8JDxe9lOZcMREhcIQMtKiJl5oSGNZBc
+	UH+rrQKJR+UEb2xVlwtyEGkx9MiJuEZS2Hz7q5LOQTAYYO5WfMyG+nbOPEZVgberLA41EG6FSxB
+	a7HtajShBGw/pJqqvIqmJqiGFlNa/zmBDd/Rvz7l5FHaig3paGhCrVwnHevj/KGNj5o0A+lW9MH
+	06ehQRYppwlF3cdpmO60NrN0SPBsUBFRHhzzNPYrvFz1L/CUFE9JKwDA5aRXvXrENI6koKCi3Mc
+	VJYywLaEFc+Ettxuvf
+X-Received: by 2002:a05:701b:4507:10b0:1d3:2ab2:25c with SMTP id
+ a92af1059eb24-1d32ab2060fmr11297850c88.32.1798492495287; Mon, 28 Dec 2026
+ 13:14:55 -0800 (PST)
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -81,245 +104,89 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/1] i2c: piix4: Fix SMBus race with ACPI firmware on AMD
- X870/X870E
-To: =?UTF-8?Q?Piotr_Be=C5=9Bka?= <piotr.beska.dev@gmail.com>,
- andi.shyti@kernel.org, jdelvare@suse.com, linux-i2c@vger.kernel.org
-Cc: linux@roeck-us.net, matthew.bettencourt@gmail.com, rafael@kernel.org,
- Shyam-sundar.S-k@amd.com, linux-hwmon@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:FnKx6XLj9sXybbjdLiht5vieZXMTo3o9GtAJRlIPNhel+ifoMZC
- brA/JtdftkUqYUBETeR0hFJuPVjZqgj9RIAwltW8qv9Sioh+2NRvYkHrRJE1dJVyi0LNmZG
- CXdIskxGXfKSKQxfN1AtvucPi//+z5QZxwaKY6fm9OaY63HkxibkqLJkulnTLRG6vjA3Xw0
- z7VET0tjh6FMcCSif7n3Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:r64/6q2f+g0=;y0OxP9dfl7ytpPR/24iUwy0Q2/2
- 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
+References: <20261221235545.25251-1-piotr.beska.dev@gmail.com> <bc42878a-204c-40b7-a191-7e8169ae185c@gmx.de>
+In-Reply-To: <bc42878a-204c-40b7-a191-7e8169ae185c@gmx.de>
+From: =?UTF-8?B?UGlvdHIgQmXFm2th?= <piotr.beska.dev@gmail.com>
+Date: Mon, 28 Dec 2026 22:14:42 +0100
+X-Gm-Features: Aa3M54pWpxeQGt58FNXAkRIhnPs4cglIwjtJIUnbGGev8VEiSf2RprrNQYcbkI8
+Message-ID: <CACcsy5xg4NwmOmasQTwyD_iBe-WGMmvHct0KJfDhgqr0rCZ2-w@mail.gmail.com>
+Subject: Re: [PATCH 0/1] i2c: piix4: Fix SMBus race with ACPI firmware on AMD X870/X870E
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: andi.shyti@kernel.org, jdelvare@suse.com, linux-i2c@vger.kernel.org, 
+	linux@roeck-us.net, matthew.bettencourt@gmail.com, rafael@kernel.org, 
+	Shyam-sundar.S-k@amd.com, linux-hwmon@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Am 22.12.26 um 00:55 schrieb Piotr Be=C5=9Bka:
+Hi Armin,
 
-> This follows up on the "SPD5118 Intermittent MR11 Corruption During
-> Suspend/Resume" thread:
-> https://lore.kernel.org/linux-hwmon/77e8caab-18b4-4953-8b66-887d5a7b31b1=
-@roeck-us.net/
->
-> After digging into it on my board, it turns out to be a race between
-> i2c-piix4 and ACPI firmware on the shared SMBus, not an spd5118 bug as
-> such. So far it only seems to hit boards with the discrete USB4
-> controller, which would explain why it's always X870/X870E.
->
-> Hardware here: ASRock X870 Steel Legend WiFi (BIOS 4.70, Ryzen 7
-> 9800X3D, 2x32 GB DDR5, kernel 7.3.10). I traced both sides with
-> bpftrace.
->
-> It happened on several BIOS versions up to the current 4.70, with
-> kernels from 6.19 to 7.3.
->
-> AML names used below. The methods have no real names; where there is
-> one, it comes from the debug strings in the same AML:
->
->    M009   CpmReadGpio
->    M412   (no name) the SMBus I/O expander branch of CpmReadGpio
->    M409   CpmReadSmbusByte
->    M410   CpmWriteSmbusByte
->    \M408  (no name) mutex taken by M409/M410
->
-> What happens:
->
-> 1. During suspend, usb_suspend() wakes up the runtime-suspended USB4
->     controller (to set up its wakeup), which powers up its PCIe root por=
-t.
-> 2. That runs the port's _PS0 (\_SB.PCI0.GPP8 here) from the "DISCUSB4"
->     SSDT, which is AMD's CPM reference code.
-> 3. _PS0 checks a USB4 power GPIO. On this board that GPIO sits on an
->     I/O expander at 0x22, on the same SMBus as the DIMMs (0xb00):
->     M009 -> M412 -> M409.
-> 4. If spd5118_suspend() is in the middle of a transfer at that moment,
->     the AML overwrites the address/command registers under it, and
->     piix4's read of MR11 returns 0xff with no error.
-> 5. spd5118_suspend() selects page 0 with a read-modify-write that only
->     touches the page bits (2:0), so 0xff becomes 0xf8. Bits 7:4 are
->     reserved and don't stick, but bit 3 does, so MR11 ends up as 0x08:
->     page 0 with 2-byte addressing turned on.
-> 6. The hub keeps that mode until power is removed, so after a warm
->     reboot the BIOS misreads the SPD (2 GB, 3.6 GB or 32 GB instead
->     of 64 GB here).
->
-> Why nothing stops it:
->
-> - The SMBus semaphore doesn't help: piix4 and the AML grab the same bit
->    (0x10 in SMBSLVCNT), so the hardware can't tell them apart.
-> - acpi_check_region() doesn't catch it, because the OperationRegion is
->    created inside the method at run time.
->
-> The firmware already has a lock for this. Every SMBus access in that
-> AML goes through M409/M410, which take the root-scope mutex \M408.
-> It looks like part of AMD's CPM code as well: same name and same
-> methods on ASRock and ASUS X870(E), and in all 134 dumps with this
-> code in the linuxhw/ACPI collection (many vendors, older chipsets too).
-> So the patch makes i2c-piix4 take \M408 as well (acpi_acquire_mutex())
-> around each transaction.
->
-> Taking a firmware mutex by its hardcoded name isn't new: asus-ec-sensors
-> and cros_ec_lpc do the same, with a name per board picked by DMI. Here
-> the name comes from AMD's shared code rather than the board vendor, so
-> one name with a sanity check (M409/M410 must exist with the expected
-> argument counts) should do instead of a per-board list.
->
-> Results:
->
-> - stock i2c-piix4: accesses overlapped in 8 of 12 suspend cycles,
->    MR11 was 0x08 after cycle 12
-> - with \M408: 15 of 15 cycles clean, no overlaps; piix4 had to wait
->    for the firmware 10 times (~0.6 ms each), MR11 stayed 0x00
->
-> Guenter, about not loading piix4 when ACPI reserves the ports: that
-> would avoid this too, but it would take the SPD (and RGB etc.) buses
-> away on every board with this code. Since the firmware already brings
-> its own lock, sharing it looks like the cheaper fix.
->
-> It's not just ASRock: the same DISCUSB4 code is in ASUS X870E
-> firmware, and MSI X870 boot logs load the DISCUSB4 table too.
-> Quick check whether a board has it:
->
->    sudo dmesg | grep DISCUSB4
->
-> Having the table doesn't mean the board is hit, though. It also depends
-> on whether the vendor wired the USB4 power GPIOs through an SMBus
-> expander (here they are, at 0x22).
->
-> Until this lands, blacklisting spd5118 avoids it. This also fits
-> Matthew seeing it go away with usbcore.autosuspend=3D-1: without USB
-> autosuspend the USB4 controller never has to be woken up during suspend.
+thanks for looking at this.
 
-IMHO the whole ACPI mutex idea is _very_ fragile, as the scope and name of
-those mutexes should be considered implementation-specific, as they might
-change even between BIOS versions.
+> IMHO the whole ACPI mutex idea is _very_ fragile, as the scope and name of
+> those mutexes should be considered implementation-specific, as they might
+> change even between BIOS versions.
 
-AFAIK this issue should also exist on Windows when 3rd party system monito=
-ring
-tools are being used. Can you contact the manufacturer of your device and =
-ask
-if they can try to fix this with a BIOS update?
+Agreed, nothing guarantees those names. But:
 
-That being said, i suspect that the vendor has a secondary firmware interf=
-ace
-for performing SMBus transactions. Can you share the output of acpidump?
+- They have been stable so far. \M408 plus \M409/\M410 with the same
+  argument counts are in all 134 public dumps that carry this CPM
+  library (several vendors, AM4 to AM5, several years), and unchanged
+  between the two ASUS X870E Extreme BIOS versions I compared (1605,
+  1715).
+- If a future BIOS renames them, the check fails and piix4 behaves
+  exactly as it does today. Nothing gets worse; that board just doesn't
+  get the protection.
+
+For v2 I'm also going to narrow it down to the boards that actually
+have the problem. The DISCUSB4 code only shows up with an ASMedia
+ASM4242 USB4 controller:
+
+- loaded on X870/X870E, ASUS ROG Strix B850-E, Gigabyte B650E AORUS PRO
+  X USB4 and ASUS Pro WS WRX90E-SAGE SE (boot logs);
+- absent on boards without USB4;
+- absent on X670E boards with Intel JHL8540 USB4, which use a different
+  CPM table (CPMTBASL) whose power methods don't touch the SMBus at all
+  (decompiled from the ASUS Crosshair X670E Hero BIOS).
+
+So v2 only takes the mutex when \_SB.M625 (CpmSendDUSB4Command, part
+of the DISCUSB4 code) is present as well. Every other AMD system stays
+untouched.
+
+> AFAIK this issue should also exist on Windows when 3rd party system monitoring
+> tools are being used. Can you contact the manufacturer of your device and ask
+> if they can try to fix this with a BIOS update?
+
+On Windows the same race should be possible, but much less likely:
+monitoring tools poll at runtime and usually pause around suspend,
+while on Linux spd5118 touches MR11 in exactly the suspend window in
+which _PS0 runs (8 of 12 cycles here). That may be why it went
+unnoticed.
+
+I'll report it to ASRock and AMD. The same CPM library already has an
+SMBus routine that waits for the bus to be free (M47A,
+CpmSmbusExecutor); the GPIO expander path just doesn't use it. Still,
+boards in the field will keep running current BIOSes for years.
+
+> That being said, i suspect that the vendor has a secondary firmware interface
+> for performing SMBus transactions. Can you share the output of acpidump?
+
+Here it is (BIOS 4.70, xz-compressed acpidump output):
+
+  https://drive.google.com/file/d/1oFgTVE28QhprWTVuVTY1jywp4vQLvBw5/view?usp=sharing
+
+I went through it again. The only WMI device is \AOD (PNP0C14, from
+AMD's "AOD" SSDT, method GUID 95F20B61-3D44-41F8-87E1-03CBF94C4E8F).
+Its methods mostly return buffers prepared by the firmware; one of them
+(AM05) is a generic SMI mailbox that writes to port 0xB2, and the
+tables don't show what SMM does with it. No WMI method or _DSM reaches
+the CPM SMBus helpers (M409/M410/M47A) or \M408, and there are no
+static SMBus or GenericSerialBus regions.
+
+So the only AML touching the SMBus is CPM's CpmRead/WriteSmbusByte,
+reached from power management: GPP8 _PS0/_PS3 (DISCUSB4) and, as a
+code path, PWRS._ON/_OFF of the chipset (GPP7) downstream devices via
+M4F1. In my traces (30 suspend cycles) every firmware access came from
+GPP8.
 
 Thanks,
-Armin Wolf
-
-> Piotr Be=C5=9Bka (1):
->    i2c: piix4: Serialize with the AMD CPM SMBus code in ACPI
->
->   drivers/i2c/busses/i2c-piix4.c | 121 ++++++++++++++++++++++++++++++++-
->   1 file changed, 119 insertions(+), 2 deletions(-)
->
+Piotr
