@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470345;
-	b=n1t0GYUTQBVRQpxBTAtBVZdMaTRiKEuMb0Xa+uhtSb1/rufqTbVtvZBQAwQAAVIVBkHr
-	 1YfxrTmq7s5WPuhJFcwvtuNe6HB/ronx0ByIvmHVNJChCpDJzQsnBMYj/OildzaJk4OeG
-	 nOxcdcbCqKYeeDvYV33zsDPpAopaiqMLahuPA4yPrChWzpADXlxDxYalkd7T6xkRdQ6Ie
-	 BOgzVGkbo7Te/bHxKxil1xJZ/4WSv2zfpeC4SwRnGYyR37lMA8HQyXi8s6otrt/2fqdbD
-	 UNfBERDdGA8g2rvuZlMKeUGCo47kh7v1vflWNbXofU/i2PVxxMPQnpzJZtKv/erE7cA==
+	t=1798486349;
+	b=Mnl8PflBUdqPsXlQrjgoKUvcZjdGtdj3OIH6HtUX2Jk9GkNUr2O/mLsET56Lw2DWsKMU
+	 cXTcBlrcJ7QXOuHCRJabwVQ0DWsW2EHq0ooqR4fgSAPvRrLmaJIHxGC0IV3AazTvhLf5X
+	 q4BEb/O1wDKxAHke6BWwmw4gg68ONvd5BIymSHZZk8yM9xJIXCDnek2kmYWMdpFoY+cQ+
+	 sezecreWodJIFddqrYLCmi4i5HvSUMpXMbWbs+RXxQbSn8tAH0u7hswjk+YSJCe8n7sBA
+	 kRi1Qh93teS6h9mcbOmSMTwUEzaL3AIOaLLj6pkIC4Lgv4sNOZFG6cf8yhtYFh276AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470345;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OYs4hn1k3eCt1EJgsnFHwfBGI2frrKT2YlRWfmonhPU=;
-	b=toLmZiS31sMmdOF1JetoXtsNUAjLLpKo1SVL+V+dfnQPQG8P5MXPu/FtlnmUQ+LO5TAk
-	 I5dIytbSTxDmwMvMBAUXH/XUsAwH1g7OJ3lBd7oHUXlYfXzZxqQJa9EUHqlAWWYjJMGP+
-	 iSblafVwRLIEKhh224K7wyaP4jHak6eKnbgqzrDr00SH+iKP+7f9bNGMNam42b4snOHLf
-	 4nWC+eeEC3qBtVLhRXXf7GwyNbqnQFjdXnG+KYfnB8FGF2DUaDpud+vtp0HY5YHkDtCzL
-	 seBirFZCkolvbQefRLcbMnM5RZ18Cdzk8lLYOCKRlvioPgb+kTFuKD8KAvjYhSLUI/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486349;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=EwCjkbuEq8KTUGSN8rpnhwj2Pbo8yNZuSb1rC4k20FY=;
+	b=ubGTg+Y93SsBRk4wxT7791x5oakpTchfdYb403KMtE/TucDT86rGGn6r00+ssmB1mVD6
+	 6UT2ohaj2Sb5Kgy0Bg7DpqJuKWU1bOQ8LPwg9nMuOJR1AWKJ+TWJffE5X70iXmzzDArU6
+	 IOQilOmGrAvahTlMCYMkHWgrSde9GfoLr5KcjQg/wChWe/vIeWB+yNPenQrGiQun8j6D+
+	 2iPJToa0j7T10F4pzii9M/LKv4ZfLbOWFjSIKsV8kcQOsBv6ohB4HpoYxxDPRbhZW5UWV
+	 rMKNtBphK5xGetwHBOIZLGn7qyK/ihXBb5eUsrXJXdVlFZYm29glGebYNoVM0Ev5D0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWixOVbD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcziRCGK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75352606A68A;
-	Mon, 28 Dec 2026 15:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96DF606A6A5;
+	Mon, 28 Dec 2026 19:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWixOVbD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76821F000DB;
-	Mon, 28 Dec 2026 15:05:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcziRCGK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B261F000E7;
+	Mon, 28 Dec 2026 19:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470345;
-	bh=OYs4hn1k3eCt1EJgsnFHwfBGI2frrKT2YlRWfmonhPU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FWixOVbD5wDtOo2WfMT3z9ZtOF+wohUuNBxhL1+NNEerSdlL01qehYVc68FDX+MuN
-	 4SB0iEzuROi9chAGKRVKl4kW956Kj6zc2c8NJlkR9dkKgpmoxNVuIikK/JClXtSqHZ
-	 prJd+1FrNAVeJ+V9Ulie1473D+4MJIgTJl0ECPECHmPA0Uj6qk8SeIquSgle5h01gr
-	 bFQMLoYIN2xCw6hRtr7SIsmUFpOcx3m7LmlIHDpwjkpA9E+o+C7tR0K+qiJ66v1R+G
-	 lXNc1cmpxei9i1RBkXMtCdHNmYV9jkLMsopDSn1kILGAz4Q/GUqQa5TaRDLhRFIXX1
-	 TCLjl8GB7qj1g==
-Date: Mon, 28 Dec 2026 09:05:43 -0600
-From: Rob Herring <robh@kernel.org>
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 8/9] dt-bindings: i2c: add support for Realtek RTL9330
- family
-Message-ID: <20261228150543.GA4182474-robh@kernel.org>
-References: <20261225222611.470496-1-jonas@jonasjelonek.de>
- <20261225222611.470496-9-jonas@jonasjelonek.de>
+	s=k20260515; t=1798486349;
+	bh=EwCjkbuEq8KTUGSN8rpnhwj2Pbo8yNZuSb1rC4k20FY=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=VcziRCGKARN9Sz0wi3LXS00G+Fht7Ul3mGEpHSM08Fq30dPHJcjSX6MhbX+aTR74F
+	 eMqc2YT6O6bmcur/1DAg906i9jRrrMUSXAgZ0ANH0WVwWkUMIRZ1Vg795iPP+KMl/r
+	 54BjZ8YEFL1QdpSpZpMS1jB5xidPIzNdg82C8lwdr+qzM0RJ1i58oWNCFwyDu+1NbX
+	 /bu759btw64rdO8kM+DAhUkDhnpf4cAakj5IQDVHIy7bp3hp7GVxQAEWqnNIBcEuAp
+	 2QZDtWat8CHESYPZZH+TA5ZIflb7qmFxnT9/gi0SExUslVqqURFNJU26gh9Yo1jgyj
+	 eeX1fAarpnF4g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 8CDF43931061;
+	Mon, 28 Dec 2026 19:32:29 +0000 (UTC)
+Subject: Re: [GIT PULL] i2c for v7.5, part 2
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <azAcK1Wjt9JKc1Je@zenone.zhora.eu>
+References: <azAcK1Wjt9JKc1Je@zenone.zhora.eu>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <azAcK1Wjt9JKc1Je@zenone.zhora.eu>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-7.5-part2
+X-PR-Tracked-Commit-Id: 111c5758f04db99006081b2d7401fc5278d7e0a1
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 69f3c82228c459545d24bba5726f2c5f136a4857
+Message-Id: <179848634830.1943044.14771521253718037894.pr-tracker-bot@kernel.org>
+Date: Mon, 28 Dec 2026 19:32:28 +0000
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, lkml <linux-kernel@vger.kernel.org>, linux-i2c <linux-i2c@vger.kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, Igor Korotin <igor.korotin@linux.dev>, Andi Shyti <andi.shyti@kernel.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -60,61 +67,16 @@ List-Subscribe: <mailto:linux-i2c+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225222611.470496-9-jonas@jonasjelonek.de>
 
-On Fri, Dec 25, 2026 at 10:26:10PM +0000, Jonas Jelonek wrote:
-> The RTL9330 I2C engine contains four independent controllers with dedicated
-> SCL/SDA pairs. Their control registers and data buffers are interleaved
-> within one register block, rather than forming four private register
-> regions.
-> 
-> Describe the engine as one device with a single switch-core-relative
-> register resource and bus children identifying hardware controllers 0-3.
-> Each bus contains its clients and frequency setting. Use a separate
-> binding to describe this topology without changing existing Realtek
-> bindings.
-> 
-> Add RTL9332 and RTL9335 compatibles with an RTL9330 fallback and document
-> the supported 50, 100 and 400 kHz bus frequencies.
-> 
-> Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
-> ---
->  .../bindings/i2c/realtek,rtl9330-i2c.yaml     | 99 +++++++++++++++++++
->  MAINTAINERS                                   |  1 +
->  2 files changed, 100 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
-> new file mode 100644
-> index 000000000000..9f874de7e07f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
-> @@ -0,0 +1,99 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/i2c/realtek,rtl9330-i2c.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Realtek RTL9330 I2C Engine
-> +
-> +maintainers:
-> +  - Jonas Jelonek <jonas@jonasjelonek.de>
-> +
-> +description: |
-> +  The RTL9330 I2C engine contains four independent controllers, each with
-> +  a dedicated SCL/SDA pair. Each bus subnode identifies one controller and
-> +  contains the clients connected to that bus.
-> +
-> +  The engine is a child of the switch-core system controller.
-> +  Register addresses are relative to the switch-core register
-> +  block. The parent uses one address cell and one size cell.
+The pull request you sent on Sat, 26 Dec 2026 21:13:21 +0100:
 
-What's going on with the line wrapping here? Wrap lines at 80 chars.
+> git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-7.5-part2
 
-With that fixed,
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/69f3c82228c459545d24bba5726f2c5f136a4857
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
