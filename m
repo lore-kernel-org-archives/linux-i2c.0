@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438078;
-	b=xoSRp0xl0RLnlT2YVxcUZQlnRskr0zdxxoTQenq83qJPhPpFKHrAo23ChsiRFae+9shK
-	 CJMfZH2c5lZ028CLhH5TOYPNoyYMJSrFjpIpo+LkHE83wcsuNlwHL9RKsMElEzGA4y1gz
-	 6IqfE94knawCVTpAhbE7HZ8rjjU48vdt3ZlA060KdM7lIdzFmKMsIHagSzuH5Q+WwRiRL
-	 dcFCvzlgiRPA00g1wY2NxqheDh4c7XB04Eo73Jccpwt3GZagWqCubbpXvAPNw8V5QK4F2
-	 DvnxOpjHt1D5KWlJXlNv3GqWEee7ryx5RzmBtRTcR0nbL0cSJWOlgToWuGgsGFwMSxg==
+	t=1798438433;
+	b=Xww/Irg7YCaUALdy4DGDTQqNLGYTtW/ccfAHVzIjB/DADm6QBdWnrgJ8xiCTSLR4YTf7
+	 70bbV/RiBzKgT/6gr4fuM123cE4TdijVXO2vcddh/9jCTbOl228pjfraQEcMLFsD37HI3
+	 ubh5wrFnMKeGdjk0fRCJdCdGSf1NyUU48ij8mcvMmy5EWo456oNYKmFcEiQASGC97g0W/
+	 uEy2965JbMkLVUKzYu75hpLepPiHNvGpRG1NdMkuXHbb3TaMaFrWhnXmzJg8ZT2xjHWEr
+	 Y4UgDxXKaSZIwsLxCCMpUibOxS44XEMCGx8Cc4ZCp/4JLEP7B7eOvCU7aLqBFaeQ6Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438078;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RrpykDiDyVqB5eagUVUEbRh73z0sLFEQ+THEb0GCsfg=;
-	b=2F6j6flSynA055MyjhtuCCBVJ69Kpo5xj/ntuf6YRXtov5pac011DReZXzM3AyQNDVMV
-	 ET5EIDPgRb8tr+B6uj+wUG5xNSgrv69w2qytMWINy+2Gt64jwN9YjNUoKm2dMdBvAvR7P
-	 744wXeHQ5NnCpcl0F/nIrmknGAFBSpOs9lGaiDRnM2rGGYCVNfoh8X4utJnGVPOoURWIz
-	 dVOBmnJ84JnQmGHi4Saho60l8HQTVag7NlSrgvgwndp0j67OG3ulwaeGmxphCBVIA/JVm
-	 1xhHw/P/oVmBGil1fOpdM8IuXIiDHfU3CLiwNImMcHmkAoHRI7X3s/VP6OOJjezCK1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438433;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xv57V044ZiTwwFPCjj9YoPdwsNjGrVQScF8FEy/Mm0g=;
+	b=Auurgh68dOsLIi2bJ1Y74BWTG7i9XTT+9Tb+zRpM5v2eSymGw1a6B/4RgsyttZfQcH54
+	 2m7Y8YvhiOWeL6n5o5vWl3M6ruiOO6+TPyDeVPgFbxAbW6v9qVyivNK7VnGS6sCXDHsJN
+	 LI2IZ/3f3+41Vgukq5HrVpFWxAuhOlKILkiw2kTHRwVtO2BvKM/cKQblh5lWSN94cS/c4
+	 CSugoi6WKyR1ELwISaoQlFva275sU/Wh+HwDi5LNbVBlgkDsuYMz9GJXHpc/KbXiuIcis
+	 BQp41G89WfTq2295pw59X/qezEusd8Ezgjqh5K/rfpCMCTVqY3GyAx8FTYvWjuk/jJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=L2SDZFog;
-	arc=none smtp.remote-ip=115.124.28.147
-Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ef1DTJ/h";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D32D3606A31F;
-	Mon, 28 Dec 2026 06:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D32D3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459E7606A31F;
+	Mon, 28 Dec 2026 06:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=L2SDZFog
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798438066; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=RrpykDiDyVqB5eagUVUEbRh73z0sLFEQ+THEb0GCsfg=;
-	b=L2SDZFogNIGy6T362OK6Ux2tHLrMyHCuiRKuHWOta47qpltY4/aFMl1hpzu5MLxe/zCtbejEtQ1j+DTxrS2UJyW5yMlw0FcUQZoT7k9vBwTbOSMwFcStPNgUNVrycCUsrGRH3Fh+FplHIj+l7uPNhL5WA46GtgVsSN1QSKSKI2Y=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.3346836|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.653209-0.0270444-0.319746;FP=2684056946711695303|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kXQKHbb_1798438065;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kXQKHbb_1798438065 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 14:07:46 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	M'boumba Cedric Madianga <cedric.madianga@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] i2c: stm32f7: reject an oversized SMBus block length
-Date: Mon, 28 Dec 2026 14:07:44 +0800
-Message-ID: <20261228060744.4082326-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <ay44U1ZSexVTcJQ6@zenone.zhora.eu>
-References: <20261222084021.896686-1-liuwb@xiaopeng.com> <ay44U1ZSexVTcJQ6@zenone.zhora.eu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef1DTJ/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91BA1F000D9;
+	Mon, 28 Dec 2026 06:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798438433;
+	bh=xv57V044ZiTwwFPCjj9YoPdwsNjGrVQScF8FEy/Mm0g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ef1DTJ/hec8Qf6mlZPKK7vtsSVbAmxjy7f+axHszrwofFlOcktCb9Xqi18P3+mTEP
+	 0Yjd4Cs5xF7+iZWyjDu7m6M8TByJaHoKz0cj/HpSbLJRH27Nn8bnZ2teaD7KEYyCTl
+	 BVI3WC37PJVQmMi/dkA0aDNr249V6hrqbTN+w4Bxk+CmrachEBz739KZayaRgupooa
+	 pq+pHZZH3Hl7P09ECkR3qHGZva6QN9UrsA8RkpUHj9UbKHf095DfO/KzYayvAf2+lC
+	 svVwV0vv6G/fskUAG9hcs7q2KC/WMqcytA3T3m7H1nIRdQ7k8WLYF/Z94SljfP0HKA
+	 omYytAkn53gHQ==
+Date: Mon, 28 Dec 2026 07:13:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Cc: andi.shyti@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, peda@lysator.liu.se, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, vikash.bansal@nxp.com, 
+	priyanka.jain@nxp.com
+Subject: Re: [PATCH v5 1/2] dt-bindings: i2c: Add NXP PCA9641 I2C bus master
+ arbiter
+Message-ID: <20261228-clever-fragrant-serpent-e2024f@quoll>
+References: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
+ <20261226221038.4069835-2-shivprakash.gupta@nxp.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -69,7 +60,84 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261226221038.4069835-2-shivprakash.gupta@nxp.com>
 
-Understood. I've removed the off-list Reviewed-by trailer and will resend as v2 for review on the mailing list.
+On Sun, Dec 27, 2026 at 03:40:37AM +0530, Shiv Prakash Gupta wrote:
+> +  i2c-arb:
+> +    type: object
+> +    $ref: /schemas/i2c/i2c-controller.yaml
+> +    unevaluatedProperties: false
+> +    description:
+> +      I2C bus node representing the downstream slave bus controlled by the
+> +      PCA9641. Downstream slave devices are declared as child nodes here.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - i2c-arb
+> +
+> +dependencies:
+> +  interrupt-controller: ["#interrupt-cells", interrupts]
+> +  "#interrupt-cells": [interrupt-controller]
+
+You should only need dependency on interrupts, rest is from dtschema.
+
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    /* No interrupt output connected */
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        i2c-arbiter@74 {
+> +            compatible = "nxp,pca9641";
+> +            reg = <0x74>;
+> +
+> +            i2c-arb {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                eeprom@50 {
+> +                    compatible = "atmel,24c32";
+> +                    reg = <0x50>;
+> +                };
+> +            };
+> +        };
+> +    };
+> +
+> +  - |
+> +    /* INT0 wired to SoC GPIO */
+
+Make the example complete - missing interrupt-controller.
+
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        i2c-arbiter@70 {
+> +            compatible = "nxp,pca9641";
+> +            reg = <0x70>;
+> +            interrupt-parent = <&gpio1>;
+> +            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+> +
+> +            i2c-arb {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                temperature-sensor@48 {
+> +                    compatible = "national,lm75";
+> +                    reg = <0x48>;
+> +                };
+> +            };
+> +        };
+> +    };
+> -- 
+> 2.34.1
+> 
