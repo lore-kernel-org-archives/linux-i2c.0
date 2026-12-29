@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506109;
-	b=3CPu1gNpmLLn3EzCb/VXFf9TqYooCi3dL0VA6RhB7GgHtBX181cM6dOrcg1Y1cB10d3y
-	 gDCTM+PoxwbaDhMQrCx1+cO/eBnVlyJhBuqhJjkIHffh3XyDpdfOezVXNHtYo9eDHEHNj
-	 N2EDC9eoLpjOgr51iT1aN5j3k6+jpnGPOh8zDzyeMKDvuQR2lVjGv5OIKguyIg2oBO8db
-	 HTgW3c67guZJBstNy+VL55ukuyX68C1Sb65bCGSqBKfeUMWO90gLeFg1u//nGcz6oY6wp
-	 cdoYllJgMmiruirJgvv8G24jt6CZs9adqN8V3gwD89cV677FdCNxVZsAik9LFY1DVqw==
+	t=1798506111;
+	b=xde899EZnhbXDPavB15a8uYj1SffQ2o0Orl2FH96Kp2guNj9vBVfaqwyINsFmDFl8nXf
+	 biraSj4q7N32rJawbZEhktpI4F0ld4nvHT+DIjTW9rLmIa3hu/e9VrO5lPV2rGKVEFjyH
+	 Oo++AYlvvViZnhvOig17QV5FQmfBINVlgwvktJ7gk9ChvOColrypNs4E/9a+YNbIFwM92
+	 h/qL3RjWzOktuJJc58L78EQ+56GaGQIeaICJf+hG15YPTOClkWpxz6HSpu/JnF01O1PBO
+	 EEt6LKpqUdhpq4Awpv5Q1HiCDZa6AZ8/zLeRK0RXjzOumnZIfrHDu5gy+FJjjGNeYIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506111;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=gxEWDRadV+qGpFzHaLIdpgYY8zv4sQCi7oA4nAA8fNc=;
-	b=aUPEdMx83JeBGau6BPYdVMU0TVa5meJ14tR+lEDeb2no2Lw/ZfcgBFIDqM8tm+aob7N+
-	 0BITpPnaVVgfMFrk46sjX0OS1EHoflxMZWMgMb84BaMjciinsEnwiQAmA59k++ePesNf2
-	 L/xE0bq7X1RvOznRlhSuSykx2lROuj7yV4R1AqjlkVTjgKliw+emCBW39XBXAxQMB5ha8
-	 /s3yfvJRPZqxY5WgGWleyAixPLM9HzUcxGS3jYu4KD/7j/R9P2ufUJA+D/yPlnObDBYT4
-	 6u+D0XjKTgIqdyooYATD5CeZi8hZCebYLJOxGsJmKnAtmjiDzR9iYav/YQBEpiW9cTA==
+	bh=LxUxdRPF0zidBACpq1hs8OIPfhXSVKWGvTa/78U8Vzo=;
+	b=W6xuoWx7pQ8dl6xG7TD72pjPTNto3fYUUS+anXeskcrNlBMwxDUc77cPogKVCfBCIBl2
+	 KKIkxPyqYNo+Oy3ipanNDH/eDjXCmLxj2Jk+ZOIyC06DcJOFGAYnQMIxDEvLLPMkr1xfu
+	 X/751ElXSdFmZurFmoQ6i6NN+a4u7pDH5w9S3RUW0Zpx22xiUou3/7JyZk49N+qZcs5XC
+	 cMY9A3/ujHQwgISGC+WUBdG07txKqILCN6bjTvu2nshc17i52EMFs8DJe/Pnbf384ydT3
+	 GB567ap1vYNUWj4qBeDlxl8kGbrzriUyQW0kPdqbDdAynh36Fd2EdD5ZKruCt9Y9T4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xk0DMI+m;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EY8ToApL;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D8060A261A
-	for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 01:01:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D8060A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D403260A2620
+	for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 01:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D403260A2620
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xk0DMI+m
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-720bbdbdbfbso3060461eaf.3
-        for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 17:01:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EY8ToApL
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-732d3364b75so3238539eaf.3
+        for <linux-i2c@vger.kernel.org>; Mon, 28 Dec 2026 17:01:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506108; x=1799110908; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798506109; x=1799110909; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gxEWDRadV+qGpFzHaLIdpgYY8zv4sQCi7oA4nAA8fNc=;
-        b=Xk0DMI+mrkhGGPKOQtTseYSWcna8ZqYkVmtceDewRlp5NRxYMrLOXFuvmzD7OnbvnZ
-         GTYBuR7D4tOca692T3fNQr5ujkhsBmgGnXinnfLoWQ/hDpoVxAjf6j6SzCoaYL9ovOGv
-         QdZAjLj79H2TNxwKbVC/QSgBK0PBbljBlTQxWhvYPev8wZqgyRWzmS3eTxaL7Uh1DjqR
-         dcLVBuoz3MS2/WyPImeM+PI7QoozqlKCoMNN74K1bRI13eQwSBkC1mDDGsk1usYuCnb8
-         r9wHgMYzQ1FM5tePD4k3eFq/d7OLRNjKFcrqDvdAQSm+u30twVsmQmV/0B2F8dLz5d4t
-         O9zA==
+        bh=LxUxdRPF0zidBACpq1hs8OIPfhXSVKWGvTa/78U8Vzo=;
+        b=EY8ToApLEY3hIc5Hl6b2tI5H11uxHYLgrTKcKCEJw3K52I9V3stbMhA5H2njLiac5D
+         2KWGJdILZ04CqSsSHuU+3n9krEmDWMg0Q3mS8t59dzuM3TQ0mtV0rRNcS+NuaNd1zp0v
+         FRCz13P1aAdDnpxXuYii7qCU9Q6fSIzmqUlt5NVU04+FTUwynQYTvwnh6+ouIBR2NoyZ
+         lbw2GWrN0XC/WdQfz/2smQ/6U9d1Q1katQXyipRIqKjT7Astbf5VmCYfyKCNU53DoADh
+         6VHdkSDm28h0YOVUBtDxIRVvM4Ex3nbwsTSnRN+Sj/c2ll+WnZppX/Iuq90Im2Oxulvk
+         0gMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506108; x=1799110908;
+        d=1e100.net; s=20260707; t=1798506109; x=1799110909;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gxEWDRadV+qGpFzHaLIdpgYY8zv4sQCi7oA4nAA8fNc=;
-        b=yRYWVGGryBdXSWgUzIIVW2KzHmS55b6Bpw3QU1EX+v+8PMtCXoJEsVSDtsHCWjX914
-         M8pwzUbVAAbPLFrT9ekrAaxLhFIpOvwH7sNDkgKIXDKk+WZYG+GwjF9L81aEjNsBxxat
-         3xlcY6yY6HawBQy025IuUAAuIapcumOpFe9guM+yneeCs52oqG1ulN8kcb9qDhxhZAnd
-         CqEkRrrfrXzfkqqWuyl/JNY0j+xGVXzuyV7bqcHAU4+EPea970oCPTeJjA144l1o2tJo
-         y9bmu/h1A+BgvhNZs3hm+IWxvCa8Q9lvM2TSFacG+zs2yXJwpYLpIcCVFz5k+Qm0O/LT
-         BX0A==
-X-Forwarded-Encrypted: i=1; AL+hErFLOvRFV4IZzV2Ip5Sk2skJ8ObSGk86iXfMQk432DOrVu87GKEQ8K2omdmtwC6Gibd4uUyp4a4fPQ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkYaS9P/ExmuDlAGKEt4vASI9zeNTEwInwmpN1rttvAuvhgjY3
-	noYg+JSMSjDsP/CazfGYHJlfOaxbTNqz+dHr0Lr9Q+UnFPj7fd0F/9QX
-X-Gm-Gg: AZFdTZcGZrv5ckjn7QetVSsjWxXdYjJ9uLY83gS89pEz56XMEj9D7Wxmenb2AJYd+iF
-	WUbc8yh1+16fuGV+C5C37XU5pldt/9mpj6S24VEOWqYV4CLDfxF5jJbzVwxop9eiEPO0ff90JYs
-	QB3ioFpxEEpE7D491/4Li0ZW06W98MGhcgTkawXZxRdSVoYDn5SbAcEUz2t7+beBVLcGhr/XAxX
-	O5hfVOtXQwZyRlv/LZeYwAcb5n1iuuyIK1xjIxDJ5wrJ6A27Vu3Mr2umSFqsZAd3hc7nTrRrtoq
-	rZ/ohelTu2qqYARQUHSJO7IBz2baM30JIS0H/sjrWs2yjniCfppmBru0rYtw0SIdvXLzRC3qNU8
-	fuloKAukXUruHkwYNxpx+rQ00LRJ5lqyDlE7mgCyrqWdnYGQWE1mVa+HK2J69JcJxHkCgREYNgS
-	Lq009gUhB6bUfQj1ybU6hNm+ZZeigZEcY9yvvCIgnbHb8bJVuPJjzM6ovF+l0G5X9bCbAxQY64t
-	/Ujus39ozsNZvPNza5u0DqcrFdeY+J5+gzGuoESnmH2d7YC0BdDTk8atMOe3rulSpbrlg+xScpp
-	axYAvcclq6m/aZ5MBERoLO9uYSL7kV4mhWWC60cWkq5Ea1qCgNL72n+/KAnN33rRTktzTsgNk1B
-	xIF2S3aDTkJVkNj/IE0kKKY9ZPM6AGRvv3/puWJ3m32WREbZ1nMWIHhtIjlgT7toXTKXAjiDazZ
-	QcKm27Zrgf5q35VQ07BnM1V7om7LIwbLf+YPFsRMAGASrCMThzqDWO5WyTjCmbdIR01yaUb8j4Q
-	aXIxw==
-X-Received: by 2002:a05:6820:c746:b0:734:6432:7828 with SMTP id 006d021491bc7-73ac400296fmr14736586eaf.31.1798506107898;
-        Mon, 28 Dec 2026 17:01:47 -0800 (PST)
+        bh=LxUxdRPF0zidBACpq1hs8OIPfhXSVKWGvTa/78U8Vzo=;
+        b=2Uwe9DK+tPtrutTYAgZci8VE6AZRv7NLAufP5aFRnskAFFSajEkCRQ/AIvj6R03gtl
+         omKGatzVQwzaJ+P6XecZwHF7flECk/Lff3mct4LvPOVB0CL44z8ByJcEzAakWa+1n7tZ
+         gAfxkiQOZm0JE2eREw1sln524Ji1Vg0Mme8G48+yEPNQTftAvPZl3OmJq9rhytjh1zmZ
+         nh/JGnolirWTATwufvRMlvCtF3Rg3Oqd/iwG0g8DRoaroPsBeIBj2srnsTvLekvW0ABy
+         TGhZj2ZW6j6+mEEv8yECcnZ9XrblEqqsLbuVVxYm3tEOk8u3UfritzghpoFX4e8uVmE+
+         5uMg==
+X-Forwarded-Encrypted: i=1; AL+hErEnea+QoFmV8+aL0A2UtZU73RzRmvImo782+SaDZucfJj+esgCMuyCFffJQ/1LpCSsa5Ke7Z+il2L4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfGnOCaWGfcr9NOaHBSvq45e7xPPE7da+V7WQOfacwjovbMZD8
+	u93/g/XzUeg/KheiQU3A8mM3juyviwRGNVHW4VMtiNRfHpnPSnzDJ9Je+MGDdQ==
+X-Gm-Gg: AZFdTZd27KC6oSy1Crl26LUpE2k/OVo6uimrvtO/u4E6fDJC8A/vvngLPR9HbSbJyd+
+	griGlh6uMowhX9SQPKMWhqHciO+Sl8VFemUYza4XvOU0v76DkQT+Stb1BDXTHHFx6lUCxVDPxiQ
+	A1DADYB7aJdlu5uZxHxVC/CaYVV6j+QqlDdj+HnId7U6SSjVe3SYCNUh0GQvhdIq+jJ4soFDHhn
+	5DbtxFJlJPuk27sM9eBhGbnh7sZ6EIt9fDnECIqg5MBkvryVnx4k1NQSMlqY8Sz49qne6MDu3HA
+	biqWKrinDtSQhwhrqPfeJQjKy7hggN0gCxiDGSSTq1F3fd5rfwNU+pXx5nsAYaj9mJ0esZcZ2QI
+	qkEWcaoEmXdVEXrOXeHuaBh0xelldncywj6V71uGHCkgllgseHIp2EfWdLmXGl1A/vtvIQG+4C0
+	Kp1Ugv8gdt+r/2X8ETqEVfvEVqvz53zTymyMzu6cLl8ltc8IuXxlNohC7wdMYjASXT+uh6x44Kb
+	7sY7TjBNFrCKxf0CKwSxDMld0aX2N9nJ7WANkzT8gZkJ9E3WtpLzb3DqZt+kWAd+dt0KLY2Cny7
+	kkdnhz9+ShsIXBXsle87Frb0lrNHlrdQIznXBbt+eWaanSDavcP8MUKCPtcNcR4ItV40zxnJe78
+	+CbZC0P7NknOmn7uj/AK2bSJDgDe+koopqhNF4Me6wpBRwot3DM9W0bdADgwifCNyIvwabtK35C
+	yu1rBkPAuuv6Vrvz1HdoYpaO9KzK+TMDvJFjJloKDhagPlxz1/9bKuCCR3FZSivdE3GkPZZu+Cd
+	bQFRJ9L+WpaHjHFQqauHMMeGA==
+X-Received: by 2002:a05:6820:2205:b0:71b:c1a8:c924 with SMTP id 006d021491bc7-73ac45c5c6emr17074855eaf.19.1798506108716;
+        Mon, 28 Dec 2026 17:01:48 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.46
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:47 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:48 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:18 -0700
-Subject: [PATCH v6 11/25] i2c: cadence: Reject input clocks beyond the
- maximum SCL divisor
+Date: Mon, 28 Dec 2026 18:01:19 -0700
+Subject: [PATCH v6 12/25] i2c: cadence: Check atomic transfer support
+ before enabling the clock
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -97,34 +97,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-11-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-12-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
+ Manikanta Guntupalli <manikanta.guntupalli@amd.com>, 
  Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
  Wolfram Sang <wsa@kernel.org>, 
  Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
  linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-With a 56.4 MHz input clock and a 10 kHz SCL target, the controller
-can run the bus at 2.56 MHz. The largest divisor would require an
-input clock of at most 56.32 MHz to keep SCL at or below 10 kHz.
+On version 1.0 controllers, each rejected atomic transfer leaves an
+extra enable on the controller clock. The atomic transfer path calls
+cdns_i2c_runtime_resume() before checking the broken HOLD bit quirk
+and returns without calling cdns_i2c_runtime_suspend().
 
-The range check rounds the required divider product down to 256,
-but the search rounds up and finds no valid pair. It then returns
-success with both divider fields set to zero, selecting the fastest
-bus speed.
+Check the quirk before resuming the controller so the unsupported
+path leaves the clock enable count unchanged.
 
-Compare the input clock directly against the limits before searching
-for dividers. Reject a zero target before dividing by it as well.
-
-Fixes: df8eb5691c48 ("i2c: Add driver for Cadence I2C controller")
+Fixes: 7cfe1a45de8d ("i2c: cadence: Add atomic transfer support for controller version 1.4")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
+Cc: Manikanta Guntupalli <manikanta.guntupalli@amd.com>
 Cc: Michal Simek <michal.simek@amd.com>
 Cc: Andi Shyti <andi.shyti@kernel.org>
 Cc: Wolfram Sang <wsa@kernel.org>
@@ -132,36 +130,34 @@ Cc: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
 Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-i2c@vger.kernel.org
 ---
- drivers/i2c/busses/i2c-cadence.c | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ drivers/i2c/busses/i2c-cadence.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
-index 0c6887da47d1..336e25ad2fed 100644
+index 336e25ad2fed..eb690aa16d17 100644
 --- a/drivers/i2c/busses/i2c-cadence.c
 +++ b/drivers/i2c/busses/i2c-cadence.c
-@@ -1254,18 +1254,13 @@ static const struct i2c_algorithm cdns_i2c_algo = {
- static int cdns_i2c_calc_divs(unsigned long *f, unsigned long input_clk,
- 		unsigned int *a, unsigned int *b)
- {
--	unsigned long fscl = *f, best_fscl = *f, actual_fscl, temp;
-+	unsigned long fscl = *f, best_fscl = *f, actual_fscl;
- 	unsigned int div_a, div_b, calc_div_a = 0, calc_div_b = 0;
- 	unsigned int last_error, current_error;
+@@ -1146,16 +1146,16 @@ static int cdns_i2c_master_xfer_atomic(struct i2c_adapter *adap, struct i2c_msg
+ 	int ret;
+ 	struct cdns_i2c *id = adap->algo_data;
  
--	/* calculate (divisor_a+1) x (divisor_b+1) */
--	temp = input_clk / (22 * fscl);
+-	ret = cdns_i2c_runtime_resume(id->dev);
+-	if (ret)
+-		return ret;
 -
--	/*
--	 * If the calculated value is negative or 0, the fscl input is out of
--	 * range. Return error.
--	 */
--	if (!temp || (temp > (CDNS_I2C_DIVA_MAX * CDNS_I2C_DIVB_MAX)))
-+	/* Check the input clock range before rounding the divisor. */
-+	if (!fscl || input_clk < 22 * fscl ||
-+	    input_clk > 22 * fscl * CDNS_I2C_DIVA_MAX * CDNS_I2C_DIVB_MAX)
- 		return -EINVAL;
+ 	if (id->quirks & CDNS_I2C_BROKEN_HOLD_BIT) {
+ 		dev_warn(id->adap.dev.parent,
+ 			 "Atomic xfer not supported for version 1.0\n");
+ 		return 0;
+ 	}
  
- 	last_error = -1;
++	ret = cdns_i2c_runtime_resume(id->dev);
++	if (ret)
++		return ret;
++
+ 	id->atomic = true;
+ 	ret = cdns_i2c_master_common_xfer(adap, msgs, num);
+ 	if (!ret)
 
 -- 
 2.53.0
