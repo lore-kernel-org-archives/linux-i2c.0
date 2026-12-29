@@ -1,68 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569393;
-	b=ogOa2fWj4US3EGkMQtF9Njoiyqx9TNY1+UapzkLMQUIwAc0oyBa0R3OzcbcAbPanreMn
-	 GWF8FGlnBTKI6bi6lsIvx82m4RmkVUVJAptBZGUJ1Z0YVZF06uZ5qYMeHgBe4vBotMrs7
-	 jcDUKNOKCNgkqnOGEkMFcaDqOGJvPjCNyXxgXsfw9JIOgyLO/KesM53y9u3CdUXk0QLFn
-	 mWBe0NK97yOP2TBZ893iF4Liiei3LZVyDBNDKoOrBYQSYsknxXi/yRhqYdTC1aXECvBh0
-	 H7tPRRDBXVoAUwyfYeL6VtvibGsbNHnn9jooE3KpaBYaysc4ciXbo6AymJzKCBypA+A==
+	t=1798569533;
+	b=US2gmo84VR2FIjSWQMb5hopBuAMHR4DX45KBtZ9+7/af9jebgruLslHrWE4syRgii4ZB
+	 9ypMPKyGNP4WpPoMZha+/C6o3QlnLzfZ30MJHH1OBbFhoEHnWrbREFWuLdW4XvD5xL9h+
+	 ahNYAbYT3NhRo0mhhC5D6jy2Ss7I6Al8y+L0R9h0rZUJTpechVhYRs4eqmXQF/XThkqCZ
+	 vdzYw/ODN+32q78YU9lvhjs1aeQ1rhoHwHSDixUe66BM2vvAi0ncsQMMJx4pj63w/HQTE
+	 t4wat4Yx4c8X7iUe+ReGWCKKUu3zNVE48ucbMSKU6diV6vMtHxhOWviHOczEAD4kgKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569393;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9GqYjP+//lU/5tUV9JnJs1aaA6wQvLvDo+64QygKaJk=;
-	b=l6SL+PiM2svD57cwdtCMDWVX300NawxlHGjKHJMRQR2E3FG9EZdHYOMZorESUwm7gk7u
-	 7umAUGJIDzsjC9526JLijTKUTRr4m0rBr3EFxIiItNocAawG5JsWMuwc+LUDFoOjkAZNM
-	 0bMmvfyAw2NyYPcU16ispRJo6NgXpgO+gYR0qNRySyLiHZKxjsZR1NhKattBphQB1eBOT
-	 dmpsOLvm3XKbyiWhHaTq3/YXWlCGcY92zRA/lwK7E8r0HrBmlAo4jh+OjN+0opqKyP71V
-	 CSE0lD5oGBBp0WouaS1t6MPoqX59TISUaJt05fMprXD4POOLkd4qp19ZMgMBYVSQz0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569533;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=mvly5UeaEhSN5z1wFn7XrULEzCqhlUbs99VsMxaExm4=;
+	b=yOXAC32WIm8ETvoqMhWdXOASgB79mbTkwJGeozelOKDvW1c47EJYgKkdPOe5wxVfDOEZ
+	 qSDzbzZHfSbSt6sP7Ejr6jDG1W9o5k+vbK0DfC8LpR0m1e4Jnd6p6D7fmk+WHByhl6nou
+	 OxF5Pc2BLM5dEwItEZnlivA6TLlioMmR+SIb3E31oiUEORk3e7dVGKNR+5w0UWgc12WW7
+	 OCgjnQpMIt3Zv7DHTB3LqbvDQmFtMMyx/6B+PcmGdP0sL06iu9puQXxy9CTegkTrXvdoZ
+	 AKaHCoEehddSl8ATJRTelGQZqcRIV8YEeFHQZhP++Vu0Tkmbtz9XIKSz19H6xsFMdyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3VTbnXE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=ncyyhsQe;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=rufPFrHo;
+	arc=none smtp.remote-ip=23.251.234.57
+Received: from e234-57.smtp-out.ap-northeast-1.amazonses.com (e234-57.smtp-out.ap-northeast-1.amazonses.com [23.251.234.57])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12BB606A31F;
-	Tue, 29 Dec 2026 18:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B306606A31F;
+	Tue, 29 Dec 2026 18:38:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B306606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3VTbnXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525671F000DA;
-	Tue, 29 Dec 2026 18:36:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798569393;
-	bh=9GqYjP+//lU/5tUV9JnJs1aaA6wQvLvDo+64QygKaJk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K3VTbnXEMPjzZLJaRnsvsS+/ANBegr1imldqrm8+3PtVGtJYzlnEKlICsaSTwUZRm
-	 HRQM9I7hSFH9Hy/D0wj/SS5o4HP6HqIh9pIhhO4U6CdTltz5uRYysiPyqBdQ7oSqTM
-	 eixYgG/iVXAfjxOmyuEXbn180WBeJlwn7gUo+C316m/yEqIOWcL71D/PiMab/RSMpK
-	 T/n00y0Dau1V01cOeUTQ2c3+do6glsRUH9yqWJ7L/yZ6CRO/t3z5zqxXAnkoKRg0Kz
-	 qFYDndLG7k8ezZhaEmtg1CMW/NDg2HJuyY7XwCQ2aimF5cqWjY1AZgiAN67H42/KVn
-	 9Ri7wFMfxxuuw==
-Date: Tue, 29 Dec 2026 18:36:26 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Mervyn Pretorius <mervynpretorius.oss@gmail.com>,
-	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
-	Min Lin <linmin@eswincomputing.com>, Arnd Bergmann <arnd@arndb.de>,
-	Yulin Lu <luyulin@eswincomputing.com>,
-	"samuel.holland" <samuel.holland@sifive.com>,
-	Darshan Prajapati <darshan.prajapati@einfochips.com>,
-	Pritesh Patel <pritesh.patel@einfochips.com>
-Subject: Re: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks,
- resets, pinctrl, HSP bus, I2C and watchdog
-Message-ID: <20261229-versus-eligible-eed8aedd65c4@spud>
-References: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
- <BY5PR04MB70257E7C60C64FA0D2A77F598321A@BY5PR04MB7025.namprd04.prod.outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=ncyyhsQe;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=rufPFrHo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798569532;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=0cK5OEX4A52mkA0J85B7+ceRH1DJ6DvgHJW3YUuykQ4=;
+	b=ncyyhsQeqYGFu9BBa8pz++IHwDa5euQKW5ArTuNWQ07P09LiVb7Q+SBPTRIy0aiN
+	6Z+dHQa8tQn+XktzYIIZYFjOmX31RhMlJhdn9jCsDDrBnsN4w4/w0sVNQzbTvFWlxYC
+	486ND1EJD5wo1osc4YQhThFvvs5qhQEsAdic34go=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798569532;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=0cK5OEX4A52mkA0J85B7+ceRH1DJ6DvgHJW3YUuykQ4=;
+	b=rufPFrHoiYEy7qhuDgOiyBovQAN2IuQnCvjixmuRIYZH3LHB/87eVIAOorfaSNkE
+	XFqa70BybN6cy1PIhwicKzj/vKDCiZVoxlUlH+YxP45oo7Pkn0SLeTRBX5sZSLv5Zc/
+	6r/q4jbZ002Jap7b7l8LWZLK1Y2gUP9y1WRDfiyQ=
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: loic.poulain@oss.qualcomm.com, rfoss@kernel.org, andi.shyti@kernel.org
+Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	vladimir.zapolskiy@linaro.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] i2c: qcom-cci: Initialize completions before enumerating
+ buses
+Message-ID: <010601a2c3191937-7a26cb00-1a3e-4b85-9515-110dc3653d24-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 29 Dec 2026 18:38:51 +0000
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -72,145 +68,83 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rEpb+5jd0xqQdyMU"
-Content-Disposition: inline
-In-Reply-To: <BY5PR04MB70257E7C60C64FA0D2A77F598321A@BY5PR04MB7025.namprd04.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2026.12.29-23.251.234.57
 
---rEpb+5jd0xqQdyMU
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+cci_probe() initializes a completion only for each available I2C bus
+in the device tree. However, cci_reset() always waits on master 0's
+completion and cci_isr() signals it on a controller reset.
 
-On Tue, Dec 29, 2026 at 10:46:00AM +0000, Pinkesh Vaghela wrote:
-> Hi Arnd, Conor,
->=20
-> We have not received any further review comments on v6.
-> The only cross-subsystem patch (5/7, I2C binding) carries Acks from
-> Conor, Mika and Andi; the remaining patches touch only
-> arch/riscv/boot/dts/eswin/, which we maintain per MAINTAINERS.
->=20
-> Since this would be our first pull request, could you please clarify:
-> 1. Is anything else required from our side before sending it?
+If only i2c-bus@1 is enabled, master 0's completion has never been
+initialized when probe resets the controller. reinit_completion()
+only clears the done counter, leaving the wait queue uninitialized.
+Both the wait and the reset interrupt can then dereference a NULL
+list pointer.
 
-Not that I can think of.
-I think we are still in the merge window (xmas has me addled) so you
-can send a PR, but it won't be dealt with until after the window has
-closed.
+Initialize the completions for all master slots before =
+walking the
+child nodes. Keep adapter registration limited to the available=
+ buses.
 
-> 2. Should our tree be added to linux-next first?
+Fixes: e517526195de ("i2c: Add Qualcomm CCI I2C driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+---
+I tested the probe loop, cci_reset() and cci_isr() in an arm64 QEMU
+guest with lockdep enabled, using synthetic DT nodes, memory-backed
+registers and a timer to simulate the reset interrupt.
 
-Please!
+Before the change, the test detected an uninitialized wait queue
+both when bus 0 was absent and when it was disabled. It stopped
+before the unsafe wait. After the change, all five configurations
+passed 32 resets and a timeout test each. The other cases were bus 0
+only, both buses and a single-master controller.
 
-> 3. Any requirements for the signing key (kernel.org keyring / web of
->     trust) we should sort out beforehand?
+Both buses are enabled on=
+ my Surface Laptop 7, so I have no hardware
+reproduction of the bus 1 only =
+case.
 
-I don't think so, but Arnd would know more.
+I used OpenAI Codex to check the reset path, prepare the patch and
+commit message, and build and run the regression test.
 
-> 4. Whom should we submit the pull request?
+ drivers/i2c/busses/i2c-qcom-cci.c | 6 ++++--
+ 1 file changed, 4 =
+insertions(+), 2 deletions(-)
 
-It says ARM and ARM64, but also covers RISC-V and some other stuff too:
+diff --git a/drivers/i2c/busses/i2c-qcom-cci=
+.c b/drivers/i2c/busses/i2c-qcom-cci.c
+index 8e1b669cae..7ae1cdb78a 100644
+--- a/drivers/i2c/busses/i2c-qcom-cci.c
++++ b/drivers/i2c/busses/i2c-qcom-c=
+ci.c
+@@ -682,6 +682,10 @@ static int cci_probe(struct platform_device =
+*pdev)
+ 	if (!cci->data)
+ 		return -ENOENT;
+=20
++	/* A controller reset =
+waits on master 0 even if its bus is disabled. */
++	for (i =3D 0; i < =
+ARRAY_SIZE(cci->master); i++)
++		init_completion(&cci->master[i].=
+irq_complete);
++
+ 	for_each_available_child_of_node_scoped(dev->of_node, =
+child) {
+ 		struct cci_master *master;
+ 		u32 idx;
+@@ -720,8 +724,6 @@ =
+static int cci_probe(struct platform_device *pdev)
+ 			else if (val =3D=3D =
+I2C_MAX_FAST_MODE_PLUS_FREQ)
+ 				master->mode =3D I2C_MODE_FAST_PLUS;
+ 		}
+-
+-		init_completion(&master->irq_complete);
+ 	}
+=20
+ 	/* Memory */
 
-ARM AND ARM64 SoC SUB-ARCHITECTURES (COMMON PARTS)
-M:	Arnd Bergmann <arnd@arndb.de>
-M:	Krzysztof Kozlowski <krzk@kernel.org>
-M:	Alexandre Belloni <alexandre.belloni@bootlin.com>
-M:	Linus Walleij <linus.walleij@linaro.org>
-R:	Drew Fustini <fustini@kernel.org>
-
-L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-
-But I never CC linux-arm-kernel, just the soc list.
-
-L:	soc@lists.linux.dev
-S:	Maintained
-P:	Documentation/process/maintainer-soc.rst
-C:	irc://irc.libera.chat/armlinux
-T:	git git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git
-F:	Documentation/process/maintainer-soc*.rst
-F:	arch/arm/boot/dts/Makefile
-F:	arch/arm64/boot/dts/Makefile
-
-Hope that helps,
-Conor.
-
->=20
-> Regards,
-> Pinkesh
->=20
-> > -----Original Message-----
-> > From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
-> > Sent: Tuesday, December 1, 2026 4:57 PM
-> > To: Rob Herring <robh@kernel.org>; Krzysztof Kozlowski
-> > <krzk+dt@kernel.org>; Conor Dooley <conor+dt@kernel.org>; Paul Walmsley
-> > <pjw@kernel.org>; Palmer Dabbelt <palmer@dabbelt.com>; Albert Ou
-> > <aou@eecs.berkeley.edu>; Alexandre Ghiti <alex@ghiti.fr>; Andi Shyti
-> > <andi.shyti@kernel.org>; Mika Westerberg
-> > <mika.westerberg@linux.intel.com>; Mervyn Pretorius
-> > <mervynpretorius.oss@gmail.com>; linux-i2c@vger.kernel.org;
-> > devicetree@vger.kernel.org; linux-kernel@vger.kernel.org; linux-
-> > riscv@lists.infradead.org; Min Lin <linmin@eswincomputing.com>
-> > Cc: Yulin Lu <luyulin@eswincomputing.com>; samuel.holland
-> > <samuel.holland@sifive.com>; Darshan Prajapati
-> > <darshan.prajapati@einfochips.com>; Pinkesh Vaghela
-> > <pinkesh.vaghela@einfochips.com>; Pritesh Patel
-> > <pritesh.patel@einfochips.com>
-> > Subject: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks, =
-resets,
-> > pinctrl, HSP bus, I2C and watchdog
-> >
-> > Changes in v6:
-> > - Rebased the patches to master branch of linux-next tree having
-> >   latest tag: next-20261130.
-> > - Patch 3/7: include eic7700-pinctrl.dtsi from eic7700.dtsi (instead of
-> >   from the board dts) so the SoC dtsi is self-contained, since the I2C
-> >   nodes reference pin states defined there. Also remove
-> >   eic7700-pinctrl.dtsi from board dts file.
-> > - Removed stray new line after aon_i2c1 node in SoC dtsi file.
-> > - Added "Tested-by" tag of "Mervyn Pretorius" for Patch 1, 2, 4 and 7.
-> > - Link to v5:
-> > https://lore.k/
-> > ernel.org%2Fall%2F20261015125454.1381941-1-
-> > pinkesh.vaghela%40einfochips.com%2F&data=3D05%7C02%7Cpinkesh.vaghela%
-> > 40einfochips.com%7Cc926a153cebf42482a7608df4f9dfaab%7C0beb0c359cbb
-> > 4feb99e5589e415c7944%7C1%7C0%7C639317212095797036%7CUnknown%7
-> > CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJ
-> > XaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3DQF
-> > RR3H0Sk2M2iogvmW6Pz5Tr%2BdctbhJBcQMM3oYHlbw%3D&reserved=3D0
-> >
-> > Pinkesh Vaghela (1):
-> >   riscv: dts: eswin: add hsp bus node
-> >
-> > Pritesh Patel (5):
-> >   riscv: dts: eswin: add reset generator for EIC7700 SoC
-> >   riscv: dts: eswin: add clock generator for EIC7700 SoC
-> >   dt-bindings: i2c: dw: add ESWIN EIC7700 SoC I2C controller
-> >   riscv: dts: eswin: add I2C controller support
-> >   riscv: dts: eswin: add watchdog support
-> >
-> > Yulin Lu (1):
-> >   riscv: dts: eswin: eic7700: add pinctrl support
-> >
-> >  .../bindings/i2c/snps,designware-i2c.yaml     |    1 +
-> >  .../dts/eswin/eic7700-hifive-premier-p550.dts |   90 ++
-> >  .../riscv/boot/dts/eswin/eic7700-pinctrl.dtsi | 1065 +++++++++++++++++
-> >  arch/riscv/boot/dts/eswin/eic7700.dtsi        |  256 ++++
-> >  4 files changed, 1412 insertions(+)
-> >  create mode 100644 arch/riscv/boot/dts/eswin/eic7700-pinctrl.dtsi
-> >
-> > --
-> > 2.34.1
->=20
-
---rEpb+5jd0xqQdyMU
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCazP9pwAKCRB4tDGHoIJi
-0hIvAQDWcFAx+1umH+Fif2DOqqal7RMZ1YUzYDLaJgcyeYbowAEAs2YMH8gZvMFV
-VxaOy9l5wUVgp4XIuLJ00YimlIE2WQg=
-=fk1P
------END PGP SIGNATURE-----
-
---rEpb+5jd0xqQdyMU--
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
