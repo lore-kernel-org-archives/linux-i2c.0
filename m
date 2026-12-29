@@ -1,47 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548778;
-	b=cdOra1vyqbM0p05zV9UCV93I2uWY4OOz0PXYN5xVbrgotHSW7iq5M+lFl9+8DyUKYESZ
-	 YOD0UrE6Cpn9/0SjeAOGsvMX0fIUj8iUq00qq5bMxLAR3SirMktCqJ5Rcj+BIcocfsw9R
-	 5vB3VJGAIYNCaQYqx7geG6cvVR/RSyB/a6Dq4RzTazHWT2wGmSVnImwq+u7MAyZFkH21e
-	 6J20/AfpuZcGKYKg0m8Fw8F8w2Zp1cI97fL9j4anAHGdDjxnAbe1VbQeAus7i3ChL96Nc
-	 X1ebv4wh2kq7r7p0/faV+HDO37zYT0V0L11R1+/+ab0qZTErMBTMOCKSKhdJ5evAP1w==
+	t=1798563031;
+	b=Nquq1/hvbZ3ZeVEw7Xq9N/4zFKKIdgwIKcMbAjitMFgc8wGnb5DK9XWh9TY60AmRD+LS
+	 1elRUb9mJoyO5ZBub/YrTS14CPqe6xTaCMmGjsNhGAyBhvUzcRdaddNicsb7F139suEUX
+	 j11WxFj6dF29K/u//Ww0Bxj1YhQbvcuZ2+70yR03/1ZjV+0Eq0YUsOwZvO5ALoijjbZgr
+	 M9Bt7R39eHPFnMnSL7Qz99PQwMwp5lqqmtaxTRZPWiXgt7EqI85KpOxM/Zdlj0ii8gAZY
+	 tOhDY/JF41xQF5W3KG7hXHyRAc2OT7zcMCqbLNHJEBD5L2D3czRQpKg9USHV2RPBnjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548778;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=IkgZ5puqUa5G8z1iyXsTUdJWEWHBIDGYaW2q4AhJXYQ=;
-	b=YBkIWdn13f54/59z0cM+t3Bkt4i6erKOT835JQEZ8F04anLdkfyEHoq8GNvpW1mOSvPB
-	 QXVfdYCH6XfLy664ZQ/OVoR1Z6fkgPCqaa5ZZe7pT1lQQgOo3TfSs+pOif3tMGrIjYfTQ
-	 XozrBNyqlprd9/ezjukUFLaFvUk7nBMYCm+IuVw4fTDqSfdJrzYc9c4oSTSZcrWdoxQw2
-	 trestiRk+KzPvoYa/hT8erFN6/eN9bsxmVhee+wTf/YfgdulEE2SnXpP2FYqEmf+kZQmm
-	 g81hcpdF/GsIaIsfjwmh53K19riHp+LkQQfn+15xJeBOpNfi7M/Pom9OBY/7lq1l08g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563031;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=RppgefiC6/+Db5IPPY7Ftpo4zmuR8vgZntWYNgvu7nU=;
+	b=YwjomYq8zn7xWdFWxkOT53QGz/G87H2i/5OXltuBQ5e+PC3IsFYneMt1r7yrJvSENnZD
+	 2eWjlHCwUcZ2oAfWaWlOoVjUdsf8ULe2w06bwYrIVFHTHQl4TaD7cS/mrK/3NPibpgK5L
+	 MutlE0dHHtGf1X6KvNtWZmYihkJn4WxaNKW6JMRCjbyPlu+jmnVoYAvhr27DwD9RxvQ5w
+	 8nEInBU0324AUIAs1QaWKrrcLxiOq1HQN/qh/8Fr+Z/0kv2X81XZcXiZlLtg/a4IcQAGi
+	 kIW3jOw6l/9d22eBxlUXPHNTptPwC+9WiSss8TQQJ/Bu33F6Ey2r5nWVtWjMPwCch0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MULc6xMT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dq7Y+TF9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B6jPJJ7A;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1859E606A684;
-	Tue, 29 Dec 2026 12:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CD0606A335
+	for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 16:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CD0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MULc6xMT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9B91F000D9;
-	Tue, 29 Dec 2026 12:52:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548777;
-	bh=IkgZ5puqUa5G8z1iyXsTUdJWEWHBIDGYaW2q4AhJXYQ=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=MULc6xMT8IgCtyTIsl78TjD7qjEOUzYlE2TP05S5vJVI0yQ27+BgBr1OzHT2TAVKn
-	 A0CQLFW0haF0v8TL3QB7cKR+MgshJHCzzEoZzv7e5t4gI3aXB3hLAgAymwL0aC4Yos
-	 1MAilauw5H4Yhs49/IrP4PzjTS44tsuAO4ymSDxHUhbnnrxLsIBvDoRwkojpsIm0GT
-	 LDSbvG6sb0U+TRgWkELJI/SWN0Kb/GI5iLpXIUiH17VLj8DEIWgyAVsWgM9+YSDgcr
-	 XNEWHKbLSi9zh/7M/EHjcpsd5dJMQhK0EYEUS/8yPaENpvvxHisu8d85OOJOUreohV
-	 O8nl7ooH2msKg==
-Message-ID: <df5e0955-050a-4c48-80b9-d95d53d442da@kernel.org>
-Date: Tue, 29 Dec 2026 13:52:51 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dq7Y+TF9;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B6jPJJ7A
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTGBLRY1420819
+	for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 16:50:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	RppgefiC6/+Db5IPPY7Ftpo4zmuR8vgZntWYNgvu7nU=; b=dq7Y+TF98Z9798oQ
+	CUWTuEzCrIJyyNoxBBBXSJ7L5xhAOhQB0Wx0ncem5ZRus4mWw2XFyrs/yvxBYlrO
+	Lkz/QiAoRNFgz3OoxhbkiIsZ2iFaTMNaSPJyfiK/5RT1fFG63BserZh4Kz9E4dLc
+	d9WkBC1dT1RyoSy/BEZe3bJV2508xZ08b6BhEq7pErQbsDoHDSH4khKW1MTq30P9
+	A1y/UOhND6/nJ7icGeur8Lfw439Y73u39nRGiTOthNqbqOThQa1a6bHVehDerMlP
+	9dQVC6b8CIbZSJlFbvpBDlW+uodiMupJdGwGrcTVOYo101ix40Yywe/rsNbXoWFj
+	nFJMMQ==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuvs3sya-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 16:50:30 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93cb7f9bb86so1320418985a.2
+        for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 08:50:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798563029; x=1799167829; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RppgefiC6/+Db5IPPY7Ftpo4zmuR8vgZntWYNgvu7nU=;
+        b=B6jPJJ7A//qA4Gf2pysbkCP6G/RbPwW0APhlnbSJQ55O+ul0nxscsK1H1AjPPP5FiQ
+         QavCjK3DEFU2rRnTEOdHhsBzfa83hAqU2531c/6YhSYsaOF4X2Pd++G9j9wDyyNTx1Rl
+         4hlu5hM/y0dzacz10yx4YFtycIOmNgKu78D5JymK/aTv4J1eU9zz9t9qkvJ8Qi8akkBw
+         Sa+3cHOgwUldRLEi9RCzu5i2QUUFeV8c49IasbaZ/TqwR6OM/ae3o7knaxiTL7TeRC5Q
+         IWL73kvkxHPy1tyNeu2TM9gY39dBaEYzlFewIA86clCG6HUneohZYSoP4gqdd/+3np8O
+         F8OA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798563029; x=1799167829;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RppgefiC6/+Db5IPPY7Ftpo4zmuR8vgZntWYNgvu7nU=;
+        b=Z0uPRmQwTUvR51nFo04XUfo3m7ZrnA9I9uxolSxc2wKUZqyjpTnenSJx9OIGP01FWB
+         5cPbNjLltDL1ip2BKdvaoZZFIe0Nxfe8F8c9Nnxbfc7qAqM8m29KaTizAIQRHI2upLB5
+         tcmFx49TZonY+7NwPIFUuk8i9hAqLQfm514GojIBYfvDtA1M77yXnKrAHZRrLWFCTLHO
+         squag9MGgpZhRUp/2mQ6zUoXKXThJT9xJOjpo2usrjN36S4kOwTS2OXK07o7IQRVJIuA
+         MUK6Hk5rqiFrp0PSKIEtZ1nctgOEz5NdcdPPT1PhUREuoRVVuUIie1v+1HT8c+txOzKZ
+         O0Cw==
+X-Forwarded-Encrypted: i=1; AL+hErGGQb+0l0KJJDz5xftem4CVQ7zU4tQcOm3TSRsmoDMjO9B3kjbdepnqk20LAbYZxuJm6u/vMRLD8nA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+pXkn/MLlbZepqRogSFRItMqIXsFlfCfM4luci+5F/D1C3Csp
+	z/gv3vIZwWWHoluQwKXAHShN85DPCsg3iqCG3sq7LViyuinXwTjWibJyfWumFODBr3iu3TIKJdT
+	acQHsO3B3E9tzqgBPsYmPLcybdeGAVYyDsEjT63YG/TAMe4kLsx8CjKRv9Dr2OU6bdIG2qX8=
+X-Gm-Gg: AZFdTZddjVw63/rbpBr+/alPeYBGaidFCy1oFHSFevys7vnocbVlqH39BVviLVXtT6k
+	rqM4GmpyQeza7RAYeMpguVAH9eqArwlFWI3Afn41VHTmq0+pKb8dUSfjHehFuBIreDXSLAcPwri
+	cxtu15I6hQZ7kxDpxQ8hd4xFvLF1/ZWbdbQ/bOfv7Y+p0jGjhT0Wsoq1bh7pmXsTKxqDv01FLUv
+	yva5At8B2ZAKjtJSmiEW3axbnCS3Z+psxO7pz7xt9BdirRoddk5AKPQm0kClaAGo8l2S1LJaMk/
+	2BpEOApxGk7BBNTGd0IQLiVfxyrDgFa3uXhCY4aIzGyiOniR5M8V/O1yVJyaWIx4oJQArs1dXuE
+	1gJfTH8yMeJchLFg7dhrDlHelI4olLajw1j+rtaZewvWqM6nrCCxyK246Aqggs4LppA85VSYoiJ
+	H9Ce9hu7k/ZjXaiYcygJUQOhpx/miJadYb2B4t9dZJsPrmDFQ0g67Zy7J9pfEsHBhVWyHsNJEuv
+	caHUAeX2QYUyNttm5ZGTEDzKdOdyL+tYh0NCPSfEbaMXzZXBX+2I3v8
+X-Received: by 2002:a05:620a:3f97:b0:94c:9e64:a808 with SMTP id af79cd13be357-956278422f0mr4280459685a.5.1798563029197;
+        Tue, 29 Dec 2026 08:50:29 -0800 (PST)
+X-Received: by 2002:a05:620a:3f97:b0:94c:9e64:a808 with SMTP id af79cd13be357-956278422f0mr4280453985a.5.1798563028713;
+        Tue, 29 Dec 2026 08:50:28 -0800 (PST)
+Received: from ?IPV6:2001:1c00:2a07:3a01:f271:322f:26b0:6eb5? (2001-1c00-2a07-3a01-f271-322f-26b0-6eb5.cable.dynamic.v6.ziggo.nl. [2001:1c00:2a07:3a01:f271:322f:26b0:6eb5])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f72dsm886420566b.6.2026.12.29.08.50.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 08:50:27 -0800 (PST)
+Message-ID: <6c334ce3-3cb6-4a05-8abe-1ce44fd1709c@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 17:50:27 +0100
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -52,87 +116,85 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
- controller driver
-To: yf l <lyf98405@gmail.com>, Andi Shyti <andi.shyti@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
- <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
- <20261229-uncovered-hedgehog-of-might-8b6b0a@quoll>
- <CAGB8mR-eOQ0P-djnwWQFiqk_YTpRtQOht2U0Ta66Uk=UnUNb2w@mail.gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <CAGB8mR-eOQ0P-djnwWQFiqk_YTpRtQOht2U0Ta66Uk=UnUNb2w@mail.gmail.com>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Subject: Re: [PATCH] i2c: designware: Use 100KHz as fallback speed for ACPI
+ I2C busses
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+        Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
+References: <20261227112007.22465-1-johannes.goede@oss.qualcomm.com>
+ <azOjLMGTCGFqm2Zi@ashevche-desk.local>
+Content-Language: en-US, nl
+In-Reply-To: <azOjLMGTCGFqm2Zi@ashevche-desk.local>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2NiBTYWx0ZWRfX2JyvimnwbDRo
+ X0B1/ved5p8r/i45w0uQfOtQmDz4X/ps3lsOJV1sJsv7xpS4zqRsdE0zzYiF7zCVy0G/gT7jA94
+ BqCSAb1Jc1Ki+jQkWz2jhWHUm9MWX2Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2NiBTYWx0ZWRfXzhjx0W/7BDIi
+ AoL9RmNwdcm+L3rw0ufuJ5Kwqyka9ieig8mPyPihsj7Ym9jxQ0NZWjT/zc28OUPZjjO43oKqzxk
+ y2qlYw/zhoTFZgi0xJAGahGvLNpSacIMdGd444D/XHQxgSoaoJW+m0kKTjAmFvaxBV/taFeln/n
+ OygSYUCyXTIeS/5CYbf64WsjVXJeegSuqw1/87T8ioZga1I76MtHnTMDsTyRlQAr81nizzb2iUV
+ BBa0ZfkH2RiYUvYjY7FSYD90NRhwZmW9wVEsYAnvhEmYa5nynkOzf0e+Yj1RVMJc5KMKbQ75aZl
+ B0Voq96ObXle9mW0KABYTtxF+d7kjkLQcMjsYH3ElVSXKeNKhCsqpY3Y1xmyQM+br+MUiS3Ll4b
+ AAEaUnJEX7FxTram7SiakBU+/folALNJG8p0xkOHCxZOuWFHtuNaDZocmPc7h9EQY00o3WLaPpQ
+ 7MiqmP16na0Cud956PA==
+X-Proofpoint-GUID: bbn14Pxe6nfOubyTbFzQTRzrpKCrtGLC
+X-Authority-Analysis: v=2.4 cv=fYM4WEQF c=1 sm=1 tr=0 ts=6b33e4d6 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=QyXUC8HyAAAA:8
+ a=d11ApECmp5P_1aDO7z8A:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-ORIG-GUID: bbn14Pxe6nfOubyTbFzQTRzrpKCrtGLC
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_04,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 impostorscore=0 malwarescore=0 phishscore=0
+ spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290066
 
-On 29/12/2026 11:17, yf l wrote:
-> On Tue, Dec 29, 2026 at 09:48:08AM +0100, Krzysztof Kozlowski wrote:
->> On Mon, Dec 28, 2026 at 05:01:04PM +0800, Liu Yufei wrote:
->>> +config I2C_HI3516CV610
->>> +	tristate "HiSilicon Hi3516CV610 I2C controller"
->>> +	depends on ARCH_HISI || COMPILE_TEST
+Hi,
+
+On 29-Dec-26 13:10, Andy Shevchenko wrote:
+> On Sun, Dec 27, 2026 at 12:20:07PM +0100, Hans de Goede wrote:
+>> If i2c_acpi_find_bus_speed() returns 0, then there are no I2C clients
+>> described in the ACPI tables. But the I2C bus might still be directly
+>> accessed from ACPI AML code through I2C Opregion calls, this typically is
+>> done for EC, charger-chip and fuel-gauge accesses and these chips are not
+>> guaranteed to be able to handle 400 KHz bus speeds. So 400 KHz is not
+>> a good default for ACPI busses.
 >>
->> Where is the HI3516CV610 SoC patchset? Why would we want a driver for
->> hardware which is currently completely unusable?
+>> Specifically on an Acer Iconia W4-820 defaulting to 400 KHz is causing
+>> dmesg to flood with these errors:
+>>
+>> [ 4277.235405] i2c_designware 80860F41:00: timeout waiting for bus ready
+>> [ 4277.256231] i2c_designware 80860F41:00: timeout waiting for bus ready
+>> [ 4278.396249] i2c_designware 80860F41:00: timeout in disabling adapter
+>> [ 4282.313900] i2c_designware 80860F41:00: timeout in disabling adapter
+>> [ 4282.335598] i2c_designware 80860F41:00: timeout waiting for bus ready
+>> [ 4282.357220] i2c_designware 80860F41:00: timeout waiting for bus ready
+>> etc.
+>>
+>> And battery monitoring and charger detection to not work.
+>>
+>> Default dw I2C controllers with an ACPI companion to 100 KHz to avoid
+>> these issues.
+>>
+>> ACPI_COMPANION() is provided as a stub which always returns NULL when
+>> ACPI is not enabled in the kernel configuration.
 > 
-> I am currently working on the bring-up for this SoC.
-> The clock driver series [1] is currently waiting for review on the
-> driver part. The clock dt-bindings only have a minor change requested
-> left, and I am waiting for feedback on the driver before sending v3.
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 > 
-> The minimal SoC DTS is waiting on the clock bindings so it does not
-> lack a clock source (and to avoid cross-tree header dependencies).
+> (Or maybe even set 100kHz as main default for all?)
 
-That's not a stopping dependency. Your SoC DTSI and other core elements
-should be already posted. The clock DT bindings headers should be taken
-for example with SoC and then cross-tree shared via tag to the clock
-tree. Just like for every other upstreaming of a SoC.
+That is fine by me, but I did not want to impact DT based systems which
+might rely on the 400KHz default.
 
-Best regards,
-Krzysztof
+Regards,
+
+Hans
+
+
+
