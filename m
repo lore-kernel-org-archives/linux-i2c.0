@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798542199;
-	b=PDyAgIOT14D/zDp5302lswbzIAWMH9SLaClWNo5J66krzJnOsikNy0Jn5bxm92EeeiAC
-	 tdS2ZZPvpqmDiBE3Hq9B9kHQlFDl/USmfT9QXK6/f2PDWZ67ee4WQPbqbW19dI355q5rO
-	 FfHL3mgRQ2SiOf+M2G0R+NDxiLk6xN8sF5AWiVpVviFoQ5chXTigyJn0XToENVMorXdRF
-	 7XoVV2S4d/jDuqxtZ1q1EZIMgWEdg1l8PMJT4/Uj85vbeuiFPrSmH3jY/IXAzmbTpgRkL
-	 ysuZdUi5PikkUmR9UIP1nrtoitPiSCpPGXha3ctuzZ//y4SvtX7Cp25lOccIzYWZ+QA==
+	t=1798542208;
+	b=w51xFtWB2+uNS7dUdEZq5kX9gpVLP/JQRh1qMqqpP5u2yvX3s6QidjIRB2j+GLCSWq8a
+	 q5cy5Acn6fKwdbrh9PlPhP1THkpJEePEKICQHUoTMGcRz+5IoUe7ZCmfDxOQJH8D0a0Qn
+	 nKgrQ9mv/AXSSKfrGxCMZ9JFbTqIEDbEqlLR6LJkBSNx36WzIkgkeQV3oFAH5mc7YfCva
+	 Lvfnsa/u3ELtTiNCaViS1Cj/q5Oj//TBrlJ4GAhw4SkAuuIoara8b9lqjqqPtRwDA2PYR
+	 Ra8j5i2jJVJzweaUTgHVvrwWPdbYiUriEH7NuM4Q2htLQFjNNegpZfwQltOtHlltNoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798542199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542208;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=+TGgdsG4c4d91TsNKTF9JauDH7IFTeK4BO+GwrdkiEY=;
-	b=Y1hEtFp51Jyk9jMsjAAU6/IKiQY0aWRdlbQQRIwAwt9abbwvUf6LvD2p0F3WBFr8GOMy
-	 a6Mf+IXFeAb6dpXws869jQAQsX55dBgqZNJJRcH7eXMCR1R42rPBN6twQgAlB7ABt9UfT
-	 ELp6H+XBvrcv6r+jLMKFc1o2uPaA8mBtUXFJPjsEIuRAj/H1LPu+xp9bzjHEmXVLT1VC1
-	 qCPh4yfkIN3p0asSjmaQMIuNXY/sDPuLFKdxLCVOMxENzBZOSdvjrFjiNMNm/6xZsS8OJ
-	 Uv5ZqQu3KJWyE2cqqmktzpql9T+PGQ2rfMCd3IZnUsWmc1JpWCgIg6mX1H28IHKX2Ow==
+	bh=vOP4ITIkv7WZAAy5Of8YesJ0pmYUzzpOfj8fbsZ0i28=;
+	b=W6IadWv+jLSFhp4JBjCItzMXj7TTXBC730/Dml1Xf3opKCAosCDxvSac0J7ND/AE2xH1
+	 inerMWbyaMIKejAZ+OdUBcDZTQ3AMcCdc0eVuicpNiSSeVPu5Yaq4wDwumHiS20x79maq
+	 X0+zrnqU3fw2khJYJxC2A78Ip4138wFunUEqM7EM9Rkgwo2LtCayw94DmFyZsL38i9n9B
+	 5JxpHqQ7WjxH12VN40V2O2CieWU3KdsGvFTVIHNTPl6cg6Qtu4z6Yaxlbj2079ay4ibPE
+	 sR8beAwLs1lKKi6Y56Ga07FX74rVCNFTKQzns6D6xTbAbfT7bIMay6yFrp752CM4y9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jonasjelonek.de;
 	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=wIPnQ8WO;
-	arc=none smtp.remote-ip=212.227.126.187
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.187])
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b="gJ3/0DMh";
+	arc=none smtp.remote-ip=212.227.126.134
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B531606A31F
-	for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 11:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B531606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D92D606A330
+	for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 11:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D92D606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=wIPnQ8WO
-DKIM2-Signature:  i=1; m=1; t=1798542196;
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=gJ3/0DMh
+DKIM2-Signature:  i=1; m=1; t=1798542205;
  mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
  rt=PGxpbnV4LWkyY0B2Z2VyLmtlcm5lbC5vcmc+;
  d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:eApfYcf1r+Bsr7XwcIe2n/BqyzG0
-   BlOfRUnlqUzisfgZIcMkcHDApOr6p/B8uYKxwHWkY1NlACbGkjgsXRu4WZ9Ga10HP5dCImPw9Ot
-   Ariv3J8Zr7EKSGz3GWJZmEV/Cjd19ieXPAlh8R4HcQFUQxP1OL3zB5iIgNqqaKc8O2eaUB+UAiD
-   j8HjP2lGFV1WooOD2fkqsXt9SsDZxd0zBqrcUv3lUwdWe/KyrQi3Vm0O8PyhCgxuRl+g5SNsu6H
-   oSUPwYrqf1qAiBM4R978oi+G7KsNz05pRbQcDNGzax1BWr7tH1QU0IJgqrrjzZ8k36IWci+iigY
-   2WwTzIOoEErxEQ==;
+ s=s1-ionos:rsa-sha256:iiZ/+ZDsY3OcARYkYH5BMAd1ssKt
+   ZFGY84O8U4zXPvY2mcvDFEvhKIFH01gp4cB9eq7N+J4WfyD0qRu9mJljxS4Ghhgm8H5VbUouypF
+   v23ZcD4tbBMh7iRimICGgN5LzTcMJpEWwCTd51xd2V+kxNJDXFiMIVqRUqKDCHznb8ldqUHt4za
+   tdAJ5LoUNiF7VcvepQnwBYH2pDCzDbJ+iAsjlPa2Ni+UnufHOcBAcUYbnslV208wdvnqM6QLvoL
+   g5AUaf4ZPQREZMtjVRLU734/NiEk0yN0FETaJ8PRPaxdqKK8eRzUy20hsC7b++ondd0e2TD2KiY
+   kZSqVDCi4EVFIA==;
 Message-Instance:  m=1;
  h=sha256:
-   d29xlF+hO7zoNoZ6TVfE9QhaIAcFO+G7xShTajzGJ+8=:
-   pmOn3ncb88wQjzvU0k0l+WF40UN03qW81leJ6nrbtqU=,
+   F1k/ekU9dC7zI5PD11JPrBxKGGzxU/ryarR2uSj23XY=:
+   fGtWSFCn8S4RR0QURJn4T4EM81G7AwIXWeKaWpupRg8=,
   sha512:
-   0Als1QaCKP+RP3nXgmm3u5cmJv8qkxr/WmUKmY1H+3TQ/NglvX21mNnzMecQNMUv30YjvDhRzfXJcIfFE9x6fw==:
-   GT8IVHHwib+ftAmOU8oJyTRK0De/hOPzQ9LEck/86bKEeO6UzUmHbO17cESu2iDRJfB0lN+4AVUZYAUAzRf8pw==;
+   ORfMnZslfpRHd/wvwcCPbzNsEBT7nguYQX5LXDd+hSuBETQRtyknJXunA00XAYrco4shy/gdHBwcldKrQzPHWA==:
+   iJyWzzZNgcCW3nzePCdivLFo1ScgT/zs2iATE9zGZ1GcARBdsApmtYd18QEViUrk0DlUDNw+aClfisv4TQvPUQ==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1798542165; x=1799146965; i=jonas@jonasjelonek.de;
-	bh=+TGgdsG4c4d91TsNKTF9JauDH7IFTeK4BO+GwrdkiEY=;
+	s=s1-ionos; t=1798542166; x=1799146966; i=jonas@jonasjelonek.de;
+	bh=vOP4ITIkv7WZAAy5Of8YesJ0pmYUzzpOfj8fbsZ0i28=;
 	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:cc:
 	 content-transfer-encoding:content-type:date:from:message-id:
 	 mime-version:reply-to:subject:to;
-	b=wIPnQ8WOcPGw4lID/iRvBZ5dFwd4yV4gGb071jdYlRwlsXLCJYe0iQ9ivQie+Jvw
-	 wYCXjzu9Cfwdlqycftzr7RYYqFxfIG16ZujDvb2dlw4isp87nVfpZ/Hr35zulcPaI
-	 FHyQRKgDqID+kXfAJddc6xYuGq7PTMpgrUCfWWAlnh8ZTkTFQFG01xSVFvU6ou9DS
-	 BW9NTk8Uig92IP2XzGZ6Sgp4xYR2XI2d168S45YxG8JFtTKYey3ivo5jfvUIqj4mc
-	 9IeW/r1njuFl5YdGeaYmFsWka+I0Z6cc15MGlWimObMRysBZZoSOEQ3+g4tfltxA6
-	 8SqtbigFg3+9hE7NLQ==
+	b=gJ3/0DMhEodb3e2AqQgS5S90IC4UKY0Db0PqVzMqUqPwPSTplAUQPHK5KS/Qw0dl
+	 4W9ygodA/oL8hsLcM35wLNLLFC6MRI1bHuRyUWk1uXW0oX/+updtgYeE8ccB8uef2
+	 0aOHvfzTeQ9nH2GNqUygAEUQITn54FVI4bgtpaSsKp5/hFZzQ9a5CppuUnRXy8keM
+	 7FnH6ZJ6u3BJgabIrCCDcjPG3Fvmun86Sl50zr3x1ISu8JqTo5JvNCgBuvETi684k
+	 afvJB75DAZhaxt/+3X1NwgkKS4q9/Vcunda4IzeVmKgMPx5k54mPI0NiIFsxbYmkv
+	 LVy2ZfZQ9MbJlLX7gw==
 X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
 Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue011
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1N6Kl7-1yNyea2hI1-0154Vk; Tue, 29
- Dec 2026 12:02:45 +0100
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1MD9jV-1xZSR50Gn3-00BsSe; Tue, 29
+ Dec 2026 12:02:46 +0100
 From: Jonas Jelonek <jonas@jonasjelonek.de>
 To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
 	Andi Shyti <andi.shyti@kernel.org>,
@@ -79,9 +79,9 @@ Cc: linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Rustam Adilov <adilov@tutamail.com>,
 	Jonas Jelonek <jonas@jonasjelonek.de>
-Subject: [PATCH v4 6/9] i2c: rtl9300: separate controller state from device resources
-Date: Tue, 29 Dec 2026 11:02:25 +0000
-Message-ID: <20261229110228.3051048-7-jonas@jonasjelonek.de>
+Subject: [PATCH v4 7/9] i2c: rtl9300: prepare for multiple controllers per device
+Date: Tue, 29 Dec 2026 11:02:26 +0000
+Message-ID: <20261229110228.3051048-8-jonas@jonasjelonek.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261229110228.3051048-1-jonas@jonasjelonek.de>
 References: <20261229110228.3051048-1-jonas@jonasjelonek.de>
@@ -95,623 +95,414 @@ List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:fs4e7CcDpFJ1nc0yOBx27gfy8URYbEevvGgdr03U6xPn0cKhDvu
- vK1jS4hXgnwM+GjE2+CvDqCJfdX928e+gudK1U4Qjr8ns/JU6Z6h2LF0HO+ZU/S/HE6cLIq
- VN0C38kBGe7LOcFxMmgJcqPN0I1zxyx3vQQfJHQ6MB1n2gCFG+SoPMO9MDm7sTxBJfczZ6v
- /lCZVqOBzvHxkVh2b8z+Q==
+X-Provags-ID: V03:K1:y6Ct4U/Q6cFtJ6fesfyv6KpIEwheC+8rEJD3sB1qiqDEVZGOGcS
+ iN+J+1u+ll7nOwTC2G6ogJRAXu4dpjv1j3YfoL+BOGuTL7fbCw/muU8PX9XAro20B9SiZJa
+ g4WUuKOqsaJR3z253fauKCJCL9r5rViXdlUVgCnqGxFo6LfZoIOjk4boZXty2SQ3tC4gHPH
+ w2XPHb+97w3hkXMbOF46w==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:ALH+m9HbtEU=;NtW0cSEEBswRqd4dCoND2SxGwz1
- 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
+UI-OutboundReport: notjunk:1;M01:P0:V0fRwl5dYZA=;CfgZOhjO6TFQoA+m3JG1cO/5Zym
+ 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
 
-The device context combines shared resources with one controller's
-transaction state. This implicitly ties register and lock ownership to
-platform-device ownership, which does not suit an I2C engine containing
-several independent controllers.
+Probe creates only controller 0 and interprets every bus child as an SDA
+channel. Adding a multi-controller engine directly to that path would mix
+common topology handling and register setup with variant-specific support.
 
-Move register fields, buffers, channel-selection state and the transaction
-mutex into a controller context. Channels reference that context while
-the device retains the shared regmap and clock. Existing variants keep one
-controller with unchanged DT and transfer behavior.
+Allocate controller and channel storage from variant limits using counted
+flexible arrays. Build fixed register contexts using per-controller and
+data-buffer strides, discover controller IDs from bus children for
+multi-controller variants, and initialize all contexts before adapter
+registration. Keep transaction locks per controller and propagate clock
+configuration errors.
+
+Existing variants retain one controller and zero strides, preserving their
+SDA-channel enumeration, register mappings and clock behavior.
 
 Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
 =2D--
- drivers/i2c/busses/i2c-rtl9300.c | 179 ++++++++++++++++++-------------
- 1 file changed, 104 insertions(+), 75 deletions(-)
+ drivers/i2c/busses/i2c-rtl9300.c | 163 ++++++++++++++++++++++---------
+ 1 file changed, 115 insertions(+), 48 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-rtl9300.c b/drivers/i2c/busses/i2c-rtl=
 9300.c
-index f075e9b687ad..d3ce58663644 100644
+index d3ce58663644..954f95681639 100644
 =2D-- a/drivers/i2c/busses/i2c-rtl9300.c
 +++ b/drivers/i2c/busses/i2c-rtl9300.c
-@@ -8,6 +8,7 @@
+@@ -6,6 +6,7 @@
+ #include <linux/i2c-mux.h>
+ #include <linux/mfd/syscon.h>
  #include <linux/mutex.h>
++#include <linux/of.h>
  #include <linux/platform_device.h>
  #include <linux/regmap.h>
-+#include <linux/slab.h>
- #include <linux/unaligned.h>
-=20
- enum rtl9300_bus_freq {
-@@ -22,10 +23,11 @@ enum rtl9300_bus_freq {
-=20
-=20
- struct rtl9300_i2c;
-+struct rtl9300_i2c_ctrl;
-=20
- struct rtl9300_i2c_chan {
- 	struct i2c_adapter adap;
--	struct rtl9300_i2c *i2c;
-+	struct rtl9300_i2c_ctrl *ctrl;
- 	enum rtl9300_bus_freq bus_freq;
- 	u8 sda_num;
- 	u32 clk_div;
-@@ -33,7 +35,7 @@ struct rtl9300_i2c_chan {
-=20
- enum rtl9300_i2c_reg_scope {
- 	REG_SCOPE_GLOBAL,
--	REG_SCOPE_MASTER,
-+	REG_SCOPE_CTRL,
+ #include <linux/slab.h>
+@@ -68,10 +69,13 @@ struct rtl9300_i2c_drv_data {
+ 	struct rtl9300_i2c_reg_field field_desc[F_NUM_FIELDS];
+ 	int (*select_scl)(struct rtl9300_i2c_ctrl *ctrl, u8 scl);
+ 	int (*config_chan)(struct rtl9300_i2c_ctrl *ctrl, struct rtl9300_i2c_cha=
+n *chan);
+-	void (*config_clock)(u32 clock_freq, struct rtl9300_i2c_chan *chan);
++	int (*config_clock)(u32 clock_freq, struct rtl9300_i2c_chan *chan);
+ 	int (*misc_init)(struct rtl9300_i2c_ctrl *ctrl);
+ 	u32 rd_reg;
+ 	u32 wd_reg;
++	u8 num_ctrls;
++	u8 ctrl_stride;
++	u8 data_stride;
+ 	u8 max_nchan;
+ 	u8 max_data_len;
+ 	u8 reg_addr_8bit_len;
+@@ -89,7 +93,8 @@ struct rtl9300_i2c {
+ 	struct device *dev;
+ 	struct clk *clk;
+ 	u32 reg_base;
+-	struct rtl9300_i2c_ctrl *ctrl;
++	unsigned int num_ctrls;
++	struct rtl9300_i2c_ctrl *ctrls[] __counted_by(num_ctrls);
  };
 =20
- struct rtl9300_i2c_reg_field {
-@@ -64,10 +66,10 @@ enum rtl9300_i2c_reg_fields {
-=20
- struct rtl9300_i2c_drv_data {
- 	struct rtl9300_i2c_reg_field field_desc[F_NUM_FIELDS];
--	int (*select_scl)(struct rtl9300_i2c *i2c, u8 scl);
--	int (*config_chan)(struct rtl9300_i2c *i2c, struct rtl9300_i2c_chan *cha=
-n);
-+	int (*select_scl)(struct rtl9300_i2c_ctrl *ctrl, u8 scl);
-+	int (*config_chan)(struct rtl9300_i2c_ctrl *ctrl, struct rtl9300_i2c_cha=
-n *chan);
- 	void (*config_clock)(u32 clock_freq, struct rtl9300_i2c_chan *chan);
--	int (*misc_init)(struct rtl9300_i2c *i2c);
-+	int (*misc_init)(struct rtl9300_i2c_ctrl *ctrl);
+ struct rtl9300_i2c_ctrl {
+@@ -97,11 +102,13 @@ struct rtl9300_i2c_ctrl {
+ 	struct regmap_field *fields[F_NUM_FIELDS];
  	u32 rd_reg;
  	u32 wd_reg;
- 	u8 max_nchan;
-@@ -85,18 +87,25 @@ struct rtl9300_i2c_drv_data {
- struct rtl9300_i2c {
- 	struct regmap *regmap;
- 	struct device *dev;
--	struct rtl9300_i2c_chan chans[RTL9310_I2C_MUX_NCHAN];
--	struct regmap_field *fields[F_NUM_FIELDS];
-+	struct clk *clk;
- 	u32 reg_base;
-+	struct rtl9300_i2c_ctrl *ctrl;
-+};
-+
-+struct rtl9300_i2c_ctrl {
-+	struct rtl9300_i2c *i2c;
-+	struct regmap_field *fields[F_NUM_FIELDS];
- 	u32 rd_reg;
- 	u32 wd_reg;
++	u8 id;
  	u8 scl_num;
  	u8 sda_num;
-+	/* Serialize channels sharing this controller, not other controllers. */
+ 	/* Serialize channels sharing this controller, not other controllers. */
  	struct mutex lock;
--	struct clk *clk;
-+	struct rtl9300_i2c_chan chans[RTL9310_I2C_MUX_NCHAN];
+-	struct rtl9300_i2c_chan chans[RTL9310_I2C_MUX_NCHAN];
++	unsigned int num_chans;
++	struct rtl9300_i2c_chan chans[] __counted_by(num_chans);
  };
 =20
--DEFINE_GUARD(rtl9300_i2c, struct rtl9300_i2c *, mutex_lock(&_T->lock), mu=
-tex_unlock(&_T->lock))
-+DEFINE_GUARD(rtl9300_i2c_ctrl, struct rtl9300_i2c_ctrl *,
-+	     mutex_lock(&_T->lock), mutex_unlock(&_T->lock))
-=20
- enum rtl9300_i2c_xfer_type {
- 	RTL9300_I2C_XFER_BYTE,
-@@ -137,81 +146,86 @@ struct rtl9300_i2c_xfer {
+ DEFINE_GUARD(rtl9300_i2c_ctrl, struct rtl9300_i2c_ctrl *,
+@@ -146,7 +153,6 @@ struct rtl9300_i2c_xfer {
  #define RTL9607_I2C_IND_RD				0x18
  #define RTL9607_REG_ADDR_8BIT_LEN			0
 =20
--static int rtl9300_i2c_reg_addr_set(struct rtl9300_i2c *i2c, u32 reg, u16=
- len)
-+
-+static int rtl9300_i2c_reg_addr_set(struct rtl9300_i2c_ctrl *ctrl, u32 re=
+-
+ static int rtl9300_i2c_reg_addr_set(struct rtl9300_i2c_ctrl *ctrl, u32 re=
 g, u16 len)
  {
  	int ret;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_MEM_ADDR_WIDTH], len);
-+	ret =3D regmap_field_write(ctrl->fields[F_MEM_ADDR_WIDTH], len);
- 	if (ret)
- 		return ret;
-=20
--	return regmap_field_write(i2c->fields[F_MEM_ADDR], reg);
-+	return regmap_field_write(ctrl->fields[F_MEM_ADDR], reg);
- }
-=20
--static int rtl9300_i2c_select_scl(struct rtl9300_i2c *i2c, u8 scl)
-+static int rtl9300_i2c_select_scl(struct rtl9300_i2c_ctrl *ctrl, u8 scl)
- {
--	return regmap_field_write(i2c->fields[F_SCL_SEL], 1);
-+	return regmap_field_write(ctrl->fields[F_SCL_SEL], 1);
- }
-=20
--static int rtl9310_i2c_select_scl(struct rtl9300_i2c *i2c, u8 scl)
-+static int rtl9310_i2c_select_scl(struct rtl9300_i2c_ctrl *ctrl, u8 scl)
- {
--	return regmap_field_update_bits(i2c->fields[F_SCL_SEL], BIT(scl), BIT(sc=
-l));
-+	return regmap_field_update_bits(ctrl->fields[F_SCL_SEL], BIT(scl), BIT(s=
-cl));
- }
-=20
--static int rtl9300_i2c_config_chan(struct rtl9300_i2c *i2c, struct rtl930=
-0_i2c_chan *chan)
-+static int rtl9300_i2c_config_chan(struct rtl9300_i2c_ctrl *ctrl,
-+				 struct rtl9300_i2c_chan *chan)
- {
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	const struct rtl9300_i2c_drv_data *drv_data;
- 	int ret;
-=20
--	if (i2c->sda_num =3D=3D chan->sda_num)
-+	if (ctrl->sda_num =3D=3D chan->sda_num)
- 		return 0;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_SCL_FREQ], chan->bus_freq);
-+	ret =3D regmap_field_write(ctrl->fields[F_SCL_FREQ], chan->bus_freq);
- 	if (ret)
- 		return ret;
-=20
- 	drv_data =3D device_get_match_data(i2c->dev);
--	ret =3D drv_data->select_scl(i2c, i2c->scl_num);
-+	ret =3D drv_data->select_scl(ctrl, ctrl->scl_num);
- 	if (ret)
- 		return ret;
-=20
--	ret =3D regmap_field_update_bits(i2c->fields[F_SDA_SEL], BIT(chan->sda_n=
-um),
-+	ret =3D regmap_field_update_bits(ctrl->fields[F_SDA_SEL], BIT(chan->sda_=
-num),
- 				       BIT(chan->sda_num));
- 	if (ret)
- 		return ret;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_SDA_OUT_SEL], chan->sda_num);
-+	ret =3D regmap_field_write(ctrl->fields[F_SDA_OUT_SEL], chan->sda_num);
- 	if (ret)
- 		return ret;
-=20
--	i2c->sda_num =3D chan->sda_num;
-+	ctrl->sda_num =3D chan->sda_num;
+@@ -223,7 +229,7 @@ static int rtl9607_i2c_config_chan(struct rtl9300_i2c_=
+ctrl *ctrl,
  	return 0;
  }
 =20
--static int rtl9607_i2c_config_chan(struct rtl9300_i2c *i2c, struct rtl930=
-0_i2c_chan *chan)
-+static int rtl9607_i2c_config_chan(struct rtl9300_i2c_ctrl *ctrl,
-+				 struct rtl9300_i2c_chan *chan)
- {
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	const struct rtl9300_i2c_drv_data *drv_data;
- 	int ret;
-=20
--	if (i2c->sda_num =3D=3D chan->sda_num)
-+	if (ctrl->sda_num =3D=3D chan->sda_num)
- 		return 0;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_CLK_DIV], chan->clk_div);
-+	ret =3D regmap_field_write(ctrl->fields[F_CLK_DIV], chan->clk_div);
- 	if (ret)
- 		return ret;
-=20
- 	drv_data =3D device_get_match_data(i2c->dev);
--	ret =3D drv_data->select_scl(i2c, i2c->scl_num);
-+	ret =3D drv_data->select_scl(ctrl, ctrl->scl_num);
- 	if (ret)
- 		return ret;
-=20
--	i2c->sda_num =3D chan->sda_num;
-+	ctrl->sda_num =3D chan->sda_num;
- 	return 0;
- }
-=20
- static void rtl9300_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_c=
+-static void rtl9300_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_c=
 han *chan)
++static int rtl9300_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_ch=
+an *chan)
  {
--	struct rtl9300_i2c *i2c =3D chan->i2c;
-+	struct rtl9300_i2c *i2c =3D chan->ctrl->i2c;
+ 	struct rtl9300_i2c *i2c =3D chan->ctrl->i2c;
 =20
- 	switch (clock_freq) {
- 	case I2C_MAX_STANDARD_MODE_FREQ:
-@@ -235,20 +249,21 @@ static void rtl9300_i2c_config_clock(u32 clock_freq,=
+@@ -245,13 +251,17 @@ static void rtl9300_i2c_config_clock(u32 clock_freq,=
  struct rtl9300_i2c_chan *ch
+ 			 chan->sda_num, clock_freq);
+ 		break;
+ 	}
++
++	return 0;
+ }
 =20
- static void rtl9607_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_c=
+-static void rtl9607_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_c=
 han *chan)
++static int rtl9607_i2c_config_clock(u32 clock_freq, struct rtl9300_i2c_ch=
+an *chan)
  {
--	struct rtl9300_i2c *i2c =3D chan->i2c;
-+	struct rtl9300_i2c *i2c =3D chan->ctrl->i2c;
+ 	struct rtl9300_i2c *i2c =3D chan->ctrl->i2c;
 =20
  	chan->clk_div =3D clk_get_rate(i2c->clk) / clock_freq - 1;
++
++	return 0;
  }
 =20
--static int rtl9300_i2c_read(struct rtl9300_i2c *i2c, u8 *buf, u8 len)
-+static int rtl9300_i2c_read(struct rtl9300_i2c_ctrl *ctrl, u8 *buf, u8 le=
+ static int rtl9300_i2c_read(struct rtl9300_i2c_ctrl *ctrl, u8 *buf, u8 le=
 n)
- {
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	u32 vals[4] =3D {};
- 	int i, ret;
-=20
- 	if (len > 16)
- 		return -EIO;
-=20
--	ret =3D regmap_bulk_read(i2c->regmap, i2c->rd_reg, vals, ARRAY_SIZE(vals=
-));
-+	ret =3D regmap_bulk_read(i2c->regmap, ctrl->rd_reg, vals, ARRAY_SIZE(val=
-s));
- 	if (ret)
- 		return ret;
-=20
-@@ -260,8 +275,9 @@ static int rtl9300_i2c_read(struct rtl9300_i2c *i2c, u=
-8 *buf, u8 len)
- 	return 0;
+@@ -486,6 +496,55 @@ static int rtl9607_i2c_init(struct rtl9300_i2c_ctrl *=
+ctrl)
+ 	return regmap_field_write(ctrl->fields[F_EXT_SCK_5MS], 1);
  }
 =20
--static int rtl9300_i2c_write(struct rtl9300_i2c *i2c, u8 *buf, u8 len)
-+static int rtl9300_i2c_write(struct rtl9300_i2c_ctrl *ctrl, u8 *buf, u8 l=
-en)
- {
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	u32 vals[4] =3D {};
- 	int i;
-=20
-@@ -275,16 +291,18 @@ static int rtl9300_i2c_write(struct rtl9300_i2c *i2c=
-, u8 *buf, u8 len)
- 		vals[reg] |=3D buf[i] << shift;
- 	}
-=20
--	return regmap_bulk_write(i2c->regmap, i2c->wd_reg, vals, ARRAY_SIZE(vals=
-));
-+	return regmap_bulk_write(i2c->regmap, ctrl->wd_reg, vals, ARRAY_SIZE(val=
-s));
- }
-=20
--static int rtl9300_i2c_writel(struct rtl9300_i2c *i2c, u32 data)
-+static int rtl9300_i2c_writel(struct rtl9300_i2c_ctrl *ctrl, u32 data)
- {
--	return regmap_write(i2c->regmap, i2c->wd_reg, data);
-+	return regmap_write(ctrl->i2c->regmap, ctrl->wd_reg, data);
- }
-=20
--static int rtl9300_i2c_prepare_xfer(struct rtl9300_i2c *i2c, struct rtl93=
-00_i2c_xfer *xfer)
-+static int rtl9300_i2c_prepare_xfer(struct rtl9300_i2c_ctrl *ctrl,
-+				  struct rtl9300_i2c_xfer *xfer)
- {
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	const struct rtl9300_i2c_drv_data *drv_data;
- 	int ret;
-=20
-@@ -292,32 +310,32 @@ static int rtl9300_i2c_prepare_xfer(struct rtl9300_i=
-2c *i2c, struct rtl9300_i2c_
- 	if (xfer->data_len < 1 || xfer->data_len > drv_data->max_data_len)
- 		return -EINVAL;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_DEV_ADDR], xfer->dev_addr);
-+	ret =3D regmap_field_write(ctrl->fields[F_DEV_ADDR], xfer->dev_addr);
- 	if (ret)
- 		return ret;
-=20
--	ret =3D rtl9300_i2c_reg_addr_set(i2c, xfer->reg_addr, xfer->reg_addr_len=
-);
-+	ret =3D rtl9300_i2c_reg_addr_set(ctrl, xfer->reg_addr, xfer->reg_addr_le=
-n);
- 	if (ret)
- 		return ret;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_RWOP], xfer->write);
-+	ret =3D regmap_field_write(ctrl->fields[F_RWOP], xfer->write);
- 	if (ret)
- 		return ret;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_DATA_WIDTH], (xfer->data_len - =
-1) & 0xf);
-+	ret =3D regmap_field_write(ctrl->fields[F_DATA_WIDTH], (xfer->data_len -=
- 1) & 0xf);
- 	if (ret)
- 		return ret;
-=20
- 	if (xfer->write) {
- 		switch (xfer->type) {
- 		case RTL9300_I2C_XFER_BYTE:
--			ret =3D rtl9300_i2c_writel(i2c, *xfer->data);
-+			ret =3D rtl9300_i2c_writel(ctrl, *xfer->data);
- 			break;
- 		case RTL9300_I2C_XFER_WORD:
--			ret =3D rtl9300_i2c_writel(i2c, get_unaligned((const u16 *)xfer->data)=
-);
-+			ret =3D rtl9300_i2c_writel(ctrl, get_unaligned((const u16 *)xfer->data=
-));
- 			break;
- 		default:
--			ret =3D rtl9300_i2c_write(i2c, xfer->data, xfer->data_len);
-+			ret =3D rtl9300_i2c_write(ctrl, xfer->data, xfer->data_len);
- 			break;
- 		}
- 	}
-@@ -325,20 +343,22 @@ static int rtl9300_i2c_prepare_xfer(struct rtl9300_i=
-2c *i2c, struct rtl9300_i2c_
- 	return ret;
- }
-=20
--static int rtl9300_i2c_do_xfer(struct rtl9300_i2c *i2c, struct rtl9300_i2=
-c_xfer *xfer)
-+static int rtl9300_i2c_do_xfer(struct rtl9300_i2c_ctrl *ctrl,
-+			     struct rtl9300_i2c_xfer *xfer)
- {
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	u32 val;
- 	int ret;
-=20
--	ret =3D regmap_field_write(i2c->fields[F_I2C_TRIG], 1);
-+	ret =3D regmap_field_write(ctrl->fields[F_I2C_TRIG], 1);
- 	if (ret)
- 		return ret;
-=20
--	ret =3D regmap_field_read_poll_timeout(i2c->fields[F_BUSY], val, !val, 1=
-00, 100000);
-+	ret =3D regmap_field_read_poll_timeout(ctrl->fields[F_BUSY], val, !val, =
-100, 100000);
- 	if (ret)
- 		return ret;
-=20
--	ret =3D regmap_field_read(i2c->fields[F_I2C_FAIL], &val);
-+	ret =3D regmap_field_read(ctrl->fields[F_I2C_FAIL], &val);
- 	if (ret)
- 		return ret;
- 	if (val)
-@@ -347,21 +367,21 @@ static int rtl9300_i2c_do_xfer(struct rtl9300_i2c *i=
-2c, struct rtl9300_i2c_xfer
- 	if (!xfer->write) {
- 		switch (xfer->type) {
- 		case RTL9300_I2C_XFER_BYTE:
--			ret =3D regmap_read(i2c->regmap, i2c->rd_reg, &val);
-+			ret =3D regmap_read(i2c->regmap, ctrl->rd_reg, &val);
- 			if (ret)
- 				return ret;
-=20
- 			*xfer->data =3D val & 0xff;
- 			break;
- 		case RTL9300_I2C_XFER_WORD:
--			ret =3D regmap_read(i2c->regmap, i2c->rd_reg, &val);
-+			ret =3D regmap_read(i2c->regmap, ctrl->rd_reg, &val);
- 			if (ret)
- 				return ret;
-=20
- 			put_unaligned(val & 0xffff, (u16*)xfer->data);
- 			break;
- 		default:
--			ret =3D rtl9300_i2c_read(i2c, xfer->data, xfer->data_len);
-+			ret =3D rtl9300_i2c_read(ctrl, xfer->data, xfer->data_len);
- 			if (ret)
- 				return ret;
- 			break;
-@@ -377,17 +397,18 @@ static int rtl9300_i2c_smbus_xfer(struct i2c_adapter=
- *adap, u16 addr, unsigned s
- {
- 	struct rtl9300_i2c_chan *chan =3D i2c_get_adapdata(adap);
- 	const struct rtl9300_i2c_drv_data *drv_data;
--	struct rtl9300_i2c *i2c =3D chan->i2c;
-+	struct rtl9300_i2c_ctrl *ctrl =3D chan->ctrl;
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	struct rtl9300_i2c_xfer xfer =3D {0};
- 	int ret;
-=20
- 	if (addr > 0x7f)
- 		return -EINVAL;
-=20
--	guard(rtl9300_i2c)(i2c);
-+	guard(rtl9300_i2c_ctrl)(ctrl);
-=20
- 	drv_data =3D device_get_match_data(i2c->dev);
--	ret =3D drv_data->config_chan(i2c, chan);
-+	ret =3D drv_data->config_chan(ctrl, chan);
- 	if (ret)
- 		return ret;
-=20
-@@ -429,11 +450,11 @@ static int rtl9300_i2c_smbus_xfer(struct i2c_adapter=
- *adap, u16 addr, unsigned s
- 		return -EOPNOTSUPP;
- 	}
-=20
--	ret =3D rtl9300_i2c_prepare_xfer(i2c, &xfer);
-+	ret =3D rtl9300_i2c_prepare_xfer(ctrl, &xfer);
- 	if (ret)
- 		return ret;
-=20
--	return rtl9300_i2c_do_xfer(i2c, &xfer);
-+	return rtl9300_i2c_do_xfer(ctrl, &xfer);
- }
-=20
- static u32 rtl9300_i2c_func(struct i2c_adapter *a)
-@@ -454,21 +475,22 @@ static struct i2c_adapter_quirks rtl9300_i2c_quirks =
-=3D {
- 	.max_write_len	=3D 16,
- };
-=20
--static int rtl9300_i2c_init(struct rtl9300_i2c *i2c)
-+static int rtl9300_i2c_init(struct rtl9300_i2c_ctrl *ctrl)
- {
- 	/* only use standard read format */
--	return regmap_field_write(i2c->fields[F_RD_MODE], 0);
-+	return regmap_field_write(ctrl->fields[F_RD_MODE], 0);
- }
-=20
--static int rtl9607_i2c_init(struct rtl9300_i2c *i2c)
-+static int rtl9607_i2c_init(struct rtl9300_i2c_ctrl *ctrl)
- {
--	return regmap_field_write(i2c->fields[F_EXT_SCK_5MS], 1);
-+	return regmap_field_write(ctrl->fields[F_EXT_SCK_5MS], 1);
- }
-=20
--static int rtl9300_i2c_add_adapter(struct rtl9300_i2c *i2c,
-+static int rtl9300_i2c_add_adapter(struct rtl9300_i2c_ctrl *ctrl,
- 				   struct rtl9300_i2c_chan *chan,
- 				   struct device_node *node, u32 sda_num)
- {
-+	struct rtl9300_i2c *i2c =3D ctrl->i2c;
- 	const struct rtl9300_i2c_drv_data *drv_data =3D device_get_match_data(i2=
++static int rtl9300_i2c_add_ctrl(struct rtl9300_i2c *i2c, u32 id, u32 scl_=
+num)
++{
++	const struct rtl9300_i2c_drv_data *drv_data =3D device_get_match_data(i2=
 c->dev);
- 	struct i2c_adapter *adap =3D &chan->adap;
- 	struct device *dev =3D i2c->dev;
-@@ -480,7 +502,7 @@ static int rtl9300_i2c_add_adapter(struct rtl9300_i2c =
-*i2c,
- 		clock_freq =3D I2C_MAX_STANDARD_MODE_FREQ;
-=20
- 	chan->sda_num =3D sda_num;
--	chan->i2c =3D i2c;
-+	chan->ctrl =3D ctrl;
- 	drv_data->config_clock(clock_freq, chan);
-=20
- 	adap->owner =3D THIS_MODULE;
-@@ -500,6 +522,7 @@ static int rtl9300_i2c_probe(struct platform_device *p=
-dev)
- 	struct device *dev =3D &pdev->dev;
- 	struct rtl9300_i2c *i2c;
- 	const struct rtl9300_i2c_drv_data *drv_data;
++	struct reg_field fields[F_NUM_FIELDS];
 +	struct rtl9300_i2c_ctrl *ctrl;
- 	struct reg_field fields[F_NUM_FIELDS];
- 	u32 scl_num, sda_num;
- 	int ret, i =3D 0;
-@@ -508,18 +531,24 @@ static int rtl9300_i2c_probe(struct platform_device =
-*pdev)
- 	if (!i2c)
- 		return -ENOMEM;
-=20
-+	ctrl =3D devm_kzalloc_obj(dev, *ctrl);
++	struct device *dev =3D i2c->dev;
++	u32 reg_base;
++	int ret, i;
++
++	if (id >=3D i2c->num_ctrls)
++		return dev_err_probe(dev, -EINVAL, "Invalid controller number %u\n", id=
+);
++	if (i2c->ctrls[id])
++		return dev_err_probe(dev, -EINVAL, "Duplicate controller number %u\n", =
+id);
++
++	ctrl =3D devm_kzalloc_flex(dev, *ctrl, chans, drv_data->max_nchan);
 +	if (!ctrl)
 +		return -ENOMEM;
-+	ctrl->i2c =3D i2c;
-+	i2c->ctrl =3D ctrl;
 +
- 	/*
- 	 * No channel is configured yet. Adapter registration probes the client
- 	 * drivers, and their first transfers must configure the controller.
- 	 */
--	i2c->sda_num =3D 0xff;
++	ctrl->num_chans =3D drv_data->max_nchan;
++	ctrl->i2c =3D i2c;
++	ctrl->id =3D id;
++	ctrl->scl_num =3D scl_num;
++	/* Client probing may transfer as soon as its adapter is registered. */
 +	ctrl->sda_num =3D 0xff;
++	mutex_init(&ctrl->lock);
++
++	reg_base =3D i2c->reg_base + id * drv_data->ctrl_stride;
++	ctrl->rd_reg =3D i2c->reg_base + drv_data->rd_reg + id * drv_data->data_=
+stride;
++	ctrl->wd_reg =3D i2c->reg_base + drv_data->wd_reg + id * drv_data->data_=
+stride;
++	/* The shared field descriptions need per-controller address adjustments=
+. */
++	for (i =3D 0; i < F_NUM_FIELDS; i++) {
++		fields[i] =3D drv_data->field_desc[i].field;
++		if (drv_data->field_desc[i].scope =3D=3D REG_SCOPE_CTRL)
++			fields[i].reg +=3D reg_base;
++	}
++	ret =3D devm_regmap_field_bulk_alloc(dev, i2c->regmap, ctrl->fields,
++					  fields, F_NUM_FIELDS);
++	if (ret)
++		return ret;
++
++	ret =3D drv_data->misc_init(ctrl);
++	if (ret)
++		return ret;
++
++	i2c->ctrls[id] =3D ctrl;
++
++	return 0;
++}
++
+ static int rtl9300_i2c_add_adapter(struct rtl9300_i2c_ctrl *ctrl,
+ 				   struct rtl9300_i2c_chan *chan,
+ 				   struct device_node *node, u32 sda_num)
+@@ -503,7 +562,9 @@ static int rtl9300_i2c_add_adapter(struct rtl9300_i2c_=
+ctrl *ctrl,
+=20
+ 	chan->sda_num =3D sda_num;
+ 	chan->ctrl =3D ctrl;
+-	drv_data->config_clock(clock_freq, chan);
++	ret =3D drv_data->config_clock(clock_freq, chan);
++	if (ret)
++		return ret;
+=20
+ 	adap->owner =3D THIS_MODULE;
+ 	adap->algo =3D &rtl9300_i2c_algo;
+@@ -512,7 +573,11 @@ static int rtl9300_i2c_add_adapter(struct rtl9300_i2c=
+_ctrl *ctrl,
+ 	adap->dev.parent =3D dev;
+ 	i2c_set_adapdata(adap, chan);
+ 	adap->dev.of_node =3D node;
+-	snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), sd=
+a_num);
++	if (i2c->num_ctrls > 1)
++		snprintf(adap->name, sizeof(adap->name), "%s controller %u",
++			 dev_name(dev), ctrl->id);
++	else
++		snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), s=
+da_num);
+=20
+ 	return devm_i2c_add_adapter(dev, adap);
+ }
+@@ -523,33 +588,21 @@ static int rtl9300_i2c_probe(struct platform_device =
+*pdev)
+ 	struct rtl9300_i2c *i2c;
+ 	const struct rtl9300_i2c_drv_data *drv_data;
+ 	struct rtl9300_i2c_ctrl *ctrl;
+-	struct reg_field fields[F_NUM_FIELDS];
+-	u32 scl_num, sda_num;
++	u32 scl_num, bus_num;
+ 	int ret, i =3D 0;
+=20
+-	i2c =3D devm_kzalloc_obj(dev, *i2c);
++	drv_data =3D device_get_match_data(dev);
++	i2c =3D devm_kzalloc_flex(dev, *i2c, ctrls, drv_data->num_ctrls);
+ 	if (!i2c)
+ 		return -ENOMEM;
+-
+-	ctrl =3D devm_kzalloc_obj(dev, *ctrl);
+-	if (!ctrl)
+-		return -ENOMEM;
+-	ctrl->i2c =3D i2c;
+-	i2c->ctrl =3D ctrl;
+-
+-	/*
+-	 * No channel is configured yet. Adapter registration probes the client
+-	 * drivers, and their first transfers must configure the controller.
+-	 */
+-	ctrl->sda_num =3D 0xff;
++	i2c->num_ctrls =3D drv_data->num_ctrls;
 =20
  	i2c->regmap =3D syscon_node_to_regmap(dev->parent->of_node);
  	if (IS_ERR(i2c->regmap))
  		return PTR_ERR(i2c->regmap);
  	i2c->dev =3D dev;
 =20
--	mutex_init(&i2c->lock);
-+	mutex_init(&ctrl->lock);
-=20
+-	mutex_init(&ctrl->lock);
+-
++	/* The syscon regmap uses switch-core-relative register offsets. */
  	ret =3D device_property_read_u32(dev, "reg", &i2c->reg_base);
  	if (ret)
-@@ -528,23 +557,23 @@ static int rtl9300_i2c_probe(struct platform_device =
+ 		return ret;
+@@ -557,46 +610,57 @@ static int rtl9300_i2c_probe(struct platform_device =
 *pdev)
  	ret =3D device_property_read_u32(dev, "realtek,scl", &scl_num);
  	if (ret || scl_num !=3D 1)
  		scl_num =3D 0;
--	i2c->scl_num =3D (u8)scl_num;
-+	ctrl->scl_num =3D scl_num;
+-	ctrl->scl_num =3D scl_num;
 =20
  	platform_set_drvdata(pdev, i2c);
 =20
--	drv_data =3D device_get_match_data(i2c->dev);
-+	drv_data =3D device_get_match_data(dev);
- 	if (device_get_child_node_count(dev) > drv_data->max_nchan)
+-	drv_data =3D device_get_match_data(dev);
+-	if (device_get_child_node_count(dev) > drv_data->max_nchan)
++	if (i2c->num_ctrls =3D=3D 1 &&
++	    device_get_child_node_count(dev) > drv_data->max_nchan)
  		return dev_err_probe(dev, -EINVAL, "Too many channels\n");
 =20
--	i2c->rd_reg =3D i2c->reg_base + drv_data->rd_reg;
--	i2c->wd_reg =3D i2c->reg_base + drv_data->wd_reg;
-+	ctrl->rd_reg =3D i2c->reg_base + drv_data->rd_reg;
-+	ctrl->wd_reg =3D i2c->reg_base + drv_data->wd_reg;
- 	for (i =3D 0; i < F_NUM_FIELDS; i++) {
- 		fields[i] =3D drv_data->field_desc[i].field;
--		if (drv_data->field_desc[i].scope =3D=3D REG_SCOPE_MASTER)
-+		if (drv_data->field_desc[i].scope =3D=3D REG_SCOPE_CTRL)
- 			fields[i].reg +=3D i2c->reg_base;
- 	}
--	ret =3D devm_regmap_field_bulk_alloc(dev, i2c->regmap, i2c->fields,
--					   fields, F_NUM_FIELDS);
-+	ret =3D devm_regmap_field_bulk_alloc(dev, i2c->regmap, ctrl->fields,
-+					  fields, F_NUM_FIELDS);
- 	if (ret)
- 		return ret;
-=20
-@@ -552,19 +581,19 @@ static int rtl9300_i2c_probe(struct platform_device =
-*pdev)
+-	ctrl->rd_reg =3D i2c->reg_base + drv_data->rd_reg;
+-	ctrl->wd_reg =3D i2c->reg_base + drv_data->wd_reg;
+-	for (i =3D 0; i < F_NUM_FIELDS; i++) {
+-		fields[i] =3D drv_data->field_desc[i].field;
+-		if (drv_data->field_desc[i].scope =3D=3D REG_SCOPE_CTRL)
+-			fields[i].reg +=3D i2c->reg_base;
+-	}
+-	ret =3D devm_regmap_field_bulk_alloc(dev, i2c->regmap, ctrl->fields,
+-					  fields, F_NUM_FIELDS);
+-	if (ret)
+-		return ret;
+-
+ 	i2c->clk =3D devm_clk_get_optional_enabled(dev, NULL);
  	if (IS_ERR(i2c->clk))
  		return dev_err_probe(dev, PTR_ERR(i2c->clk), "Failed to enable i2c cloc=
 k\n");
 =20
--	ret =3D drv_data->misc_init(i2c);
-+	ret =3D drv_data->misc_init(ctrl);
- 	if (ret)
- 		return ret;
+-	ret =3D drv_data->misc_init(ctrl);
+-	if (ret)
+-		return ret;
++	if (i2c->num_ctrls =3D=3D 1) {
++		ret =3D rtl9300_i2c_add_ctrl(i2c, 0, scl_num);
++		if (ret)
++			return ret;
++	} else {
++		for_each_available_child_of_node_scoped(dev->of_node, child) {
++			ret =3D of_property_read_u32(child, "reg", &bus_num);
++			if (ret)
++				return ret;
 =20
- 	i =3D 0;
+-	i =3D 0;
++			ret =3D rtl9300_i2c_add_ctrl(i2c, bus_num, 0);
++			if (ret)
++				return ret;
++		}
++	}
++
++	/* All controller state must outlive the adapters and their client devic=
+es. */
  	for_each_available_child_of_node_scoped(dev->of_node, child) {
--		struct rtl9300_i2c_chan *chan =3D &i2c->chans[i];
-+		struct rtl9300_i2c_chan *chan =3D &ctrl->chans[i];
+-		struct rtl9300_i2c_chan *chan =3D &ctrl->chans[i];
++		struct rtl9300_i2c_chan *chan;
 =20
- 		ret =3D of_property_read_u32(child, "reg", &sda_num);
+-		ret =3D of_property_read_u32(child, "reg", &sda_num);
++		ret =3D of_property_read_u32(child, "reg", &bus_num);
  		if (ret)
  			return ret;
 =20
--		ret =3D rtl9300_i2c_add_adapter(i2c, chan, child, sda_num);
-+		ret =3D rtl9300_i2c_add_adapter(ctrl, chan, child, sda_num);
+-		ret =3D rtl9300_i2c_add_adapter(ctrl, chan, child, sda_num);
++		if (i2c->num_ctrls > 1) {
++			if (bus_num >=3D i2c->num_ctrls || !i2c->ctrls[bus_num])
++				return dev_err_probe(dev, -EINVAL,
++						     "Controller %u was not initialized\n",
++						     bus_num);
++			ctrl =3D i2c->ctrls[bus_num];
++			chan =3D &ctrl->chans[0];
++			bus_num =3D 0;
++		} else {
++			ctrl =3D i2c->ctrls[0];
++			chan =3D &ctrl->chans[i++];
++		}
++
++		ret =3D rtl9300_i2c_add_adapter(ctrl, chan, child, bus_num);
  		if (ret)
  			return ret;
- 		i++;
-@@ -576,7 +605,7 @@ static int rtl9300_i2c_probe(struct platform_device *p=
-dev)
- #define GLB_REG_FIELD(reg, msb, lsb)    \
- 	{ .field =3D REG_FIELD(reg, msb, lsb), .scope =3D REG_SCOPE_GLOBAL }
- #define MST_REG_FIELD(reg, msb, lsb)    \
--	{ .field =3D REG_FIELD(reg, msb, lsb), .scope =3D REG_SCOPE_MASTER }
-+	{ .field =3D REG_FIELD(reg, msb, lsb), .scope =3D REG_SCOPE_CTRL }
+-		i++;
+ 	}
 =20
- static const struct rtl9300_i2c_drv_data rtl9300_i2c_drv_data =3D {
- 	.field_desc =3D {
+ 	return 0;
+@@ -629,6 +693,7 @@ static const struct rtl9300_i2c_drv_data rtl9300_i2c_d=
+rv_data =3D {
+ 	.misc_init =3D rtl9300_i2c_init,
+ 	.rd_reg =3D RTL9300_I2C_MST_DATA_WORD0,
+ 	.wd_reg =3D RTL9300_I2C_MST_DATA_WORD0,
++	.num_ctrls =3D 1,
+ 	.max_nchan =3D RTL9300_I2C_MUX_NCHAN,
+ 	.max_data_len =3D RTL9300_I2C_MAX_DATA_LEN,
+ 	.reg_addr_8bit_len =3D RTL9300_REG_ADDR_8BIT_LEN,
+@@ -656,6 +721,7 @@ static const struct rtl9300_i2c_drv_data rtl9310_i2c_d=
+rv_data =3D {
+ 	.misc_init =3D rtl9300_i2c_init,
+ 	.rd_reg =3D RTL9310_I2C_MST_DATA_CTRL,
+ 	.wd_reg =3D RTL9310_I2C_MST_DATA_CTRL,
++	.num_ctrls =3D 1,
+ 	.max_nchan =3D RTL9310_I2C_MUX_NCHAN,
+ 	.max_data_len =3D RTL9300_I2C_MAX_DATA_LEN,
+ 	.reg_addr_8bit_len =3D RTL9300_REG_ADDR_8BIT_LEN,
+@@ -681,6 +747,7 @@ static const struct rtl9300_i2c_drv_data rtl9607_i2c_d=
+rv_data =3D {
+ 	.misc_init =3D rtl9607_i2c_init,
+ 	.rd_reg =3D RTL9607_I2C_IND_RD,
+ 	.wd_reg =3D RTL9607_I2C_IND_WD,
++	.num_ctrls =3D 1,
+ 	.max_nchan =3D RTL9607_I2C_MUX_NCHAN,
+ 	.max_data_len =3D RTL9607_I2C_MAX_DATA_LEN,
+ 	.reg_addr_8bit_len =3D RTL9607_REG_ADDR_8BIT_LEN,
 =2D-=20
 2.53.0
 
