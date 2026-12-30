@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798591794;
-	b=lPZl4U8RwqRH9ztGUliGsrqcGkg+Xv6XOph9/ABkUz0Sgjfc36pZa1RNylHm8ge96w+r
-	 s6TlJljcnjNTTOPPhcCvNnVuiIM8jLRbnPGUwdGds9thnu4yvMmrL8DnYgcHVjuxhFMNV
-	 GyEhElqIEoZtQxiQYUFzmQ8VZDLVKrBV/WTr9Lay1k+PZ6DC4hM9+d43SUD5/Ji3xRpOX
-	 MuDm+NLxcHQ9mVyONp6VCjlAwSq/88kunzgCN7uYX0UzCZOU4P49YqoLQDFVLNRvlpTi7
-	 aqH8mz+uBQjDvmPuQFYzhvl6IolUGl0uaXeAjnNl/S7dBvhseaSbHtQAufvUDKn6ekw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591794;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4S/40oxWcJ/+LkpMQ6yz356VsynHFiBFA9uB1GY+wSA=;
-	b=wxQZA0ZQhID1Cxbie1gscD2cduAclLIDOH6YFq9fduA0yW88zG/3Qi/lHQfSmLIUeufk
-	 l3RYNMxOk9EKH5UjsnHa0btnGhzB2N57eTU4VhA9cDIWiV+hDn8E+FTYgv261zSImHETF
-	 fpUdba1FZe3dXCRmqbAVekkWsiD5UOgNNtn9I/nJie1uUCIaMSmQfVZKhFOk5dbeVE9Yt
-	 tDln9fdGYvLTQoTY3J7Uu+6ufS3LHk6fHjl8OAFCo41JUM0jA0JQHRuLOfCXky64jleIo
-	 sJMMRENw/vrsvDNzhrKZJ3bxx3WBEZe1F3yn26OR4pTTgWqTxeZv9LLm2ktZw/bKJZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lIhiV/gG";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6764F606A31F
-	for <linux-i2c@vger.kernel.org>; Wed, 30 Dec 2026 00:49:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lIhiV/gG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798591794;
-	b=GMx7Q+VDSCy/S7a8892LQB4AqDaRHSotgQ0V54dYfeSBeL9yKK+7R7BftUEwlAq3Z03s
-	 voAUChCe7eJSgWYrnJ6ysuy87FlVI9LeCRG0geCEEtmNHQwXu6l2L/d9Q6UGhCOg0A+MX
-	 cd5SOPEtsNYRlScsNV6Z+plD3hetx4vJWhG42cr8YfXQ+Jb4yfFBRSmW3BVHX+g0K+Bqa
-	 84R4XkoR8dbg/xHivsW59fKsxO4OBuWn2boOXc7GBd0m+7541pIZ30loPEHh73eVQXqPQ
-	 xmrn2cB/jV8himzHnHX01F0+JS+K68vnyjOnaV5Kv/z5ny5V/eS6YAZUx65Eo+RgS6w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798591794;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4S/40oxWcJ/+LkpMQ6yz356VsynHFiBFA9uB1GY+wSA=;
-	b=ID2ddUZHm6cgm3MvocZvtQl8kb3vmj+O4l7n5F2XrYdvvPHGXW9f/4B6uLhK7aFSlUrK
-	 uXdBw15B5rLXweykPritc1ogTR76GdefCz3ite9llQnEjiemTeWtS/dHRpF++x0LgzCEO
-	 NiH5RiPaOEDTyhFVVIp+2AgOTZW9jOkuBBGhYZwztEGezYRwShAxEMiNdbmFkylRe33Qi
-	 cMXAB5q4wWnFD1L2s/Gc86pdT8nZBfx2FuYp8z3Cnf/vHTPZ3cqDFZMZN4DALML+gB9Xy
-	 EnjCTBQ0C9oYkirDvSxlAV+vBq8vVs8FLVxWxB6w0cAlHdxGJteb/opU9OOmDB5TDTw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798593108;
+	b=4fBSfvTjYUXo49tjEIMgn2Cy480nV2z0ZlyWecdyVVnvWvY4YKi4LhdwKo3Xis2y4ayV
+	 dvrxR6iNnDEUXj0p5sqlIyGyFmEsJyV7ugNfpDAX2qx3oEZb1BwT3dSKDaSHv5N0njLaK
+	 qx77cPwx0wpx0gcgDHP7hclPG0NxHNmCiPmD+PaQuEN+bI35w8BnvUo9EyEkXhzTnwGhf
+	 k1gfHe1sA1kp/UvlGcUy6qVb5arqYRgQ1HPcCE6fqdCLBHu2AKdAuV8+oH1PPQNmv4fs2
+	 7u3MFQCxAwhBsJ5Rx+0qfnirFgW92nB966DKNyXrDqlEpEX+LJ75egSz4D/SpbMmQ8A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593108;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=5U5g7qb2ZBCeTqMmSoMQSRLfqxGkhI5ZES/Gkrr8Xjc=;
+	b=AUffcOTGVv4Lt/+rbeyNLXg5E7FHjC00DB7Kto8uvorYZcJH1eAUOgs+d1Y2yTRz2WpN
+	 KMSpwEe0ymsesoTD25Gy/TvRXX3BSmM+6pDZiW/FxnIIdDkVf/KkAGLuVWpFduU9rV4R/
+	 Q5PGz5fbQ3OcdyuP31QG4Xpx3ctinQbEYY59OTAIRnJt0m7U1YaN6T7+pfRt8GPlGOs2Z
+	 KK+pLVgGBky8QPbP52fNJebzNWa/9FhF9lY65pyrLbTXtxQZPaluJhRpdEgqX2oKGO8SK
+	 oDKdqe2zG1Y69Xn7UAO+PTiBJRjzb5MHXN+DhbMPIRjyVcHpA5yQitiwDSqE75DEuRA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="mya3/Por";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B84221F000D9;
-	Wed, 30 Dec 2026 00:49:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798591794;
-	bh=4S/40oxWcJ/+LkpMQ6yz356VsynHFiBFA9uB1GY+wSA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lIhiV/gGtzPvdo5YS2Wh7emsvKw+KHTpkPeAhQA/bTCiZke333h6rZgEst5xFJ+kf
-	 n+SfzTIKxzmoDLA6SRyoCHG8NORa21Lq8rhZTDklcrTaHLUh6/HCCZbwPnPFDBI04X
-	 1LmytiB2juxuWd/CYXS3s8R7IyGqWLg7gNB10G6C+uq1O2qd0Y1R2S6BE0xCMUTkHZ
-	 dpkC9q8bHQB92EgPgZHD1dE3q393JUk1x6BAssROKbAgZ+bPLXUWR3GPYKAvzWSHG3
-	 C5geo1PRMU3H9TBfxbUzFF2B7IGhtuCke5CyoM8b/Ho2HKfmB/jT9Uh5IkkK3ITzLJ
-	 JE9x4bYNT4JIg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B5A65892E;
-	Wed, 30 Dec 2026 00:49:53 +0000 (UTC)
-From: Yash Rachamalla via B4 Relay <devnull+rshailu.yash.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 19:49:52 -0500
-Subject: [PATCH] i2c: piix4: Serialize with Gigabyte GSA1 firmware via its
- ACPI mutex
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E977C606A31F
+	for <linux-i2c@vger.kernel.org>; Wed, 30 Dec 2026 01:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E977C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mya3/Por
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so60425495e9.3
+        for <linux-i2c@vger.kernel.org>; Tue, 29 Dec 2026 17:11:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798593105; x=1799197905; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5U5g7qb2ZBCeTqMmSoMQSRLfqxGkhI5ZES/Gkrr8Xjc=;
+        b=mya3/Porzk8w1JPjlvVXS2Bytqk/xTZu5arzCPBExMgcYpMy3dNUCkjZJFTJFX+FcX
+         Ji4K15PbfYaTEfITrf7hA2P1sZVzA+0QSOrYkPDmtaccZTfIYMN9imzI+R/fYCmx+Dsm
+         /w9Xp5jc7o83gBKlhv1NqNpu3WpWiFKpuyVlQaML6TwK0rF8q3ceGbxmfpf8/VQzRrFP
+         sb6k4OlN8RFY0hsoh3T6rvRTwkTDGgAvzHUsGdOe545CixU9QhT4I3YiUSmlv1w4EFrc
+         Gv7dafGoPXprAUwi3B7tTMOvcGI9XGX76ihmzcfnR/LqZa8u/U1GhmibvVQuvdeeAfA6
+         KAlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798593105; x=1799197905;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5U5g7qb2ZBCeTqMmSoMQSRLfqxGkhI5ZES/Gkrr8Xjc=;
+        b=zP37enhJq7GBeLGge/ObGEb0RuN9xOHginEdYlLwZZlVrTmEDOQvM3joEGAWFB+seq
+         FxtOcvKoQP0spWHj/OUXQDet/JwzYGz1bu8aVcIrY5hJhREreLosGv1tDPDHLQj9F5Ye
+         fZlqtlgkZyiFB0dche1WuEIT7m3KHVeXiFjVrnqQcuvazREzn5AIiJcG9vnrZoxyiaxf
+         xqx5HuUrGH8AaVTSmtcStfaohH/6C3AnXIuJ1s/lMa/7Mb89sgYKPzB9GfIHviKDv6nS
+         RGmfj1uzKEscrcmLC/9UCZVBEF3l4q0GfRc2xpRb6CZWTMRwMF1OA2WEEpJlUUVZBJ3i
+         L2kA==
+X-Forwarded-Encrypted: i=1; AL+hErFXxP9WXY6kJaHwFwQhs4471gMZB4yEe5IkQHLJfqulG91JrU1gHBDvpliGS7+V01x5EBprhYKlI8Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHK7i5yHxDiZcsp3liLUTvs23ITRYel94KIkbzDTfTbUUwlMaEt
+	IkI8JYvp3fql74c1SgQK5VUpPvHWESizEOfLwoLNfDaoYUiqNOIZfnzvWRZ77xCFtEc=
+X-Gm-Gg: AZFdTZezOsF3ERIHPH8ZqyGgEf55I3YtI0lOV6VpVv5Kz2ECLHBWGtnjR6ELZlST/w8
+	OhpUghoya9UE1PeMK6Uoc/R/j87TeZcyc6ZWCsonzYX3st8xcvj8rTlMjb5XsMPndeWsl8227Ag
+	4R3i6OvJLejQfCOLtm81XHPcesTEbWuYjjma+7s445jYW7SHkhTjZcLkQIV7vlTLU7BnmWR8Ocd
+	a+pxBDcJKIgFkgDATyAjqjNOQBet7/ZOZ2qOSCVDenvnYcOsGvp4qeZNUQba5uE3Ih0VCsYv2ze
+	clK5F6RVDhb9UQ+hcTBuQbAwZs695vuQzgHeAtPgg09GDso9NWBjymC5I9vBbjDqXu4bM0DKcGi
+	Vsxb8gHpjc1ogRTAcqJDD/RyGhnSRgqgheUyUWArlJyqCSqFHxGQpdzMBePJgpmdF11FrElLsLq
+	cU8X0fnNCJs8OK5dRJJXM1Dy/KlCn1U1DAP42AE7wFTd24QHNU11ZJHLNfgTU7NUhidgZKWY08L
+	J9DdbUui+fyJ0SX9hYaUBylvZM0eaZMfqRnMzdIwBEyQu/T28hf6IBBpl05PRxTnjzas7Nf+EJA
+	CGD5W5oAqKIWzz3eq/+M/hiSXZQwqude/3m2aMGcx91IxuKUdg5+wZ1O
+X-Received: by 2002:a05:6000:2285:b0:4ef:debc:4031 with SMTP id ffacd0b85a97d-4f005f070c8mr38964165f8f.22.1798593105390;
+        Tue, 29 Dec 2026 17:11:45 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm71479013f8f.40.2026.12.29.17.11.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 17:11:44 -0800 (PST)
+Date: Wed, 30 Dec 2026 02:11:41 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: lyf98405@gmail.com
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
+ controller driver
+Message-ID: <azRZTL52E8QFuq7y@monoceros>
+References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+ <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -83,175 +99,77 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-master-v1-1-8815c7c3e4c6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyNL3dzE4pLUIt20REOz5FRDC+MkkxQloOKCotS0zAqwQdGxEH5xaVJ
- WanIJSLdSbS0ApAjVPWoAAAA=
-X-Change-ID: 20261229-master-fa16ce183b4d
-To: Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, Yash Rachamalla <rshailu.yash@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4692;
- i=rshailu.yash@gmail.com; h=from:subject:message-id;
- bh=X9/a6XqHRnRtbLA4wz2LBwPH11wcAuwxZ53G5/N6Aps=;
- b=owGbwMvMwCW2rTjtme/7pEzG02pJDNkmoQYG3pfD3hiKTdj7RVZQK+GhwbtyvfC5HU/ZEru/f
- jlnE5jaUcrCIMbFICumyDL7hrqaVF2uad3u1ftg5rAygQxh4OIUgIm8PcvwP/nh+RN7nuy26Jx/
- 0yl+tkm91563wRFZTf5FTXcfaaYz3WD4xXxeMN0+5fTmKV4ik92X6D+7ZZ1Zzqtguu+tNufK125
- HuQA=
-X-Developer-Key: i=rshailu.yash@gmail.com; a=openpgp;
- fpr=9BD827261A7E6D357EBBABBEB67366E64DEF6269
-X-Endpoint-Received: by B4 Relay for rshailu.yash@gmail.com/default with
- auth_id=2049
-X-Original-From: Yash Rachamalla <rshailu.yash@gmail.com>
-Reply-To: rshailu.yash@gmail.com
-Content-Transfer-Encoding: 7bit
-
-From: Yash Rachamalla <rshailu.yash@gmail.com>
-
-Gigabyte's GSWApp SSDT (\GSA1) claims the SB800 SMBus registers, so
-the driver does not bind and nothing on the bus is usable
-
-  ACPI Warning: SystemIO range 0x0000000000000B00-0x0000000000000B08 conflicts with OpRegion 0x0000000000000B00-0x0000000000000B0F (\GSA1.SMBI)
-
-The AML writes the main controller only while holding \GSA1.SME0, and
-never changes the port select. On listed boards, bind anyway and hold
-that mutex around each transfer.
-
-Tested on a B850I AORUS PRO, BIOS FA9, kernel 7.3.11. Written with an
-AI assistant (Claude Opus 5.5), reviewed and tested by me.
-
-Signed-off-by: Yash Rachamalla <rshailu.yash@gmail.com>
----
- drivers/i2c/busses/i2c-piix4.c | 87 ++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 84 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-piix4.c b/drivers/i2c/busses/i2c-piix4.c
-index a21e6d377b..8b3d34d26f 100644
---- a/drivers/i2c/busses/i2c-piix4.c
-+++ b/drivers/i2c/busses/i2c-piix4.c
-@@ -136,6 +136,59 @@ static const struct dmi_system_id piix4_dmi_ibm[] = {
- 	{ }
- };
- 
-+/*
-+ * Some Gigabyte firmware drives the main SB800 SMBus from AML (\GSA1 SSDT)
-+ * and so claims its I/O range, guarding every AML transaction with a mutex.
-+ * On boards verified to do so, bind anyway and hold that mutex per transfer.
-+ */
-+#define PIIX4_ACPI_MUTEX_TIMEOUT_MS	1000
-+
-+static const struct dmi_system_id piix4_dmi_acpi_mutex[] = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR,
-+				  "Gigabyte Technology Co., Ltd."),
-+			DMI_MATCH(DMI_BOARD_NAME, "B850I AORUS PRO"),
-+		},
-+		.driver_data = "\\GSA1.SME0",
-+	},
-+	{ }
-+};
-+
-+static acpi_handle piix4_acpi_mutex;
-+
-+static int piix4_acpi_mutex_init(struct device *dev, unsigned short smba)
-+{
-+	const struct dmi_system_id *id;
-+	const char *mutex_path;
-+	acpi_object_type type;
-+	acpi_handle handle;
-+	acpi_status status;
-+
-+	id = dmi_first_match(piix4_dmi_acpi_mutex);
-+	if (!id)
-+		return -ENODEV;
-+	mutex_path = id->driver_data;
-+
-+	status = acpi_get_handle(NULL, (acpi_string)mutex_path, &handle);
-+	if (ACPI_FAILURE(status)) {
-+		dev_warn(dev, "Failed to get ACPI mutex %s: %s\n",
-+			 mutex_path, acpi_format_exception(status));
-+		return -ENODEV;
-+	}
-+
-+	status = acpi_get_type(handle, &type);
-+	if (ACPI_FAILURE(status) || type != ACPI_TYPE_MUTEX) {
-+		dev_warn(dev, "ACPI object %s is not a mutex\n", mutex_path);
-+		return -ENODEV;
-+	}
-+
-+	piix4_acpi_mutex = handle;
-+	dev_info(dev, "SMBus 0x%x shared with ACPI, serializing on %s\n",
-+		 smba, mutex_path);
-+	return 0;
-+}
-+
- /*
-  * SB800 globals
-  */
-@@ -403,8 +456,14 @@ static int piix4_setup_sb800(struct pci_dev *PIIX4_dev,
- 	if (retval)
- 		return retval;
- 
--	if (acpi_check_region(piix4_smba, SMBIOSIZE, piix4_driver.name))
--		return -ENODEV;
-+	if (acpi_check_region(piix4_smba, SMBIOSIZE, piix4_driver.name)) {
-+		if (aux)
-+			return -ENODEV;
-+
-+		retval = piix4_acpi_mutex_init(&PIIX4_dev->dev, piix4_smba);
-+		if (retval)
-+			return retval;
-+	}
- 
- 	if (!request_region(piix4_smba, SMBIOSIZE, piix4_driver.name)) {
- 		dev_err(&PIIX4_dev->dev, "SMBus region 0x%x already in use!\n",
-@@ -777,7 +836,7 @@ EXPORT_SYMBOL_NS_GPL(piix4_sb800_port_sel, "PIIX4_SMBUS");
-  * Note: The selected port must be returned to the initial selection to avoid
-  * problems on certain systems.
-  */
--static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
-+static s32 __piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
- 		 unsigned short flags, char read_write,
- 		 u8 command, int size, union i2c_smbus_data *data)
- {
-@@ -863,6 +922,28 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
- 	return retval;
- }
- 
-+static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
-+			      unsigned short flags, char read_write,
-+			      u8 command, int size, union i2c_smbus_data *data)
-+{
-+	s32 retval;
-+
-+	if (!piix4_acpi_mutex)
-+		return __piix4_access_sb800(adap, addr, flags, read_write,
-+					    command, size, data);
-+
-+	/* Also covers port selection: the AML expects the port it left */
-+	if (ACPI_FAILURE(acpi_acquire_mutex(piix4_acpi_mutex, NULL,
-+					    PIIX4_ACPI_MUTEX_TIMEOUT_MS)))
-+		return -EBUSY;
-+
-+	retval = __piix4_access_sb800(adap, addr, flags, read_write,
-+				      command, size, data);
-+
-+	acpi_release_mutex(piix4_acpi_mutex, NULL);
-+	return retval;
-+}
-+
- static u32 piix4_func(struct i2c_adapter *adapter)
- {
- 	return I2C_FUNC_SMBUS_QUICK | I2C_FUNC_SMBUS_BYTE |
-
----
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-change-id: 20261229-master-fa16ce183b4d
-
-Best regards,
---  
-Yash Rachamalla <rshailu.yash@gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3yv47jgbezb6g65m"
+Content-Disposition: inline
+In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
 
 
+--3yv47jgbezb6g65m
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
+ controller driver
+MIME-Version: 1.0
+
+Hello
+
+On Mon, Dec 28, 2026 at 05:01:04PM +0800, Liu Yufei via B4 Relay wrote:
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/completion.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
+> +#include <linux/math.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/property.h>
+> +#include <linux/reset.h>
+
+<linux/platform_device.h> already provides of_device_id with less build
+dependencies added than <linux/mod_devicetable.h> does. So please drop
+the latter.
+
+> [...]
+> +static const struct of_device_id hi3516cv610_i2c_id_table[] = {
+> +	{ .compatible = "hisilicon,hi3516cv610-i2c", },
+
+Please drop the trailing , before }
+
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, hi3516cv610_i2c_id_table);
+> +
+> +static struct platform_driver hi3516cv610_i2c_driver = {
+> +	.probe		= hi3516cv610_i2c_probe,
+> +	.driver		= {
+> +		.name	= "hi3516cv610-i2c",
+> +		.of_match_table = hi3516cv610_i2c_id_table,
+> +	},
+> +};
+
+aligning the indention in only 3 of four cases looks strange. IMHO the
+sanest option is to use a single space before each =.
+
+Best regards
+Uwe
+
+--3yv47jgbezb6g65m
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAms0WkQACgkQj4D7WH0S
+/k6FZgf/VZPi2/it+jhkh4x/s6oqjmtN+y0bpgkPW2WteF5FrH60U6gCzZt7+jJk
+xjuaDFMDR/kt5kBTcYEcU4KFJV4yP8dsg1WzJ9QKQNPi+x0sx7NoTJcN4CYjgUY3
+eTlCqXjXJaqqtn0wYvNAG7uHGQR8MtEVuSlOFNBjBeud2F16nbHamfCd+eMSKEYd
+LzJbZOizUk4cMuqnyhrh1RBZvUQB4j9Uv+abErdKfn0J+gqiDVRRd1N3VqdpDAa1
+oxiM7foLphN8Z9et993fvxBrcBA+DD6UJ6ozAzLXTSkyoq0TdBVExK06eqmibmdi
+SULpR21FXmpQgwcbpQr7zDZksJTjUg==
+=fw4t
+-----END PGP SIGNATURE-----
+
+--3yv47jgbezb6g65m--
