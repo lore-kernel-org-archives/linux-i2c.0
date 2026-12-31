@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693391;
-	b=4tevpULNjeG7XT9RUKWv5Z5HZUDq6wfRIYIGO2lY+8WTUNr2n1JeTaYflRQ9SsyIzWvX
-	 IRQEOBANiHNakrJB8vIzgF1yGyeCQJLPKocN0fxHuiqLUbAYbcwqCdfT1RvT9e62Bmrit
-	 7U8v00T6S0u3lkbjBRzIFOWnOED7H4KhDo2SVVifyh2vVjuDaDrrs/w9meza9BtEQaCyK
-	 2uJltos3i88g3B3ODlqeXnW3fhs5ocvMUeh8UZyc7OIB9mcg0w85jO93IGw0A8bPe3r6n
-	 QcaiBnALy9djrH3FGAfH6Xdwd/1B/L8N28FkpR4R151njBXTVafO368yK7B8rX80BhA==
+	t=1798705386;
+	b=iB3Lo58mpTQRxSJ3WSRg1SeEm/H3iKYHjVyjm3iM4mpSEX/AznwbTUfUFUbvDjIaU/+f
+	 TMC4eDaAfnMD1UiVmAM95coSsCq7v73NFJ7tYcuOaHtopN+vycEBcbK7j0vOeNaswTr/T
+	 LWg8C++31rFGc7bS5roIV0gJlvOWLkuARC99hEpJ44EjoiGmi2ffrnRX5ao8XXERvKPSa
+	 CyN1bwvVhNsxcEP7IRYJwt5GUKO1yC75DvgQUwtKsKW2AiztdygSV2g4YfmBWm5n8NIpo
+	 n6z0VxSTnDesvN2fCgbyIBDVczAG7YNsLy0Oa2qPrUujy9XsnhtrVqx5lSH2yBKBXmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Fc3l+wq6yvrnORgLic91O3S1gyQwYDrkoYldWfV9M10=;
-	b=Yi1kEoROOEuA/pNgwcLOAjhy07np6OLqSPXFXiMClhR6o9cNlNWAR4e3O2Yuu0ZYls+i
-	 9Jb+qTCHsEaETfsqxBFcrDUarrpcmWTLJlDpS86p6J8TP8VDSRaSSs80eUIeEUkZFvKpi
-	 PHFuE+2WbivbN9ULZOaPDfuYW5E0rGKZ62UIXMVKDfr21sMUbMZzmMRc30GajWzMqPswN
-	 zMgi7R607gfN9jxLCCx67uiWKfP1DH5H9QTcXOOcFvM9fn+cGEmz/+lNYEXK8ea5HUXdP
-	 15o1c7avqNbrZeBipyhRG0vg8T6tJg9A9s2dia7E6u/0KY5UlUsQNTcgefaj2iQRC7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705386;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vId+EHvXvCIWZiXgBvwcowCZVEX4W4ILKuUO1FcSIvU=;
+	b=syZq2C/fH59E//W4WU7K4LXeRItYGU/N/yYR3NAYTjZ44471kM/VyyqU7yRCZAWO9GVz
+	 u3+GxpMbrGL2n5F9wd7jOJ88r1SlKKWaZArBcL+KgsRagrTlwabPh7EDOKpQl7ImAnuIu
+	 UhZjUHMnTbGxpZAHZ8IKyeMZVYMdAyQUwpJaMdMaZod7eACTW91SXGUOoNETyW6VqEnYr
+	 PPv3cGPnFqP/IvfousPw5hbEtVkjZaUB0SsIlI+VMWk/p5QnTHBgvohF0Ry+bxzz27cyt
+	 o+n4HZuDlyJRuoH3Kr13/CuISRwrnV7Asw3AjaU+bJypqERlsN7ic1QYBgFPuz6Vwnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I79U9DdJ;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=KBhSbWVB;
+	arc=none smtp.remote-ip=92.121.32.54
+Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEAE606A683
-	for <linux-i2c@vger.kernel.org>; Thu, 31 Dec 2026 05:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBEAE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5E2606A69B;
+	Thu, 31 Dec 2026 08:23:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5E2606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I79U9DdJ
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so2956814b3a.0
-        for <linux-i2c@vger.kernel.org>; Wed, 30 Dec 2026 21:03:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798693390; x=1799298190; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fc3l+wq6yvrnORgLic91O3S1gyQwYDrkoYldWfV9M10=;
-        b=I79U9DdJnrA++iiOdKubrWdTeX2Q/96EtwkMQVixKIOCxRjFv96Mun/51JRrtEorWP
-         ybFLCDkorH9I6IVHN0t+zVo4drgI/KMc9PKGK8vgpgQ0UsTY1Jj75esKfR9FtR84u6sq
-         9qURMsSHs64dWNNrlDa6Hh31Cst/RhWaTP9/H6aaB5/qJDnszas4xVEC+vzc/MJqZfEt
-         KevC28pOVI27aGTNVbQ6SCU8aLaaw23FQgJlI/6jR1P3ne5K4vQBMR87kStT7LfWXbCH
-         wAYYhU7TXVrA+FQqDNWUjIN8uIemdLGodK8AadAjugsdrF4xcdzUbhP+abfHPGgG3rdC
-         mcMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798693390; x=1799298190;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Fc3l+wq6yvrnORgLic91O3S1gyQwYDrkoYldWfV9M10=;
-        b=YdBOKj7AiWpPPzHld/kU26jxO77636DZMLNcAqBw0F6ITz6J71VhI2F8ZUO+L3nr40
-         zFSFJBxglFnmuGp3aQEPBwR3VVhmg4N75TtBIYyVAOaOvXVS93qtZLKk4s2+PqwrcfUu
-         xq8XrD+/B60lBTbjWADeQ0QiCrJczXp1pKcReGFxOEAINg3Z+5Nx3t5VXCIRpKmQDvQh
-         1lAV5QrDdmKGS0rOQq6Jq+8rCBC/pLeZl+rJn0+0OG15J8AONtZ3EU72BS6NW+zhIOEd
-         khUPWlxjByWj2KVOtD5dzm3UXr7ooP75Swz36vDzHc6hxWida5jiHfgadDnxCI/gvG2O
-         vLxg==
-X-Forwarded-Encrypted: i=1; AL+hErH8+wKvaVCTRhtJseyL0aSprvpuXeLQa5kTj6Vri/v+T45ZbT0xq1F3VDlnYGS9DudyLXvVSRfCKZM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpwIbnHtZ8S/sz3nNlwA2ir4BcLVKBl5w/f3pNzO2ya6DdqX7/
-	jFqlpoq+RzF5kqAUw6sirUJ572hdhgr4gHsi13qwuv19I7/RQ7tGeK41
-X-Gm-Gg: AZFdTZc0sU4tIYjZ/UdJvB/yo+PY+3m/iPropZH6haynrWayAALyMFUZVeok9cndvqv
-	27KJ/dD2WFM9fk/v0glKJr19B7pNd3YkqdmrVXgl+sO8rSU6xP3EMc3EtNNEyj+6GAkmC4fSnzU
-	VIOjbCXDp485wXNnMbQ+beySv5ttwnev9zqNioNF81IX4LXAjF7nZOrcHcsai/XdWF9RnYP7otY
-	LVDIvI5FkXcyiLZLk01hOMj5S8UDg0V8PYee0nMMYLjG4ZIPgz/JsjhrJnQvTM0L5TtBQzpRmLV
-	XGSWjMH+oFeYtyohp6HgUuxARxVery3oDn5pC5Vq1Y/9u15vlPyxJEbvOsgqbF44t4WX3TIgqQP
-	UMDrwbhlKoPVCem5/HrwgO0BX9Wxg62MWUnanZMt5IalKRC5uLTeydTgs581vl1W82NwCvtilNJ
-	/yp9Ymxn8XdUlgYt6XqMBAUUyNnLntfAeC05RCdSsYYQm/YqcqQ8jC4KkbRBrJt9s8qZ3WI1dYp
-	+6EXWa7N03iksRLZY3Jk5lokougE2bNDysRtHJ3keDwjz7Qu7wwR0O6ZvaLI9YJmGPM8fO99C4p
-	i7Q++bOMb5eWLJWDOkkJJKCsMVbVaYaiBVUqef1WLwyfG/PJrroBrhQ=
-X-Received: by 2002:a17:90b:2812:b0:3b9:7d35:41fc with SMTP id 98e67ed59e1d1-3bbbb4a1e23mr21305084a91.48.1798693390020;
-        Wed, 30 Dec 2026 21:03:10 -0800 (PST)
-Received: from cqian-s3.. ([175.159.214.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm25007164a91.1.2026.12.30.21.03.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:03:09 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=KBhSbWVB
+Received: from localhost (localhost [127.0.0.1])
+	by inva129.nxp.com (Postfix) with ESMTP id 0309F600008E;
+	Thu, 31 Dec 2026 09:22:59 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva129.nxp.com ([127.0.0.1])
+ by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kYjxWiakfmBs; Thu, 31 Dec 2026 09:22:58 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva129.nxp.com (Postfix) with ESMTP id 1E5A8600008C;
+	Thu, 31 Dec 2026 09:22:58 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 1E5A8600008C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1798705378;
+	bh=vId+EHvXvCIWZiXgBvwcowCZVEX4W4ILKuUO1FcSIvU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=KBhSbWVBRC4y5j1/G/QQtkXNC4SX1jlOObqNWBKUUA7UV8/+6fvukNlb7+0Auynhr
+	 56kJ0Lw9X+oK+DPr1fgiOIjMn/w6UabeeGXsPhjlgM76+ugu9TftrK3vfPsr6D3jtn
+	 koY7M7v0R4Tgb07zaWGBcnt0lh5hpRWUOjiE9bP32DnncGudMeKGXTXR1N5LhW2LjL
+	 hTmdvmtPZ6bGx37CeLUTvSjGOUEt+TsLtH6zaAhshJaRAGVf8DUA+lxGhCVuzqy/KU
+	 b3531hgeszNVb7Q1+vxPvuzDCPCtB24DT/qKPpKQknhyBu/KC+tY04HOHmsl/E9hvi
+	 afisbfroSkXqQ==
+Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 80DFF18000AD;
+	Thu, 31 Dec 2026 16:22:55 +0800 (+08)
+From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+To: andi.shyti@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	peda@lysator.liu.se,
 	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] i2c: imx: Clear the slave under slave_lock when it is unregistered
-Date: Thu, 31 Dec 2026 13:03:04 +0800
-Message-Id: <20261231050304.744859-1-ginger.jzllee@gmail.com>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Subject: [PATCH v6 0/2] Add NXP PCA9641 I2C bus master arbiter support
+Date: Thu, 31 Dec 2026 13:52:51 +0530
+Message-Id: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
@@ -102,60 +84,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-i2c_imx_unreg_slave() cancels slave_timer and clears i2c_imx->slave
-without slave_lock, yet its counterpart, i2c_imx_reg_slave() holds
-the lock while changing the fields. The interrupt handler checks 
-the pointer under that lock, but this does not help if the pointer
-changes without it:
+This series adds a device tree binding and an I2C mux driver for the NXP
+PCA9641 2-to-1 I2C bus master arbiter. The PCA9641 lets two upstream I2C
+masters share a single downstream slave bus using a lock/grant protocol:
+a master sets LOCK_REQ, waits for LOCK_GRANT, sets BUS_CONNECT to close
+the switch, performs its transactions and then clears LOCK_REQ to release
+the bus. The driver plugs into the i2c-mux core as an I2C_MUX_ARBITRATOR.
+Ownership is awaited by polling or, when an interrupt is described and
+its provider is suitable, with the INT0/INT1 output.
 
-  CPU0 i2c_imx_isr()                CPU1 i2c_imx_unreg_slave()
-  scoped_guard(spinlock_irqsave, &i2c_imx->slave_lock)
-  if (i2c_imx->slave)
-                                    hrtimer_cancel(&i2c_imx->slave_timer)
-                                    i2c_imx->slave = NULL
-    i2c_imx_slave_handle()
-      i2c_slave_event(i2c_imx->slave, ..)
-        -> NULL pointer dereference
-      hrtimer_restart(&i2c_imx->slave_timer)
-        -> no i2c_imx->slave present
+The binding describes the INT_IN downstream interrupt input, but this
+driver does not implement INT_IN interrupt forwarding; INT_IN and all
+non-grant interrupt sources stay masked.
 
-Clear the pointer under the lock and cancel the timer after that, because
-from then on nothing can start it. Let the existing timer recheck the
-pointer under the lock as well.
+Changes in v6:
+- Driver: add a shutdown callback that stops recovery work, masks the
+  grant source and releases the bus. Free the IRQ only if the driver
+  requested it, so a polling fallback never disables an unowned IRQ.
+- Driver: replace the hard IRQ handler and the irq_chip callback
+  inspection with an exclusive threaded oneshot IRQ. The IRQ thread only
+  wakes the selector; all I2C accesses stay in select_chan().
+- Driver: wait on a condition so a grant signalled while CONTR is being
+  read causes an immediate recheck instead of an extra poll sleep.
+- Driver: retry a failed level IRQ cleanup once before releasing the IRQ
+  thread, and fall back to polling on repeated idle level interrupts.
+- Driver: request a level-low IRQ with IRQF_NO_AUTOEN, set
+  IRQ_DISABLE_UNLAZY before enabling it, so the polling fallback masks
+  an asserted level line immediately instead of lazily.
+- Driver: enable the vdd supply and deassert the optional shared RESET
+  line without pulsing it, then wait for the recovery time before the
+  first register access.
+- Binding: make interrupt-controller depend only on interrupts.
+- Binding: add interrupt-controller and #interrupt-cells to the
+  interrupt example.
+- MAINTAINERS: add the binding entry in the binding patch and the
+  driver path in the driver patch.
 
-Found by an experimental static analyzer for concurrency bugs. The
-bug was further examined through source-code inspection.
+Known limitation: on IRQ providers that use handle_simple_irq() without
+masking a level line themselves, an asserted level-low line is not
+masked while the oneshot thread runs. Use falling edge or polling on
+such providers. The IRQF_NO_AUTOEN/IRQ_DISABLE_UNLAZY change above only
+affects the polling fallback and does not remove this limitation.
 
-Fixes: f7414cd6923f ("i2c: imx: support slave mode for imx I2C driver")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
----
- drivers/i2c/busses/i2c-imx.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Validation on Linux be3ef4e8a41c: arm64 W=1 build, module build and
+modpost, checkpatch --strict, dt_binding_check, positive and negative
+DT fixtures, and a host register and IRQ model with ASan and UBSan.
+Sparse and QEMU were not available in this environment. Hardware
+testing of v6 is pending.
 
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -895,6 +895,9 @@ static enum hrtimer_restart i2c_imx_slave_timeout(struct hrtimer *t)
- 
- 	guard(spinlock_irqsave)(&i2c_imx->slave_lock);
- 
-+	if (!i2c_imx->slave)
-+		return HRTIMER_NORESTART;
-+
- 	status = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR);
- 	ctl = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
- 	i2c_imx_slave_handle(i2c_imx, status, ctl);
-@@ -960,8 +963,10 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
- 
- 	i2c_imx_reset_regs(i2c_imx);
- 
-+	/* Without a slave, the interrupt handler does not start the timer */
-+	scoped_guard(spinlock_irqsave, &i2c_imx->slave_lock)
-+		i2c_imx->slave = NULL;
- 	hrtimer_cancel(&i2c_imx->slave_timer);
--	i2c_imx->slave = NULL;
- 
- 	/* Suspend */
- 	ret = pm_runtime_put_sync(i2c_imx->adapter.dev.parent);
---
-2.46.0
+Tool use: AI coding assistants were used in this revision to review the
+previous review comments, propose and implement the driver and binding
+changes, update the changelog, and develop and run the host model and
+DT fixture tests. All changes were reviewed by the author.
+
+Changes in v5:
+- Binding: describe the hardware rather than the driver: INT0/INT1 is an
+  active-low output; add optional reset-gpios, vdd-supply,
+  interrupt-controller and #interrupt-cells for the INT_IN input.
+- Binding: use IRQ_TYPE_LEVEL_LOW in the interrupt example.
+- Binding: drop the Acked-by from Conor Dooley because the binding
+  changed; a fresh review is requested.
+- Driver: set IRQ_DISABLE_UNLAZY so a level-low interrupt is masked in
+  the hard handler. The handler disables only a level-triggered line;
+  an edge line stays enabled so a stale replayed edge cannot hide the
+  next genuine grant.
+- Driver: mask and acknowledge the device interrupt before disabling the
+  Linux IRQ, and clear any stale arbitration status before unmasking.
+- Driver: request ownership first and arm the interrupt only when the
+  bus is not granted immediately; mask repair is done only when a
+  previous cleanup failed.
+- Driver: back off failed release/cleanup retries from 100 ms up to
+  30 s instead of retrying every 100 ms.
+- Driver: use irq_get_chip() on the leaf chip instead of walking
+  parent_data, after the IRQ is requested disabled. Free the IRQ and
+  poll if the chip has bus-lock callbacks or no mask/disable callback.
+- Driver: the INT_IN interrupt controller, RESET and VDD are described
+  in the binding but not handled by the driver in this series.
+
+Changes in v4:
+- Address review comments from Andi Shyti <andi.shyti@kernel.org>:
+- Driver: use GENMASK() for PCA9641_MSK_ALL.
+- Driver: drop the stop_irq label in pca9641_select_chan() and request
+  ownership only when the preceding setup succeeded.
+- Driver: drop the -EPROBE_DEFER check on client->irq in probe; the I2C
+  core already defers probing in that case.
+
+Changes in v3:
+- Binding: unchanged, the Acked-by from Conor Dooley is retained.
+- Driver: the interrupt is now an exclusive hard IRQ that is disabled
+  while idle and armed only during select. The handler does not access
+  the bus; it disables the line and wakes the waiter, which masks and
+  acknowledges the sticky status under the parent adapter lock.
+- Driver: unmask only LOCK_GRANT and always verify LOCK_GRANT in CONTR,
+  so a spurious or missing interrupt only causes bounded polling.
+- Driver: use polling when the interrupt provider needs bus locking, when
+  the trigger is neither level low nor falling edge, or when the request
+  fails.
+- Driver: return -EOPNOTSUPP from select and deselect in atomic context;
+  atomic transfers are not supported.
+- Driver: cancel pending lock requests on failed acquisition and retry
+  failed bus releases and interrupt cleanup from delayed work while the
+  device remains bound.
+- Driver: set the Reserve Time register to 0.
+- Kconfig: describe only the implemented functionality.
+- MAINTAINERS: move the entry to its alphabetical position.
+
+Changes in v2:
+- Binding: add Acked-by from Conor Dooley; no functional changes.
+- Driver: drop IRQF_SHARED from the IRQ request.
+- Driver: clear the latched LOCK_REQ on every timeout path in
+  pca9641_select_chan() so a master that gives up does not block the
+  peer master.
+- Driver: reorder probe interrupt setup: mask all sources and clear
+  stale INT_STATUS before requesting the IRQ.
+- Driver: re-mask interrupts if i2c_mux_add_adapter() fails.
+- Driver: unregister the child adapter before masking interrupts in
+  pca9641_remove().
+- Driver: use a named initializer for the i2c_device_id table.
+
+Shiv Prakash Gupta (2):
+  dt-bindings: i2c: Add NXP PCA9641 I2C bus master arbiter
+  i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
+
+ .../devicetree/bindings/i2c/nxp,pca9641.yaml  | 120 ++++
+ MAINTAINERS                                   |   7 +
+ drivers/i2c/muxes/Kconfig                     |  15 +
+ drivers/i2c/muxes/Makefile                    |   1 +
+ drivers/i2c/muxes/i2c-mux-pca9641.c           | 584 ++++++++++++++++++
+ 5 files changed, 727 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
+ create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
+
+-- 
+2.34.1
+
