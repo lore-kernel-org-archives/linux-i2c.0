@@ -1,80 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705386;
-	b=c2bA/r6c7hPh2X7XHI/G30M64fJuheJxVBg5/jAML3hkPLQJalMtcU5cN8g2c3q/Ujqd
-	 EYfPJVb+/ehXzUcNUrRdSPPLHPYqV0bWT71V7Z0TiKfwUWsKpl86eclz2vBUPlAnrO8we
-	 oIzgvl1HdoszKocdRMxfl6RqV1djemrPsN4x92zf+C+YLZ7wrHrT+5XKOEkRWXMbvXPOQ
-	 B2W+8BajxK7JpDbC3jOQ/Ey8tTRD8pZYolQ3XEDQgiBYIPHjJC7P5Ll04SoV2ovsulNPe
-	 5TionlL/0C1VADBFZEXBSp1RsvbC64URSxCfzQ1IOIVYWomENVFB+K7Al/sIM5mfkYA==
+	t=1798711639;
+	b=xCkWRJC4JOy1iydJUPgSk/Cl7z7aGsl3KGHypeIxoSJ1dKNHGDUUlVopZNHU15W82ilv
+	 yBe/CoBYpmb6LmAARTaEH0d+T7fQe+SxXEe779mfKIYqEbzUz8u4HocS8Wni2iOe5Uj9C
+	 +jWwzvHEnwnNznRv8cQSnCDXfrUNmYMpJgcPKqZxJf5ewnfQbPIuKVOEgt9zlvVgDbjty
+	 8n8JvePPzSWBYwohXymp/zlNaKZ30ShhhYCqELj0h8i/oqPB7i2Mrxly9/ECtndQNEAQq
+	 3g/eAjr21v76JBJIs7/m/knoK+4Bjd+uYNWqctvjyz7moHRLLe79I1uy1U48UiTfwSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705386;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7M3te2aJofi6UksUqIJqobOxHcrsguylwFDgLgpprLc=;
-	b=rTvwX+kFGXGZMegu4YWNGp7d5mY+weKgAm5SwF9PgjEaFGWgYrdUfYvd4TZDD9CmwALH
-	 YoixDPR0JR6RKD2syxe5f+XkB7h8P5fiujHHz+zqcH1tASqkrTomr3dXyI/0rclR/Mco8
-	 U9pDTL9Tl0YlcTulpydLf9nFw3+5XUeOKSCy1EOLiIuIxgLlJ/Zy4Nv5KnJyv/Llkeq5n
-	 swFrEft70OSfO4L5pdp94yPMp/wJwauuAKiCe60GKmUmHTCEq+B1cX2E7/689BrSQ1uAM
-	 3LbrJBnYq1WIMAHT2/LYhJb/yoxdnxpGKhJDB/6k6airS+Hul6YEq1dxpaHgkX+2JZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=i1PrrqP6U8elZGZmecJkz/9gYGEKvbCLMs2yoCnfJpI=;
+	b=UF1GhYm19++lzUzIsITBl74ewmpPoRKlqEzcXb5hilRsl1Ja+0cvUjiKWV8rvIt76s+b
+	 U37TMtvJAZfZnWabpmbd0exCVItmVfqZ1/mExtNloTfY2o7XNTCulW0BqBKlmLePIOooU
+	 Gh5rGxAca6d0KjBZ3J9lYk5LTvK6P2xvzGS6IqN5Lh1fa56HsK1b3QpsSz2dg6bQc54U/
+	 oTAp3AMubfwvKHawAQgWSdfHGsKXyW+NXbA+9FqVspCV9cZC5ujH/ehRqWjvNmOhGPYG0
+	 3nEol3nUEPhlFQ4QqR9LnYCTDtOphOjZuqyOzcXSLL037Mtzz2+43xbRyQvAC1F606A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=fBAOQ10p;
-	arc=none smtp.remote-ip=92.121.32.54
-Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXh5SdQS;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B02606A697;
-	Thu, 31 Dec 2026 08:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B02606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974CD606A31F
+	for <linux-i2c@vger.kernel.org>; Thu, 31 Dec 2026 10:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 974CD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=fBAOQ10p
-Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 775AE600009A;
-	Thu, 31 Dec 2026 09:23:04 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva129.nxp.com ([127.0.0.1])
- by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Bwx1sJxwKgHi; Thu, 31 Dec 2026 09:23:03 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id D4E17600008C;
-	Thu, 31 Dec 2026 09:23:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com D4E17600008C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1798705383;
-	bh=7M3te2aJofi6UksUqIJqobOxHcrsguylwFDgLgpprLc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=fBAOQ10pHtXdWBdP+iTq6HYE8pqvpilpzPpMBED4hJNxHfXDpMCl6ib1sYHeBZL7H
-	 Zf81M4fSq7EvJHj26rMgvP1ojOVq/CSexSoDXIKerHbr1z8GzoSkiANkM0Wd/CKnMH
-	 amwxZia+gOf4Hoo0sS8PvQ7i+6YFGRsoyIHCJlYSpqlTWgQkAqES6nZ6YF5yuQk2Xl
-	 0soZ3zYViIhLAeR45Z+XkPjLAoI23ck531KS50Ola93KiZy0jcuDaiSclXgeqAKyxZ
-	 ZEkUi2wb8e6g9poqeUwsoUJ7lc+TzkvBrSgn6UeadLM/YYKllgO3kLy+bjPlFWvlpL
-	 19igDsapC5nZQ==
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2204A18000B3;
-	Thu, 31 Dec 2026 16:22:59 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: andi.shyti@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peda@lysator.liu.se,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v6 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
-Date: Thu, 31 Dec 2026 13:52:53 +0530
-Message-Id: <20261231082253.1969712-3-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
-References: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WXh5SdQS
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bba3b1ef79so4171353a91.2
+        for <linux-i2c@vger.kernel.org>; Thu, 31 Dec 2026 02:07:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798711638; x=1799316438; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=i1PrrqP6U8elZGZmecJkz/9gYGEKvbCLMs2yoCnfJpI=;
+        b=WXh5SdQShCCuAmBGxN5EapELJuVnRPqTaJOHR1ZZaBzsPkSH7ZYJeAdcOaqOcRB0Zd
+         YkmKfDSpCl5zdCMVWBPZ3sOrwSLeVbNCmpYlm8tPrwhXEWsdIx8Wpboyzp4q12EgcvxN
+         xy/QjHRuIRvAmrrzMNyjdWjpE9lBgJ8WKz4jtZvof9T6sve1xFT8jRG6p2eTTR2fay92
+         /to6NVIcVpFxl1YC97cqb17N6xH3l3zYACCaBq5qKiyITh5o89N5mHdG/3v5DZE+zvqQ
+         O8RL2mpcrWlUWCRdy47P3/2fyQvLoSTu7+W/VLKjTdlO32T2ucoJ5dsJN+8KC5fKkQpx
+         hY2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798711638; x=1799316438;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i1PrrqP6U8elZGZmecJkz/9gYGEKvbCLMs2yoCnfJpI=;
+        b=LDPYlMIuydwNlyIwuZdJ3Ej7vRIGO3eT+JL5vhJjaDSGgX6XIk/o/M2Qm8p4FGYyji
+         CmdINKBbQHd7jgk2aW77FnSR5WZd5KwH+fUyCSvYqe4NuxaNdGW+hsNcz2KmXn8QO4uU
+         aL2YVT+nGq+am1KHsnujq/OLf2YtS/ZuVD/4hA67zmDTvPjtWtvuw+X48/ZOBfkY+Phd
+         dO+Jtgb419x46gMjIo7QLc2jp4+Dv3ypC1hOHav/6RmGP9qVxab/DroTAm/GUIhdLo0N
+         GLjU2ihUVHyuWQuk9lJXJz5Gr2bYma5jYX2YDhk0JNJKr5Tx12A+ztF93pEPMpWcSYrk
+         ddHA==
+X-Forwarded-Encrypted: i=1; AL+hErEpuJ7SenCFVZCzBi0AuHvLWl0tqHxN+PTUA40SaHfcQngeKxoblwAIz6oXtv9w6Xx+L50N93+Ba7c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfjq/VlSAvq+8k9TXsGGyMXo77SHDLPp9Y/V0eHns6qgoHQzig
+	sGu1kQ4wWzCbOBWkAGMCnVdUiFxWQKXe9SMTCHeSmzrCPrf4JUZ1VQpl
+X-Gm-Gg: AZFdTZf95D/YKCtDRMvlu80btRuveVX4mVYJyFkW6A++4I6phrN7SN+k7RKwSWjyJbG
+	e9Tv4FGOU5RpUfxQqSWrlaoczDu5/fwAy9eJWAVtFBpm2LaW6atI3Tw4tigq/AKW9TU975f5M2+
+	f9sd1HTbqy8LfG1wKXoD6QLjuQaVWSkDSTCi0XZhFvshCEQfukxRGPzVOmacVEz1VkMqZqENBge
+	wep6XgKpOmLmRZ6pvjMWyaMZ0mlC8p1cHzzKOPTBCP/EGYd8k175bhZk/tMpcpN1zveX9oLu1w9
+	nDjbMv+rGrzsk2hga0rgrt0hxXRgzImwEt+zqMr61dRfJWU3ME2AY+E881AOG44t9pF3ly9uSvI
+	EoW0zA+ofE+wVY9AaO7WFS5bwf4rePMH3pmQbYBu49fPIFUFVFxAaeL3et6VbQuRrOYJRpC/XCS
+	f/8N3/6jBjb748HQr63IzYLpMicBVyULpYflJPc+sLTIDrIFBI6Bf8xGRmG/3J0Imca03urfjsA
+	HfxT51txnDudRVnlEUAp5JKV1V82VXdCqvSX5I6sZkp3poajJ2muQOzRTyOqEEpqOZWHHC+rCl/
+	wtZgDH1GMbxABCOFTW5DeupCKiAEhyA5DEK4ke1e8b+DOQBp/EGwcg8=
+X-Received: by 2002:a17:90b:2f03:b0:3bc:9b2d:df64 with SMTP id 98e67ed59e1d1-3bc9b2de12bmr8124850a91.17.1798711637816;
+        Thu, 31 Dec 2026 02:07:17 -0800 (PST)
+Received: from Notebook ([2406:7400:51:8808:cd27:c80a:95de:fe8a])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a09a5358sm5517701a12.6.2026.12.31.02.07.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 02:07:17 -0800 (PST)
+Date: Thu, 31 Dec 2026 15:37:10 +0530
+From: Dheeraj Reddy Jonnalagadda <dheeraj.linuxdev@gmail.com>
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: rtl9300: fix lost NACK on RTL9607C
+Message-ID: <azYpTpQdOx46UQI0@Notebook>
+References: <20261228134134.2873864-1-dheeraj.linuxdev@gmail.com>
+ <661904301541e2b59696080024b37f87@disroot.org>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -84,676 +98,30 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <661904301541e2b59696080024b37f87@disroot.org>
 
-Add a driver for the NXP PCA9641 2-to-1 I2C bus master arbiter.
+On Tue, Dec 29, 2026 at 05:37:10PM +0000, Rustam Adilov wrote:
+> Do you have to check RTL9607_I2C_IND_CMD_NACK every single time when also
+> checking for BUSY status? If it is cleared right after a IND_CMD register
+> read then it can be read once before into busy poll, right?
+> 
+> If so please instead introduce a new function like get_slave_nack which is
+> called in rtl9300_i2c_do_xfer before regmap_field_read_poll_timeout and a
+> new entry F_SLAVE_NACK to rtl9300_i2c_reg_fields that is going to be used
+> in that get_slave_nack function. And if there was a nack then return -ENXIO
+> after the regmap_field_read_poll_timeout. Or maybe before if it is never
+> busy in those cases?
 
-The PCA9641 allows two upstream I2C masters to share a single downstream
-slave bus using a lock/grant protocol: a master asserts LOCK_REQ, waits
-for LOCK_GRANT, sets BUS_CONNECT to close the switch, performs
-transactions, then clears LOCK_REQ to release the bus.
+Reading it once was the first idea that I had as that was intuitive.
+I tried the "read once" approach on the router and it did not fix the issue. 
+The reads from empty address succeed and i2cdetect shows all addresses as being
+present. Hence, this approach of reading it everytime.
 
-The driver supports interrupt-assisted arbitration when INT0/INT1 is
-connected to a GPIO. The interrupt is requested as an exclusive threaded
-oneshot IRQ, and the grant source is unmasked in select_chan() only when
-the bus is not granted immediately. The IRQ thread only wakes the waiter,
-which always re-reads LOCK_GRANT; a level-triggered line stays masked
-until the grant source is masked. Polling mode is used when no usable
-interrupt is configured.
+As I understand, at the start of the transaction, the address is still
+being sent so SLV_NACK is not set yet and the first read shows SLV_NACK as 0.
+It gets set later at some point and the busy poll clear it.
 
-The VDD supply is enabled and the optional shared RESET line is
-deasserted before the arbiter is accessed. Ownership is released on
-removal and shutdown.
-
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
----
- MAINTAINERS                         |   1 +
- drivers/i2c/muxes/Kconfig           |  15 +
- drivers/i2c/muxes/Makefile          |   1 +
- drivers/i2c/muxes/i2c-mux-pca9641.c | 584 ++++++++++++++++++++++++++++
- 4 files changed, 601 insertions(+)
- create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 58a872444701..1e83dc5bebed 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20567,6 +20567,7 @@ M:	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
- L:	linux-i2c@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
-+F:	drivers/i2c/muxes/i2c-mux-pca9641.c
- 
- NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
- M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
-diff --git a/drivers/i2c/muxes/Kconfig b/drivers/i2c/muxes/Kconfig
-index 6d2f66810cdc..57d2ae8b30f7 100644
---- a/drivers/i2c/muxes/Kconfig
-+++ b/drivers/i2c/muxes/Kconfig
-@@ -64,6 +64,21 @@ config I2C_MUX_PCA9541
- 	  This driver can also be built as a module.  If so, the module
- 	  will be called i2c-mux-pca9541.
- 
-+config I2C_MUX_PCA9641
-+	tristate "NXP PCA9641 I2C Master Arbiter"
-+	help
-+	  If you say yes here you get support for the NXP PCA9641
-+	  2-to-1 I2C bus master arbiter.
-+
-+	  The PCA9641 arbitrates between two upstream I2C masters competing
-+	  for a single downstream slave bus using a lock/grant ownership
-+	  model. The driver waits for ownership by polling or, when an
-+	  interrupt line is described and usable, by using the INT0/INT1
-+	  output. Atomic I2C transfers are not supported.
-+
-+	  This driver can also be built as a module.  If so, the module
-+	  will be called i2c-mux-pca9641.
-+
- config I2C_MUX_PCA954x
- 	tristate "NXP PCA954x/PCA984x and Maxim MAX735x/MAX736x I2C Mux/switches"
- 	depends on GPIOLIB || COMPILE_TEST
-diff --git a/drivers/i2c/muxes/Makefile b/drivers/i2c/muxes/Makefile
-index 4b24f49515a7..a50df4013224 100644
---- a/drivers/i2c/muxes/Makefile
-+++ b/drivers/i2c/muxes/Makefile
-@@ -12,6 +12,7 @@ obj-$(CONFIG_I2C_MUX_LTC4306)	+= i2c-mux-ltc4306.o
- obj-$(CONFIG_I2C_MUX_MLXCPLD)	+= i2c-mux-mlxcpld.o
- obj-$(CONFIG_I2C_MUX_MULE)	+= i2c-mux-mule.o
- obj-$(CONFIG_I2C_MUX_PCA9541)	+= i2c-mux-pca9541.o
-+obj-$(CONFIG_I2C_MUX_PCA9641)	+= i2c-mux-pca9641.o
- obj-$(CONFIG_I2C_MUX_PCA954x)	+= i2c-mux-pca954x.o
- obj-$(CONFIG_I2C_MUX_PINCTRL)	+= i2c-mux-pinctrl.o
- obj-$(CONFIG_I2C_MUX_REG)	+= i2c-mux-reg.o
-diff --git a/drivers/i2c/muxes/i2c-mux-pca9641.c b/drivers/i2c/muxes/i2c-mux-pca9641.c
-new file mode 100644
-index 000000000000..446269a35c21
---- /dev/null
-+++ b/drivers/i2c/muxes/i2c-mux-pca9641.c
-@@ -0,0 +1,584 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * I2C bus master arbiter driver for the NXP PCA9641
-+ *
-+ * Copyright (C) 2026 Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-+ * Based on i2c-mux-pca9541.c by Guenter Roeck <linux@roeck-us.net>
-+ *
-+ * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCA9641.pdf
-+ */
-+
-+#include <linux/atomic.h>
-+#include <linux/bitops.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/i2c-mux.h>
-+#include <linux/interrupt.h>
-+#include <linux/irq.h>
-+#include <linux/jiffies.h>
-+#include <linux/ktime.h>
-+#include <linux/module.h>
-+#include <linux/preempt.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/wait.h>
-+#include <linux/workqueue.h>
-+
-+#define PCA9641_ID		0x00
-+#define PCA9641_CONTR		0x01
-+#define PCA9641_RT		0x03
-+#define PCA9641_INT_STATUS	0x04
-+#define PCA9641_INT_MSK		0x05
-+
-+#define PCA9641_CTL_LOCK_REQ	BIT(0)
-+#define PCA9641_CTL_LOCK_GRANT	BIT(1)
-+#define PCA9641_CTL_BUS_CONNECT	BIT(2)
-+
-+#define PCA9641_INTS_BUS_LOST	BIT(1)
-+#define PCA9641_INTS_LOCK_GRANT	BIT(2)
-+#define PCA9641_INTS_ARB	(PCA9641_INTS_BUS_LOST | PCA9641_INTS_LOCK_GRANT)
-+#define PCA9641_MSK_ALL		GENMASK(6, 0)
-+#define PCA9641_MSK_GRANT_ONLY	(PCA9641_MSK_ALL & ~PCA9641_INTS_LOCK_GRANT)
-+
-+#define PCA9641_ID_MAGIC	0x38
-+#define PCA9641_POLL_US		1000
-+#define PCA9641_IRQ_CHECK_MS	50
-+#define PCA9641_RECOVERY_MIN_MS	100
-+#define PCA9641_RECOVERY_MAX_MS	30000
-+
-+enum pca9641_irq_state {
-+	PCA9641_POLL,
-+	PCA9641_IDLE,
-+	PCA9641_ARMED,
-+	PCA9641_FIRED,
-+	PCA9641_LATE,
-+};
-+
-+struct pca9641 {
-+	struct i2c_client *client;
-+	wait_queue_head_t wait;
-+	struct delayed_work recovery_work;
-+	atomic_t irq_state;
-+	unsigned int recovery_ms;
-+	bool irq_level;
-+	bool irq_requested;
-+	bool stopping;
-+	bool selected;
-+	bool release_pending;
-+	bool irq_cleanup_pending;
-+};
-+
-+/* The mux core holds the parent adapter lock around select and deselect. */
-+static int pca9641_reg_write(struct i2c_client *client, u8 reg, u8 val)
-+{
-+	union i2c_smbus_data data = { .byte = val };
-+
-+	return __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+				I2C_SMBUS_WRITE, reg, I2C_SMBUS_BYTE_DATA,
-+				&data);
-+}
-+
-+static int pca9641_reg_read(struct i2c_client *client, u8 reg)
-+{
-+	union i2c_smbus_data data;
-+	int ret;
-+
-+	ret = __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+			       I2C_SMBUS_READ, reg, I2C_SMBUS_BYTE_DATA,
-+			       &data);
-+	return ret ?: data.byte;
-+}
-+
-+/* No atomic transfers: the arbiter can wait for an external master. */
-+static bool pca9641_cannot_sleep(void)
-+{
-+	return irqs_disabled() ||
-+	       (IS_ENABLED(CONFIG_PREEMPT_COUNT) && !preemptible());
-+}
-+
-+/* Retain failure state because the mux core may discard deselect errors. */
-+static int pca9641_release_bus(struct pca9641 *data, bool retry)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	if (ret && retry)
-+		ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	data->release_pending = !!ret;
-+	if (ret)
-+		dev_err_ratelimited(&client->dev,
-+				    "Failed to release bus: %d\n", ret);
-+	return ret;
-+}
-+
-+static int pca9641_mask_irqs(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	data->irq_cleanup_pending = true;
-+	ret = pca9641_reg_write(client, PCA9641_INT_MSK, PCA9641_MSK_ALL);
-+	if (ret)
-+		return ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_INT_STATUS, PCA9641_INTS_ARB);
-+	if (!ret)
-+		data->irq_cleanup_pending = false;
-+	return ret;
-+}
-+
-+/*
-+ * Keep trying to release the peer, but back off on persistent faults.
-+ * All accesses to the pending flags and delay hold the parent bus lock.
-+ */
-+static void pca9641_schedule_recovery(struct pca9641 *data)
-+{
-+	if (!data->release_pending && !data->irq_cleanup_pending) {
-+		if (data->recovery_ms != PCA9641_RECOVERY_MIN_MS) {
-+			cancel_delayed_work(&data->recovery_work);
-+			data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
-+		}
-+		return;
-+	}
-+
-+	if (queue_delayed_work(system_freezable_wq, &data->recovery_work,
-+			       msecs_to_jiffies(data->recovery_ms)))
-+		data->recovery_ms = min(data->recovery_ms * 2,
-+					(unsigned int)PCA9641_RECOVERY_MAX_MS);
-+}
-+
-+static void pca9641_recovery_work(struct work_struct *work)
-+{
-+	struct pca9641 *data = container_of(to_delayed_work(work),
-+					   struct pca9641, recovery_work);
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	if (data->stopping)
-+		goto unlock;
-+
-+	if (data->irq_cleanup_pending) {
-+		ret = pca9641_mask_irqs(data);
-+		if (ret)
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", ret);
-+	}
-+	if (data->release_pending)
-+		pca9641_release_bus(data, false);
-+	pca9641_schedule_recovery(data);
-+unlock:
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+}
-+
-+/*
-+ * Gate grant interrupts at the chip. The thread wakes the parent-locked
-+ * selector without touching I2C. For level IRQs, keep the oneshot mask
-+ * until the selector has attempted to quiesce the sticky source.
-+ */
-+static irqreturn_t pca9641_irq_thread(int irq, void *dev_id)
-+{
-+	struct pca9641 *data = dev_id;
-+	int state;
-+
-+	state = atomic_cmpxchg(&data->irq_state, PCA9641_ARMED, PCA9641_FIRED);
-+	if (state == PCA9641_ARMED) {
-+		wake_up(&data->wait);
-+		if (data->irq_level)
-+			wait_event(data->wait,
-+				   atomic_read(&data->irq_state) != PCA9641_FIRED);
-+	} else if (data->irq_level) {
-+		/*
-+		 * One IRQ can race disarming. Repeated idle levels have no
-+		 * waiter to silence them, so fall back until the next probe.
-+		 */
-+		if (state == PCA9641_IDLE) {
-+			atomic_cmpxchg(&data->irq_state, PCA9641_IDLE, PCA9641_LATE);
-+		} else if (state == PCA9641_LATE &&
-+			   atomic_cmpxchg(&data->irq_state, PCA9641_LATE,
-+					  PCA9641_POLL) == PCA9641_LATE) {
-+			disable_irq_nosync(irq);
-+			dev_warn(&data->client->dev, "Repeated idle IRQs, using polling\n");
-+		}
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+/* The IRQ thread can switch to polling concurrently with select. */
-+static bool pca9641_arm_irq(struct pca9641 *data)
-+{
-+	int state = atomic_read(&data->irq_state);
-+
-+	do {
-+		if (state == PCA9641_POLL)
-+			return false;
-+	} while (!atomic_try_cmpxchg(&data->irq_state, &state, PCA9641_ARMED));
-+
-+	return true;
-+}
-+
-+/* A wakeup only asks us to sample CONTR again. */
-+static int pca9641_wait_grant(struct pca9641 *data, ktime_t deadline,
-+			      bool irq_armed)
-+{
-+	unsigned long wait;
-+	s64 remaining;
-+	int ctrl;
-+
-+	for (;;) {
-+		ctrl = pca9641_reg_read(data->client, PCA9641_CONTR);
-+		if (ctrl < 0)
-+			return ctrl;
-+		if (ctrl & PCA9641_CTL_LOCK_GRANT)
-+			return 0;
-+
-+		remaining = ktime_us_delta(deadline, ktime_get());
-+		if (remaining <= 0)
-+			return -ETIMEDOUT;
-+
-+		if (!irq_armed) {
-+			usleep_range(PCA9641_POLL_US, PCA9641_POLL_US + 500);
-+			continue;
-+		}
-+
-+		/* A grant signalled during the read satisfies this immediately. */
-+		wait = usecs_to_jiffies(min_t(s64, remaining,
-+					      PCA9641_IRQ_CHECK_MS * 1000));
-+		if (!wait_event_timeout(data->wait,
-+					atomic_read(&data->irq_state) == PCA9641_FIRED,
-+					max(1UL, wait)))
-+			continue;
-+
-+		/* A spurious level wake leaves the thread masked until cleanup. */
-+		if (data->irq_level)
-+			irq_armed = false;
-+		else
-+			atomic_set(&data->irq_state, PCA9641_ARMED);
-+	}
-+}
-+
-+static int pca9641_select_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	struct i2c_client *client = data->client;
-+	int ret, cleanup_ret, ctrl;
-+	bool irq_armed = false;
-+	ktime_t deadline;
-+
-+	/* Deselect may run even when select fails; neither may sleep here. */
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	if (data->stopping)
-+		return -ESHUTDOWN;
-+
-+	data->selected = false;
-+	if (data->release_pending) {
-+		ret = pca9641_release_bus(data, true);
-+		if (ret) {
-+			pca9641_schedule_recovery(data);
-+			return ret;
-+		}
-+	}
-+
-+	if (data->irq_cleanup_pending) {
-+		ret = pca9641_mask_irqs(data);
-+		if (ret) {
-+			pca9641_schedule_recovery(data);
-+			return ret;
-+		}
-+	}
-+	pca9641_schedule_recovery(data);
-+
-+	/* RT=0 disables the reserve timer; release explicitly after STOP. */
-+	ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	if (ret)
-+		return ret;
-+
-+	deadline = ktime_add_ms(ktime_get(),
-+				jiffies_to_msecs(max(1, client->adapter->timeout)));
-+	/* Clear optional disconnect, priority and initialization controls. */
-+	data->release_pending = true;
-+	ret = pca9641_reg_write(client, PCA9641_CONTR, PCA9641_CTL_LOCK_REQ);
-+	if (ret)
-+		goto release;
-+
-+	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+	if (ctrl < 0) {
-+		ret = ctrl;
-+		goto release;
-+	}
-+
-+	/* An uncontended request needs neither IRQ setup nor IRQ cleanup. */
-+	if (!(ctrl & PCA9641_CTL_LOCK_GRANT)) {
-+		if (ktime_compare(ktime_get(), deadline) >= 0) {
-+			ret = -ETIMEDOUT;
-+			goto release;
-+		}
-+
-+		irq_armed = pca9641_arm_irq(data);
-+		if (irq_armed) {
-+			/* Clear a stale grant. The wait loop rechecks CONTR. */
-+			ret = pca9641_reg_write(client, PCA9641_INT_STATUS,
-+						PCA9641_INTS_ARB);
-+			if (!ret) {
-+				data->irq_cleanup_pending = true;
-+				ret = pca9641_reg_write(client, PCA9641_INT_MSK,
-+							PCA9641_MSK_GRANT_ONLY);
-+			}
-+		}
-+
-+		if (!ret)
-+			ret = pca9641_wait_grant(data, deadline, irq_armed);
-+	}
-+
-+	if (irq_armed) {
-+		cleanup_ret = pca9641_mask_irqs(data);
-+		/* Retry a transient fault before unmasking a level IRQ. */
-+		if (cleanup_ret && data->irq_level)
-+			cleanup_ret = pca9641_mask_irqs(data);
-+
-+		/* Always release the oneshot thread, even on an I2C fault. */
-+		atomic_set(&data->irq_state, PCA9641_IDLE);
-+		wake_up(&data->wait);
-+		if (cleanup_ret) {
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", cleanup_ret);
-+			if (!ret)
-+				ret = cleanup_ret;
-+		}
-+	}
-+	if (ret)
-+		goto release;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR,
-+				PCA9641_CTL_LOCK_REQ | PCA9641_CTL_BUS_CONNECT);
-+	if (ret)
-+		goto release;
-+
-+	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+	if (ctrl < 0) {
-+		ret = ctrl;
-+		goto release;
-+	}
-+	if ((ctrl & (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+		     PCA9641_CTL_BUS_CONNECT)) !=
-+	    (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+	     PCA9641_CTL_BUS_CONNECT)) {
-+		ret = -EIO;
-+		goto release;
-+	}
-+
-+	data->selected = true;
-+	return 0;
-+
-+release:
-+	if (data->release_pending)
-+		pca9641_release_bus(data, true);
-+	pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+static int pca9641_release_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	int ret;
-+
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	/* The mux core calls deselect even after a failed select. */
-+	if (!data->selected)
-+		return 0;
-+
-+	data->selected = false;
-+	ret = pca9641_release_bus(data, true);
-+	pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+/* Serialize shutdown with live child adapters and queued recovery. */
-+static void pca9641_cleanup(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	if (data->stopping) {
-+		i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+		return;
-+	}
-+	data->stopping = true;
-+
-+	ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		dev_warn(&client->dev, "Failed to mask/clear IRQ: %d\n", ret);
-+	pca9641_release_bus(data, true);
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+
-+	/* A worker waiting for this lock will see stopping and exit. */
-+	cancel_delayed_work_sync(&data->recovery_work);
-+	if (data->irq_requested) {
-+		devm_free_irq(&client->dev, client->irq, data);
-+		data->irq_requested = false;
-+	}
-+}
-+
-+static int pca9641_request_irq(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	unsigned long flags = IRQF_ONESHOT;
-+	unsigned int type;
-+	int ret;
-+
-+	if (client->irq <= 0)
-+		return 0;
-+
-+	type = irq_get_trigger_type(client->irq);
-+	if (type != IRQ_TYPE_LEVEL_LOW && type != IRQ_TYPE_EDGE_FALLING) {
-+		dev_warn(&client->dev, "Unsupported IRQ trigger, using polling\n");
-+		return 0;
-+	}
-+
-+	data->irq_level = type == IRQ_TYPE_LEVEL_LOW;
-+	if (data->irq_level)
-+		flags |= IRQF_NO_AUTOEN;
-+	atomic_set(&data->irq_state, PCA9641_IDLE);
-+	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
-+					pca9641_irq_thread, flags,
-+					dev_name(&client->dev), data);
-+	if (ret) {
-+		atomic_set(&data->irq_state, PCA9641_POLL);
-+		if (ret == -EPROBE_DEFER)
-+			return ret;
-+		dev_warn(&client->dev, "Failed to request IRQ (%d), polling instead\n",
-+			 ret);
-+	} else {
-+		data->irq_requested = true;
-+		if (data->irq_level) {
-+			irq_set_status_flags(client->irq, IRQ_DISABLE_UNLAZY);
-+			enable_irq(client->irq);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int pca9641_probe(struct i2c_client *client)
-+{
-+	struct i2c_adapter *adap = client->adapter;
-+	struct device *dev = &client->dev;
-+	struct i2c_mux_core *muxc;
-+	struct gpio_desc *reset;
-+	int id, ret, release_ret;
-+	struct pca9641 *data;
-+
-+	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_BYTE_DATA))
-+		return -EOPNOTSUPP;
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable VDD\n");
-+
-+	/* RESET affects both masters. Deassert it without pulsing it. */
-+	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-+	if (IS_ERR(reset))
-+		return dev_err_probe(dev, PTR_ERR(reset), "Failed to deassert RESET\n");
-+
-+	/* tREC;STA is 155 us after power-on and 90 us after RESET. */
-+	usleep_range(155, 250);
-+
-+	id = i2c_smbus_read_byte_data(client, PCA9641_ID);
-+	if (id < 0)
-+		return dev_err_probe(dev, id, "Failed to read ID\n");
-+	if (id != PCA9641_ID_MAGIC)
-+		return dev_err_probe(dev, -ENODEV, "Unexpected ID 0x%02x\n", id);
-+
-+	muxc = i2c_mux_alloc(adap, dev, 1, sizeof(*data),
-+			     I2C_MUX_ARBITRATOR, pca9641_select_chan,
-+			     pca9641_release_chan);
-+	if (!muxc)
-+		return -ENOMEM;
-+
-+	data = i2c_mux_priv(muxc);
-+	data->client = client;
-+	atomic_set(&data->irq_state, PCA9641_POLL);
-+	data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
-+	init_waitqueue_head(&data->wait);
-+	INIT_DELAYED_WORK(&data->recovery_work, pca9641_recovery_work);
-+	i2c_set_clientdata(client, muxc);
-+
-+	i2c_lock_bus(adap, I2C_LOCK_SEGMENT);
-+	ret = pca9641_mask_irqs(data);
-+	release_ret = pca9641_release_bus(data, true);
-+	if (!ret)
-+		ret = release_ret;
-+	if (!ret)
-+		ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	i2c_unlock_bus(adap, I2C_LOCK_SEGMENT);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return dev_err_probe(dev, ret, "Failed to initialize arbiter\n");
-+	}
-+
-+	ret = pca9641_request_irq(data);
-+	if (ret)
-+		return ret;
-+
-+	ret = i2c_mux_add_adapter(muxc, 0, 0);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void pca9641_remove(struct i2c_client *client)
-+{
-+	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+
-+	i2c_mux_del_adapters(muxc);
-+	pca9641_cleanup(data);
-+}
-+
-+static void pca9641_shutdown(struct i2c_client *client)
-+{
-+	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+
-+	pca9641_cleanup(i2c_mux_priv(muxc));
-+}
-+
-+static const struct i2c_device_id pca9641_id[] = {
-+	{ .name = "pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, pca9641_id);
-+
-+static const struct of_device_id pca9641_of_match[] = {
-+	{ .compatible = "nxp,pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, pca9641_of_match);
-+
-+static struct i2c_driver pca9641_driver = {
-+	.driver = {
-+		.name = "pca9641",
-+		.of_match_table = pca9641_of_match,
-+	},
-+	.probe = pca9641_probe,
-+	.remove = pca9641_remove,
-+	.shutdown = pca9641_shutdown,
-+	.id_table = pca9641_id,
-+};
-+module_i2c_driver(pca9641_driver);
-+
-+MODULE_AUTHOR("Shiv Prakash Gupta <shivprakash.gupta@nxp.com>");
-+MODULE_DESCRIPTION("NXP PCA9641 I2C bus master arbiter driver");
-+MODULE_LICENSE("GPL");
--- 
-2.34.1
+-Dheeraj
 
