@@ -1,65 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742001;
-	b=Rm7v2Iem5ZKFzoNSsDOZ5Zivg/ZE4GaSAkLvsXY6O7BCTFefJhRVJ6u51q6Gjm7Q+3OR
-	 4iGa4X9S+RMVeiOBjlGezeToawwVW65dQqDBv5yxP7ujiTsYxh9o0UQoytXagg7hoSiRt
-	 wC4Mo9BAYDpdVgy6GTaA0smL6LoIdITG840AgbOsbozeLNYPmCNgjRdTOLqr9FgU7zuMC
-	 quNHNfwd/1ksnLjoULzdk6gwmOgIvXOJJmCcZMFwSXx+f8f9xFu39HrFJJnsmxgfBj5xj
-	 yq2o2c2/q663Wy8VubeysQNNjV4pDHr15swGEjbUB8CJyGPKfOpPnw3S+lLD2YRGnFg==
+	t=1798766597;
+	b=kh7qVKv55sqtCJ8xqyuRcAsYz+yY46KZP+C6p6qeSG2hVCdjjxMaTzAQqvBeTfgfD5N3
+	 aZN/PbcGft+JyLY0WE3XIVkuWiKn7bRZACULbDsbv1XlkZ6WYgKDRQhUBKwiUK8xRQtrA
+	 SNHIr7JuSUxqOFKPC2Ar1xXtp2+AObYAZzxHZQx+18aBMuzc+5D0eV4qC9JibBZFDrRcq
+	 ZJp65kmi9pczwokS55fu330ndEDABrD4vC6ozPQ9eu2xi01OPYoMnDHfF6H/5ORF6KlmW
+	 8BCR4DoKNpXs7mwYWVT3XIaZucQsLwXNm6prramY6DL5kCaeWPLozffsm0ArV8rUG2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742001;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W/qSAhUotLUrWEtUEeknBZVUTrK8dcC4SXpN23D20cM=;
-	b=BlyPP9fyO/J5/hRkoIN1tfPpbN1MXaGPYxnAFeHRR4hVgG2J+q4KhrwJ/bJ4y78TT2r6
-	 +i1FqKAl/RxZnoIN2zkalHADa1b1WxBx1KrRxhaeTWSG2uJR0vMCvtft3a68tyG7mU0pN
-	 Whccx8VO5zYR5FVD9fPHJWzHMRIQme6DX2HxUaHvCDxcGLDQGuh915WOR+cFs7qGqSY27
-	 wmOAa6pr8hg4CZTOJaoHsM1TQ2tVAoLdsesUIDgSfHzyUOPy4TPs0C+KG0oNX8zCk9w9D
-	 NzjXaKlkyE55n9cs3w2YfJFq/yfmnjA3PxoGi3O9K00dvqYtGqedlKOgkAtsGce0Rig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798766597;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Y0FVzyiYfr+AWzhjEQk1GOs0C7SzGYdOd73EErI+dL4=;
+	b=L2grhsk7AdeKHhJaq6ZwL8h9cZYX0Rx3/KWe6U+LwzQsHtiUiVlorM7twrA6OIV3nqke
+	 vStccuucb4BF2ho4lxfzubl1QYGT0ejfyZ4+xP0pXpeTJS483FA59dlmx2sbZciYK3c+s
+	 /lLLzv17Czk4RdgnvYcBQJ+607AkfdGVPm2uvlDelz0oPhGxjzhMbPCm1E6YjUTusPZxF
+	 k5q0FhBtJ5agNUv+CK2tWnLg+W1/wGkzBVxsS56dVJpbD03mCcDKJ7tfcDIUjyjYz21Y9
+	 7yCuwwwjiD914+SAvxN+BR3CE+mzaWWQ1uIXXB2Jd7Nco2sokxOCIa+KZZ33ssWGjFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY1MgThY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=egG3Sijm;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381BA606A31F;
-	Thu, 31 Dec 2026 18:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870E2606A31F
+	for <linux-i2c@vger.kernel.org>; Fri,  1 Jan 2027 01:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870E2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY1MgThY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286551F000C4;
-	Thu, 31 Dec 2026 18:33:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798742000;
-	bh=W/qSAhUotLUrWEtUEeknBZVUTrK8dcC4SXpN23D20cM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aY1MgThYwEAUdk4J/yv4eOuthAHF2MCtprV4s+k0wOg9l9nz8EP+fIhCN5yRMhfHg
-	 k0TIDfbMIgIlZDnn45Ho3rgtnLAl9fffBUriPEtBCPBhgPBF9WRnITg5yXNh/ETVv2
-	 Bn/NbM0Z5aJxZ6Kgn686QLuXbbGo32pIUJx2UmJPJ2NRPqU3zzIALDEYW37GNMidd/
-	 1fkUfXhcTLfoBliZgQUb+wxuqUoInuRaVpyAjb8Fv4ePd05PBrqUpMm9AEJsh18iCx
-	 TcqzP8PfiozX+RpHcNsI3/Y32L1/gPWIcD07YgxcmILp79WAaVyB8u3khLlDfkLzZk
-	 BzodqerxEyAlg==
-Date: Thu, 31 Dec 2026 18:33:09 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>,
- Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Daniel Almeida
- <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, Mark
- Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, Randy Dunlap
- <rdunlap@infradead.org>, Markus Probst <markus.probst@posteo.de>, Bruce
- Robertson <brucer42@gmail.com>, Shuai Liu <847807867@qq.com>,
- linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
- rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v9 3/4] rust: add minimal IIO subsystem abstractions
-Message-ID: <20261231183309.7008d6ab@jic23-hlaptop>
-In-Reply-To: <20261221172358.4635-4-muchamadcoirulanwar@gmail.com>
-References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
-	<20261221172358.4635-4-muchamadcoirulanwar@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=egG3Sijm
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-56081eabcefso73988061cf.0
+        for <linux-i2c@vger.kernel.org>; Thu, 31 Dec 2026 17:23:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798766596; x=1799371396; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Y0FVzyiYfr+AWzhjEQk1GOs0C7SzGYdOd73EErI+dL4=;
+        b=egG3SijmFgKyDsg9LtINdS0OSdSJiuV5ZDdVaL/bBACOP+f9cflKeViIEP2sWoiNU4
+         SBuWzY52gA+W8czSA1kLisPdaQHRdRpioA6t/NcHL3QN2UuKrFtEbDDHjJqCYrk9LpI+
+         ZCtOU0ugdKSvUj89boNXO/dF3pjaTci976XsAiuoRAshovn1PhRU7ZYH5aRXKGMOudeG
+         RzVZAUz2Vg4P0XjiSfnolt2xrItZH+EXAeWqwWlRk6UOe1t0DPuq3aWl+zlB3TpuHoUk
+         ZCmBYOX47Ev7mEdkE8jZ6u1WykFIgAcGE9iBpHuNPTbVWESKRI+fhzjFZ6YnFgcFTsiV
+         tsEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798766596; x=1799371396;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y0FVzyiYfr+AWzhjEQk1GOs0C7SzGYdOd73EErI+dL4=;
+        b=JzYYp1cBRqDrL7rVEgtf/K0dK4CPINPvHoBABtHQOtHFr0ZFOvs7juFbt/hhM6srdJ
+         Trsbc8HifV0L0xhAb8h6pndqpHpOq1+d5fJnMSN64hZoR3hIeUbwfiUvQrCYKfBB30Sj
+         8VSJMyFioJhFNg0fuxBYsfaqOsBTI5nVCuvioOXA38cb1dnNSlETHzjwaB02skc0NVMt
+         p83MONwzSlYSyZbusNUf3VjiJdkfmbTKa4XMjuVrgVO8Hc54PSJNSFbYW6Z7XepEPRhM
+         kYQ5OVAg1ArWXMS3uLcbVH8879Jy9n77VXA9WAo3gml55hP0cv0yktwbMztieO7etYQD
+         Ht3Q==
+X-Forwarded-Encrypted: i=1; AL+hErEw+i9cxVewJTkpNEZLijZ3Pp8PA/dZjVCq6ls7odlmJ/qruQqr0H4F91bR9pGdVkJCiVaUWVkkv4U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFE3iIqB3vqMAfSMMvREFrYjHLcp2gPDRNCTHwF6c75BrzuMXvz
+	jsa47OR8xH2cQWvSrCtdYNCtc4HRWAPhmeASdUmhoxeA5TKqy+5Mam0c
+X-Gm-Gg: AZFdTZfVAVA+adFIXfm+JLaIn3ij9M+/n1jOR3/yizbJgGtGsk5HhvS0okr5GB9tFiq
+	HnzkQ5RjqfADaGrOugfl06inZhbzITnWLtHzT0qCkIJ7zsrcHxorlR8sDOov0e9Fpt9kX77+69y
+	lR33g9PPeIB+eGBnB/d2/nqF/EbdjISJMkduAKCGhCrsK4eUi3JjG2omIWHCkWz08k3ThVU0kbR
+	WdmCzkymB8jOtXpjTuXpIy6ZVbFpWEla2XoPL+sTKHzjBd0m25dn3xxe35M4dNUDHNdq/6OqQF9
+	5HDSstqH0pTAB09iMEdQdnixeSlRCMT/K0ZDyUaf8V/oXRheUUYxjASDAEM3vY6Fkxf5dvVDOZy
+	uNRSU7VWX9ABp59UwueTq4FyUDH54kqS6n7h9fM9obt0b1pzqiNf+oHr4geTkx95AWTbhZPh+68
+	me2QHx2MITk75WobN8ytXD4FFEdte94hblAyrrPc7uNGm25wV/r7iX0WGTsH49IEu+mxY/mLToP
+	4LZaGTlSqGQ3iet4X/k+QlA1BrL5A6RJiYCzYsGOQQICOdK7hozZ2QoWUs6V/3NWWhBGwtGbEkf
+	xRO8lybeFT8cC4ZhQL0bQzf3V0AV0N44AC89OKQbSrLGeLnn/oou5GaVqDwD5CapvzFYFBGtR2l
+	VxS0=
+X-Received: by 2002:ad4:5c82:0:b0:921:d630:9b7f with SMTP id 6a1803df08f44-9249fc311cbmr592637916d6.2.1798766596496;
+        Thu, 31 Dec 2026 17:23:16 -0800 (PST)
+Received: from localhost ([72.53.202.194])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm205327216d6.38.2026.12.31.17.23.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 17:23:16 -0800 (PST)
+Date: Thu, 31 Dec 2026 20:23:15 -0500
+From: Felix Huang <akafelixab@gmail.com>
+To: Liu Weibin <liuwb@xiaopeng.com>
+Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
+	Alain Volmat <alain.volmat@foss.st.com>, Andi Shyti <andi.shyti@kernel.org>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Wolfram Sang <wsa@kernel.org>, M'boumba Cedric Madianga <cedric.madianga@gmail.com>, 
+	linux-i2c@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] i2c: stm32f7: reject an oversized SMBus block length
+Message-ID: <azb_kenXM-opOY9z@fe-arch-pc.localdomain>
+References: <20261228060746.4082487-1-liuwb@xiaopeng.com>
 X-Mailing-List: linux-i2c@vger.kernel.org
 List-Id: <linux-i2c.vger.kernel.org>
 List-Post: <mailto:linux-i2c@vger.kernel.org>
@@ -69,187 +101,19 @@ List-Unsubscribe: <mailto:linux-i2c+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-i2c+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228060746.4082487-1-liuwb@xiaopeng.com>
 
-On Tue, 22 Dec 2026 00:23:56 +0700
-Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com> wrote:
+Hi Liu,
 
-> Add minimal Rust abstractions needed to register direct-mode IIO
-> devices exposing read_raw channel information, and clarify the
-> iio_info.read_raw kernel-doc in include/linux/iio/iio.h.
-> 
-> Provide a type-safe IioChanInfo selector, IioVal return types, and an
-> IioDriver trait. Add a C callback trampoline that validates the channel
-> information selector, invokes the Rust driver, and converts IioVal into
-> the representation expected by the IIO core. Access iio_dev private data
-> through a rust_helper_iio_priv() helper in rust/helpers/iio.c.
-> 
-> Use typestate to distinguish unregistered and registered devices.
-> Registration is unsafe (requiring the registered device not to be leaked
-> via mem::forget) and returns an owned registered device bound to the
-> parent lifetime, whose destructor unregisters it before destroying its
-> Rust private data and releasing the allocation reference.
-> 
-> Allow private data to borrow resources tied to the bound parent
-> lifetime. This lets drivers capture bus-specific resources during probe
-> and use them directly from subsystem callbacks without recovering them
-> from a generic parent device.
-> 
-> Accept only INDIO_DIRECT_MODE, gate the module under #[cfg(CONFIG_IIO)]
-> to support modular builds (IIO=m), and add MAINTAINERS entries for IIO
-> Rust support.
-> 
-> Suggested-by: Shuai Liu <847807867@qq.com>
-> Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
-> Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
-> Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Another holiday passes and sadly the patch boom due to AI means I still
-have only a very vague grasp of rust syntax etc.
+Thanks for the fix. One question on the oversized case: after
+setting count to 0 and returning, nothing clears RELOAD or writes
+CR2 again. Does the controller then stay in reload state (holding
+SCL low) until stm32f7_i2c_smbus_xfer() times out and returns
+-ETIMEDOUT?
 
-Anyhow can't see that changing soon so I'll be relying on some tags from
-the Rust community before I merge this.
+If so, should this set f7_msg->result (e.g. -EPROTO or -EINVAL)
+and issue a STOP so the transfer ends right away?
 
-My main comment is I'd like to merge the c header change independently
-as it seems like a good bit of docs improvement.
-
-The other one is an esoteric bit of IIO that I'm not sure matter to
-rust drivers and definitely doesn't matter to I2C ones that aren't
-opting in to DMA safe buffers.
-
-Jonathan
-
->  
->  IIO CORE KUNIT TESTS
-> diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
-> index 9b63785d5aec..e2ffb2b35126 100644
-> --- a/include/linux/iio/iio.h
-> +++ b/include/linux/iio/iio.h
-> @@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
->   * @read_raw:		function to request a value from the device.
->   *			mask specifies which value. Note 0 means a reading of
->   *			the channel in question.  Return value will specify the
-> - *			type of value returned by the device. val and val2 will
-> - *			contain the elements making up the returned value.
-> + *			type of value returned by the device. val and val2
-> + *			point to writable integer storage valid for the
-> + *			duration of the callback. The return value determines
-> + *			which outputs contain meaningful data.
-
-If you end up doing a v10, please pull this out as a separate patch. It is a good
-clarification of what is going on.
-
->   * @read_raw_multi:	function to return values from the device.
->   *			mask specifies which value. Note 0 means a reading of
->   *			the channel in question.  Return value will specify the
-> diff --git a/rust/kernel/iio.rs b/rust/kernel/iio.rs
-> new file mode 100644
-> index 000000000000..43b384230137
-> --- /dev/null
-> +++ b/rust/kernel/iio.rs
-> @@ -0,0 +1,522 @@
-
-
-
-> +impl<'parent, T: IioDriver> Device<'parent, T> {
-> +    // All remaining fields are optional pointers or callback slots initialized
-> +    // to NULL via `pin_init::zeroed()`, which the IIO core checks before use.
-> +    const VTABLE: iio_info = iio_info {
-> +        read_raw: Some(read_raw_callback::<T>),
-> +        ..pin_init::zeroed()
-> +    };
-> +
-> +    /// Allocates an unregistered IIO device and initializes its driver data
-> +    /// in place.
-> +    ///
-> +    /// `parent` becomes the IIO device's parent. `name` supplies its name.
-> +    /// Only `INDIO_DIRECT_MODE` is supported.
-> +    ///
-> +    /// Returns `EINVAL` if `modes` is not `INDIO_DIRECT_MODE`, if the
-> +    /// private-data size or channel count cannot be represented by the
-> +    /// corresponding C type, if `T` is zero-sized, if the channel list is
-> +    /// empty, or if the private storage is not suitably aligned.
-> +    /// Allocation and initialization errors are propagated.
-> +    ///
-> +    /// Call [`UnregisteredDevice::register`] to register the device.
-> +    pub fn build_device<E>(
-> +        parent: &'parent device::Device<Bound>,
-> +        name: &'static CStr,
-> +        modes: u32,
-> +        init: impl PinInit<T, E>,
-> +    ) -> Result<UnregisteredDevice<'parent, T>>
-> +    where
-> +        Error: From<E>,
-> +    {
-> +        if modes != INDIO_DIRECT_MODE {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        let modes = c_int::try_from(modes).map_err(|_| EINVAL)?;
-> +
-> +        let priv_size = c_int::try_from(size_of::<T>()).map_err(|_| EINVAL)?;
-> +        if priv_size == 0 {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        // SAFETY: `parent.as_raw()` returns a valid `struct device` pointer.
-> +        // `iio_device_alloc` allocates an `iio_dev` with `sizeof(T)` bytes of
-> +        // private data. Returns NULL on failure.
-> +        let indio_dev = unsafe { iio_device_alloc(parent.as_raw(), priv_size) };
-> +        if indio_dev.is_null() {
-> +            return Err(ENOMEM);
-> +        }
-> +
-> +        // SAFETY: `indio_dev` is non-null and was allocated by
-> +        // `iio_device_alloc` with `priv_size > 0`, so `iio_priv()` returns a
-> +        // non-null pointer to zeroed memory (`kzalloc`) sized for `T`.
-> +        let priv_ptr = unsafe { iio_priv(indio_dev).cast::<T>() };
-> +        if !priv_ptr.is_aligned() {
-> +            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
-> +            // has not been initialized, so no destructor needs to run.
-> +            unsafe { iio_device_free(indio_dev) };
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
-
-Perhaps say how it is aligned. Key is it's aligned to ARCH_DMA_MINALIGN.
-Maybe that doesn't matter for how the rust use of buses will occur but it is how
-we deal with embedding DMA safe buffers in there.  I'm going to guess that might
-never be relevant for rust divers but maybe it is?
-
-> +        // large enough for `T`. The private data remains at a fixed address in
-> +        // the separate IIO allocation until it is dropped. On initialization
-> +        // failure, the error path only frees the allocation.
-> +        let init_result = unsafe { pin_init::raw_try_init(priv_ptr, init) };
-> +        if let Err(e) = init_result {
-> +            // SAFETY: `pin_init` guarantees partial-init rollback internally.
-> +            // `priv_` memory was not fully initialized, so we only free the
-> +            // container without running `T`'s destructor.
-> +            unsafe { iio_device_free(indio_dev) };
-> +            return Err(Error::from(e));
-> +        }
-> +        // SAFETY: `priv_ptr` is now fully initialized. We set up the IIO
-> +        // device fields:
-> +        // - `name` and `channels` provide static storage references.
-> +        // - The caller of `register()` must uphold the publication lifetime
-> +        //   requirements for module-backed metadata and its referenced storage.
-> +        // - The reference to `VTABLE` is promoted to static storage.
-> +        // - `modes` was checked to be `INDIO_DIRECT_MODE`, so registration
-> +        //   does not expose unsupported buffer or trigger paths.
-> +        // - `T`'s `IioDriver` safety contract guarantees that the channel
-> +        //   specifications and their referenced storage satisfy the IIO
-> +        //   core's requirements.
-> +        unsafe {
-> +            (*indio_dev).name = name.as_char_ptr();
-> +            (*indio_dev).info = &Self::VTABLE;
-> +            (*indio_dev).channels = channels.as_ptr();
-> +            (*indio_dev).num_channels = num_channels;
-> +            (*indio_dev).modes = modes;
-> +        }
-> +
-> +        Ok(UnregisteredDevice { device })
-> +    }
-> +}
-
-
+Felix
